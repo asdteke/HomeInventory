@@ -92,7 +92,7 @@ test('security-sensitive dependencies stay above patched versions', () => {
         `client postcss-selector-parser ${clientPostcssSelectorParserVersion} is below patched 6.1.3`
     );
     assert.ok(isAtLeast(launcherPostcssVersion, '8.5.18'), `launcher postcss ${launcherPostcssVersion} is below patched 8.5.18`);
-    assert.ok(isAtLeast(reactRouterVersion, '8.3.0'), `react-router ${reactRouterVersion} is below patched 8.3.0`);
+    assert.ok(isAtLeast(reactRouterVersion, '8.5.1'), `react-router ${reactRouterVersion} is below patched 8.5.1`);
     assert.equal(reactRouterDomVersion, undefined, 'react-router-dom should not reintroduce the vulnerable React Router 7 line');
     assert.equal(i18nextFsBackendVersion, undefined, 'i18next-fs-backend should not be reintroduced');
 });
