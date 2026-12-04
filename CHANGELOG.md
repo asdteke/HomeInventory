@@ -2,6 +2,13 @@
 
 All notable changes to HomeInventory are documented here.
 
+## v2.8.9 - Security Maintenance Release
+
+- Updated the web client to React Router 8.5.3 to address two high-severity advisories affecting server-side route discovery and data deserialization. [GHSA-2rq8-3rm6-2w8f](https://github.com/advisories/GHSA-2rq8-3rm6-2w8f) and [GHSA-qhgm-jj2j-75wj](https://github.com/advisories/GHSA-qhgm-jj2j-75wj)
+- Updated the desktop launcher's manifest verification dependencies to `ed25519-dalek` 3.0.0 and `curve25519-dalek` 5.1.0, which includes the AVX-512 arithmetic fix. [RUSTSEC-2026-0620](https://rustsec.org/advisories/RUSTSEC-2026-0620.html)
+- Updated `pin-project-lite` to 0.2.19 to replace the yanked 0.2.17 release.
+- Synchronized the server, web client, and desktop launcher at 2.8.9. The update requires no database migration.
+
 ## v2.8.8 - Security Maintenance Release
 
 - Updated i18next to 26.7.2 in the server and web client to fix [GHSA-6jcc-5g8w-32mx](https://github.com/advisories/GHSA-6jcc-5g8w-32mx), a denial-of-service vulnerability in translation resource merging. This addresses Dependabot alerts #137 through #140. The web client keeps its localized date and number formatting through the v26 formatter API.
