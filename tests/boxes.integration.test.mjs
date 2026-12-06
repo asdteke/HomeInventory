@@ -464,3 +464,88 @@ test('box lifecycle guards contents, keeps house scope, and preserves item place
         restoredItem.room_name === 'Office' && restoredItem.location_name === 'Top shelf'
     ));
 });
+
+
+test('bulk box create and move are atomic, scoped, and preserve contents', async (t) => {
+    const { port } = await startServer(t);
+    const owner = new CookieJar();
+    const outsider = new CookieJar();
+    await register(port, owner, 'batchowner');
+    await register(port, outsider, 'batchoutsider');
+    const post = (path, body, jar = owner) => request(port, path, { method: 'POST', body }, jar);
+    const list = async () => (await request(port, '/api/boxes?archived=include', {}, owner)).data.boxes;
+
+    const room = await post('/api/rooms', { name: 'Batch workshop' });
+    assert.equal(room.status, 201);
+    const roomId = room.data.room.id;
+    const publicShelf = await post('/api/locations', { name: 'Shared shelf', room_id: roomId, is_public: true });
+    const privateShelf = await post('/api/locations', { name: 'Personal shelf', room_id: roomId, is_public: false });
+    assert.equal(publicShelf.status, 201);
+    assert.equal(privateShelf.status, 201);
+
+    const create = (names, placement = {}) => post('/api/boxes/bulk-create', {
+        names, room_id: null, location_id: null, is_public: true, ...placement
+    });
+    const move = (boxes, placement, jar = owner) => post('/api/boxes/bulk-move', {
+        boxes: boxes.map((box) => ({ id: box.id, expected_updated_at: box.updated_at })),
+        room_id: roomId,
+        location_id: publicShelf.data.location.id,
+        ...placement
+    }, jar);
+
+    const invalidCreate = await create(['Must not persist', ' '.repeat(4)]);
+    assert.equal(invalidCreate.status, 400);
+    assert.equal((await list()).length, 0);
+    const tooManyBoxes = await create(Array.from({ length: 101 }, () => 'Another box'));
+    assert.equal(tooManyBoxes.status, 400);
+    assert.equal((await list()).length, 0);
+    const deniedShelf = await create(['Must not use private shelf'], { room_id: roomId, location_id: privateShelf.data.location.id });
+    assert.equal(deniedShelf.status, 409);
+    assert.equal((await list()).length, 0);
+    const created = await create(['  Batch A  ', 'Batch B']);
+    assert.equal(created.status, 201);
+    assert.deepEqual(created.data, { createdCount: 2 });
+    const privateCreated = await create(['Private batch'], { is_public: false });
+    assert.equal(privateCreated.status, 201);
+
+    const boxes = await list();
+    const [a, b, priv] = ['Batch A', 'Batch B', 'Private batch'].map((name) => boxes.find((box) => box.name === name));
+    assert.ok(a && b && priv);
+    assert.equal(new Set(boxes.map((box) => box.code)).size, 3);
+    assert.equal(Boolean(priv.is_public), false);
+    assert.equal((await request(port, '/api/boxes', {}, outsider)).data.boxes.length, 0);
+
+    const item = await request(port, '/api/items', {
+        method: 'POST',
+        form: { name: 'Private batch item', quantity: 1, is_public: false, box_id: a.id }
+    }, owner);
+    assert.equal(item.status, 201);
+
+    const stale = await move([a, { ...b, updated_at: '1990-01-01T00:00:00.000Z' }], {});
+    assert.equal(stale.status, 409);
+    assert.equal(stale.data.code, 'BOX_STALE');
+    const conflicting = await move([priv, a], { location_id: privateShelf.data.location.id });
+    assert.equal(conflicting.status, 409);
+    assert.deepEqual((await list()).map((box) => box.location_id), [null, null, null]);
+    const foreign = await move([a], {}, outsider);
+    assert.equal(foreign.status, 404);
+    assert.equal((await move([a, a], {})).status, 400);
+
+    const moved = await move([a, b], {});
+    assert.equal(moved.status, 200);
+    assert.deepEqual(moved.data, { movedCount: 2 });
+    for (const box of (await list()).filter((box) => box.id === a.id || box.id === b.id)) {
+        assert.equal(box.room_id, roomId);
+        assert.equal(box.location_id, publicShelf.data.location.id);
+    }
+    const details = await request(port, `/api/boxes/${a.id}`, {}, owner);
+    assert.equal(details.status, 200);
+    assert.equal(details.data.items.length, 1);
+    assert.equal(details.data.items[0].room_id, roomId);
+    assert.equal(details.data.items[0].location_id, publicShelf.data.location.id);
+    assert.equal(Boolean(details.data.items[0].is_public), false);
+
+    const privateMoved = await move([priv], { location_id: privateShelf.data.location.id });
+    assert.equal(privateMoved.status, 200);
+    assert.equal((await list()).find((box) => box.id === priv.id).location_id, privateShelf.data.location.id);
+});

@@ -2,6 +2,12 @@
 
 All notable changes to HomeInventory are documented here.
 
+## v2.10.0 - Bulk Box Workflows
+
+- Add up to 100 boxes at once by entering one name per line, choosing shared or personal visibility and optional placement, and reviewing the names before creation. Each box gets a unique label code.
+- Select multiple boxes in the Boxes list to move them to a common room and location. Assigned items follow their boxes without changing ownership or visibility. Batch operations apply all changes or none.
+- Server, web client, and desktop launcher versions are synchronized. No database migration is required.
+
 ## v2.8.9 - Security Maintenance Release
 
 - Updated the web client to React Router 8.5.3 to address two high-severity advisories affecting server-side route discovery and data deserialization. [GHSA-2rq8-3rm6-2w8f](https://github.com/advisories/GHSA-2rq8-3rm6-2w8f) and [GHSA-qhgm-jj2j-75wj](https://github.com/advisories/GHSA-qhgm-jj2j-75wj)

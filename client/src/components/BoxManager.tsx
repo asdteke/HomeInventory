@@ -36,6 +36,8 @@ import { invalidateCache } from '../utils/apiCache';
 import { getRoomPresentation } from '../utils/roomDisplay';
 import '../boxes-v26.css';
 
+const MAX_BULK_BOXES = 100;
+
 function safeBoxLocationName(box?: BoxRecord | null) {
     return isBoxPublic(box)
         && box?.location_is_public !== undefined
@@ -92,6 +94,15 @@ export default function BoxManager() {
     const [selectionMode, setSelectionMode] = useState(false);
     const [selectedIds, setSelectedIds] = useState<Set<number>>(new Set());
     const [moveDestination, setMoveDestination] = useState('');
+    const [selectingBoxes, setSelectingBoxes] = useState(false);
+    const [selectedBoxIds, setSelectedBoxIds] = useState<Set<number>>(new Set());
+    const [bulkAction, setBulkAction] = useState<'create' | 'move' | null>(null);
+    const [bulkBoxText, setBulkBoxText] = useState('');
+    const [bulkRoom, setBulkRoom] = useState('');
+    const [bulkLocation, setBulkLocation] = useState('');
+    const [bulkPublic, setBulkPublic] = useState(true);
+    const [bulkReview, setBulkReview] = useState(false);
+    const [bulkMoveTargets, setBulkMoveTargets] = useState<BoxRecord[]>([]);
     const [editorOpen, setEditorOpen] = useState(false);
     const [editingBox, setEditingBox] = useState<BoxRecord | null>(null);
     const [saving, setSaving] = useState(false);
@@ -201,6 +212,22 @@ export default function BoxManager() {
         });
     }, [archiveView, boxes, listSearch, locationFilter, occupancy, roomFilter]);
 
+    useEffect(() => {
+        setSelectedBoxIds(new Set());
+        setSelectingBoxes(false);
+    }, [id, archiveView, roomFilter, locationFilter, occupancy, listSearch]);
+
+    const bulkNames = useMemo(() => bulkBoxText.split(/\r?\n/).map((name) => name.trim()).filter(Boolean), [bulkBoxText]);
+    const bulkNamesValid = bulkNames.length > 0 && bulkNames.length <= MAX_BULK_BOXES
+        && bulkNames.every((name) => name.length <= 120);
+    const selectedBoxes = visibleBoxes.filter((box) => selectedBoxIds.has(box.id)
+        && !box.archived && canManageBox(box) && Boolean(box.updated_at));
+    const bulkAllowsPrivateLocation = bulkAction === 'create'
+        ? !bulkPublic
+        : bulkMoveTargets.every((box) => !isBoxPublic(box));
+    const bulkLocations = locations.filter((location) => bulkRoom && String(location.room_id || '') === bulkRoom
+        && (bulkAllowsPrivateLocation || isLocationPublic(location)));
+
     const hasListFilters = Boolean(listSearch.trim() || roomFilter || locationFilter || occupancy);
     const activeBoxes = boxes.filter((candidate) => !candidate.archived);
     const destinationBoxes = activeBoxes.filter((candidate) => candidate.id !== Number(id || deleteBox?.id || 0));
@@ -231,6 +258,73 @@ export default function BoxManager() {
     const openCreate = () => {
         setEditingBox(null);
         setEditorOpen(true);
+    };
+
+    const openBulkAction = (action: 'create' | 'move') => {
+        setBulkBoxText('');
+        setBulkRoom('');
+        setBulkLocation('');
+        setBulkPublic(true);
+        setBulkReview(false);
+        setBulkMoveTargets(action === 'move' ? selectedBoxes : []);
+        setBulkAction(action);
+    };
+
+    const toggleSelectedBox = (boxId: number) => {
+        setSelectedBoxIds((current) => {
+            const next = new Set(current);
+            if (next.has(boxId)) next.delete(boxId);
+            else if (next.size < MAX_BULK_BOXES) next.add(boxId);
+            return next;
+        });
+    };
+
+    const saveBulkAction = async () => {
+        if (!bulkAction || saving) return;
+        const creating = bulkAction === 'create';
+        if (creating ? !bulkReview || !bulkNamesValid : !bulkRoom || !bulkMoveTargets.length) return;
+        setSaving(true);
+        try {
+            const placement = {
+                room_id: bulkRoom ? Number(bulkRoom) : null,
+                location_id: bulkLocation ? Number(bulkLocation) : null
+            };
+            if (creating) {
+                await axios.post('/api/boxes/bulk-create', { ...placement, names: bulkNames, is_public: bulkPublic });
+            } else {
+                await axios.post('/api/boxes/bulk-move', {
+                    ...placement,
+                    boxes: bulkMoveTargets.map((box) => ({ id: box.id, expected_updated_at: box.updated_at }))
+                });
+                invalidateCache(/^\/api\/items/);
+                setSelectedBoxIds(new Set());
+                setSelectingBoxes(false);
+            }
+            invalidateCache(/^\/api\/boxes/);
+            setBulkAction(null);
+            setToast({
+                title: creating ? t('box_batch.created') : t('box_batch.moved'),
+                tone: 'success'
+            });
+            // A failed refresh must not present a completed create as unsent.
+            void loadOptions().catch(() => setLoadError(t('boxes.load_error')));
+        } catch (error) {
+            const stale = axios.isAxiosError(error) && error.response?.data?.code === 'BOX_STALE';
+            if (stale && !creating) {
+                setBulkAction(null);
+                setSelectedBoxIds(new Set());
+                setSelectingBoxes(false);
+                invalidateCache(/^\/api\/boxes/);
+                void loadOptions().catch(() => setLoadError(t('boxes.load_error')));
+            }
+            setToast({
+                title: t('common.error'),
+                description: getBoxActionError(error, t(creating ? 'boxes.save_error' : 'boxes.move_box_error')),
+                tone: 'danger'
+            });
+        } finally {
+            setSaving(false);
+        }
     };
 
     const openEdit = (candidate: BoxRecord) => {
@@ -576,6 +670,90 @@ export default function BoxManager() {
                         <p><MapPin className="h-4 w-4" /> {t('boxes.move_box_contents_help')}</p>
                     </div>
                 </ModalDialog>
+                <ModalDialog
+                    isOpen={Boolean(bulkAction)}
+                    title={bulkAction === 'move' ? t('box_batch.move') : t('box_batch.create')}
+                    onClose={() => { if (!saving) setBulkAction(null); }}
+                    icon={bulkAction === 'move' ? Move : Box}
+                    widthClassName="max-w-lg"
+                    footer={(
+                        <>
+                            {bulkAction === 'create' && bulkReview && (
+                                <button type="button" disabled={saving} onClick={() => setBulkReview(false)} className="btn-secondary">{t('common.back')}</button>
+                            )}
+                            <button type="button" disabled={saving} onClick={() => setBulkAction(null)} className="btn-secondary">{t('common.cancel')}</button>
+                            <button
+                                type="button"
+                                className="btn-primary"
+                                disabled={saving || (bulkAction === 'create' ? !bulkNamesValid : !bulkRoom || !bulkMoveTargets.length)}
+                                onClick={() => {
+                                    if (bulkAction === 'create' && !bulkReview) setBulkReview(true);
+                                    else void saveBulkAction();
+                                }}
+                            >
+                                {saving ? t('common.loading') : bulkAction === 'move'
+                                    ? t('box_batch.move')
+                                    : bulkReview ? t('box_batch.create') : t('box_batch.preview')}
+                            </button>
+                        </>
+                    )}
+                >
+                    <div className="box-move-dialog-v26">
+                        {bulkAction === 'create' && !bulkReview && (
+                            <label>
+                                <span className="box-field-label-v26">{t('box_batch.names_help')}</span>
+                                <textarea
+                                    value={bulkBoxText}
+                                    onChange={(event) => setBulkBoxText(event.target.value)}
+                                    className="input-field min-h-32"
+                                    maxLength={25000}
+                                    disabled={saving}
+                                />
+                                {bulkNames.length > 0 && !bulkNamesValid && <small role="alert">{t('box_batch.names_invalid')}</small>}
+                            </label>
+                        )}
+                        {((bulkAction === 'create' && bulkReview) || bulkAction === 'move') && (
+                            <ol className="max-h-40 list-decimal overflow-auto break-words ps-6">
+                                {(bulkAction === 'move' ? bulkMoveTargets.map((box) => box.name) : bulkNames)
+                                    .map((name, index) => <li key={index}>{name}</li>)}
+                            </ol>
+                        )}
+                        {bulkAction === 'create' && (
+                            <label>
+                                <span className="box-field-label-v26">{t('boxes.visibility_label')}</span>
+                                <select
+                                    value={bulkPublic ? 'shared' : 'private'}
+                                    disabled={saving || bulkReview}
+                                    onChange={(event) => { setBulkPublic(event.target.value === 'shared'); setBulkLocation(''); }}
+                                    className="input-field"
+                                >
+                                    <option value="shared">{t('boxes.visibility_shared')}</option>
+                                    <option value="private">{t('boxes.visibility_private')}</option>
+                                </select>
+                            </label>
+                        )}
+                        <label>
+                            <span className="box-field-label-v26">{t('items.form.room')}</span>
+                            <select
+                                value={bulkRoom}
+                                disabled={saving || bulkReview}
+                                onChange={(event) => { setBulkRoom(event.target.value); setBulkLocation(''); }}
+                                className="input-field"
+                            >
+                                <option value="" disabled={bulkAction === 'move'}>{bulkAction === 'move' ? t('box_batch.choose_room') : t('boxes.no_room')}</option>
+                                {rooms.map((room) => <option key={room.id} value={room.id}>{getRoomPresentation(room, currentLanguage).name}</option>)}
+                            </select>
+                        </label>
+                        <label>
+                            <span className="box-field-label-v26">{t('items.form.location')}</span>
+                            <select value={bulkLocation} onChange={(event) => setBulkLocation(event.target.value)} disabled={saving || bulkReview || !bulkRoom} className="input-field">
+                                <option value="">{t('boxes.no_location')}</option>
+                                {bulkLocations.map((location) => <option key={location.id} value={location.id}>{location.name}</option>)}
+                            </select>
+                        </label>
+                        {bulkAction === 'move' && <p><MapPin className="h-4 w-4" /> {t('boxes.move_box_contents_help')}</p>}
+                    </div>
+                </ModalDialog>
                 <ConfirmDialog
                     isOpen={Boolean(deleteBox)}
                     title={t('boxes.delete_title', { name: deleteBox?.name })}
@@ -791,7 +969,12 @@ export default function BoxManager() {
                 title={t('boxes.title')}
                 description={t('boxes.description_v2', { defaultValue: 'Keep grouped items findable with one box, one place, and one quick scan.' })}
                 meta={[t('boxes.active_count', { count: boxes.filter((candidate) => !candidate.archived).length, defaultValue: '{{count}} active boxes' })]}
-                actions={<button type="button" onClick={openCreate} className="btn-primary"><Plus className="h-4 w-4" /> {t('boxes.new_box')}</button>}
+                actions={(
+                    <div className="flex flex-wrap gap-2">
+                        <button type="button" onClick={() => openBulkAction('create')} className="btn-secondary"><Plus className="h-4 w-4" /> {t('box_batch.create')}</button>
+                        <button type="button" onClick={openCreate} className="btn-primary"><Plus className="h-4 w-4" /> {t('boxes.new_box')}</button>
+                    </div>
+                )}
             />
 
             <section className="box-list-tools-v26">
@@ -812,6 +995,19 @@ export default function BoxManager() {
                     <summary aria-label={t('boxes.more_actions', { defaultValue: 'More box actions' })}><MoreHorizontal className="h-5 w-5" /></summary>
                     <div><Link to="/box-labels"><Printer className="h-4 w-4" /> {t('boxes.print_labels')}</Link></div>
                 </details>
+                {archiveView === 'active' && visibleBoxes.some((box) => canManageBox(box) && Boolean(box.updated_at)) && (
+                    <button type="button" aria-pressed={selectingBoxes} onClick={() => {
+                        setSelectingBoxes(!selectingBoxes);
+                        setSelectedBoxIds(new Set());
+                    }} className="btn-secondary">
+                        <CheckSquare className="h-4 w-4" /> {selectingBoxes ? t('common.cancel') : t('box_batch.select')}
+                    </button>
+                )}
+                {selectingBoxes && selectedBoxes.length > 0 && (
+                    <button type="button" onClick={() => openBulkAction('move')} className="btn-primary">
+                        <Move className="h-4 w-4" /> {t('box_batch.move')} ({selectedBoxes.length})
+                    </button>
+                )}
             </section>
 
             {filtersOpen && (
@@ -865,6 +1061,17 @@ export default function BoxManager() {
                         const place = boxPlace(candidate);
                         return (
                             <article key={candidate.id}>
+                                {selectingBoxes && canManageBox(candidate) && candidate.updated_at && (
+                                    <label className="ms-4 inline-flex min-h-11 min-w-11 items-center justify-center">
+                                        <input
+                                            type="checkbox"
+                                            aria-label={candidate.name}
+                                            checked={selectedBoxIds.has(candidate.id)}
+                                            disabled={!selectedBoxIds.has(candidate.id) && selectedBoxes.length >= MAX_BULK_BOXES}
+                                            onChange={() => toggleSelectedBox(candidate.id)}
+                                        />
+                                    </label>
+                                )}
                                 <Link to={`/organize/boxes/${candidate.id}`} className="box-list-main-v26">
                                     <span className="box-list-photo-v26">
                                         <SecureImage src={candidate.thumbnail_path || candidate.photo_path} alt="" className="h-full w-full object-cover" fallback={<Box className="h-6 w-6" />} />
