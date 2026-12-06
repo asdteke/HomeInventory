@@ -40,6 +40,7 @@ const BOX_THUMBNAIL_PURPOSE = 'inventory.box.media.thumbnail';
 const MAX_MEDIA_READ_BYTES = 16 * 1024 * 1024;
 const MEDIA_FILE_REGEX = /^[A-Za-z0-9._-]+\.webp$/;
 const MAX_BOX_ITEM_IDS = 250;
+const MAX_BULK_BOXES = 100;
 
 for (const directory of [boxUploadsDir, boxThumbnailsDir]) {
     ensurePrivateDirectory(directory);
@@ -267,6 +268,47 @@ function recordSharedBoxActivity(req, box, action, metadata = null) {
             ...(metadata || {})
         }
     });
+}
+
+// A physical box and all assigned items share their placement, even when
+// some of the items are not visible to the box manager.
+function updateBoxContentsPlacement(req, box, roomId, locationId, affectedItems) {
+    if (!affectedItems.length) return;
+    db.prepare(`
+        UPDATE items
+        SET room_id = ?, location_id = ?, updated_at = CURRENT_TIMESTAMP
+        WHERE box_id = ? AND house_key = ?
+    `).run(roomId, locationId, box.id, req.user.house_key);
+    for (const item of affectedItems) {
+        recordItemActivity(db, {
+            houseKey: req.user.house_key,
+            itemId: item.id,
+            actorUserId: req.user.id,
+            action: 'item.updated',
+            metadata: {
+                fields: ['room', 'location'],
+                reason: 'box_placement_changed',
+                box_id: box.is_public ? Number(box.id) : null
+            }
+        });
+    }
+}
+
+function requireBulkList(entries) {
+    if (!Array.isArray(entries) || !entries.length || entries.length > MAX_BULK_BOXES) {
+        throw createRequestError(`1–${MAX_BULK_BOXES} kutu gerekli`, 400, 'BOX_BULK_INVALID');
+    }
+    return entries;
+}
+
+function requireBulkPlacement(body) {
+    // Require an explicit destination, including null for no location/room.
+    for (const field of ['room_id', 'location_id']) {
+        const value = body[field];
+        if (value !== null && (!Number.isSafeInteger(value) || value <= 0)) {
+            throw createRequestError('Kutu konumu geçersiz', 400, 'BOX_BULK_INVALID');
+        }
+    }
 }
 
 async function processBoxPhoto(buffer) {
@@ -535,6 +577,117 @@ router.get('/:id', (req, res) => {
     }
 });
 
+router.post('/bulk-create', (req, res) => {
+    try {
+        const body = req.body || {};
+        requireBulkPlacement(body);
+        if (typeof body.is_public !== 'boolean') {
+            throw createRequestError('Kutu görünürlüğü geçersiz', 400, 'BOX_BULK_INVALID');
+        }
+        const names = requireBulkList(body.names).map((name) => {
+            if (typeof name !== 'string') {
+                throw createRequestError('Kutu adı geçersiz', 400, 'BOX_BULK_INVALID');
+            }
+            return normalizeBoxName(name);
+        });
+        const { house_key: houseKey, id: userId } = req.user;
+        const createdCount = db.transaction(() => {
+            const { roomId, locationId } = resolvePlacement(body, houseKey, {
+                isPublic: body.is_public,
+                ownerUserId: userId
+            });
+            const findCode = db.prepare('SELECT id FROM boxes WHERE house_key = ? AND code_lookup = ?');
+            const insertBox = db.prepare(`
+                INSERT INTO boxes (name, code, code_lookup, is_public, room_id, location_id, created_by, house_key)
+                VALUES (?, ?, ?, ?, ?, ?, ?, ?)
+            `);
+            for (const name of names) {
+                // Check under the same write lock as the insert. The lookup also
+                // covers codes used by boxes that must stay private to their owners.
+                let code;
+                let lookup;
+                do {
+                    code = `BOX-${crypto.randomBytes(5).toString('hex').toUpperCase()}`;
+                    lookup = hashLookupToken(code);
+                } while (findCode.get(houseKey, lookup));
+                const row = insertBox.run(
+                    encryptBoxName(name), encryptBoxCode(code), lookup,
+                    Number(body.is_public), roomId, locationId, userId, houseKey
+                );
+                recordSharedBoxActivity(req, { id: row.lastInsertRowid, is_public: body.is_public }, 'box.created');
+            }
+            return names.length;
+        }).immediate();
+        res.status(201).json({ createdCount });
+    } catch (error) {
+        sendRequestError(res, error, 'Kutular oluşturulamadı');
+    }
+});
+
+router.post('/bulk-move', (req, res) => {
+    try {
+        const body = req.body || {};
+        requireBulkPlacement(body);
+        const entries = requireBulkList(body.boxes);
+        const ids = new Set();
+        for (const entry of entries) {
+            if (!entry || !Number.isSafeInteger(entry.id) || entry.id <= 0 || ids.has(entry.id)
+                || typeof entry.expected_updated_at !== 'string' || !entry.expected_updated_at.trim()
+                || entry.expected_updated_at.length > 64) {
+                throw createRequestError('Kutu seçimi geçersiz', 400, 'BOX_BULK_INVALID');
+            }
+            ids.add(entry.id);
+        }
+
+        const { house_key: houseKey, id: userId } = req.user;
+        const movedCount = db.transaction(() => {
+            const findBox = db.prepare('SELECT * FROM boxes WHERE id = ? AND house_key = ?');
+            // Validate the entire batch before making changes. Do not disclose
+            // identifiers or ownership for boxes this caller cannot access.
+            const destinations = entries.map((entry) => {
+                const box = findBox.get(entry.id, houseKey);
+                if (!box || (!box.is_public && box.created_by !== userId)) {
+                    throw createRequestError('Kutu bulunamadı', 404);
+                }
+                if (!canManageBox(req, box)) {
+                    throw createRequestError('Bu kutuyu yalnızca oluşturan kişi veya ev sahibi düzenleyebilir', 403);
+                }
+                if (box.archived_at) {
+                    throw createRequestError('Arşivlenmiş kutular toplu taşınamaz', 409, 'BOX_STALE');
+                }
+                if (entry.expected_updated_at !== String(box.updated_at || '')) {
+                    throw createRequestError('Kutu başka bir kullanıcı tarafından güncellendi', 409, 'BOX_STALE');
+                }
+                return { box, ...resolvePlacement(body, houseKey, {
+                    isPublic: Boolean(box.is_public),
+                    ownerUserId: box.created_by
+                }) };
+            });
+
+            const updateBox = db.prepare(`
+                UPDATE boxes SET room_id = ?, location_id = ?, updated_at = ?
+                WHERE id = ? AND house_key = ? AND updated_at IS ?
+            `);
+            const attachedItems = db.prepare('SELECT id FROM items WHERE box_id = ? AND house_key = ?');
+            let count = 0;
+            for (const { box, roomId, locationId } of destinations) {
+                if (box.room_id === roomId && box.location_id === locationId) continue;
+                const result = updateBox.run(roomId, locationId, new Date().toISOString(), box.id, houseKey, box.updated_at);
+                if (result.changes !== 1) {
+                    throw createRequestError('Kutu başka bir kullanıcı tarafından güncellendi', 409, 'BOX_STALE');
+                }
+                updateBoxContentsPlacement(req, box, roomId, locationId, attachedItems.all(box.id, houseKey));
+                recordSharedBoxActivity(req, box, 'box.updated', { fields: ['room', 'location'] });
+                count++;
+            }
+            return count;
+        }).immediate();
+        res.json({ movedCount });
+    } catch (error) {
+        sendRequestError(res, error, 'Kutular taşınamadı');
+    }
+});
+
 router.post('/', uploadPhoto, async (req, res) => {
     let media = null;
     try {
@@ -770,26 +923,10 @@ router.put('/:id', uploadPhoto, async (req, res) => {
                 throw staleError;
             }
 
-            if (placementChanged && affectedItems.length) {
-                db.prepare(`
-                    UPDATE items
-                    SET room_id = ?, location_id = ?, updated_at = CURRENT_TIMESTAMP
-                    WHERE box_id = ? AND house_key = ?
-                `).run(roomId, locationId, req.params.id, req.user.house_key);
-                for (const item of affectedItems) {
-                    recordItemActivity(db, {
-                        houseKey: req.user.house_key,
-                        itemId: item.id,
-                        actorUserId: req.user.id,
-                        action: 'item.updated',
-                        metadata: {
-                            fields: ['room', 'location'],
-                            reason: 'box_placement_changed',
-                            box_id: isPublic ? Number(req.params.id) : null
-                        }
-                    });
-                }
-            }
+            updateBoxContentsPlacement(req, {
+                id: req.params.id,
+                is_public: isPublic
+            }, roomId, locationId, affectedItems);
             recordSharedBoxActivity(req, {
                 id: Number(req.params.id),
                 is_public: isPublic ? 1 : 0
