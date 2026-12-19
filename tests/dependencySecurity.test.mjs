@@ -36,6 +36,7 @@ function isAtLeast(actual, minimum) {
 
 test('security-sensitive dependencies stay above patched versions', () => {
     const multerVersion = lockfile.packages?.['node_modules/multer']?.version;
+    const semverVersion = lockfile.packages?.['node_modules/semver']?.version;
     const undiciVersion = lockfile.packages?.['node_modules/undici']?.version;
     const ipAddressVersion = lockfile.packages?.['node_modules/ip-address']?.version;
     const bodyParserVersion = lockfile.packages?.['node_modules/body-parser']?.version;
@@ -59,6 +60,7 @@ test('security-sensitive dependencies stay above patched versions', () => {
     const reactRouterVersion = clientLockfile.packages?.['node_modules/react-router']?.version;
     const reactRouterDomVersion = clientLockfile.packages?.['node_modules/react-router-dom']?.version;
 
+    assert.ok(isAtLeast(semverVersion, '7.8.6'), `semver ${semverVersion} is below patched 7.8.6`);
     assert.ok(isAtLeast(multerVersion, '2.5.0'), `multer ${multerVersion} is below patched 2.5.0`);
     // undici was only pulled in by cheerio; it may be absent from the lockfile.
     assert.ok(
@@ -97,10 +99,10 @@ test('security-sensitive dependencies stay above patched versions', () => {
     assert.equal(i18nextFsBackendVersion, undefined, 'i18next-fs-backend should not be reintroduced');
 });
 
-test('client and launcher Vite include the Windows editor command escaping fix', () => {
+test('client and launcher Vite include the development server code execution fix', () => {
     for (const [name, dependencyLock] of [['client', clientLockfile], ['launcher', launcherLockfile]]) {
         const version = dependencyLock.packages?.['node_modules/vite']?.version;
-        assert.ok(isAtLeast(version, '8.3.3'), `${name} vite ${version} is below patched 8.3.3`);
+        assert.ok(isAtLeast(version, '8.3.7'), `${name} vite ${version} is below patched 8.3.7`);
     }
 });
 
@@ -119,10 +121,10 @@ test('Node.js runtime stays on the November 2026 security release or newer', () 
     for (const manifestPath of ['../package.json', '../client/package.json', '../apps/launcher/package.json']) {
         const manifest = JSON.parse(readFileSync(new URL(manifestPath, import.meta.url), 'utf8'));
         const minimum = manifest.engines.node.replace(/^>=/, '');
-        assert.ok(isAtLeast(minimum, '22.23.5'), `${manifestPath} permits vulnerable Node.js ${minimum}`);
+        assert.ok(isAtLeast(minimum, '22.24.0'), `${manifestPath} permits vulnerable Node.js ${minimum}`);
     }
     const version = launcherRust.match(/const PORTABLE_NODE_VERSION: &str = "([^"]+)"/)?.[1];
-    assert.ok(isAtLeast(version, '22.23.5'), `portable Node.js ${version} is below patched 22.23.5`);
+    assert.ok(isAtLeast(version, '22.24.0'), `portable Node.js ${version} is below patched 22.24.0`);
 });
 
 test('portable Node.js archives are pinned to official SHA-256 values before extraction', () => {

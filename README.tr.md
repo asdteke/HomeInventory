@@ -168,7 +168,7 @@ Yalıtım detayları ve gelişmiş ayarlar için [GUI_LAUNCHER.tr.md](GUI_LAUNCH
 ### Seçenek B: Terminal Kurulumu
 
 #### Gereksinimler
-- Node.js 22.23.5+
+- Node.js 22.24.0+
 - npm 9+
 - Git
 

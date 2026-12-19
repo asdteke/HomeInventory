@@ -19,7 +19,7 @@ use crate::state::LauncherState;
 use crate::types::ToolOverrides;
 use crate::util::path_string;
 
-pub(crate) const PORTABLE_NODE_VERSION: &str = "22.23.5";
+pub(crate) const PORTABLE_NODE_VERSION: &str = "22.24.0";
 pub(crate) const REQUIRED_NODE_MAJOR: u32 = 22;
 
 pub(crate) struct ResolvedTools {
@@ -106,13 +106,13 @@ pub(crate) fn portable_node_download_url() -> String {
 
 pub(crate) fn portable_node_expected_sha256() -> &'static str {
     if cfg!(target_os = "windows") {
-        "4a191082e9706866830379d577d2cc8a50c776fcd9436a8d061b063ed0d9a0e3"
+        "4263b6f719b291ceec663d4416100e745429f3981e76eb97d362409e635e3366"
     } else if cfg!(target_os = "macos") && cfg!(target_arch = "aarch64") {
-        "e7131995759b61a0170b646010d2ad35a5d37b4cb0d471f3e8317eac6f742f3d"
+        "3c50870c74752340f1413be9b5005f1b1d71dbbe8e1a890a9425568614a75b5b"
     } else if cfg!(target_os = "macos") {
-        "c53383238206b9ae4db23c5d8a63645e2e753bec8ab51a49cc81939aa64e9422"
+        "c31d8e8e0312aa534472f9bbc08745cc00df11ec32038a29a52c34a486478741"
     } else {
-        "c54118104acc524633b5abe106bbf44a53126ec8b4e5fa105cb92b5d7de8a1a1"
+        "041b90ba23e6cdf953295aa9eb437e4eba1e161eb492d52b63c1860ae428a463"
     }
 }
 
