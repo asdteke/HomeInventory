@@ -162,7 +162,7 @@ Para detalles de aislamiento y configuración avanzada, consulta [GUI_LAUNCHER.m
 
 #### Requisitos
 
-- Node.js 22.23.5+
+- Node.js 22.24.0+
 - npm 9+
 - Git
 

@@ -2,6 +2,14 @@
 
 All notable changes to HomeInventory are documented here.
 
+## v2.10.1 - Security Maintenance Release
+
+- Updated Vite to 8.3.8 in the web client and desktop launcher to fix critical [CVE-2026-140097](https://github.com/advisories/GHSA-p4f5-76q4-ffq7).
+- Updated the server's semver dependency to 7.8.6 to fix [GHSA-rfgr-cjwv-66j6](https://github.com/advisories/GHSA-rfgr-cjwv-66j6).
+- Updated the desktop launcher's serde_json to 1.0.157 to address [RUSTSEC-2026-0650](https://rustsec.org/advisories/RUSTSEC-2026-0650.html), [RUSTSEC-2026-0649](https://rustsec.org/advisories/RUSTSEC-2026-0649.html), and [RUSTSEC-2026-0659](https://rustsec.org/advisories/RUSTSEC-2026-0659.html). Updated the yanked serde dependencies to 1.0.230.
+- Updated the minimum, Docker, CI and portable Node.js runtimes to the security release [22.24.0](https://nodejs.org/en/blog/release/v22.24.0).
+- Synchronized the server, web client and desktop launcher at 2.10.1. No database migration is required.
+
 ## v2.10.0 - Bulk Box Workflows
 
 - Add up to 100 boxes at once by entering one name per line, choosing shared or personal visibility and optional placement, and reviewing the names before creation. Each box gets a unique label code.
