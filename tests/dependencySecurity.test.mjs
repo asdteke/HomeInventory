@@ -128,7 +128,7 @@ test('Node.js runtime stays on the November 2026 security release or newer', () 
 });
 
 test('portable Node.js archives are pinned to official SHA-256 values before extraction', () => {
-    const windowsNodeHash = '4a191082e9706866830379d577d2cc8a50c776fcd9436a8d061b063ed0d9a0e3';
+    const windowsNodeHash = '4263b6f719b291ceec663d4416100e745429f3981e76eb97d362409e635e3366';
     assert.match(launcherRust, new RegExp(windowsNodeHash));
     assert.match(storeBuildScript, new RegExp(windowsNodeHash));
     assert.match(launcherRust, /verify_file_sha256\(\s*&bundled_node,/s);
