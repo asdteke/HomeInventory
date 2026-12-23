@@ -21,7 +21,6 @@ import SegmentedToggle from './SegmentedToggle';
 import { InventoryStructureNav } from './OrganizationHub';
 import { getRoomPresentation } from '../utils/roomDisplay';
 import { getCategoryPresentation } from '../utils/categoryDisplay';
-import '../inventory-card-v25.css';
 
 import { fetchWithCache, getCachedData, hasCache, invalidateCache } from '../utils/apiCache';
 
@@ -808,8 +807,6 @@ export default function ItemList() {
                                 value={viewMode}
                                 onChange={(val) => setViewMode(val as 'grid' | 'list')}
                                 className="hidden sm:inline-flex"
-                                buttonClassName="h-7 w-8 p-0 text-sm"
-                                activeClassName="bg-(--hi-accent) text-white shadow-(--hi-shadow-soft)"
                                 options={[
                                     {
                                         value: 'grid',

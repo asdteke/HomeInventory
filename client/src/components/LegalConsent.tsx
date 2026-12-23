@@ -9,7 +9,6 @@ import { useAuth } from '../context/AuthContext';
 import { useTheme } from '../context/ThemeContext';
 import { resolveVerifiedLegalTranslationLanguage } from '../utils/legalTranslations';
 import { PremiumCheckbox } from './PremiumCheckbox';
-import '../auth-onboarding-v25.css';
 
 const LEGAL_CONSENT_KEYS = [
     'legal.consent_title',

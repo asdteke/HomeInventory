@@ -7,7 +7,6 @@ import { LoadingState } from './ProductUI';
 import { resolveVisibleItemTitle } from '../utils/itemDisplay';
 import { getRoomPresentation } from '../utils/roomDisplay';
 import { formatDateForLanguage, formatNumberForLanguage } from '../utils/appFormatting';
-import '../operations-v25.css';
 
 interface AlertItem {
     id: number;

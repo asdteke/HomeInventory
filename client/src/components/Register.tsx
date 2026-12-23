@@ -19,7 +19,6 @@ import {
 import { useAuth } from '../context/AuthContext';
 import { useTheme } from '../context/ThemeContext';
 import { BRAND_KEY, BRAND_NAME, SUPPORT_CONTACT_URL } from '../constants/branding';
-import '../auth-landing-v25.css';
 import { getPasswordGuidanceMessage, MIN_PASSWORD_LENGTH, validatePasswordStrengthClient } from '../utils/passwordValidation';
 import { resolveVerifiedLegalTranslationLanguage } from '../utils/legalTranslations';
 import BrandLogo from './BrandLogo';

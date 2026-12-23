@@ -6,7 +6,6 @@ import { Box, Lock, QrCode } from 'lucide-react';
 import { ASSET_VERSION, QR_LOGO_PATH } from '../constants/branding';
 import { LoadingState } from './ProductUI';
 import PrintButton from './PrintButton';
-import '../operations-v25.css';
 
 const LABEL_LOGO_SRC = `${QR_LOGO_PATH}?v=${ASSET_VERSION}`;
 

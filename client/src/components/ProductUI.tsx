@@ -1,19 +1,8 @@
 import React from 'react';
-import { Loader2 } from 'lucide-react';
 import { Link } from 'react-router';
-import '../core-v25.css';
 
 function resolveMetaTone(tone?: string) {
-    switch (tone) {
-    case 'accent':
-        return 'app-meta-pill app-meta-pill-accent';
-    case 'secondary':
-        return 'app-meta-pill app-meta-pill-secondary';
-    case 'warning':
-        return 'app-meta-pill app-meta-pill-warning';
-    default:
-        return 'app-meta-pill';
-    }
+    return tone === 'warning' ? 'tag is-warning' : 'tag';
 }
 
 function normalizeHeaderText(value?: string) {
@@ -39,7 +28,6 @@ export interface PageHeaderProps {
 }
 
 export function PageHeader({
-    kicker,
     title,
     description,
     meta = [],
@@ -56,61 +44,35 @@ export function PageHeader({
 
         return normalizeHeaderText(crumb?.label) !== normalizedTitle;
     });
-    const shouldRenderKicker = Boolean(kicker)
-        && normalizeHeaderText(kicker) !== normalizedTitle
-        && !filteredBreadcrumbs.some((crumb) => normalizeHeaderText(crumb?.label) === normalizeHeaderText(kicker));
-
     return (
-        <section className={`app-page-header core-page-intro-v25 ${className}`.trim()}>
-            <div className="flex flex-col gap-6 xl:flex-row xl:items-start xl:justify-between">
-                <div className="min-w-0 max-w-3xl space-y-4">
-                    {filteredBreadcrumbs.length > 0 && (
-                        <nav aria-label="Breadcrumb">
-                            <ol className="flex flex-wrap items-center gap-2 text-xs font-semibold uppercase tracking-[0.18em] text-(--hi-text-muted)">
-                                {filteredBreadcrumbs.map((crumb, index) => (
-                                    <li key={`${crumb.label}-${index}`} className="flex items-center gap-2">
-                                        {index > 0 && <span aria-hidden="true">/</span>}
-                                        {crumb.to ? (
-                                            <Link
-                                                to={crumb.to}
-                                                className="transition hover:text-(--hi-text) focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-(--hi-accent) focus-visible:ring-offset-2 focus-visible:ring-offset-(--hi-bg)"
-                                            >
-                                                {crumb.label}
-                                            </Link>
-                                        ) : (
-                                            <span>{crumb.label}</span>
-                                        )}
-                                    </li>
-                                ))}
-                            </ol>
-                        </nav>
-                    )}
-                    {shouldRenderKicker && <p className="app-kicker">{kicker}</p>}
-                    <div>
-                        <h1 className="section-title text-3xl leading-tight text-(--hi-text) lg:text-4xl">{title}</h1>
-                        {description && <p className="app-page-description">{description}</p>}
+        <header className={`page-head ${className}`.trim()}>
+            <div className="min-w-0">
+                {filteredBreadcrumbs.length > 0 && (
+                    <nav aria-label="Breadcrumb" className="mb-2">
+                        <ol className="flex flex-wrap items-center gap-2 text-sm text-(--hi-text-muted)">
+                            {filteredBreadcrumbs.map((crumb, index) => (
+                                <li key={`${crumb.label}-${index}`} className="flex items-center gap-2">
+                                    {index > 0 && <span aria-hidden="true">/</span>}
+                                    {crumb.to ? <Link to={crumb.to} className="hover:text-(--hi-text)">{crumb.label}</Link> : <span>{crumb.label}</span>}
+                                </li>
+                            ))}
+                        </ol>
+                    </nav>
+                )}
+                <h1>{title}</h1>
+                {description && <p>{description}</p>}
+                {meta.length > 0 && (
+                    <div className="mt-3 flex flex-wrap gap-2">
+                        {meta.map((item, index) => {
+                            const label = typeof item === 'string' ? item : item.label;
+                            return <span key={`${label}-${index}`} className={resolveMetaTone(typeof item === 'string' ? undefined : item.tone)}>{label}</span>;
+                        })}
                     </div>
-                    {meta.length > 0 && (
-                        <div className="app-inline-meta">
-                            {meta.map((item, index) => {
-                                const tone = typeof item === 'string' ? 'default' : item.tone;
-                                const label = typeof item === 'string' ? item : item.label;
-
-                                return (
-                                    <span key={`${label}-${index}`} className={resolveMetaTone(tone)}>
-                                        {label}
-                                    </span>
-                                );
-                            })}
-                        </div>
-                    )}
-                </div>
-
-                {actions && <div className="app-page-actions">{actions}</div>}
+                )}
             </div>
-
-            {children && <div className="app-page-header-body">{children}</div>}
-        </section>
+            {actions && <div className="page-actions">{actions}</div>}
+            {children && <div className="w-full">{children}</div>}
+        </header>
     );
 }
 
@@ -122,15 +84,14 @@ export interface SectionHeaderProps {
     className?: string;
 }
 
-export function SectionHeader({ eyebrow, title, description, action, className = '' }: SectionHeaderProps) {
+export function SectionHeader({ title, description, action, className = '' }: SectionHeaderProps) {
     return (
-        <div className={`app-section-header core-section-header-v25 ${className}`.trim()}>
+        <div className={`section-head ${className}`.trim()}>
             <div className="min-w-0">
-                {eyebrow && <p className="app-kicker app-kicker-subtle">{eyebrow}</p>}
-                <h2 className="section-title mt-2.5 text-xl leading-snug text-(--hi-text)">{title}</h2>
-                {description && <p className="mt-3 max-w-3xl text-sm leading-6 text-(--hi-text-soft)">{description}</p>}
+                <h2 className="section-title">{title}</h2>
+                {description && <p className="mt-1 max-w-[62ch] text-sm text-(--hi-text-soft)">{description}</p>}
             </div>
-            {action && <div className="app-section-action">{action}</div>}
+            {action}
         </div>
     );
 }
@@ -145,24 +106,18 @@ export interface NoticeBannerProps {
 }
 
 export function NoticeBanner({ icon: Icon, title, description, tone = 'info', action, className = '' }: NoticeBannerProps) {
-    const liveRole = tone === 'danger' ? 'alert' : 'status';
-
     return (
         <div
-            role={liveRole}
+            role={tone === 'danger' ? 'alert' : 'status'}
             aria-live={tone === 'danger' ? 'assertive' : 'polite'}
-            className={`app-notice core-notice-v25 app-notice-${tone} ${className}`.trim()}
+            className={`notice is-${tone} ${className}`.trim()}
         >
-            {Icon && (
-                <span className="app-notice-icon">
-                    <Icon className="h-5 w-5" />
-                </span>
-            )}
+            {Icon && <Icon />}
             <div className="min-w-0 flex-1">
-                {title && <p className="font-semibold text-(--hi-text)">{title}</p>}
-                {description && <p className="mt-1 text-sm leading-6 text-(--hi-text-soft)">{description}</p>}
+                {title && <p className="font-semibold">{title}</p>}
+                {description && <p>{description}</p>}
             </div>
-            {action && <div className="app-notice-action">{action}</div>}
+            {action}
         </div>
     );
 }
@@ -174,45 +129,21 @@ export interface LoadingStateProps {
     className?: string;
 }
 
-export function LoadingState({
-    title,
-    description,
-    compact = false,
-    className = ''
-}: LoadingStateProps) {
+export function LoadingState({ title, description, compact = false, className = '' }: LoadingStateProps) {
     if (compact) {
         return (
-            <div
-                role="status"
-                aria-live="polite"
-                className={`inline-flex items-center gap-2 text-sm text-(--hi-text-soft) ${className}`.trim()}
-            >
-                <Loader2 className="h-4 w-4 animate-spin text-(--hi-accent)" />
+            <div role="status" aria-live="polite" className={`inline-flex items-center gap-2 text-sm text-(--hi-text-soft) ${className}`.trim()}>
+                <span className="spinner h-4! w-4! border-2!" aria-hidden="true" />
                 <span>{title}</span>
             </div>
         );
     }
 
     return (
-        <div
-            role="status"
-            aria-live="polite"
-                className={`app-loading-state core-loading-v25 flex min-h-64 flex-col items-center justify-center gap-3 px-6 py-10 text-center ${className}`.trim()}
-        >
-            <span className="app-loading-state-icon flex h-12 w-12 items-center justify-center rounded-2xl bg-(--hi-accent-soft) text-(--hi-accent)">
-                <Loader2 className="h-5 w-5 animate-spin" />
-            </span>
-            <div className="max-w-md">
-                <p className="text-base font-semibold text-(--hi-text)">{title}</p>
-                {description && (
-                    <p className="mt-2 text-sm leading-6 text-(--hi-text-soft)">{description}</p>
-                )}
-            </div>
-            <div className="app-loading-state-bars" aria-hidden="true">
-                <span />
-                <span />
-                <span />
-            </div>
+        <div role="status" aria-live="polite" className={`empty min-h-64 content-center ${className}`.trim()}>
+            <span className="spinner" aria-hidden="true" />
+            <p className="mt-2 font-semibold text-(--hi-text)!">{title}</p>
+            {description && <p>{description}</p>}
         </div>
     );
 }
@@ -232,31 +163,33 @@ export interface EmptyStateProps {
     className?: string;
 }
 
-export function EmptyState({ icon: Icon, title, description, actions, tips = [], align = 'center', className = '' }: EmptyStateProps) {
+/** Boş raf: içi boşalmış ama yeri hazır. */
+export function EmptyShelf() {
     return (
-        <div className={`app-empty-state core-empty-v25 ${align === 'left' ? 'app-empty-state-left' : ''} ${className}`.trim()}>
-            {Icon && (
-                <span className="app-empty-state-icon">
-                    <Icon className="h-7 w-7" />
-                </span>
-            )}
-            <div className="max-w-3xl">
-                <h3 className="section-title text-xl text-(--hi-text)">{title}</h3>
-                {description && <p className="mt-2.5 text-sm leading-6 text-(--hi-text-soft)">{description}</p>}
-            </div>
+        <svg className="empty-art" viewBox="0 0 132 92" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden="true">
+            <path d="M8 34h116M8 76h116M16 34v8M116 34v8M16 76v8M116 76v8" />
+            <path d="M74 76V56l14-7 14 7v20" strokeDasharray="3 5" />
+            <path d="M28 34V16h18v18M46 34V22h9v12" strokeDasharray="3 5" />
+        </svg>
+    );
+}
 
-            {actions && <div className="app-empty-state-actions">{actions}</div>}
-
+export function EmptyState({ title, description, actions, tips = [], className = '' }: EmptyStateProps) {
+    return (
+        <div className={`empty ${className}`.trim()}>
+            <EmptyShelf />
+            <h3>{title}</h3>
+            {description && <p>{description}</p>}
+            {actions && <div className="empty-actions">{actions}</div>}
             {tips.length > 0 && (
-                <div className="app-empty-state-grid">
-                    {tips.map((tip, index) => (
-                        <div key={`${tip.title}-${index}`} className="app-empty-state-step">
-                            <span className="app-empty-state-step-index">{index + 1}</span>
-                            <p className="mt-3 text-sm font-semibold text-(--hi-text)">{tip.title}</p>
-                            <p className="mt-2 text-sm leading-6 text-(--hi-text-soft)">{tip.description}</p>
-                        </div>
+                <ul className="mt-6 grid w-full max-w-3xl gap-4 text-start sm:grid-cols-3">
+                    {tips.map((tip) => (
+                        <li key={tip.title}>
+                            <strong className="text-sm">{tip.title}</strong>
+                            <p className="mt-1 text-sm!">{tip.description}</p>
+                        </li>
                     ))}
-                </div>
+                </ul>
             )}
         </div>
     );

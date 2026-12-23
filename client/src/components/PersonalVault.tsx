@@ -27,7 +27,6 @@ import { formatDateForLanguage, parseServerTimestamp } from '../utils/appFormatt
 import { getCategoryPresentation } from '../utils/categoryDisplay';
 import { getRoomPresentation } from '../utils/roomDisplay';
 import { BRAND_KEY } from '../constants/branding';
-import '../vault-settings-v25.css';
 
 interface CurrencyOption {
     code: string;

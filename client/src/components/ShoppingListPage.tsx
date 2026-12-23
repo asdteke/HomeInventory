@@ -632,10 +632,7 @@ export default function ShoppingListPage() {
                                     setQuantity(1);
                                 }}
                                 fullWidth
-                                sliding
                                 className="shopping-add-type-v25"
-                                activeClassName="text-white"
-                                inactiveClassName="text-(--hi-text-soft) hover:text-(--hi-text)"
                                 options={[
                                     {
                                         value: 'inventory',

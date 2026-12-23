@@ -4,7 +4,6 @@ import { Link } from 'react-router';
 import { useTranslation } from 'react-i18next';
 import { AlertTriangle, ArrowUpRight, Bell, CheckCircle2, Clock, Package, ShieldCheck, Wrench } from 'lucide-react';
 import { LoadingState } from './ProductUI';
-import '../operations-v25.css';
 
 const TYPE_ICON: Record<string, any> = {
     stock: Package,

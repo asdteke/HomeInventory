@@ -5,7 +5,6 @@ import { useTranslation } from 'react-i18next';
 import { ArrowRight, CalendarDays, CheckCircle2, Filter, ShieldCheck, Wrench } from 'lucide-react';
 import { LoadingState } from './ProductUI';
 import { resolveVisibleItemTitle } from '../utils/itemDisplay';
-import '../operations-v25.css';
 
 function todayIsoDate() {
     return new Date().toISOString().slice(0, 10);

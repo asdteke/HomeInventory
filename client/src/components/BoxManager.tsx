@@ -34,7 +34,6 @@ import BoxEditorDialog, { type BoxRecord } from './BoxEditorDialog';
 import CreatableLocationSelect from './CreatableLocationSelect';
 import { invalidateCache } from '../utils/apiCache';
 import { getRoomPresentation } from '../utils/roomDisplay';
-import '../boxes-v26.css';
 
 const MAX_BULK_BOXES = 100;
 

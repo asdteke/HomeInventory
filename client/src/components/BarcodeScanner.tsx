@@ -3,7 +3,6 @@ import axios from 'axios';
 import { X, Camera, Loader2, Package, Search, Plus, ExternalLink, Flashlight, CheckCircle, AlertCircle } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 import { loadScannerRuntime } from '../utils/scannerRuntime';
-import '../scanner.css';
 
 // Beep sound for successful scan
 const playBeep = (success = true) => {

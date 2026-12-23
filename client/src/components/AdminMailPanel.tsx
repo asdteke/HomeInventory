@@ -5,7 +5,6 @@ import axios from 'axios';
 import { useTranslation } from 'react-i18next';
 import { Mail, Send, AlertCircle, CheckCircle, Loader2, Shield } from 'lucide-react';
 import { SUPPORT_EMAIL } from '../constants/branding';
-import '../admin-overlays-v25.css';
 
 interface FormDataState {
     to: string;

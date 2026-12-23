@@ -2,7 +2,6 @@ import { useRef } from 'react';
 import { NavLink, Outlet, useLocation } from 'react-router';
 import { useTranslation } from 'react-i18next';
 import { Box, Check, ChevronDown, FolderOpen, Grid2x2, Package } from 'lucide-react';
-import '../organization-v26.css';
 
 export function InventoryStructureNav() {
     const { t } = useTranslation();

@@ -1362,9 +1362,7 @@ export default function Settings() {
                                         value={theme}
                                         onChange={(val) => setTheme(val as Theme)}
                                         fullWidth
-                                        sliding
                                         className="w-full"
-                                        activeClassName="text-white"
                                         options={[
                                             {
                                                 value: 'light',

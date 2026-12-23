@@ -8,7 +8,6 @@ import { useTheme } from '../context/ThemeContext';
 import BrandLogo from './BrandLogo';
 import LanguageSwitcher from './LanguageSwitcher';
 import SegmentedToggle from './SegmentedToggle';
-import '../auth-onboarding-v25.css';
 
 export default function HouseAccessPending() {
     const { t } = useTranslation();
@@ -143,7 +142,6 @@ export default function HouseAccessPending() {
                                 ariaLabel={t('house_access_pending.eyebrow')}
                                 className="auth-flow-segment-v25"
                                 fullWidth
-                                sliding
                             />
                         </div>
 

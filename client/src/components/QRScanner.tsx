@@ -3,7 +3,6 @@ import { useNavigate } from 'react-router';
 import { X, Camera, AlertCircle, CheckCircle, Flashlight, RefreshCw } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 import { loadScannerRuntime } from '../utils/scannerRuntime';
-import '../scanner.css';
 
 const SCANNER_ID = 'qr-scanner';
 const QR_VIDEO_CONSTRAINTS: MediaTrackConstraints = {

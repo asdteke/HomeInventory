@@ -5,7 +5,6 @@ import Tooltip from './Tooltip';
 import FloatingToast from './FloatingToast';
 import { copyTextToClipboard } from '../utils/clipboard';
 import { ASSET_VERSION, QR_LOGO_PATH, SITE_URL } from '../constants/branding';
-import '../admin-overlays-v25.css';
 
 const QR_LOGO_ASSET = `${QR_LOGO_PATH}?v=${ASSET_VERSION}`;
 

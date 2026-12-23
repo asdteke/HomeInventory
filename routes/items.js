@@ -43,6 +43,7 @@ import {
     decryptUsername,
     redactBorrowRecordForViewer,
     decryptRoomName,
+    decryptRoomRecord,
     encryptBorrowerContact,
     encryptBorrowerName,
     encryptBorrowNote,
@@ -1420,7 +1421,9 @@ router.get('/', (req, res) => {
         const params = [houseKey, req.user.id];
 
         if (category_id) { query += ' AND items.category_id = ?'; params.push(category_id); }
-        if (room_id) {
+        if (room_id === 'none') {
+            query += ' AND items.room_id IS NULL';
+        } else if (room_id) {
             query += ` AND items.room_id = ? AND ${visibleItemPlacementCondition('items')}`;
             params.push(room_id, req.user.id, req.user.id);
         }
@@ -1698,42 +1701,128 @@ router.get('/dashboard-summary', (req, res) => {
     }
 });
 
+// Ana ekrandaki ev kesiti: oda başına sayı, uyarı ve birkaç eşya önizlemesi.
+const HOUSE_MAP_PREVIEW_LIMIT = 8;
+
+router.get('/house-map', (req, res) => {
+    try {
+        const houseKey = req.user.house_key;
+        const todayStr = new Date().toISOString().split('T')[0];
+        const items = db.prepare(`
+            SELECT items.*, categories.name as category_name, categories.icon as category_icon,
+                   rooms.name as room_name, locations.name as location_name,
+                   locations.is_public as location_is_public, locations.created_by as location_created_by,
+                   boxes.name as box_name, boxes.code as box_code,
+                   boxes.is_public as box_is_public, boxes.created_by as box_created_by,
+                   ${ACTIVE_BORROW_SELECT}
+            FROM items
+            LEFT JOIN categories ON items.category_id = categories.id AND categories.house_key = items.house_key
+            LEFT JOIN rooms ON items.room_id = rooms.id AND rooms.house_key = items.house_key
+            LEFT JOIN locations ON items.location_id = locations.id AND locations.house_key = items.house_key
+            LEFT JOIN boxes ON items.box_id = boxes.id AND boxes.house_key = items.house_key
+            ${ACTIVE_BORROW_JOINS}
+            WHERE items.house_key = ? AND ${visibleItemCondition('items')}
+            ORDER BY items.updated_at DESC, items.id DESC
+        `).all(houseKey, req.user.id).map((item) => serializeItem(item, req.user.id));
+
+        const rooms = db.prepare('SELECT * FROM rooms WHERE house_key = ? ORDER BY id').all(houseKey);
+        const buckets = new Map(rooms.map((room) => [room.id, { count: 0, attention: 0, items: [] }]));
+        const unplaced = { count: 0, attention: 0, items: [] };
+        const totals = new Map();
+
+        for (const item of items) {
+            // Özel kutu/konumdaki eşyanın odası bu kullanıcıdan gizlidir; "yersiz" gibi gösterilmez.
+            const placementHidden = item.private_placement || item.private_location_hidden;
+            const bucket = item.room_id ? buckets.get(item.room_id) : (placementHidden ? null : unplaced);
+            const price = Number(item.invoice_price);
+            if (item.invoice_currency && Number.isFinite(price) && price > 0) {
+                totals.set(item.invoice_currency, (totals.get(item.invoice_currency) || 0) + price);
+            }
+            if (!bucket) continue;
+
+            const needsAttention = Boolean(
+                (item.expiry_date && item.expiry_date < todayStr) ||
+                (Number(item.min_quantity) > 0 && Number(item.quantity) < Number(item.min_quantity))
+            );
+            bucket.count += 1;
+            if (needsAttention) bucket.attention += 1;
+            bucket.items.push({
+                id: item.id,
+                name: item.name,
+                quantity: item.quantity,
+                thumbnail_path: item.thumbnail_path || item.photo_path || null,
+                photo_path: item.photo_path || null,
+                category_name: item.category_name || null,
+                category_icon: item.category_icon || null,
+                location_name: item.location_name || null,
+                box_id: item.box_id || null,
+                box_name: item.box_name || null,
+                box_code: item.box_code || null,
+                borrowed: Boolean(item.active_borrow),
+                needs_attention: needsAttention
+            });
+        }
+
+        // Fotoğraflılar öne: kesitte eşyanın kendisi görünsün.
+        const preview = (list) => [...list]
+            .sort((a, b) => Number(Boolean(b.thumbnail_path)) - Number(Boolean(a.thumbnail_path)))
+            .slice(0, HOUSE_MAP_PREVIEW_LIMIT);
+
+        res.json({
+            rooms: rooms.map((room) => {
+                const bucket = buckets.get(room.id);
+                const decrypted = decryptRoomRecord(room);
+                return {
+                    id: room.id,
+                    name: decrypted.name,
+                    description: decrypted.description || '',
+                    paint: decrypted.paint || null,
+                    count: bucket.count,
+                    attention: bucket.attention,
+                    items: preview(bucket.items)
+                };
+            }),
+            unplaced: { count: unplaced.count, attention: unplaced.attention, items: preview(unplaced.items) },
+            totals: [...totals].map(([currency, amount]) => ({ currency, amount })).sort((a, b) => b.amount - a.amount)
+        });
+    } catch (err) {
+        console.error('House map error:', err);
+        res.status(500).json({ error: 'Ev planı yüklenemedi' });
+    }
+});
+
 router.get('/options', (req, res) => {
     try {
         const rows = db.prepare(`
-            SELECT items.id, items.name, items.quantity, items.min_quantity,
-                   CASE
-                       WHEN (
-                           items.box_id IS NOT NULL
-                           AND (
-                               boxes.id IS NULL
-                               OR (boxes.is_public = 0 AND COALESCE(boxes.created_by, -1) <> ?)
-                           )
-                       ) OR (
-                           items.location_id IS NOT NULL
-                           AND (
-                               locations.id IS NULL
-                               OR (locations.is_public = 0 AND COALESCE(locations.created_by, -1) <> ?)
-                           )
-                       ) THEN NULL
-                       ELSE rooms.name
-                   END as room_name
+            SELECT items.*, categories.name as category_name, categories.icon as category_icon,
+                   rooms.name as room_name, locations.name as location_name,
+                   locations.is_public as location_is_public, locations.created_by as location_created_by,
+                   boxes.name as box_name, boxes.code as box_code,
+                   boxes.is_public as box_is_public, boxes.created_by as box_created_by
             FROM items
+            LEFT JOIN categories ON items.category_id = categories.id AND categories.house_key = items.house_key
             LEFT JOIN rooms ON items.room_id = rooms.id AND rooms.house_key = items.house_key
             LEFT JOIN boxes ON items.box_id = boxes.id AND boxes.house_key = items.house_key
             LEFT JOIN locations ON items.location_id = locations.id AND locations.house_key = items.house_key
             WHERE items.house_key = ? AND ${visibleItemCondition('items')}
             ORDER BY items.updated_at DESC, items.id DESC
-        `).all(req.user.id, req.user.id, req.user.house_key, req.user.id);
+        `).all(req.user.house_key, req.user.id);
 
         const items = rows.map((row) => {
-            const item = decryptItemRecord(row);
+            const item = serializeItem(row, req.user.id);
             return {
                 id: item.id,
                 name: item.name,
                 quantity: item.quantity,
                 min_quantity: item.min_quantity,
-                room_name: item.room_name || ''
+                room_id: item.room_id || null,
+                room_name: item.room_name || '',
+                location_name: item.location_name || '',
+                box_name: item.box_name || '',
+                box_code: item.box_code || '',
+                category_name: item.category_name || '',
+                category_icon: item.category_icon || '',
+                thumbnail_path: item.thumbnail_path || item.photo_path || null
             };
         });
 

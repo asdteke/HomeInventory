@@ -7,7 +7,6 @@ import BrandLogo from './BrandLogo';
 import LanguageSwitcher from './LanguageSwitcher';
 import { useTheme } from '../context/ThemeContext';
 import { BRAND_KEY, BRAND_NAME, SUPPORT_CONTACT_URL } from '../constants/branding';
-import '../auth-landing-v25.css';
 import { resolveVerifiedLegalTranslationLanguage } from '../utils/legalTranslations';
 import { PremiumCheckbox } from './PremiumCheckbox';
 import { fetchPasskeyConfig, isPasskeyCancellation, signInWithPasskey } from '../utils/passkeys';

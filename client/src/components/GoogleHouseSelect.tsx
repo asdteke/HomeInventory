@@ -9,7 +9,6 @@ import BrandLogo from './BrandLogo';
 import RecoveryKeyModal from './RecoveryKeyModal';
 import LanguageSwitcher from './LanguageSwitcher';
 import SegmentedToggle from './SegmentedToggle';
-import '../auth-onboarding-v25.css';
 
 export default function GoogleHouseSelect() {
     const { t } = useTranslation();
@@ -116,7 +115,6 @@ export default function GoogleHouseSelect() {
                                     ariaLabel={t('google_house_select.welcome_options')}
                                     className="auth-flow-segment-v25"
                                     fullWidth
-                                    sliding
                                 />
                             </div>
 

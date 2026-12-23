@@ -7,7 +7,6 @@ import {
     SUPPORT_CONTACT_LABEL,
     SUPPORT_CONTACT_URL
 } from '../constants/branding';
-import '../vault-settings-v25.css';
 
 interface SettingsAboutSectionProps {
     onLogout: () => void | Promise<void>;

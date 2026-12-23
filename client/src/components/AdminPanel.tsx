@@ -33,7 +33,6 @@ import FloatingToast from './FloatingToast';
 import { ConfirmDialog } from './ModalDialog';
 import { EmptyState, NoticeBanner, PageHeader, SectionHeader } from './ProductUI';
 import { formatDateForLanguage, formatNumberForLanguage, parseServerTimestamp } from '../utils/appFormatting';
-import '../admin-overlays-v25.css';
 
 type AdminTabId = 'dashboard' | 'users' | 'logs' | 'email' | 'backups';
 

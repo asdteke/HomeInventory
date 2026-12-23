@@ -4,7 +4,6 @@ import { createPortal } from 'react-dom';
 import { Maximize2, RotateCcw, X, ZoomIn, ZoomOut } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 import SecureImage from './SecureImage';
-import '../admin-overlays-v25.css';
 
 interface FullscreenImageProps {
     src: string;

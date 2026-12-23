@@ -21,7 +21,6 @@ import BrandLogo from './BrandLogo';
 import LanguageSwitcher from './LanguageSwitcher';
 import { useTheme } from '../context/ThemeContext';
 import { BRAND_KEY, BRAND_NAME } from '../constants/branding';
-import '../auth-landing-v25.css';
 
 const GITHUB_REPOSITORY_URL = 'https://github.com/asdteke/HomeInventory';
 

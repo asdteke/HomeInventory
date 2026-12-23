@@ -3,7 +3,6 @@ import { useTranslation } from 'react-i18next';
 import { Link, useLocation } from 'react-router';
 import { Info, X } from 'lucide-react';
 import { resolveVerifiedLegalTranslationLanguage } from '../utils/legalTranslations';
-import '../admin-overlays-v25.css';
 
 const COOKIE_NOTICE_KEYS = [
     'cookies.banner_text',

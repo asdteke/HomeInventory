@@ -9,7 +9,6 @@ import { useTheme } from '../context/ThemeContext';
 import RecoveryKeyModal from './RecoveryKeyModal';
 import BrandLogo from './BrandLogo';
 import LanguageSwitcher from './LanguageSwitcher';
-import '../auth-onboarding-v25.css';
 
 export default function RecoveryKeySetup() {
     const { t } = useTranslation();

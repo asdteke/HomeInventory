@@ -8,7 +8,6 @@ import BrandLogo from './BrandLogo';
 import LanguageSwitcher from './LanguageSwitcher';
 import RecoveryKeyModal from './RecoveryKeyModal';
 import { getPasswordGuidanceMessage, MIN_PASSWORD_LENGTH, validatePasswordStrengthClient } from '../utils/passwordValidation';
-import '../auth-onboarding-v25.css';
 
 export default function ForgotPassword() {
     const { t, i18n } = useTranslation();

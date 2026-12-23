@@ -9,7 +9,6 @@ import { resolveVisibleItemTitle } from '../utils/itemDisplay';
 import { getCategoryPresentation } from '../utils/categoryDisplay';
 import { getRoomPresentation } from '../utils/roomDisplay';
 import { ASSET_VERSION, QR_LOGO_PATH } from '../constants/branding';
-import '../operations-v25.css';
 
 const LABEL_LOGO_SRC = `${QR_LOGO_PATH}?v=${ASSET_VERSION}`;
 

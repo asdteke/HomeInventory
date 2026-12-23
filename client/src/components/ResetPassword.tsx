@@ -7,7 +7,6 @@ import { Sun, Moon, AlertCircle, Loader2, LockKeyhole, ShieldCheck } from 'lucid
 import BrandLogo from './BrandLogo';
 import LanguageSwitcher from './LanguageSwitcher';
 import { getPasswordGuidanceMessage, MIN_PASSWORD_LENGTH, validatePasswordStrengthClient } from '../utils/passwordValidation';
-import '../auth-onboarding-v25.css';
 
 export default function ResetPassword() {
     const { t } = useTranslation();

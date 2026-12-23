@@ -5,7 +5,6 @@ import { useTranslation } from 'react-i18next';
 import BrandLogo from './BrandLogo';
 import LanguageSwitcher from './LanguageSwitcher';
 import { useTheme } from '../context/ThemeContext';
-import '../legal-pages-v25.css';
 
 const SECTION_TITLE_PATTERN = /^(?:\d+\.\s+|#{2,3}\s+)(.+)$/;
 const TURKISH_CHAR_MAP: Record<string, string> = {

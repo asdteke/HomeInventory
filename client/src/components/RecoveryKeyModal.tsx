@@ -3,7 +3,6 @@ import { useState } from 'react';
 import { KeyRound, Copy, Check, AlertTriangle, X } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 import { copyTextToClipboard } from '../utils/clipboard';
-import '../auth-onboarding-v25.css';
 
 export interface RecoveryKeyModalProps {
     recoveryKey: string;

@@ -1,7 +1,7 @@
 import ReactDOM from 'react-dom/client'
 import App from './App'
-import './index.css'
-import './performance-v25.css'
+import '@fontsource-variable/mona-sans/wdth.css'
+import './styles/app.css'
 import './i18n';
 
 function isPrivateLocalHost(hostname: string) {

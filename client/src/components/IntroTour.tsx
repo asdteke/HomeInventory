@@ -2,7 +2,6 @@ import { useState, useEffect } from 'react';
 import { Joyride, STATUS, EVENTS, EventData, Step } from 'react-joyride';
 import { useTranslation } from 'react-i18next';
 import { KeyRound, PackageSearch, Tags } from 'lucide-react';
-import '../vault-settings-v25.css';
 
 const INTRO_TOUR_BOOT_FLAG = '__homeInventoryIntroBooted';
 const INTRO_TOUR_OPT_IN_KEY = 'enableIntroTour';
