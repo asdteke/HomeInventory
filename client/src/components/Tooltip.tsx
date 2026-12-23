@@ -35,7 +35,7 @@ export default function Tooltip({
         if (!trigger) return;
 
         const triggerRect = trigger.getBoundingClientRect();
-        const panelWidth = panelRef.current?.getBoundingClientRect().width || 0;
+        const { width: panelWidth = 0, height: panelHeight = 0 } = panelRef.current?.getBoundingClientRect() || {};
         const viewportPadding = 16;
 
         if (side === 'right') {
@@ -50,10 +50,11 @@ export default function Tooltip({
 
         const halfPanel = panelWidth / 2;
         const centeredLeft = triggerRect.left + triggerRect.width / 2;
+        const fitsAbove = triggerRect.top - 8 - panelHeight >= 8;
         setPosition({
             left: Math.min(window.innerWidth - viewportPadding - halfPanel, Math.max(viewportPadding + halfPanel, centeredLeft)),
-            top: triggerRect.top - 8,
-            transform: 'translate(-50%, -100%)'
+            top: fitsAbove ? triggerRect.top - 8 : triggerRect.bottom + 8,
+            transform: fitsAbove ? 'translate(-50%, -100%)' : 'translate(-50%, 0)'
         });
     }, [side]);
 
@@ -86,7 +87,8 @@ export default function Tooltip({
             className={`group/tooltip relative inline-flex ${className}`.trim()}
             onMouseEnter={() => setIsOpen(true)}
             onMouseLeave={() => setIsOpen(false)}
-            onFocusCapture={() => setIsOpen(true)}
+            onClickCapture={() => setIsOpen(false)}
+            onFocusCapture={(event) => { if (event.target.matches(':focus-visible')) setIsOpen(true); }}
             onBlurCapture={(event) => {
                 if (!event.currentTarget.contains(event.relatedTarget as Node | null)) setIsOpen(false);
             }}
