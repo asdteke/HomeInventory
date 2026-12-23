@@ -2,14 +2,13 @@
  * QR Code component for the launcher — adapted from the project's ItemQRCode
  * design: SVG-based, rounded dots, logo badge in center, high error correction.
  */
-import QRCode from 'qrcode';
-import { useEffect, useState } from 'react';
+import QRCodeModel from 'qrcode';
+import { useMemo } from 'react';
 import { useLauncherI18n } from './i18n';
 
-/* ── Design tokens copied from client/src/utils/itemQrRuntime.js ── */
-const QR_DARK   = '#1c2920';
+const QR_DARK   = '#0b0b0c';
 const QR_LIGHT  = '#ffffff';
-const QR_FRAME  = '#d8e2dc';
+const QR_FRAME  = '#e9e9ec';
 const QR_MARGIN = 5;
 const LOGO_RESERVE = 11.4;
 const LOGO_RESERVE_R = 2.3;
@@ -48,7 +47,7 @@ function finderPattern(x: number, y: number) {
 }
 
 function buildSvg(url: string, width: number, logoDataUrl: string, ariaLabel: string) {
-  const qrData = QRCode.create(url, { errorCorrectionLevel: 'H' });
+  const qrData = QRCodeModel.create(url, { errorCorrectionLevel: 'H' });
   const size = qrData.modules.size;
   const total = size + QR_MARGIN * 2;
   const hasLogo = Boolean(logoDataUrl);
@@ -87,74 +86,12 @@ function buildSvg(url: string, width: number, logoDataUrl: string, ariaLabel: st
   ].join('');
 }
 
-/* ── Load logo SVG as data URL ── */
-async function loadLogoDataUrl(src: string): Promise<string> {
-  try {
-    if (src.startsWith('data:')) {
-      return src;
-    }
-
-    const res = await fetch(src);
-    const blob = await res.blob();
-    return new Promise((resolve) => {
-      const reader = new FileReader();
-      reader.onloadend = () => resolve(typeof reader.result === 'string' ? reader.result : '');
-      reader.readAsDataURL(blob);
-    });
-  } catch {
-    return '';
-  }
-}
-
 function svgToDataUrl(svg: string) {
   return `data:image/svg+xml;charset=utf-8,${encodeURIComponent(svg)}`;
 }
 
-/* ── Component ── */
-interface Props {
-  url: string;
-  size?: number;
-  logoSrc?: string;
-  logoSvg?: string;
-  /** Only the code, for layouts that show the address themselves. */
-  bare?: boolean;
-}
-
-export function QrCodeCard({ url, size = 200, logoSrc, logoSvg, bare = false }: Props) {
+export function QrCode({ url, logoSvg }: { url: string; logoSvg: string }) {
   const { t } = useLauncherI18n();
-  const [markup, setMarkup] = useState('');
-
-  useEffect(() => {
-    let cancelled = false;
-
-    (async () => {
-      const dataUrl = logoSvg ? svgToDataUrl(logoSvg) : logoSrc ? await loadLogoDataUrl(logoSrc) : '';
-      if (cancelled) return;
-      const svg = buildSvg(url, size, dataUrl, t('qr.code'));
-      if (!cancelled) setMarkup(svg);
-    })();
-
-    return () => { cancelled = true; };
-  }, [url, size, logoSrc, logoSvg, t]);
-
-  if (!markup) return null;
-
-  if (bare) {
-    return <div className="qr-bare" dangerouslySetInnerHTML={{ __html: markup }} />;
-  }
-
-  return (
-    <div className="qr-card">
-      <div className="qr-frame">
-        <div
-          className="qr-svg-wrap"
-          dangerouslySetInnerHTML={{ __html: markup }}
-        />
-      </div>
-      <div className="qr-meta">
-        <span className="qr-label">{t('qr.scan')}</span>
-        <code className="qr-url">{url}</code>
-      </div>
-    </div>
-  );
+  const markup = useMemo(() => buildSvg(url, 200, svgToDataUrl(logoSvg), t('qr.code')), [url, logoSvg, t]);
+  return <div className="qr" title={t('qr.scan')} dangerouslySetInnerHTML={{ __html: markup }} />;
 }

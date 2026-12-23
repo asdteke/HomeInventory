@@ -177,8 +177,9 @@ test('HTTPS gateway proxies localhost traffic, rejects foreign origins, and secu
     assert.equal(rejected.status, 403);
 });
 
-test('launcher keeps mobile HTTPS optional and its tall setup card scrollable', () => {
-    const appSource = readFileSync(new URL('../apps/launcher/src/App.tsx', import.meta.url), 'utf8');
+test('launcher keeps mobile HTTPS optional and its tall setup page scrollable', () => {
+    const [appSource, sharedSource, panelSource] = ['App.tsx', 'launcher.ts', 'panels.tsx']
+        .map((name) => readFileSync(new URL(`../apps/launcher/src/${name}`, import.meta.url), 'utf8'));
     const i18nSource = readFileSync(new URL('../apps/launcher/src/i18n.tsx', import.meta.url), 'utf8');
     const styles = readFileSync(new URL('../apps/launcher/src/styles.css', import.meta.url), 'utf8');
     const rustDir = new URL('../apps/launcher/src-tauri/src/', import.meta.url);
@@ -186,12 +187,12 @@ test('launcher keeps mobile HTTPS optional and its tall setup card scrollable', 
         .filter((name) => name.endsWith('.rs'))
         .map((name) => readFileSync(new URL(name, rustDir), 'utf8'))
         .join('\n');
-    assert.match(appSource, /mobileHttps:\s*false/);
-    assert.match(appSource, /t\('https\.normalRemains'\)/);
-    assert.match(appSource, /t\('https\.iosHelp'\)/);
-    assert.match(appSource, /t\('https\.rotate'\)/);
-    assert.match(appSource, /t\('https\.installTitle'\)/);
-    assert.match(appSource, /t\('https\.choosePlatform'\)/);
+    assert.match(sharedSource, /defaultSettings: LauncherSettings = \{[^}]*mobileHttps:\s*false/);
+    assert.match(panelSource, /t\('https\.normalRemains'\)/);
+    assert.match(panelSource, /t\('https\.iosHelp'\)/);
+    assert.match(panelSource, /t\('https\.rotate'\)/);
+    assert.match(panelSource, /t\('https\.installTitle'\)/);
+    assert.match(panelSource, /t\('https\.choosePlatform'\)/);
     assert.match(i18nSource, /Normal HTTP access remains available/);
     assert.match(i18nSource, /Certificate Trust Settings/);
     assert.match(i18nSource, /Rotate compromised CA/);
@@ -202,12 +203,11 @@ test('launcher keeps mobile HTTPS optional and its tall setup card scrollable', 
     assert.match(i18nSource, /It contains no private key or HomeInventory data\./);
     assert.doesNotMatch(i18nSource, /not a Wi-Fi certificate/);
     assert.doesNotMatch(i18nSource, /1 · (?:iPhone \/ iPad|Android) certificate/);
-    assert.match(styles, /\.running-layout\s*\{[^}]*height:\s*100vh;[^}]*place-items:\s*start center;[^}]*overflow-y:\s*auto;/s);
-    assert.match(styles, /\.running-card\s*\{[^}]*height:\s*max-content;/s);
-    assert.match(styles, /\.mobile-https-card\s*\{[^}]*flex:\s*0 0 auto;/s);
-    assert.equal((appSource.match(/httpsStatus\.[a-zA-Z]+Url\} size=\{220\}/g) || []).length, 3);
-    assert.match(styles, /\.mobile-https-qr-grid\s*\{[^}]*grid-template-columns:\s*minmax\(0, 1fr\);/s);
+    assert.match(styles, /\.home\s*\{[^}]*height:\s*100vh;[^}]*overflow-y:\s*auto;/s);
+    assert.match(styles, /\.panel-body\s*\{[^}]*min-height:\s*0;[^}]*overflow-y:\s*auto;/s);
+    // Both enrollment codes and the secure address can be scanned.
+    assert.match(panelSource, /<QrCode url=\{platform === 'ios' \? https\.iosEnrollmentUrl : https\.androidEnrollmentUrl\}/);
+    assert.match(panelSource, /<QrCode url=\{https\.httpsUrl\}/);
     assert.match(appSource, /invoke<SuggestedPorts>\('suggest_random_ports'\)/);
     assert.match(rustSource, /fn suggest_random_ports_internal\(\) -> Result<SuggestedPorts, String>/);
-    assert.doesNotMatch(appSource, /mobile-https-card compact/);
 });

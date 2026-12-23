@@ -1,5 +1,4 @@
 import * as React from 'react';
-import { Shield } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 import LegalDocumentPage from './LegalDocumentPage';
 import {
@@ -116,8 +115,6 @@ export default function PrivacyPolicy() {
     return (
         <LegalDocumentPage
             translationLanguage={documentLanguage}
-            icon={Shield}
-            eyebrowLabel={pageT('legal.data_privacy_badge')}
             title={pageT('legal.privacy_policy_title')}
             description={pageT('legal.privacy_description', {
                 brandName: BRAND_NAME

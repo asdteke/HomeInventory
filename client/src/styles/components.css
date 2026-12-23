@@ -85,7 +85,9 @@
   .segmented [role='tab'] { display: inline-flex; align-items: center; justify-content: center; gap: 7px; min-height: 32px; padding: 0 14px; border-radius: 16px; font-size: 14px; font-weight: 600; color: var(--hi-text-soft); transition: background var(--hi-transition-standard), color var(--hi-transition-standard); }
   .segmented [role='tab']:hover { color: var(--hi-text); }
   .segmented [aria-selected='true'] { background: var(--hi-bg-elevated); color: var(--hi-text); box-shadow: var(--hi-shadow-soft); }
-  .segmented svg { width: 16px; height: 16px; }
+  .dark .segmented [aria-selected='true'], .dark .dialog .btn-secondary { background: var(--hi-fill-strong); }
+  .segmented [role='tab'] { white-space: nowrap; }
+  .segmented svg { width: 16px; height: 16px; flex: none; }
 
   .switch { appearance: none; position: relative; width: 42px; height: 24px; flex: none; border-radius: 12px; background: var(--hi-border-strong); cursor: pointer; transition: background 200ms; }
   .switch::after { content: ''; position: absolute; inset-block-start: 3px; inset-inline-start: 3px; width: 18px; height: 18px; border-radius: 9px; background: #fff; transition: transform 260ms var(--ease-out); }

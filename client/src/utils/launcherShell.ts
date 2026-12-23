@@ -16,6 +16,7 @@ export const LAUNCHER_LANGUAGE_EVENT = 'homeinventory:launcher-language';
 export const LAUNCHER_SHELL_ROUTES: readonly string[] = [
     '/',
     '/items',
+    '/organize/boxes',
     '/maintenance',
     '/shopping',
     '/borrow-requests',

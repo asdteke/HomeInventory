@@ -1,5 +1,4 @@
 import * as React from 'react';
-import { FileText } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 import LegalDocumentPage from './LegalDocumentPage';
 import {
@@ -38,7 +37,6 @@ export default function TermsOfService() {
     const pageT = i18n.getFixedT(documentLanguage);
 
     const summaryBlock = {
-        eyebrow: pageT('legal.terms_summary.eyebrow'),
         title: pageT('legal.terms_summary.title'),
         items: [
             pageT('legal.terms_summary.items.use'),
@@ -52,9 +50,7 @@ export default function TermsOfService() {
     return (
         <LegalDocumentPage
             translationLanguage={documentLanguage}
-            icon={FileText}
             title={pageT('legal.terms_of_service_title')}
-            eyebrowLabel={pageT('legal.document_badge')}
             description={pageT('legal.terms_description', {
                 brandName: BRAND_NAME
             })}

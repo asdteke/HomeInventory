@@ -1,10 +1,10 @@
-import { useMemo } from 'react';
-import { ArrowLeft, Moon, Sun, LucideIcon } from 'lucide-react';
-import { Link } from 'react-router';
+import { useLayoutEffect, useMemo } from 'react';
+import { ChevronDown, ChevronLeft } from 'lucide-react';
+import { Link, useLocation } from 'react-router';
 import { useTranslation } from 'react-i18next';
+import { AccessTools } from './AccessShell';
 import BrandLogo from './BrandLogo';
-import LanguageSwitcher from './LanguageSwitcher';
-import { useTheme } from '../context/ThemeContext';
+import { pageCommitted } from '../lib/pageTransition';
 
 const SECTION_TITLE_PATTERN = /^(?:\d+\.\s+|#{2,3}\s+)(.+)$/;
 const TURKISH_CHAR_MAP: Record<string, string> = {
@@ -22,40 +22,26 @@ const TURKISH_CHAR_MAP: Record<string, string> = {
     'Ç': 'c'
 };
 
-interface SplitBodyResult {
-    paragraphs: string[];
-    bullets: string[];
-}
+type BodyBlock = { kind: 'text'; text: string } | { kind: 'list'; items: string[] };
 
-function splitBody(rawBody: string): SplitBodyResult {
-    const lines = String(rawBody || '')
+/** Satırları metindeki sırasıyla paragraf ve listelere ayırır. */
+function splitBody(rawBody: string): BodyBlock[] {
+    const blocks: BodyBlock[] = [];
+    String(rawBody || '')
         .split('\n')
         .map((line) => line.trim())
-        .filter(Boolean);
-
-    const bullets: string[] = [];
-    const paragraphs: string[] = [];
-    let bulletBuffer: string[] = [];
-
-    lines.forEach((line) => {
-        if (line.startsWith('- ')) {
-            bulletBuffer.push(line.replace(/^- /, '').trim());
-            return;
-        }
-
-        if (bulletBuffer.length) {
-            bullets.push(...bulletBuffer);
-            bulletBuffer = [];
-        }
-
-        paragraphs.push(line);
-    });
-
-    if (bulletBuffer.length) {
-        bullets.push(...bulletBuffer);
-    }
-
-    return { paragraphs, bullets };
+        .filter(Boolean)
+        .forEach((line) => {
+            if (!line.startsWith('- ')) {
+                blocks.push({ kind: 'text', text: line });
+                return;
+            }
+            const item = line.replace(/^- /, '').trim();
+            const last = blocks[blocks.length - 1];
+            if (last?.kind === 'list') last.items.push(item);
+            else blocks.push({ kind: 'list', items: [item] });
+        });
+    return blocks;
 }
 
 function renderInlineEmphasis(text: string | null | undefined): React.ReactNode[] {
@@ -65,9 +51,7 @@ function renderInlineEmphasis(text: string | null | undefined): React.ReactNode[
     return parts.map((part, index) => {
         if (part.startsWith('**') && part.endsWith('**')) {
             return (
-                <strong key={`${part}-${index}`} className="font-semibold text-current">
-                    {part.slice(2, -2)}
-                </strong>
+                <strong key={`${part}-${index}`}>{part.slice(2, -2)}</strong>
             );
         }
 
@@ -105,15 +89,15 @@ function looksLikeDocumentHeading(block: string): boolean {
     return lines.length === 1 && lines[0].length <= 90 && !SECTION_TITLE_PATTERN.test(lines[0]);
 }
 
-interface ParsedSection extends SplitBodyResult {
+interface ParsedSection {
     title: string;
     id: string;
-    body: string;
+    blocks: BodyBlock[];
 }
 
 interface ParsedLegalContent {
     documentHeading: string;
-    intro: SplitBodyResult[];
+    intro: BodyBlock[];
     sections: ParsedSection[];
 }
 
@@ -159,36 +143,23 @@ function parseLegalContent(content: string): ParsedLegalContent {
 
     return {
         documentHeading,
-        intro: intro.map(splitBody),
-        sections: sections.map((section) => ({
-            ...section,
-            ...splitBody(section.body)
-        }))
+        intro: intro.flatMap(splitBody),
+        sections: sections.map(({ title, id, body }) => ({ title, id, blocks: splitBody(body) }))
     };
 }
 
 export interface SummaryBlockItem {
-    eyebrow?: string;
     title: string;
     description?: string;
     items: string[];
     shortcuts?: { label: string; title: string }[];
 }
 
-export interface SummaryCardItem {
-    eyebrow?: string;
-    title: string;
-    description: string;
-}
-
 export interface LegalDocumentPageProps {
-    icon: LucideIcon;
     title: string;
-    eyebrowLabel?: string;
     description: string;
     content: string;
     summaryBlock?: SummaryBlockItem;
-    summaryCards?: SummaryCardItem[];
     supportLabel: string;
     supportValue: string;
     supportHref?: string;
@@ -196,14 +167,17 @@ export interface LegalDocumentPageProps {
     translationLanguage?: string;
 }
 
+function LegalBody({ blocks }: { blocks: BodyBlock[] }) {
+    return blocks.map((block, index) => (block.kind === 'text'
+        ? <p key={index}>{renderInlineEmphasis(block.text)}</p>
+        : <ul key={index}>{block.items.map((item) => <li key={item}>{renderInlineEmphasis(item)}</li>)}</ul>));
+}
+
 export default function LegalDocumentPage({
-    icon: Icon,
     title,
-    eyebrowLabel,
     description,
     content,
     summaryBlock,
-    summaryCards = [],
     supportLabel,
     supportValue,
     supportHref,
@@ -211,267 +185,87 @@ export default function LegalDocumentPage({
     translationLanguage
 }: LegalDocumentPageProps) {
     const { i18n } = useTranslation();
-    const { isDark, toggleTheme } = useTheme();
+    const { hash } = useLocation();
     const documentLanguage = translationLanguage || i18n.resolvedLanguage || i18n.language || 'en';
     const documentT = i18n.getFixedT(documentLanguage);
     const parsed = useMemo(() => parseLegalContent(content), [content]);
-    const quickAccessLabel = documentT('legal.quick_access');
-    const pageLabel = parsed.documentHeading || title;
 
-    const heroShellClass = 'border border-(--hi-border) bg-(--hi-panel-strong) text-(--hi-text) shadow-(--hi-shadow)';
-    const panelClass = 'border border-(--hi-border) bg-(--hi-panel) text-(--hi-text) shadow-(--hi-shadow-soft)';
-    const mutedTextClass = 'text-(--hi-text-soft)';
-    const subtleTextClass = 'text-(--hi-text-muted)';
-    const topChromeClass = 'border-(--hi-border) bg-(--hi-panel) text-(--hi-text-soft) hover:bg-(--hi-panel-strong) hover:text-(--hi-text)';
-    const pageGlow = 'transparent';
-    const summaryHighlightClass = 'border border-[rgba(184,153,104,0.24)] bg-(--hi-panel-strong) text-(--hi-text) shadow-(--hi-shadow)';
+    useLayoutEffect(() => {
+        const target = hash ? document.getElementById(decodeURIComponent(hash.slice(1))) : null;
+        if (target) target.scrollIntoView();
+        else window.scrollTo(0, 0);
+        pageCommitted();
+        // Yalnız açılışta; sonrasında bölüm bağlantılarını tarayıcı kaydırır.
+        // eslint-disable-next-line react-hooks/exhaustive-deps
+    }, []);
 
-    const sectionLinks = parsed.sections.length
-        ? parsed.sections.map((section) => ({
-            id: section.id,
-            title: section.title
-        }))
-        : [{ id: 'document-top', title: pageLabel }];
-
-    const summaryShortcuts = (summaryBlock?.shortcuts || [])
-        .map((shortcut) => {
-            const matchedSection = sectionLinks.find((section) => section.title === shortcut.title);
-
-            if (!matchedSection) {
-                return null;
-            }
-
-            return {
-                id: matchedSection.id,
-                label: shortcut.label,
-                title: matchedSection.title
-            };
-        })
-        .filter((shortcut): shortcut is { id: string; label: string; title: string } => shortcut !== null);
+    const summaryShortcuts = (summaryBlock?.shortcuts || []).flatMap((shortcut) => {
+        const section = parsed.sections.find((entry) => entry.title === shortcut.title);
+        return section ? [{ id: section.id, label: shortcut.label }] : [];
+    });
+    const contents = parsed.sections.map((section) => <a key={section.id} href={`#${section.id}`}>{section.title}</a>);
 
     return (
-        <div id="document-top" className="legal-page-v25 relative min-h-screen overflow-hidden bg-(--hi-bg) px-4 py-6 text-(--hi-text) sm:px-6 sm:py-8">
-            <div className="absolute inset-0 -z-10" style={{ background: pageGlow }} />
+        <div id="document-top" className="legal" lang={documentLanguage}>
+            <header className="legal-top">
+                <Link to="/" className="access-brand"><BrandLogo variant="full" size="sm" /></Link>
+                <AccessTools />
+            </header>
 
-            <div className="mx-auto max-w-6xl">
-                <header className="legal-topbar-v25">
-                    <Link
-                        to="/"
-                        className={`legal-back-v25 inline-flex items-center gap-2 rounded-full border px-4 py-2 text-sm font-medium transition ${topChromeClass}`}
+            <main className="legal-main">
+                <Link to="/" className="legal-back"><ChevronLeft aria-hidden="true" />{backLabel}</Link>
+                <h1>{title}</h1>
+                <p className="access-lead">{renderInlineEmphasis(description)}</p>
+
+                {summaryBlock && (
+                    <section className="legal-summary">
+                        <h2>{summaryBlock.title}</h2>
+                        {summaryBlock.description && <p>{renderInlineEmphasis(summaryBlock.description)}</p>}
+                        <ul>{summaryBlock.items.map((item) => <li key={item}>{renderInlineEmphasis(item)}</li>)}</ul>
+                        {summaryShortcuts.length > 0 && (
+                            <nav aria-label={documentT('legal.jump_to')}>
+                                {summaryShortcuts.map((shortcut) => <a key={shortcut.id} href={`#${shortcut.id}`}>{shortcut.label}</a>)}
+                            </nav>
+                        )}
+                    </section>
+                )}
+
+                {contents.length > 0 && (
+                    <details className="legal-contents">
+                        <summary>{documentT('legal.contents')}<ChevronDown aria-hidden="true" /></summary>
+                        <nav aria-label={documentT('legal.contents')}>{contents}</nav>
+                    </details>
+                )}
+
+                <LegalBody blocks={parsed.intro} />
+                {parsed.sections.map((section) => (
+                    <section key={section.id} id={section.id}>
+                        <h2>{section.title}</h2>
+                        <LegalBody blocks={section.blocks} />
+                    </section>
+                ))}
+
+                <footer>
+                    <p>{supportLabel}</p>
+                    <a
+                        href={supportHref || `mailto:${supportValue}`}
+                        target={supportHref?.startsWith('http') ? '_blank' : undefined}
+                        rel={supportHref?.startsWith('http') ? 'noreferrer' : undefined}
+                        className="text-link"
                     >
-                        <ArrowLeft className="h-4 w-4" />
-                        <span>{backLabel}</span>
-                    </Link>
+                        {supportValue}
+                    </a>
+                </footer>
+            </main>
 
-                    <Link to="/" className="legal-brand-v25" aria-label={pageLabel}>
-                        <BrandLogo variant="symbol" size="md" className="h-auto w-auto" />
-                    </Link>
-
-                    <div className="legal-tools-v25">
-                        <div className="legal-language-v25">
-                            <LanguageSwitcher className="h-10! rounded-full! border-(--hi-border)! bg-(--hi-panel)! px-3! py-0! text-(--hi-text)! hover:bg-(--hi-panel-strong)! sm:h-11! sm:px-4!" />
-                        </div>
-                        <button
-                            type="button"
-                            onClick={toggleTheme}
-                            className={`inline-flex h-10 w-10 items-center justify-center rounded-full border transition sm:h-11 sm:w-11 ${topChromeClass}`}
-                        >
-                            {isDark ? <Sun className="h-4 w-4" /> : <Moon className="h-4 w-4" />}
-                        </button>
-                    </div>
-                </header>
-
-                <section className={`legal-hero-v25 rounded-4xl p-6 sm:p-8 lg:p-10 ${heroShellClass}`}>
-                    <div className="grid gap-8 lg:grid-cols-[1.08fr_0.92fr] lg:items-start">
-                        <div>
-                            <div className="inline-flex items-center gap-2 rounded-full border border-(--hi-secondary-soft) bg-(--hi-secondary-soft) px-4 py-2 text-sm font-medium text-(--hi-secondary)">
-                                <span className="flex h-8 w-8 items-center justify-center rounded-full bg-(--hi-panel-strong) text-(--hi-accent)">
-                                    <Icon className="h-4 w-4" />
-                                </span>
-                                {eyebrowLabel || documentT('legal.document_badge')}
-                            </div>
-
-                            <h1 className="mt-6 text-4xl font-semibold tracking-[-0.04em] sm:text-5xl">
-                                {title}
-                            </h1>
-                            <p className={`mt-5 max-w-2xl text-lg leading-relaxed ${mutedTextClass}`}>
-                                {renderInlineEmphasis(description)}
-                            </p>
-                        </div>
-
-                        {(summaryBlock || summaryCards.length > 0) ? (
-                            <div className="grid gap-4">
-                                {summaryBlock ? (
-                                    <article className={`legal-summary-v25 rounded-[1.75rem] p-6 sm:p-7 ${summaryHighlightClass}`}>
-                                        {summaryBlock.eyebrow ? (
-                                            <p className="text-xs font-semibold uppercase tracking-[0.2em] text-(--hi-secondary)">
-                                                {summaryBlock.eyebrow}
-                                            </p>
-                                        ) : null}
-                                        <h2 className={`${summaryBlock.eyebrow ? 'mt-3' : ''} text-2xl font-semibold tracking-[-0.03em] sm:text-[2rem]`}>
-                                            {summaryBlock.title}
-                                        </h2>
-                                        {summaryBlock.description ? (
-                                            <p className={`mt-3 max-w-xl text-sm leading-7 ${mutedTextClass}`}>
-                                                {renderInlineEmphasis(summaryBlock.description)}
-                                            </p>
-                                        ) : null}
-                                        <ul className="mt-5 space-y-3.5">
-                                            {summaryBlock.items.map((item) => (
-                                                <li key={item} className="flex items-start gap-3">
-                                                    <span className="mt-2 h-2 w-2 rounded-full bg-(--hi-secondary)" />
-                                                    <span className={`text-[15px] leading-7 ${mutedTextClass}`}>{renderInlineEmphasis(item)}</span>
-                                                </li>
-                                            ))}
-                                        </ul>
-                                        {summaryShortcuts.length > 0 ? (
-                                            <div className="mt-6">
-                                                <h3 className="text-sm font-semibold text-(--hi-text)">
-                                                    {documentT('legal.jump_to')}
-                                                </h3>
-                                                <div className="mt-3 flex flex-wrap gap-2.5">
-                                                    {summaryShortcuts.map((shortcut) => (
-                                                        <a
-                                                            key={shortcut.id}
-                                                            href={`#${shortcut.id}`}
-                                                            className="inline-flex items-center rounded-full border border-(--hi-border) bg-(--hi-panel) px-4 py-2 text-sm font-medium text-(--hi-text) transition hover:bg-(--hi-panel-strong)"
-                                                        >
-                                                            {shortcut.label}
-                                                        </a>
-                                                    ))}
-                                                </div>
-                                            </div>
-                                        ) : null}
-                                    </article>
-                                ) : null}
-
-                                {summaryCards.map((card) => (
-                                    <article key={card.title} className={`legal-summary-v25 rounded-3xl p-5 ${panelClass}`}>
-                                        <p className="text-xs font-semibold uppercase tracking-[0.2em] text-(--hi-secondary)">
-                                            {card.eyebrow}
-                                        </p>
-                                        <h2 className="mt-3 text-xl font-semibold tracking-[-0.02em]">
-                                            {card.title}
-                                        </h2>
-                                        <p className={`mt-3 text-sm leading-7 ${mutedTextClass}`}>
-                                            {renderInlineEmphasis(card.description)}
-                                        </p>
-                                    </article>
-                                ))}
-                            </div>
-                        ) : null}
-                    </div>
-                </section>
-
-                <section className="legal-document-layout-v25 mt-8 grid gap-6 xl:grid-cols-[280px_minmax(0,1fr)]">
-                    <aside className="legal-toc-v25 xl:sticky xl:top-8 xl:self-start">
-                        <div className={`rounded-[1.75rem] p-6 ${panelClass}`}>
-                            <p className="text-xs font-semibold uppercase tracking-[0.2em] text-(--hi-secondary)">
-                                {quickAccessLabel}
-                            </p>
-                            <h2 className="mt-3 text-xl font-semibold">
-                                {documentT('legal.on_this_page')}
-                            </h2>
-
-                            <div className="mt-5 border-t border-(--hi-border) pt-5">
-                                <p className={`text-xs font-semibold uppercase tracking-[0.2em] ${subtleTextClass}`}>
-                                    {parsed.sections.length ? documentT('legal.contents') : documentT('legal.page_label')}
-                                </p>
-                                <div className="mt-4 space-y-3">
-                                    {sectionLinks.map((section) => (
-                                        <a
-                                            key={section.id}
-                                            href={`#${section.id}`}
-                                            className="flex items-start gap-3 rounded-2xl px-3 py-2 text-sm leading-6 text-(--hi-text-soft) transition hover:bg-(--hi-panel-muted) hover:text-(--hi-text)"
-                                        >
-                                            <span className="mt-[0.65rem] h-1.5 w-1.5 rounded-full bg-(--hi-secondary)" />
-                                            <span>{section.title}</span>
-                                        </a>
-                                    ))}
-                                </div>
-                            </div>
-                        </div>
-                    </aside>
-
-                    <div className="legal-document-v25 space-y-6">
-                        {parsed.intro.length > 0 ? (
-                            <article className={`legal-section-v25 rounded-[1.75rem] p-6 sm:p-7 ${panelClass}`}>
-                                <p className="text-xs font-semibold uppercase tracking-[0.2em] text-(--hi-secondary)">
-                                    {documentT('legal.overview')}
-                                </p>
-                                <div className="mt-4 space-y-5">
-                                    {parsed.intro.map((block, index) => (
-                                        <div key={`intro-${index}`} className="space-y-4">
-                                            {block.paragraphs.map((paragraph) => (
-                                                <p key={paragraph} className={`text-[15px] leading-8 ${mutedTextClass}`}>
-                                                    {renderInlineEmphasis(paragraph)}
-                                                </p>
-                                            ))}
-                                            {block.bullets.length > 0 ? (
-                                                <ul className="space-y-3">
-                                                    {block.bullets.map((bullet) => (
-                                                        <li key={bullet} className="flex items-start gap-3">
-                                                            <span className="mt-2 h-1.5 w-1.5 rounded-full bg-(--hi-secondary)" />
-                                                            <span className={`text-[15px] leading-7 ${mutedTextClass}`}>{renderInlineEmphasis(bullet)}</span>
-                                                        </li>
-                                                    ))}
-                                                </ul>
-                                            ) : null}
-                                        </div>
-                                    ))}
-                                </div>
-                            </article>
-                        ) : null}
-
-                        {parsed.sections.map((section) => (
-                            <article
-                                key={section.id}
-                                id={section.id}
-                                className={`legal-section-v25 scroll-mt-24 rounded-[1.75rem] p-6 sm:p-7 ${panelClass}`}
-                            >
-                                <h2 className="text-2xl font-semibold tracking-[-0.02em] sm:text-[1.85rem]">
-                                    {section.title}
-                                </h2>
-
-                                <div className="mt-5 space-y-5">
-                                    {section.paragraphs.map((paragraph) => (
-                                        <p key={paragraph} className={`text-[15px] leading-8 ${mutedTextClass}`}>
-                                            {renderInlineEmphasis(paragraph)}
-                                        </p>
-                                    ))}
-                                    {section.bullets.length > 0 ? (
-                                        <ul className="space-y-3">
-                                            {section.bullets.map((bullet) => (
-                                                <li key={bullet} className="flex items-start gap-3">
-                                                    <span className="mt-2 h-1.5 w-1.5 rounded-full bg-(--hi-secondary)" />
-                                                    <span className={`text-[15px] leading-7 ${mutedTextClass}`}>{renderInlineEmphasis(bullet)}</span>
-                                                </li>
-                                            ))}
-                                        </ul>
-                                    ) : null}
-                                </div>
-                            </article>
-                        ))}
-
-                        <footer className={`legal-contact-v25 rounded-[1.75rem] p-6 sm:p-7 ${panelClass}`}>
-                            <p className="text-xs font-semibold uppercase tracking-[0.2em] text-(--hi-secondary)">
-                                {documentT('legal.contact')}
-                            </p>
-                            <h2 className="mt-3 text-xl font-semibold">
-                                {supportLabel}
-                            </h2>
-                            <a
-                                href={supportHref || `mailto:${supportValue}`}
-                                target={supportHref?.startsWith('http') ? '_blank' : undefined}
-                                rel={supportHref?.startsWith('http') ? 'noreferrer' : undefined}
-                                className="mt-4 inline-flex rounded-full border border-(--hi-border) bg-(--hi-panel-muted) px-4 py-2 text-sm font-medium text-(--hi-text) transition hover:bg-(--hi-panel-strong)"
-                            >
-                                {supportValue}
-                            </a>
-                        </footer>
-                    </div>
-                </section>
-            </div>
+            {contents.length > 0 && (
+                <aside className="legal-aside">
+                    <nav aria-label={documentT('legal.on_this_page')}>
+                        <strong>{documentT('legal.on_this_page')}</strong>
+                        {contents}
+                    </nav>
+                </aside>
+            )}
         </div>
     );
 }

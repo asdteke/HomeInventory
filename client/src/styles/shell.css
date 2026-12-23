@@ -17,6 +17,17 @@
   .shell-content { padding: calc(22px + env(safe-area-inset-top)) var(--trail) calc(130px + env(safe-area-inset-bottom)) var(--lead); }
   html[dir='rtl'] .shell-content { padding-left: var(--trail); padding-right: var(--lead); }
   .shell-side, .shell-top { display: none; }
+  .shell-top { position: fixed; z-index: 29; top: 12px; inset-inline-end: 20px; gap: 10px; }
+  .shell-find { position: relative; display: flex; align-items: center; gap: 9px; width: 300px; height: 44px; padding: 0 16px; border-radius: 22px; transition: width 350ms var(--ease-out); view-transition-name: find; }
+  .shell-find:focus-within { width: 380px; }
+  .shell-find svg { flex: none; width: 20px; height: 20px; }
+  .shell-find input { flex: 1; min-width: 0; background: none; outline: none; }
+  .shell-find input::-webkit-search-cancel-button { appearance: none; }
+  .shell-find button { display: grid; place-items: center; width: 24px; height: 24px; margin-inline-end: -6px; border-radius: 12px; background: var(--hi-select); }
+  .shell-find button svg { width: 14px; height: 14px; }
+  .shell-scan { position: relative; view-transition-name: scan; }
+  .shell-add { display: flex; align-items: center; gap: 7px; height: 44px; padding: 0 18px 0 14px; border-radius: 22px; background: var(--hi-ink); color: var(--hi-on-ink); font-weight: 600; transition: transform 200ms var(--ease-out); view-transition-name: add; }
+  .shell-add svg { width: 20px; height: 20px; }
 
   .round { display: grid; place-items: center; flex: none; width: 44px; height: 44px; border-radius: 22px; transition: transform 200ms var(--ease-out); }
   .round:active, .shell-add:active { transform: scale(.94); }
@@ -26,7 +37,9 @@
 
   .shell-link { position: relative; display: flex; align-items: center; gap: 11px; width: 100%; height: 38px; padding: 0 12px; border-radius: 12px; font-weight: 500; text-align: start; }
   .shell-link svg { flex: none; width: 20px; height: 20px; stroke-width: 1.8; }
+  .shell-link span { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
   .shell-link.is-active { font-weight: 600; }
+  .shell-pref .segmented [role='tab'] { padding: 0 8px; font-size: 13.5px; }
 
   @media (min-width: 1024px) {
     .shell { --lead: 260px; --trail: 32px; }
@@ -59,17 +72,7 @@
     .is-compact .shell-account-button { justify-content: center; padding: 8px 0; }
     .is-compact :is(.shell-link span, .shell-account-copy) { display: none; }
 
-    .shell-top { position: fixed; z-index: 29; top: 12px; inset-inline-end: 20px; display: flex; gap: 10px; }
-    .shell-find { position: relative; display: flex; align-items: center; gap: 9px; width: 300px; height: 44px; padding: 0 16px; border-radius: 22px; transition: width 350ms var(--ease-out); view-transition-name: find; }
-    .shell-find:focus-within { width: 380px; }
-    .shell-find svg { flex: none; width: 20px; height: 20px; }
-    .shell-find input { flex: 1; min-width: 0; background: none; outline: none; }
-    .shell-find input::-webkit-search-cancel-button { appearance: none; }
-    .shell-find button { display: grid; place-items: center; width: 24px; height: 24px; margin-inline-end: -6px; border-radius: 12px; background: var(--hi-select); }
-    .shell-find button svg { width: 14px; height: 14px; }
-    .shell-scan { position: relative; view-transition-name: scan; }
-    .shell-add { display: flex; align-items: center; gap: 7px; height: 44px; padding: 0 18px 0 14px; border-radius: 22px; background: var(--hi-ink); color: var(--hi-on-ink); font-weight: 600; transition: transform 200ms var(--ease-out); view-transition-name: add; }
-    .shell-add svg { width: 20px; height: 20px; }
+    .shell-top { display: flex; }
     /* Sağ üstteki denetimlerin altına girmesin diye başlık satırında bırakılan pay. */
     .clear-top { padding-inline-end: 480px; }
   }
@@ -78,7 +81,20 @@
     .clear-top { padding-inline-end: 390px; }
   }
 
-  .shell-launcher-menu { position: fixed; top: 16px; inset-inline-start: 16px; width: 280px; }
+  /* Uygulama penceresinde gezinme solda, launcher'ın kendi çubuğunda durur. */
+  .is-launcher .shell-tabbar { display: none; }
+  .is-launcher .shell-top { display: flex; }
+  .is-launcher .shell-content { padding-block: 20px 60px; }
+  @media (max-width: 1023px) {
+    .shell.is-launcher { --lead: 24px; --trail: 24px; }
+    .is-launcher .shell-find { width: 210px; }
+    .is-launcher .clear-top { padding-inline-end: 390px; }
+  }
+  @media (max-width: 620px) {
+    .is-launcher .shell-top { inset-inline-start: 24px; } .is-launcher .shell-find { flex: 1; width: auto; min-width: 0; }
+    .is-launcher .shell-content { padding-top: 76px; } .is-launcher .clear-top { padding-inline-end: 0; }
+  }
+  .shell-launcher-menu { position: fixed; bottom: 16px; inset-inline-start: 16px; width: 280px; }
   .shell-pref { display: grid; gap: 6px; padding: 8px 10px; }
   .shell-pref > span { font-size: 13px; color: var(--hi-text-soft); }
 

@@ -1,6 +1,6 @@
 import { ArrowDownToLine, Check, Copy, Search } from 'lucide-react';
 import { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
-import type { LogEntry } from './App';
+import type { LogEntry } from './launcher';
 import { useLauncherI18n } from './i18n';
 
 type LogFilter = 'all' | 'errors' | 'warnings';
@@ -102,52 +102,41 @@ export function LogConsole({ logs }: { logs: LogEntry[] }) {
   ];
 
   return (
-    <div className="log-console">
-      <div className="log-toolbar">
-        <div className="log-filters" role="tablist" aria-label={t('logs.filterLabel')}>
+    <div className="logs">
+      <div className="logs-tools">
+        <label className="logs-search">
+          <Search aria-hidden="true" />
+          <input className="input-field" type="search" value={query} onChange={event => setQuery(event.target.value)} placeholder={t('logs.search')} aria-label={t('logs.search')} />
+        </label>
+        <button type="button" className="icon-btn" onClick={copyVisible} disabled={!visible.length} title={t('logs.copy')} aria-label={copied ? t('logs.copied') : t('logs.copy')}>
+          {copied ? <Check /> : <Copy />}
+        </button>
+        <div className="segmented" role="tablist" aria-label={t('logs.filterLabel')}>
           {filters.map(item => (
-            <button
-              key={item.key}
-              type="button"
-              role="tab"
-              aria-selected={filter === item.key}
-              className={filter === item.key ? 'active' : ''}
-              onClick={() => setFilter(item.key)}
-            >
+            <button key={item.key} type="button" role="tab" aria-selected={filter === item.key} onClick={() => setFilter(item.key)}>
               {item.label}
-              {item.count ? <span className={`log-count ${item.key}`}>{item.count}</span> : null}
+              {item.count ? <span className={`logs-count is-${item.key}`}>{item.count}</span> : null}
             </button>
           ))}
         </div>
-        <button type="button" className="log-tool" onClick={copyVisible} disabled={!visible.length} title={t('logs.copy')} aria-label={t('logs.copy')}>
-          {copied ? <Check size={13} /> : <Copy size={13} />}
-        </button>
       </div>
-      <label className="log-search">
-        <Search size={12} />
-        <input value={query} onChange={event => setQuery(event.target.value)} placeholder={t('logs.search')} aria-label={t('logs.search')} />
-      </label>
 
-      <div className="log-scroll" ref={scrollRef} onScroll={onScroll}>
+      <div className="logs-scroll" ref={scrollRef} onScroll={onScroll} tabIndex={0} role="log" aria-label={t('dev.logs')}>
         {!visible.length ? (
-          <div className="empty-log">{entries.length ? t('logs.noMatches') : t('dev.noLogs')}</div>
+          <p className="logs-empty">{entries.length ? t('logs.noMatches') : t('dev.noLogs')}</p>
         ) : visible.map((entry, index) => (
-          <div className={`log-line ${entry.level}${entry.warning ? ' warning' : ''}`} key={`${entry.timestamp}-${index}`}>
-            <div className="log-meta">
-              <span className="log-time">{formatTime(entry.timestamp)}</span>
-              <span className="log-source" title={entry.source}>{entry.source}</span>
-            </div>
-            <pre className="log-text">{entry.text}</pre>
+          <div className={`log is-${entry.level}${entry.warning ? ' is-warning' : ''}`} key={`${entry.timestamp}-${index}`}>
+            <span className="log-meta"><time>{formatTime(entry.timestamp)}</time> {entry.source}</span>
+            <pre>{entry.text}</pre>
           </div>
         ))}
       </div>
 
       {!pinned && (
-        <button type="button" className="log-jump" onClick={jumpToLatest}>
-          <ArrowDownToLine size={13} /> {t('logs.jumpLatest')}
+        <button type="button" className="logs-jump glass" onClick={jumpToLatest}>
+          <ArrowDownToLine /> {t('logs.jumpLatest')}
         </button>
       )}
-      {copied && <span className="log-copied" role="status">{t('logs.copied')}</span>}
     </div>
   );
 }

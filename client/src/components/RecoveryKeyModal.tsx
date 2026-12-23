@@ -1,7 +1,9 @@
 import * as React from 'react';
-import { useState } from 'react';
-import { KeyRound, Copy, Check, AlertTriangle, X } from 'lucide-react';
+import { useRef, useState } from 'react';
+import { createPortal } from 'react-dom';
+import { X } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
+import { useDialogFocus } from '../hooks/useDialogFocus';
 import { copyTextToClipboard } from '../utils/clipboard';
 
 export interface RecoveryKeyModalProps {
@@ -15,6 +17,7 @@ export interface RecoveryKeyModalProps {
     closeLabel?: string;
 }
 
+/** Anahtar bir kez gösterildiği için Escape ya da dışarı tıklama pencereyi kapatmaz. */
 export default function RecoveryKeyModal({
     recoveryKey,
     title,
@@ -29,6 +32,8 @@ export default function RecoveryKeyModal({
     const [copied, setCopied] = useState(false);
     const titleId = React.useId();
     const descriptionId = React.useId();
+    const dialogRef = useRef<HTMLDivElement>(null);
+    useDialogFocus(dialogRef);
     const closeModal = onClose || onConfirm;
 
     const handleCopy = async () => {
@@ -41,84 +46,40 @@ export default function RecoveryKeyModal({
         }
     };
 
-    return (
-        <div className="recovery-modal-backdrop-v25">
-            <section
-                className="recovery-modal-surface-v25"
+    return createPortal(
+        <div className="dialog-scrim">
+            <div
+                ref={dialogRef}
+                className="dialog secret-dialog max-w-md"
                 role="dialog"
                 aria-modal="true"
                 aria-labelledby={titleId}
                 aria-describedby={descriptionId}
+                tabIndex={-1}
             >
-                {closeModal && (
-                    <button
-                        type="button"
-                        onClick={closeModal}
-                        className="recovery-modal-quick-confirm-v25"
-                        aria-label={closeLabel || confirmLabel}
-                        title={closeLabel || confirmLabel}
-                    >
-                        <X className="h-4 w-4" />
-                    </button>
-                )}
-
-                <div className="recovery-modal-scroll-v25">
-                    <div className="recovery-modal-content-v25">
-                        <header className="recovery-modal-hero-v25">
-                            <span className="auth-flow-icon-v25"><KeyRound className="h-6 w-6" /></span>
-                            <p className="auth-flow-kicker-v25">{t('auth.recovery_key_modal.badge')}</p>
-                            <h2 id={titleId} className="auth-flow-title-v25 text-[clamp(1.65rem,7vw,2.25rem)]!">{title}</h2>
-                            <p id={descriptionId} className="auth-flow-subtitle-v25 mx-auto">{subtitle}</p>
-                        </header>
-
-                        <div className="auth-flow-notice-v25 is-warning mt-5">
-                            <div className="flex items-start gap-3">
-                                <AlertTriangle className="mt-0.5 h-5 w-5 shrink-0 text-(--hi-warning)" />
-                                <div>
-                                    <p className="text-xs font-semibold uppercase tracking-[0.16em] text-(--hi-warning)">
-                                        {t('auth.recovery_key_modal.important')}
-                                    </p>
-                                    <p className="mt-1.5">{warning}</p>
-                                </div>
-                            </div>
-                        </div>
-
-                        <div className="recovery-modal-key-v25">
-                            <div className="flex min-w-0 items-center justify-between gap-3">
-                                <div className="min-w-0">
-                                    <p className="text-xs font-semibold uppercase tracking-[0.18em] text-(--hi-text-muted)">
-                                    {t('auth.recovery_key_modal.key_label')}
-                                    </p>
-                                    <p className="mt-1 text-xs leading-5 text-(--hi-text-soft)">
-                                        {t('auth.recovery_key_modal.storage_hint')}
-                                    </p>
-                                </div>
-                                <button
-                                    type="button"
-                                    onClick={handleCopy}
-                                    className="auth-flow-secondary-v25 min-h-[2.65rem]! shrink-0 rounded-[.9rem]! px-3! py-2! text-xs!"
-                                >
-                                    {copied ? <Check className="h-4 w-4" /> : <Copy className="h-4 w-4" />}
-                                    <span>{copied ? t('auth.recovery_key_modal.copied') : t('common.copy')}</span>
-                                </button>
-                            </div>
-
-                            <div className="recovery-modal-key-value-v25">{recoveryKey}</div>
-                        </div>
+                <header className="dialog-head">
+                    <div>
+                        <h2 id={titleId}>{title}</h2>
+                        <p id={descriptionId}>{subtitle}</p>
                     </div>
+                    {closeModal && (
+                        <button type="button" onClick={closeModal} className="icon-btn" aria-label={closeLabel || confirmLabel} title={closeLabel || confirmLabel}>
+                            <X aria-hidden="true" />
+                        </button>
+                    )}
+                </header>
+                <div className="dialog-body">
+                    <code className="secret-key" aria-label={t('auth.recovery_key_modal.key_label')}>{recoveryKey}</code>
+                    <div className="notice is-warning"><p>{warning}</p></div>
                 </div>
-
-                <footer className="recovery-modal-actions-v25">
-                    <button
-                        type="button"
-                        onClick={onConfirm}
-                        className="auth-flow-primary-v25 w-full"
-                    >
-                        <Check className="h-4 w-4" />
-                        {confirmLabel}
+                <footer className="dialog-foot">
+                    <button type="button" onClick={handleCopy} className="btn-secondary">
+                        <span aria-live="polite">{copied ? t('auth.recovery_key_modal.copied') : t('common.copy')}</span>
                     </button>
+                    <button type="button" onClick={onConfirm} className="btn-primary">{confirmLabel}</button>
                 </footer>
-            </section>
-        </div>
+            </div>
+        </div>,
+        document.body
     );
 }

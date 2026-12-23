@@ -172,9 +172,10 @@ fn dispatch_content_event(webview: &tauri::Webview, event: &str, detail: &str) {
 }
 
 /// Routes of the HomeInventory sidebar the launcher may open in the page.
-pub(crate) const CONTENT_ROUTES: [&str; 8] = [
+pub(crate) const CONTENT_ROUTES: [&str; 9] = [
     "/",
     "/items",
+    "/organize/boxes",
     "/maintenance",
     "/shopping",
     "/borrow-requests",

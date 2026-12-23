@@ -4,6 +4,8 @@ import test from 'node:test';
 
 const source = readFileSync(new URL('../apps/launcher/src/i18n.tsx', import.meta.url), 'utf8');
 const appSource = readFileSync(new URL('../apps/launcher/src/App.tsx', import.meta.url), 'utf8');
+const panelSource = readFileSync(new URL('../apps/launcher/src/panels.tsx', import.meta.url), 'utf8');
+const sidebarSource = readFileSync(new URL('../apps/launcher/src/AppSidebar.tsx', import.meta.url), 'utf8');
 const styles = readFileSync(new URL('../apps/launcher/src/styles.css', import.meta.url), 'utf8');
 const tauriConfig = readFileSync(new URL('../apps/launcher/src-tauri/tauri.conf.json', import.meta.url), 'utf8');
 const localeNames = ['en', 'tr', 'de', 'fr', 'es'];
@@ -67,15 +69,14 @@ test('launcher detects, persists, and exposes language choice on the main screen
   assert.match(source, /navigator\.languages/);
   assert.match(source, /localStorage\.setItem\(STORAGE_KEY, next\)/);
   assert.match(source, /document\.documentElement\.lang = locale/);
-  assert.match(appSource, /className="language-settings-card"/);
-  assert.match(appSource, /className="language-quick-picker"/);
-  assert.doesNotMatch(appSource, /aria-haspopup="menu"/);
-  assert.match(appSource, /role="radiogroup"/);
-  assert.match(appSource, /role="radio"/);
-  assert.doesNotMatch(appSource, /launcher-language-select/);
-  assert.match(styles, /\.language-options\s*\{[^}]*grid-template-columns:\s*repeat\(5,/s);
-  assert.match(styles, /\.language-options button > span\s*\{[^}]*border-radius:\s*50%;/s);
-  assert.match(appSource, /aria-label=\{t\('language\.launcherLanguage'\)\}/);
+  // One native select, offering every language, on both screens.
+  assert.match(panelSource, /<select[^>]*aria-label=\{label\}[^>]*onChange=[\s\S]*?LANGUAGE_OPTIONS\.map\(/);
+  assert.match(appSource, /className="language-quick-picker"[\s\S]*?<LanguageSelect[^>]*onChange=\{setLocale\} label=\{t\('language\.launcherLanguage'\)\}/);
+  assert.match(panelSource, /<LanguageSelect[^>]*onChange=\{onLanguage\} label=\{t\('language\.launcherLanguage'\)\}/);
+  assert.match(appSource, /onLanguage=\{setLocale\}/);
+  // In the app window the same setting also switches the app's language.
+  assert.match(sidebarSource, /onLanguage=\{changeLanguage\}/);
+  assert.match(sidebarSource, /setAppLanguage\(language\);[\s\S]*?invoke\('set_app_content_language', \{ language \}\)/);
   assert.match(styles, /\.language-quick-picker\s*\{[^}]*border-radius:\s*999px;/s);
   assert.match(styles, /\.language-quick-picker select\s*\{[^}]*appearance:\s*none;/s);
 });

@@ -809,7 +809,8 @@
             "security": "Güvenlik",
             "data": "Veri",
             "preferences": "Tercihler",
-            "about": "Hakkında"
+            "about": "Hakkında",
+            "borrow": "Ödünç talepleri"
         },
         "workspace_section": {
             "eyebrow": "Hesap ve evler",
@@ -1095,7 +1096,11 @@
             "skipped_attachments": "{{count}} ek dosya atlandı.",
             "preview_maintenance": "Bakım Görevleri",
             "skipped_maintenance": "{{count}} mevcut bakım görevi atlandı.",
-            "restored_maintenance": "{{count}} bakım görevi geri yüklendi."
+            "restored_maintenance": "{{count}} bakım görevi geri yüklendi.",
+            "restore_row": "Yedekten geri yükle",
+            "restore_row_detail": "Var olan kayıtlar korunur, eksik olanlar eklenir.",
+            "choose_file": "Dosya seç",
+            "open_log": "Aç"
         },
         "danger_zone": {
             "title": "Hesap",
@@ -1787,7 +1792,11 @@
             "format_hint": "HTML desteklenir. Örneğin: <b>kalın</b>, <i>italik</i>, <a href=\"...\">bağlantı</a>",
             "from_label": "Gönderen",
             "load_failed_title": "E-posta araçları yüklenemedi",
-            "success_title": "E-posta gönderildi"
+            "success_title": "E-posta gönderildi",
+            "limit_label": "Sınır",
+            "recipient": "Alıcı",
+            "message_label": "İleti",
+            "limit_reached": "Gönderim sınırına ulaşıldı. Bir dakika sonra yeniden deneyin."
         },
         "overview": {
             "email_warning_title": "E-posta teslimi yapılandırılmadı",
@@ -1846,6 +1855,24 @@
                 "system": "Sistem durumu",
                 "system_body": "{{count}} saat çalışma süresi",
                 "storage_chip": "{{count}} MB yüklemeler"
+            },
+            "tab": "Genel bakış",
+            "facts": {
+                "new_today": "Bugün katılan",
+                "new_week": "Son 7 günde katılan",
+                "locked": "Girişi kilitli",
+                "memberships": "Üyelik",
+                "join_requests": "Bekleyen katılma isteği",
+                "shared": "Paylaşılan",
+                "private": "Özel",
+                "lent": "Ödünçte",
+                "server": "Sunucu",
+                "memory": "Bellek kullanımı",
+                "uptime": "Çalışma süresi",
+                "hours": "{{value}} saat",
+                "uploads": "Yüklenen dosyalar",
+                "email_ready": "Hazır",
+                "email_missing": "Ayarlanmamış"
             }
         },
         "ban_user": "Engelle",
@@ -2165,6 +2192,51 @@
                 "access_codes": "Şifreler ve PIN’ler",
                 "access_codes_meta": "Şifre, PIN, anahtar"
             }
+        },
+        "title": "Evde ne nerede, hep bil.",
+        "lead": "Fotoğrafını çek, odasını seç. Matkap lazım olduğunda ara, bul.",
+        "start": "Hesap oluştur",
+        "search_label": "Örnek evde ara",
+        "search_placeholder": "Dene: eşya ya da oda",
+        "boxes": {
+            "title": "Kutuyu açmadan içini gör.",
+            "text": "Etiketini yapıştır, telefonla okut. Şunlardan birinde dene.",
+            "scan": "Etiketi okut"
+        },
+        "loans": {
+            "title": "Kimde kaldı, unutma.",
+            "text": "Kime verdiğini ve ne zaman döneceğini yaz. Günü geçerse haber verir."
+        },
+        "vault": {
+            "title": "Kasanı senden başkası okuyamaz.",
+            "text": "Kendi cihazında şifrelenir. Sunucunun gördüğü yalnızca anlamsız harflerdir.",
+            "you": "Sen",
+            "server": "Sunucu",
+            "passport": "Pasaport numarası",
+            "door": "Kapı kodu",
+            "wifi": "Wi-Fi şifresi"
+        },
+        "own": {
+            "title": "Kendi bilgisayarında çalışır.",
+            "text": "Kayıtların sende kalır. Ücretsiz, açık kaynak, abonelik yok.",
+            "download": "Uygulamayı indir",
+            "server": "Sunucu ya da NAS",
+            "source": "Kaynak kodu"
+        },
+        "end": "Bir odayla başla.",
+        "demo": {
+            "drill": "Akülü matkap",
+            "camera": "Fotoğraf makinesi",
+            "plant": "Paşa kılıcı",
+            "headphones": "Kulaklık",
+            "kettle": "Çaydanlık",
+            "guitar": "Akustik gitar",
+            "suitcase": "Valiz",
+            "lamp": "Masa lambası",
+            "radio": "Radyo",
+            "books": "Yemek kitapları",
+            "mug": "Kupa",
+            "bottle": "Zeytinyağı"
         }
     },
     "intro": {
@@ -2668,7 +2740,8 @@
             "has_tasks": "{{count}} Görev",
             "new_item_warning_title": "Eşya Kaydı Bekleniyor",
             "new_item_warning_desc": "Bakım takvimi eklemek için önce bu eşyayı kaydetmeniz gerekmektedir.",
-            "manage_desc": "Bu cihaza veya eşyaya ait bakımları düzenleyin."
+            "manage_desc": "Bu cihaza veya eşyaya ait bakımları düzenleyin.",
+            "frequency_hint": "Tek seferlik iş için boş bırakın"
         },
         "fields": {
             "task_name": "Görev Adı",
@@ -2688,7 +2761,8 @@
         },
         "detail_card_desc": "Bu eşya için planlanmış periyodik veya tek seferlik bakım takipleri.",
         "no_tasks": "Bu eşyaya atanmış herhangi bir bakım görevi bulunmuyor.",
-        "confirm_delete": "Bu görev silinecek. Emin misiniz?"
+        "confirm_delete": "Bu görev silinecek. Emin misiniz?",
+        "group_planned": "Planlananlar"
     },
     "error_boundary": {
         "title": "Bir şeyin yenilenmesi gerekiyor",
@@ -2768,7 +2842,9 @@
             "borrow_close_title": "Ödünç iade tarihi yaklaşıyor",
             "date_body": "{{item}}: {{date}}",
             "remaining_body": "{{item}}: {{count}} gün kaldı ({{date}})"
-        }
+        },
+        "group_urgent": "Acil",
+        "group_next": "Sırada"
     },
     "service": {
         "title": "Servis ve Garanti Merkezi",
@@ -3055,7 +3131,8 @@
     },
     "home": {
         "title": "Evim",
-        "attention": "Bakılacaklar"
+        "attention": "Bakılacaklar",
+        "running_low": "Azalanlar"
     },
     "palette": {
         "title": "Ara",

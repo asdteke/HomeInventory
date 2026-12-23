@@ -2,6 +2,7 @@ import React from 'react';
 import ReactDOM from 'react-dom/client';
 import { App } from './App';
 import { AppSidebar } from './AppSidebar';
+import { lastTheme, systemTheme } from './launcher';
 import './styles.css';
 
 // The optional app window loads this same bundle in its sidebar webview.
@@ -16,7 +17,16 @@ function isAppSidebar() {
 }
 
 const sidebar = isAppSidebar();
-if (sidebar) document.body.classList.add('app-sidebar-body');
+if (sidebar) {
+  // Kenar çubuğu yanındaki uygulamanın temasını izler (AppSidebar).
+  document.body.classList.add('app-sidebar-body');
+  document.body.dataset.theme = lastTheme();
+} else {
+  // Launcher penceresinin başlık çubuğu sisteminkidir; içi de sistemi izler.
+  const follow = () => { document.body.dataset.theme = systemTheme(); };
+  follow();
+  window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', follow);
+}
 
 ReactDOM.createRoot(document.getElementById('root') as HTMLElement).render(
   <React.StrictMode>

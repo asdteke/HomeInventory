@@ -3,6 +3,7 @@ import { readFileSync } from 'node:fs';
 import test from 'node:test';
 
 const appSource = readFileSync(new URL('../apps/launcher/src/App.tsx', import.meta.url), 'utf8');
+const sharedSource = readFileSync(new URL('../apps/launcher/src/launcher.ts', import.meta.url), 'utf8');
 
 function startButtonHandler() {
   const marker = '/* ─── STATE 4: Stopped ─── */';
@@ -23,7 +24,7 @@ test('update offers can be applied, postponed, or skipped', () => {
   assert.match(appSource, /t\('update\.updateNow'\)/);
   assert.match(appSource, /t\('update\.later'\)/);
   assert.match(appSource, /t\('update\.skipVersion'\)/);
-  assert.match(appSource, /skippedUpdateVersion: string;/);
+  assert.match(sharedSource, /skippedUpdateVersion: string;/);
   assert.match(appSource, /skippedUpdateVersion: version/);
 });
 

@@ -1,5 +1,5 @@
 import { useTranslation } from 'react-i18next';
-import { useTheme } from '../context/ThemeContext';
+import SegmentedToggle from './SegmentedToggle';
 import { i18n as I18nInstance } from 'i18next';
 
 function normalizeLegalLanguage(value: string | undefined): 'tr' | 'en' | '' {
@@ -18,8 +18,8 @@ export function resolveBrandLegalLanguage(i18n: I18nInstance): 'en' | 'tr' {
 }
 
 const OPTIONS = [
-    { code: 'tr' as const, label: 'Türkçe' },
-    { code: 'en' as const, label: 'English' }
+    { value: 'tr', label: 'Türkçe' },
+    { value: 'en', label: 'English' }
 ];
 
 interface LegalLanguageToggleProps {
@@ -27,27 +27,16 @@ interface LegalLanguageToggleProps {
 }
 
 export default function LegalLanguageToggle({ className = '' }: LegalLanguageToggleProps) {
-    const { i18n } = useTranslation();
-    const { isDark } = useTheme();
+    const { i18n, t } = useTranslation();
     const activeLanguage = resolveLegalLanguage(i18n);
 
     return (
-        <div className={`inline-flex items-center rounded-full border p-1 shadow-xs backdrop-blur-xl ${isDark ? 'border-white/10 bg-white/4' : 'border-(--hi-border) bg-(--hi-panel)'} ${className}`.trim()}>
-            {OPTIONS.map((option) => (
-                <button
-                    key={option.code}
-                    type="button"
-                    onClick={() => i18n.changeLanguage(option.code)}
-                    aria-label={option.label}
-                    className={`rounded-full px-3 py-1.5 text-xs font-semibold transition-colors ${
-                        activeLanguage === option.code
-                            ? 'bg-(--hi-accent) text-white shadow-(--hi-shadow-soft)'
-                            : isDark ? 'text-white/56 hover:text-white' : 'text-(--hi-text-soft) hover:text-(--hi-text)'
-                    }`}
-                >
-                    {option.label}
-                </button>
-            ))}
-        </div>
+        <SegmentedToggle
+            options={OPTIONS}
+            value={activeLanguage}
+            onChange={(value) => i18n.changeLanguage(value)}
+            ariaLabel={t('settings.select_language')}
+            className={className}
+        />
     );
 }

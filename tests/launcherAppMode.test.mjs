@@ -5,13 +5,14 @@ import test from 'node:test';
 const read = (path) => readFileSync(new URL(path, import.meta.url), 'utf8');
 
 const appSource = read('../apps/launcher/src/App.tsx');
+const sharedSource = read('../apps/launcher/src/launcher.ts');
 const libSource = read('../apps/launcher/src-tauri/src/lib.rs');
 const appWindowSource = read('../apps/launcher/src-tauri/src/app_window.rs');
 const sidebarCapability = JSON.parse(read('../apps/launcher/src-tauri/capabilities/app-sidebar.json'));
 const defaultCapability = JSON.parse(read('../apps/launcher/src-tauri/capabilities/default.json'));
 
 test('app mode is an opt-in launcher setting', () => {
-  assert.match(appSource, /appMode: false,/);
+  assert.match(sharedSource, /defaultSettings: LauncherSettings = \{[^}]*appMode: false,/);
   assert.match(appSource, /settings\.appMode\s*\?\s*invoke\('open_app_window'/);
 });
 

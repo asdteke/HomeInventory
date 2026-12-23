@@ -14,6 +14,7 @@ const outFile = path.join(root, 'apps/launcher/src/generated/appLabels.json');
 export const LABEL_KEYS = {
   home: 'navigation.home',
   inventory: 'navigation.inventory',
+  boxes: 'navigation.boxes',
   maintenance: 'navigation.maintenance',
   shopping: 'navigation.shopping',
   borrow: 'navigation.borrow_requests',

@@ -798,7 +798,8 @@
             "security": "Security",
             "data": "Data",
             "preferences": "Preferences",
-            "about": "About"
+            "about": "About",
+            "borrow": "Borrow requests"
         },
         "workspace_section": {
             "eyebrow": "Account and houses",
@@ -1084,7 +1085,11 @@
             "skipped_attachments": "{{count}} attachments were skipped.",
             "preview_maintenance": "Maintenance Tasks",
             "skipped_maintenance": "{{count}} existing maintenance tasks skipped.",
-            "restored_maintenance": "{{count}} maintenance tasks restored."
+            "restored_maintenance": "{{count}} maintenance tasks restored.",
+            "restore_row": "Restore from a backup",
+            "restore_row_detail": "Existing records are kept, missing ones are added.",
+            "choose_file": "Choose file",
+            "open_log": "View"
         },
         "danger_zone": {
             "title": "Account",
@@ -1689,6 +1694,24 @@
                 "locations_global_body": "Named location records created inside rooms.",
                 "active_borrows": "Active borrows",
                 "active_borrows_body": "Borrow records that are still open."
+            },
+            "tab": "Overview",
+            "facts": {
+                "new_today": "New today",
+                "new_week": "New in the last 7 days",
+                "locked": "Sign-in locked",
+                "memberships": "Memberships",
+                "join_requests": "Pending join requests",
+                "shared": "Shared",
+                "private": "Private",
+                "lent": "On loan",
+                "server": "Server",
+                "memory": "Memory use",
+                "uptime": "Uptime",
+                "hours": "{{value}} h",
+                "uploads": "Uploads",
+                "email_ready": "Ready",
+                "email_missing": "Not set up"
             }
         },
         "users": {
@@ -1835,7 +1858,11 @@
             "format_hint": "HTML is supported. For example: <b>bold</b>, <i>italic</i>, <a href=\"...\">link</a>",
             "from_label": "Sender",
             "load_failed_title": "Email tools could not load",
-            "success_title": "Email sent"
+            "success_title": "Email sent",
+            "limit_label": "Limit",
+            "recipient": "Recipient",
+            "message_label": "Message",
+            "limit_reached": "Sending limit reached. Try again in a minute."
         },
         "ban_user": "Ban",
         "unban_user": "Unban",
@@ -2154,6 +2181,51 @@
                 "access_codes": "Access codes",
                 "access_codes_meta": "Passwords, PINs"
             }
+        },
+        "title": "Know where everything in your home is.",
+        "lead": "Take a photo and pick a room. When you need the drill, just search for it.",
+        "start": "Create an account",
+        "search_label": "Search the sample home",
+        "search_placeholder": "Try it: item or room",
+        "boxes": {
+            "title": "See inside the box without opening it.",
+            "text": "Stick a label on it and scan it with your phone. Try one of these.",
+            "scan": "Scan the label"
+        },
+        "loans": {
+            "title": "Remember who has it.",
+            "text": "Note who borrowed it and when it is due back. You get a reminder when the day passes."
+        },
+        "vault": {
+            "title": "Only you can read your vault.",
+            "text": "It is encrypted on your own device. All the server ever sees is noise.",
+            "you": "You",
+            "server": "The server",
+            "passport": "Passport number",
+            "door": "Door code",
+            "wifi": "Wi-Fi password"
+        },
+        "own": {
+            "title": "It runs on your own computer.",
+            "text": "Your records stay with you. Free, open source, no subscription.",
+            "download": "Download the app",
+            "server": "Server or NAS",
+            "source": "Source code"
+        },
+        "end": "Start with one room.",
+        "demo": {
+            "drill": "Cordless drill",
+            "camera": "Camera",
+            "plant": "Snake plant",
+            "headphones": "Headphones",
+            "kettle": "Kettle",
+            "guitar": "Acoustic guitar",
+            "suitcase": "Suitcase",
+            "lamp": "Desk lamp",
+            "radio": "Radio",
+            "books": "Cookbooks",
+            "mug": "Mug",
+            "bottle": "Olive oil"
         }
     },
     "intro": {
@@ -2668,7 +2740,8 @@
             "has_tasks": "{{count}} Tasks",
             "new_item_warning_title": "Item Save Pending",
             "new_item_warning_desc": "You must save this item first to add a maintenance schedule.",
-            "manage_desc": "Manage maintenance schedules for this appliance or item."
+            "manage_desc": "Manage maintenance schedules for this appliance or item.",
+            "frequency_hint": "Leave empty for a one-time task"
         },
         "fields": {
             "task_name": "Task Name",
@@ -2688,7 +2761,8 @@
         },
         "detail_card_desc": "Periodic or one-time maintenance tracking scheduled for this item.",
         "no_tasks": "No maintenance tasks assigned to this item.",
-        "confirm_delete": "This task will be deleted. Are you sure?"
+        "confirm_delete": "This task will be deleted. Are you sure?",
+        "group_planned": "Planned"
     },
     "error_boundary": {
         "title": "Something needs a refresh",
@@ -2768,7 +2842,9 @@
             "borrow_close_title": "Borrow return due soon",
             "date_body": "{{item}}: {{date}}",
             "remaining_body": "{{item}}: {{count}} days left ({{date}})"
-        }
+        },
+        "group_urgent": "Urgent",
+        "group_next": "Next up"
     },
     "service": {
         "title": "Service and Warranty Center",
@@ -3055,7 +3131,8 @@
     },
     "home": {
         "title": "My home",
-        "attention": "Needs a look"
+        "attention": "Needs a look",
+        "running_low": "Running low"
     },
     "palette": {
         "title": "Search",
