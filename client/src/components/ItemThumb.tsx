@@ -1,21 +1,26 @@
-import type { CSSProperties } from 'react';
 import CategoryGlyph from './CategoryGlyph';
 import SecureImage from './SecureImage';
 
 interface ItemThumbProps {
     src?: string | null;
     icon?: string | null;
-    paint?: string;
     className?: string;
-    /** Aynı adı taşıyan iki ekran arasında fotoğraf büyüyerek geçer. */
-    transitionName?: string;
+    /** Eşya sayfasına geçerken bu fotoğraf taşınır. */
+    heroId?: number;
+    /** Büyük görsel inene kadar gösterilecek, zaten inmiş küçük görsel. */
+    preview?: string | null;
+    children?: React.ReactNode;
 }
 
-export default function ItemThumb({ src, icon, paint, className = '', transitionName }: ItemThumbProps) {
+/** Eşyanın fotoğrafı; fotoğraf yoksa kategorisinin çizgi simgesi. */
+export default function ItemThumb({ src, icon, className = '', heroId, preview, children }: ItemThumbProps) {
     const glyph = <CategoryGlyph icon={icon} />;
     return (
-        <span className={`thumb ${className}`.trim()} style={{ '--paint': paint, viewTransitionName: transitionName } as CSSProperties}>
-            {src ? <SecureImage src={src} alt="" fallback={glyph} /> : glyph}
+        <span className={`photo ${className}`.trim()} data-hero={heroId}>
+            {src
+                ? <SecureImage lazy src={src} alt="" fallback={preview && preview !== src ? <SecureImage src={preview} alt="" /> : <span className="photo-wait" />} />
+                : glyph}
+            {children}
         </span>
     );
 }

@@ -52,7 +52,7 @@ export default function QRLabelsPage() {
             for (let index = 0; index < items.length; index += 1) {
                 if (!mounted) return;
                 const item = items[index];
-                next[item.id] = generateItemQrMarkup(new URL(`/items/${item.id}/edit`, origin).toString(), {
+                next[item.id] = generateItemQrMarkup(new URL(`/items/${item.id}`, origin).toString(), {
                     width: 154,
                     logoDataUrl: LABEL_LOGO_SRC
                 });

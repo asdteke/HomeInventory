@@ -1,3 +1,4 @@
+import { buildItemMediaUrl } from '../utils/itemMediaUrl.js';
 import express from 'express';
 import crypto from 'crypto';
 import multer from 'multer';
@@ -15,7 +16,6 @@ import {
 } from '../utils/encryption.js';
 import {
     ensurePrivateDirectory,
-    normalizeStoredPath,
     readPrivateFileWithinLimit,
     resolveStoredMediaPath,
     writePrivateFile
@@ -964,34 +964,6 @@ function resolveStoredPath(storedPath) {
     });
 }
 
-function buildMediaUrl(storedPath) {
-    const normalized = normalizeStoredPath(storedPath);
-    if (!normalized) {
-        return null;
-    }
-
-    const parts = normalized.split('/');
-    const filename = parts.at(-1);
-
-    if (normalized.startsWith(`${MEDIA_CONFIG.invoice.storedThumbnailPrefix}/`)) {
-        return `/api/items/media/invoice-thumbnail/${filename}`;
-    }
-
-    if (normalized.startsWith(`${MEDIA_CONFIG.invoice.storedPathPrefix}/`)) {
-        return `/api/items/media/invoice/${filename}`;
-    }
-
-    if (normalized.startsWith(`${MEDIA_CONFIG.photo.storedThumbnailPrefix}/`)) {
-        return `/api/items/media/thumbnail/${filename}`;
-    }
-
-    if (normalized.startsWith(`${MEDIA_CONFIG.photo.storedPathPrefix}/`)) {
-        return `/api/items/media/photo/${filename}`;
-    }
-
-    return null;
-}
-
 function serializeItem(item, viewerUserId = null) {
     if (!item) {
         return item;
@@ -1102,10 +1074,10 @@ function serializeItem(item, viewerUserId = null) {
         location_name: privatePlaceHidden ? null : publicItem.location_name,
         private_placement: privatePlacementHidden,
         private_location_hidden: !privatePlacementHidden && privateLocationHidden,
-        photo_path: buildMediaUrl(decryptedItem.photo_path),
-        thumbnail_path: buildMediaUrl(decryptedItem.thumbnail_path),
-        invoice_photo_path: buildMediaUrl(decryptedItem.invoice_photo_path),
-        invoice_thumbnail_path: buildMediaUrl(decryptedItem.invoice_thumbnail_path),
+        photo_path: buildItemMediaUrl(decryptedItem.photo_path),
+        thumbnail_path: buildItemMediaUrl(decryptedItem.thumbnail_path),
+        invoice_photo_path: buildItemMediaUrl(decryptedItem.invoice_photo_path),
+        invoice_thumbnail_path: buildItemMediaUrl(decryptedItem.invoice_thumbnail_path),
         can_manage_visibility: viewerUserId !== null && decryptedItem.user_id === viewerUserId,
         can_edit: viewerUserId !== null && decryptedItem.user_id === viewerUserId,
         can_delete: viewerUserId !== null && decryptedItem.user_id === viewerUserId,
@@ -1624,7 +1596,7 @@ router.get('/dashboard-summary', (req, res) => {
             ${ACTIVE_BORROW_JOINS}
             WHERE items.house_key = ? AND ${visibleItemCondition('items')}
             ORDER BY items.created_at DESC, items.id DESC
-            LIMIT 5
+            LIMIT 12
         `).all(houseKey, viewerUserId).map((item) => serializeItem(item, viewerUserId));
 
         const expiredItemIds = db.prepare(`
@@ -1701,93 +1673,53 @@ router.get('/dashboard-summary', (req, res) => {
     }
 });
 
-// Ana ekrandaki ev kesiti: oda başına sayı, uyarı ve birkaç eşya önizlemesi.
-const HOUSE_MAP_PREVIEW_LIMIT = 8;
+// Ana ekrandaki oda kapakları: oda başına eşya sayısı ve birkaç fotoğraf.
+const ROOM_PREVIEW_LIMIT = 4;
 
-router.get('/house-map', (req, res) => {
+router.get('/room-previews', (req, res) => {
     try {
         const houseKey = req.user.house_key;
-        const todayStr = new Date().toISOString().split('T')[0];
         const items = db.prepare(`
-            SELECT items.*, categories.name as category_name, categories.icon as category_icon,
-                   rooms.name as room_name, locations.name as location_name,
+            SELECT items.*, categories.icon as category_icon,
                    locations.is_public as location_is_public, locations.created_by as location_created_by,
-                   boxes.name as box_name, boxes.code as box_code,
-                   boxes.is_public as box_is_public, boxes.created_by as box_created_by,
-                   ${ACTIVE_BORROW_SELECT}
+                   boxes.is_public as box_is_public, boxes.created_by as box_created_by
             FROM items
             LEFT JOIN categories ON items.category_id = categories.id AND categories.house_key = items.house_key
-            LEFT JOIN rooms ON items.room_id = rooms.id AND rooms.house_key = items.house_key
             LEFT JOIN locations ON items.location_id = locations.id AND locations.house_key = items.house_key
             LEFT JOIN boxes ON items.box_id = boxes.id AND boxes.house_key = items.house_key
-            ${ACTIVE_BORROW_JOINS}
             WHERE items.house_key = ? AND ${visibleItemCondition('items')}
             ORDER BY items.updated_at DESC, items.id DESC
         `).all(houseKey, req.user.id).map((item) => serializeItem(item, req.user.id));
 
         const rooms = db.prepare('SELECT * FROM rooms WHERE house_key = ? ORDER BY id').all(houseKey);
-        const buckets = new Map(rooms.map((room) => [room.id, { count: 0, attention: 0, items: [] }]));
-        const unplaced = { count: 0, attention: 0, items: [] };
-        const totals = new Map();
+        const buckets = new Map(rooms.map((room) => [room.id, []]));
+        const unplaced = [];
 
         for (const item of items) {
-            // Özel kutu/konumdaki eşyanın odası bu kullanıcıdan gizlidir; "yersiz" gibi gösterilmez.
-            const placementHidden = item.private_placement || item.private_location_hidden;
-            const bucket = item.room_id ? buckets.get(item.room_id) : (placementHidden ? null : unplaced);
-            const price = Number(item.invoice_price);
-            if (item.invoice_currency && Number.isFinite(price) && price > 0) {
-                totals.set(item.invoice_currency, (totals.get(item.invoice_currency) || 0) + price);
-            }
-            if (!bucket) continue;
-
-            const needsAttention = Boolean(
-                (item.expiry_date && item.expiry_date < todayStr) ||
-                (Number(item.min_quantity) > 0 && Number(item.quantity) < Number(item.min_quantity))
-            );
-            bucket.count += 1;
-            if (needsAttention) bucket.attention += 1;
-            bucket.items.push({
-                id: item.id,
-                name: item.name,
-                quantity: item.quantity,
-                thumbnail_path: item.thumbnail_path || item.photo_path || null,
-                photo_path: item.photo_path || null,
-                category_name: item.category_name || null,
-                category_icon: item.category_icon || null,
-                location_name: item.location_name || null,
-                box_id: item.box_id || null,
-                box_name: item.box_name || null,
-                box_code: item.box_code || null,
-                borrowed: Boolean(item.active_borrow),
-                needs_attention: needsAttention
-            });
+            if (item.room_id) buckets.get(item.room_id)?.push(item);
+            // Özel kutu ya da konumdaki eşyanın odası bu kullanıcıdan gizlidir; "odası yok" sayılmaz.
+            else if (!item.private_placement && !item.private_location_hidden) unplaced.push(item);
         }
 
-        // Fotoğraflılar öne: kesitte eşyanın kendisi görünsün.
-        const preview = (list) => [...list]
-            .sort((a, b) => Number(Boolean(b.thumbnail_path)) - Number(Boolean(a.thumbnail_path)))
-            .slice(0, HOUSE_MAP_PREVIEW_LIMIT);
+        const summarize = (list) => ({
+            count: list.length,
+            items: [...list]
+                .sort((a, b) => Number(Boolean(b.photo_path)) - Number(Boolean(a.photo_path)))
+                .slice(0, ROOM_PREVIEW_LIMIT)
+                .map((item) => ({
+                    id: item.id,
+                    thumbnail_path: item.thumbnail_path || item.photo_path || null,
+                    category_icon: item.category_icon || null
+                }))
+        });
 
         res.json({
-            rooms: rooms.map((room) => {
-                const bucket = buckets.get(room.id);
-                const decrypted = decryptRoomRecord(room);
-                return {
-                    id: room.id,
-                    name: decrypted.name,
-                    description: decrypted.description || '',
-                    paint: decrypted.paint || null,
-                    count: bucket.count,
-                    attention: bucket.attention,
-                    items: preview(bucket.items)
-                };
-            }),
-            unplaced: { count: unplaced.count, attention: unplaced.attention, items: preview(unplaced.items) },
-            totals: [...totals].map(([currency, amount]) => ({ currency, amount })).sort((a, b) => b.amount - a.amount)
+            rooms: rooms.map((room) => ({ id: room.id, name: decryptRoomRecord(room).name, ...summarize(buckets.get(room.id)) })),
+            unplaced: summarize(unplaced)
         });
     } catch (err) {
-        console.error('House map error:', err);
-        res.status(500).json({ error: 'Ev planı yüklenemedi' });
+        console.error('Room previews error:', err);
+        res.status(500).json({ error: 'Odalar yüklenemedi' });
     }
 });
 
@@ -2182,7 +2114,7 @@ router.delete('/attachments/:attachmentId', (req, res) => {
 router.get('/:id', (req, res) => {
     try {
         const item = db.prepare(`
-            SELECT items.*, categories.name as category_name, rooms.name as room_name,
+            SELECT items.*, categories.name as category_name, categories.icon as category_icon, rooms.name as room_name,
                    locations.name as location_name,
                    locations.is_public as location_is_public, locations.created_by as location_created_by,
                    boxes.name as box_name, boxes.code as box_code,

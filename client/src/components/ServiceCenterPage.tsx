@@ -73,7 +73,7 @@ function WarrantyRow({ item, expired, t }: { item: any; expired: boolean; t: any
     const title = resolveVisibleItemTitle(item, t('inventory.untitled_item'));
     return (
         <Link
-            to={`/items/${item.id}/edit`}
+            to={`/items/${item.id}`}
             className="operations-compact-row-v25 group"
         >
             <span className="operations-row-copy-v25">

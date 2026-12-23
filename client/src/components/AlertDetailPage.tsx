@@ -190,7 +190,7 @@ export default function AlertDetailPage() {
                                 : '';
                             const location = [roomName, item.location_name].filter(Boolean).join(' / ') || '-';
                             return (
-                                <Link key={item.id} to={`/items/${item.id}/edit`} className="operations-row-v25 group">
+                                <Link key={item.id} to={`/items/${item.id}`} className="operations-row-v25 group">
                                     <span className={`operations-row-icon-v25 ${toneClass}`}><Package /></span>
                                     <span className="operations-row-copy-v25">
                                         <strong>{resolveVisibleItemTitle(item, t('inventory.untitled_item'))}</strong>

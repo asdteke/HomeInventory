@@ -1,78 +1,91 @@
-/* Renkler logodan gelir: lacivert #132138 çizgi, turuncu #F2802F lamba.
-   Gündüz: alçı duvar ve açık gök. Gece: lacivert gök, ışığı yanan odalar.
-   Oda boyaları (--paint-*) uygulamanın her yerinde aynı odayı gösterir. */
+/* Zemin beyaz ya da siyaha yakın; rengi eşyaların fotoğrafları getirir.
+   Turuncu yalnız ilgilenilmesi gereken şeyi işaretler. */
 :root {
-  --ease-out: cubic-bezier(.2,.8,.2,1);
-  --ease-spring: linear(0, .009, .035 2.1%, .141, .281 6.7%, .723 12.9%, .938 16.7%, 1.017, 1.077, 1.121, 1.149 24.3%, 1.159, 1.163, 1.161, 1.154 29.9%, 1.129 32.8%, 1.051 39.6%, 1.017 43.1%, .991, .977 51%, .974 53.8%, .975 57.1%, .997 69.8%, 1.003 76.9%, 1.004 83.8%, 1);
+  --ease-out: cubic-bezier(.3, .9, .3, 1);
 
-  --hi-bg: #EAEEF3;
-  --hi-bg-elevated: #FFFFFF;
-  --hi-bg-strong: #FFFFFF;
-  --hi-panel: #FFFFFF;
-  --hi-panel-strong: #FFFFFF;
-  --hi-panel-muted: #F3F6F9;
-  --hi-border: #D5DDE6;
-  --hi-border-strong: #AEBBCB;
-  --hi-text: #132138;
-  --hi-text-soft: #45546B;
-  --hi-text-muted: #64738A;
+  --hi-bg: #fff;
+  --hi-bg-elevated: #fff;
+  --hi-bg-strong: #fff;
+  --hi-panel: #fff;
+  --hi-panel-strong: #fff;
+  --hi-panel-muted: #f3f3f5;
+  --hi-fill: #f3f3f5;
+  --hi-fill-strong: #e9e9ec;
+  --hi-select: rgb(0 0 0 / .075);
+  --hi-border: rgb(0 0 0 / .1);
+  --hi-border-strong: rgb(0 0 0 / .2);
+  --hi-text: #0b0b0c;
+  --hi-text-soft: #5e5e65;
+  --hi-text-muted: #717178;
 
-  --hi-ink: #132138;
-  --hi-on-ink: #FFFFFF;
-  --hi-ink-hover: #22345A;
-  --hi-lamp: #F2802F;
-  --hi-lamp-hover: #FF9345;
-  --hi-focus: #2D62D3;
+  --hi-ink: #0b0b0c;
+  --hi-on-ink: #fff;
+  --hi-ink-hover: #2a2a2e;
+  --hi-focus: #2563eb;
 
-  --hi-accent: #132138;
-  --hi-accent-strong: #0B1424;
-  --hi-accent-soft: #DFE6EF;
-  --hi-accent-border: #AEBBCB;
-  --hi-secondary: #B4500B;
-  --hi-secondary-strong: #8F3E06;
-  --hi-secondary-soft: #FDE7D6;
-  --hi-success: #1B7350; --hi-success-soft: #DBF0E5;
-  --hi-warning: #8F5A00; --hi-warning-soft: #FBEBC8;
-  --hi-danger: #B42B2F; --hi-danger-soft: #FBE1E0;
+  --hi-accent: #0b0b0c;
+  --hi-accent-strong: #000;
+  --hi-accent-soft: #f3f3f5;
+  --hi-accent-border: rgb(0 0 0 / .2);
+  --hi-brand-text: #0b0b0c;
+  --hi-secondary: #c2410c;
+  --hi-secondary-strong: #9a3412;
+  --hi-secondary-soft: #fdeee4;
+  --hi-success: #15803d; --hi-success-soft: #e6f5ea;
+  --hi-warning: #c2410c; --hi-warning-soft: #fdeee4;
+  --hi-danger: #c81e1e; --hi-danger-soft: #fdeaea;
 
-  --hi-radius-md: 8px; --hi-radius-lg: 10px; --hi-radius-xl: 12px;
-  --hi-shadow-soft: 0 1px 2px rgb(19 33 56 / .06);
-  --hi-shadow-lift: 0 2px 4px rgb(19 33 56 / .06), 0 10px 24px -8px rgb(19 33 56 / .18);
-  --hi-shadow: 0 4px 10px rgb(19 33 56 / .08), 0 28px 60px -16px rgb(19 33 56 / .34);
-  --hi-transition-standard: 200ms var(--ease-out);
+  --hi-shadow-soft: 0 1px 2px rgb(0 0 0 / .06);
+  --hi-shadow-lift: 0 10px 34px rgb(0 0 0 / .13), 0 1px 3px rgb(0 0 0 / .06);
+  --hi-shadow: 0 24px 70px rgb(0 0 0 / .24), 0 2px 8px rgb(0 0 0 / .08);
+  --hi-transition-standard: 180ms var(--ease-out);
 
-  --paint-clay: #E09A7C; --paint-blue: #9DB7D3; --paint-mustard: #EBC46B; --paint-aqua: #96CEC8;
-  --paint-olive: #B5BD85; --paint-pink: #EBB1B2; --paint-concrete: #B7BFC9; --paint-leaf: #A9D0A4;
-  --paint-kraft: #CFAF88; --paint-plum: #BDA6CC;
-
-  --sky: #CBDDED; --sky-low: #EAEEF3; --ground: #A9BA92; --facade: #FBFCFD; --roof: #132138;
-  --room-shade: rgb(19 33 56 / 0); --lit: rgb(255 214 140 / 0);
+  --glass: rgb(255 255 255 / .72);
+  --glass-solid: rgb(255 255 255 / .86);
+  --glass-edge: rgb(255 255 255 / .9);
+  --glass-rim: rgb(0 0 0 / .1);
+  --scrim: rgb(0 0 0 / .34);
 }
 .dark {
-  --hi-bg: #0D1626;
-  --hi-bg-elevated: #17233A;
-  --hi-bg-strong: #101B2E;
-  --hi-panel: #142038;
-  --hi-panel-strong: #1A2843;
-  --hi-panel-muted: #101A2D;
-  --hi-border: #26354F;
-  --hi-border-strong: #42567A;
-  --hi-text: #EDF2F9;
-  --hi-text-soft: #B4C1D4;
-  --hi-text-muted: #8E9DB4;
+  --hi-bg: #0a0a0b;
+  --hi-bg-elevated: #1b1b1e;
+  --hi-bg-strong: #0a0a0b;
+  --hi-panel: #0a0a0b;
+  --hi-panel-strong: #1b1b1e;
+  --hi-panel-muted: #19191b;
+  --hi-fill: #19191b;
+  --hi-fill-strong: #262629;
+  --hi-select: rgb(255 255 255 / .13);
+  --hi-border: rgb(255 255 255 / .12);
+  --hi-border-strong: rgb(255 255 255 / .24);
+  --hi-text: #f5f5f6;
+  --hi-text-soft: #a5a5ad;
+  --hi-text-muted: #8c8c94;
 
-  --hi-ink: #EDF2F9; --hi-on-ink: #132138; --hi-ink-hover: #FFFFFF;
-  --hi-focus: #8FB4FF;
-  --hi-accent: #EDF2F9; --hi-accent-strong: #FFFFFF; --hi-accent-soft: #22324F; --hi-accent-border: #42567A;
-  --hi-secondary: #FFA869; --hi-secondary-strong: #FFC295; --hi-secondary-soft: #3A2718;
-  --hi-success: #7FD3AC; --hi-success-soft: #14352C;
-  --hi-warning: #F3C566; --hi-warning-soft: #382C12;
-  --hi-danger: #FF9A97; --hi-danger-soft: #3D1D25;
+  --hi-ink: #f5f5f6;
+  --hi-on-ink: #0b0b0c;
+  --hi-ink-hover: #d8d8dc;
+  --hi-focus: #7aa7ff;
 
-  --hi-shadow-soft: 0 1px 2px rgb(0 0 0 / .3);
-  --hi-shadow-lift: 0 12px 28px -8px rgb(0 0 0 / .5);
-  --hi-shadow: 0 30px 70px -16px rgb(0 0 0 / .7);
+  --hi-accent: #f5f5f6;
+  --hi-accent-strong: #fff;
+  --hi-accent-soft: #19191b;
+  --hi-accent-border: rgb(255 255 255 / .24);
+  --hi-brand-text: #f5f5f6;
+  --hi-secondary: #fb923c;
+  --hi-secondary-strong: #fdba74;
+  --hi-secondary-soft: #33200f;
+  --hi-success: #6ee7a0; --hi-success-soft: #10291a;
+  --hi-warning: #fb923c; --hi-warning-soft: #33200f;
+  --hi-danger: #ff8a85; --hi-danger-soft: #381518;
 
-  --sky: #1B2B4B; --sky-low: #0D1626; --ground: #1A2A2C; --facade: #33435F; --roof: #060C18;
-  --room-shade: rgb(8 16 32 / .5);
+  --hi-shadow-soft: 0 1px 2px rgb(0 0 0 / .4);
+  --hi-shadow-lift: 0 10px 34px rgb(0 0 0 / .45);
+  --hi-shadow: 0 24px 70px rgb(0 0 0 / .7);
+
+  --glass: rgb(34 34 37 / .55);
+  --glass-solid: rgb(30 30 33 / .86);
+  --glass-edge: rgb(255 255 255 / .26);
+  --glass-rim: rgb(255 255 255 / .06);
+  --scrim: rgb(0 0 0 / .6);
 }

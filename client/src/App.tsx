@@ -23,6 +23,8 @@ const HouseAccessPending = lazy(() => import('./components/HouseAccessPending'))
 const PrivacyPolicy = lazy(() => import('./components/PrivacyPolicy'));
 const TermsOfService = lazy(() => import('./components/TermsOfService'));
 const ItemForm = lazy(() => import('./components/ItemForm'));
+const loadItemPage = () => import('./components/ItemPage');
+const ItemPage = lazy(loadItemPage);
 const CategoryManager = lazy(() => import('./components/CategoryManager'));
 const RoomManager = lazy(() => import('./components/RoomManager'));
 const BoxManager = lazy(() => import('./components/BoxManager'));
@@ -198,7 +200,14 @@ const LegacyBoxRoute = () => {
     return <Navigate to={id ? `/organize/boxes/${id}` : '/organize/boxes'} replace />;
 };
 
+function ItemLabelRoute() {
+    const { id } = useParams();
+    return <Navigate to={`/items/${id}`} replace />;
+}
+
 function AppRoutes() {
+    // Fotoğraf geçişi beklemesin diye eşya sayfası önceden iner.
+    useEffect(() => { void loadItemPage(); }, []);
     return (
         <Suspense fallback={<FullscreenSpinner />}>
             <Routes>
@@ -228,7 +237,10 @@ function AppRoutes() {
                     <Route path="borrow-requests" element={<BorrowRequestsPage />} />
                     <Route path="vault" element={<PersonalVaultRoute />} />
                     <Route path="items/new" element={<ItemForm />} />
-                    <Route path="items/:id/edit" element={<ItemForm />} />
+                    <Route path="items/:id" element={<ItemPage />} />
+                    <Route path="items/:id/form" element={<ItemForm />} />
+                    {/* Basılmış QR etiketleri bu adresi taşır. */}
+                    <Route path="items/:id/edit" element={<ItemLabelRoute />} />
                     <Route path="organize" element={<OrganizationHub />}>
                         <Route index element={<Navigate to="boxes" replace />} />
                         <Route path="boxes" element={<BoxManager />} />

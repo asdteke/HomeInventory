@@ -82,21 +82,6 @@ const WARRANTY_DURATION_OPTIONS = [
 
 const DATE_INPUT_PLACEHOLDER = 'DD.MM.YYYY';
 
-function DetailField({ label, value, mono = false }) {
-    if (value === null || value === undefined || value === '') {
-        return null;
-    }
-
-    return (
-        <div className="item-detail-field">
-            <p className="text-xs text-(--hi-text-muted)">{label}</p>
-            <p className={`mt-1 font-medium text-(--hi-text) wrap-anywhere ${mono ? 'font-mono text-sm' : ''}`}>
-                {value}
-            </p>
-        </div>
-    );
-}
-
 function isPresetCurrency(code) {
     return CURRENCY_OPTIONS.some((currency) => currency.code === code);
 }
@@ -304,7 +289,6 @@ export default function ItemForm() {
     const [canManageVisibility, setCanManageVisibility] = useState(!isEditing);
     const [canEditItem, setCanEditItem] = useState(!isEditing);
     const [privatePlacementHidden, setPrivatePlacementHidden] = useState(false);
-    const [isDetailEditMode, setIsDetailEditMode] = useState(!isEditing);
     const currentLanguage = i18n.resolvedLanguage || i18n.language;
 
     // Maintenance state & modal states
@@ -491,7 +475,6 @@ export default function ItemForm() {
         setCanManageVisibility(true);
         setCanEditItem(true);
         setPrivatePlacementHidden(false);
-        setIsDetailEditMode(true);
         setLocationSearch('');
         setLocations([]);
 
@@ -690,7 +673,8 @@ export default function ItemForm() {
                 : Boolean(item.can_manage_visibility);
             setCanEditItem(itemCanEdit);
             if (!itemCanEdit) {
-                setIsDetailEditMode(false);
+                navigate(`/items/${id}`, { replace: true });
+                return;
             }
             setBorrowHistory(historyRes.data.history || []);
         } catch (error) {
@@ -1093,7 +1077,6 @@ export default function ItemForm() {
         e.preventDefault();
 
         if (isEditing && !canEditItem) {
-            setIsDetailEditMode(false);
             return;
         }
 
@@ -1185,7 +1168,9 @@ export default function ItemForm() {
             }
 
             invalidateCache(ITEM_CACHE_PATTERN);
-            navigate(returnToPath || '/items');
+            if (returnToPath) navigate(returnToPath);
+            else if (isEditing && (window.history.state?.idx ?? 0) > 0) navigate(-1);
+            else navigate(isEditing ? `/items/${id}` : '/items');
         } catch (err) {
             setError(getRequestErrorMessage(err, t('common.error')));
         } finally {
@@ -1279,341 +1264,6 @@ export default function ItemForm() {
     };
 
     if (fetching) return <div className="flex justify-center py-20"><div className="spinner"></div></div>;
-
-    if (isEditing && !isDetailEditMode) {
-        return (
-            <div className="item-detail-page mx-auto max-w-5xl animate-fade-in">
-                <header className="item-detail-intro">
-                    <div className="flex min-w-0 items-center gap-4">
-                        <button
-                            onClick={() => navigate(-1)}
-                            className="item-form-back"
-                        >
-                            <ArrowLeft className="w-6 h-6" />
-                        </button>
-                        <div className="min-w-0">
-                            <h1>{formData.name || t('inventory.untitled_item')}</h1>
-                            <p>{t('items.detail_subtitle', { defaultValue: 'Item details' })}</p>
-                        </div>
-                    </div>
-                    {canEditItem && (
-                        <button
-                            type="button"
-                            onClick={() => setIsDetailEditMode(true)}
-                            className="item-detail-edit"
-                        >
-                            <Edit3 className="h-4 w-4" />
-                            {t('common.edit')}
-                        </button>
-                    )}
-                </header>
-
-                <div className="item-detail-layout">
-                    <section className="item-detail-overview">
-                        {existingPhoto && !removePhoto && (
-                            <FullscreenImage
-                                src={existingPhoto}
-                                alt={formData.name || t('items.form.photo')}
-                                secure
-                                className="w-full"
-                            >
-                                <SecureImage src={existingPhoto} alt={formData.name} className="h-64 w-full object-cover" />
-                            </FullscreenImage>
-                        )}
-                        <div className="item-detail-overview-copy space-y-4">
-                            {formData.description && (
-                                <p className="text-sm leading-6 text-(--hi-text-soft)">{formData.description}</p>
-                            )}
-                            <div className="grid gap-3 sm:grid-cols-2">
-                                <DetailField label={t('items.form.quantity')} value={formData.quantity} />
-                                <DetailField label={t('items.form.visibility')} value={formData.is_public ? t('items.form.visibility_public') : t('items.form.visibility_private')} />
-                                <DetailField label={t('items.form.category')} value={visibleCategoryName ? `${selectedCategory?.icon || ''} ${visibleCategoryName}`.trim() : ''} />
-                                <DetailField label={t('items.form.room')} value={visibleRoomName} />
-                                <DetailField label={t('items.form.location')} value={locationSearch} />
-                                <DetailField
-                                    label={t('items.form.box', { defaultValue: 'Box' })}
-                                    value={selectedBox
-                                        ? `${selectedBox.code} · ${selectedBox.name}${selectedBox.is_public !== undefined && !Boolean(selectedBox.is_public) ? ` · ${t('boxes.visibility_private')}` : ''}`
-                                        : privatePlacementHidden ? t('box_labels.private_box_hint') : ''}
-                                />
-                                <DetailField label={t('items.form.barcode')} value={formData.barcode} mono />
-                                <DetailField label={t('items.form.expiry_date', { defaultValue: 'Son Kullanma Tarihi' })} value={formData.expiry_date} />
-                                <DetailField label={t('items.form.min_quantity', { defaultValue: 'Asgari Stok Limiti' })} value={formData.min_quantity > 0 ? formData.min_quantity : null} />
-                            </div>
-                        </div>
-                    </section>
-
-                    <div className="item-detail-sections">
-                        <div className="card space-y-4 p-5">
-                            <div>
-                                <h2 className="font-semibold text-(--hi-text)">{t('items.form.invoice_section')}</h2>
-                                <p className="text-sm text-(--hi-text-soft)">{t('items.form.invoice_security')}</p>
-                            </div>
-                            {hasInvoiceContent ? (
-                                <div className="space-y-4">
-                                    {existingInvoicePhoto && !removeInvoicePhoto && (
-                                        <FullscreenImage
-                                            src={existingInvoicePhoto}
-                                            alt={t('items.form.invoice_photo')}
-                                            secure
-                                            className="w-full rounded-xl"
-                                        >
-                                            <SecureImage src={existingInvoicePhoto} alt={t('items.form.invoice_photo')} className="max-h-64 w-full rounded-xl object-cover" />
-                                        </FullscreenImage>
-                                    )}
-                                    <div className="grid gap-3 sm:grid-cols-2">
-                                        <DetailField label={t('items.form.invoice_price')} value={formData.invoice_price} />
-                                        <DetailField label={t('items.form.invoice_currency')} value={displayInvoiceCurrency} />
-                                        <DetailField label={t('items.form.invoice_date')} value={formData.invoice_date} />
-                                        <DetailField label={t('items.form.warranty_start_date')} value={formData.warranty_start_date || formData.invoice_date} />
-                                        <DetailField label={t('items.form.warranty_duration_value')} value={displayWarrantyDuration} />
-                                        <DetailField label={t('items.form.warranty_expiry_date')} value={displayedWarrantyExpiryDate} />
-                                    </div>
-                                </div>
-                            ) : (
-                                <p className="rounded-xl border border-dashed border-(--hi-border-strong) px-4 py-3 text-sm text-(--hi-text-soft)">
-                                    {t('items.form.invoice_section_collapsed')}
-                                </p>
-                            )}
-                        </div>
-
-                        <div className="card space-y-4 p-5">
-                            <div className="flex items-start justify-between gap-3">
-                                <div>
-                                    <h2 className="font-semibold text-(--hi-text)">{t('items.attachments.title', { defaultValue: 'Ek Dosyalar' })}</h2>
-                                    <p className="text-sm text-(--hi-text-soft)">
-                                        {t('items.attachments.detail_desc', { defaultValue: 'Garanti belgesi, PDF kılavuz veya ilgili belge ekleri.' })}
-                                    </p>
-                                </div>
-                                {canEditItem && (
-                                    <button
-                                        type="button"
-                                        onClick={() => setIsDetailEditMode(true)}
-                                        className="inline-flex items-center gap-1 text-sm font-semibold text-(--hi-brand-text) hover:underline"
-                                    >
-                                        <Upload className="h-4 w-4" />
-                                        {t('common.manage', { defaultValue: 'Yönet' })}
-                                    </button>
-                                )}
-                            </div>
-                            {attachments.length === 0 ? (
-                                <p className="rounded-xl border border-dashed border-(--hi-border-strong) px-4 py-3 text-sm text-(--hi-text-soft)">
-                                    {t('items.attachments.empty', { defaultValue: 'Bu eşyaya eklenmiş dosya yok.' })}
-                                </p>
-                            ) : (
-                                <div className="divide-y divide-(--hi-border)">
-                                    {attachments.map((attachment) => (
-                                        <div key={attachment.id} className="flex items-center justify-between gap-3 py-3 first:pt-0 last:pb-0">
-                                            <div className="flex min-w-0 items-center gap-3">
-                                                <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-(--hi-panel-muted) text-(--hi-text-soft)">
-                                                    <FileText className="h-4 w-4" />
-                                                </span>
-                                                <div className="min-w-0">
-                                                    <p className="truncate text-sm font-semibold text-(--hi-text)">{attachment.original_name}</p>
-                                                    <p className="text-xs text-(--hi-text-soft)">{formatAttachmentSize(attachment.size_bytes)}</p>
-                                                </div>
-                                            </div>
-                                            <a
-                                                href={`/api/items/attachments/${attachment.id}/download`}
-                                                className="inline-flex h-9 w-9 items-center justify-center rounded-lg border border-(--hi-border) bg-(--hi-panel-muted) text-(--hi-text-soft) hover:bg-(--hi-panel-strong) hover:text-(--hi-text)"
-                                                title={t('common.download', { defaultValue: 'İndir' })}
-                                            >
-                                                <Download className="h-4 w-4" />
-                                            </a>
-                                        </div>
-                                    ))}
-                                </div>
-                            )}
-                        </div>
-
-                        {/* Maintenance Calendar Card */}
-                        <div className="card space-y-4 p-5">
-                            <div className="flex items-center justify-between">
-                                <div>
-                                    <h2 className="font-semibold text-(--hi-text)">{t('maintenance.page.title', { defaultValue: 'Bakım Takvimi' })}</h2>
-                                    <p className="text-sm text-(--hi-text-soft)">
-                                        {t('maintenance.detail_card_desc', { defaultValue: 'Bu eşya için planlanmış periyodik veya tek seferlik bakım takipleri.' })}
-                                    </p>
-                                </div>
-                                {canEditItem && (
-                                    <button
-                                        type="button"
-                                        onClick={() => {
-                                            setIsDetailEditMode(true);
-                                            setShowMaintenanceSection(true);
-                                        }}
-                                        className="inline-flex items-center gap-1 text-sm font-semibold text-(--hi-brand-text) hover:underline"
-                                    >
-                                        <Plus className="h-4 w-4" />
-                                        {t('maintenance.actions.manage', { defaultValue: 'Yönet' })}
-                                    </button>
-                                )}
-                            </div>
-
-                            {isMaintenanceLoading ? (
-                                <div className="flex justify-center py-4">
-                                    <Loader2 className="h-5 w-5 animate-spin text-(--hi-text-soft)" />
-                                </div>
-                            ) : maintenanceTasks.length === 0 ? (
-                                <p className="rounded-xl border border-dashed border-(--hi-border-strong) px-4 py-3 text-sm text-(--hi-text-soft)">
-                                    {t('maintenance.no_tasks', { defaultValue: 'Bu eşyaya atanmış herhangi bir bakım görevi bulunmuyor.' })}
-                                </p>
-                            ) : (
-                                <div className="divide-y divide-(--hi-border)">
-                                    {maintenanceTasks.map((task) => {
-                                        const todayStr = new Date().toISOString().split('T')[0];
-                                        const isOverdue = task.next_due_date && task.next_due_date < todayStr;
-                                        return (
-                                            <div key={task.id} className="flex items-center justify-between py-3 first:pt-0 last:pb-0">
-                                                <div className="space-y-1">
-                                                    <p className="font-medium text-(--hi-text)">{task.task_name}</p>
-                                                    {task.description && (
-                                                        <p className="text-xs text-(--hi-text-soft)">{task.description}</p>
-                                                    )}
-                                                    <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-xs text-(--hi-text-soft)">
-                                                        <span>{formatFreqText(task.frequency_value, task.frequency_unit, t)}</span>
-                                                        {task.next_due_date && (
-                                                            <span className={`inline-flex items-center gap-1 rounded-full px-2 py-0.5 font-medium ${
-                                                                isOverdue
-                                                                    ? 'bg-rose-500/10 text-rose-500 dark:bg-rose-500/20'
-                                                                    : 'bg-emerald-500/10 text-emerald-500 dark:bg-emerald-500/20'
-                                                            }`}>
-                                                                <CalendarDays className="h-3 w-3" />
-                                                                {t('maintenance.fields.next_due_date', { defaultValue: 'Gelecek Tarih' })}: {formatIsoDateForDisplay(task.next_due_date)}
-                                                            </span>
-                                                        )}
-                                                    </div>
-                                                </div>
-                                                {canEditItem && (
-                                                    <button
-                                                        type="button"
-                                                        onClick={() => handlePerformTask(task)}
-                                                        className="inline-flex h-8 w-8 items-center justify-center rounded-lg border border-(--hi-border) bg-(--hi-panel-muted) text-emerald-500 transition-colors hover:bg-emerald-500/10"
-                                                        title={t('maintenance.actions.perform', { defaultValue: 'Yapıldı Olarak İşaretle' })}
-                                                    >
-                                                        <Check className="h-4 w-4" />
-                                                    </button>
-                                                )}
-                                            </div>
-                                        );
-                                    })}
-                                </div>
-                            )}
-                        </div>
-
-                        <div className="card p-5">
-                            <h2 className="font-semibold text-(--hi-text)">{t('items.qrcode.title')}</h2>
-                            <p className="mb-4 text-sm text-(--hi-text-soft)">{t('items.qrcode.desc')}</p>
-                            <Suspense fallback={
-                                <div className="flex items-center justify-center gap-2 rounded-xl border border-(--hi-border) bg-(--hi-panel-muted) px-4 py-8 text-sm text-(--hi-text-soft)">
-                                    <Loader2 className="h-4 w-4 animate-spin" />
-                                    <span>{t('item_qr.loading', { defaultValue: 'Preparing QR tools...' })}</span>
-                                </div>
-                            }>
-                                <ItemQRCode itemId={id} />
-                            </Suspense>
-                        </div>
-                    </div>
-
-                    <section className="card item-borrow-tracking-v26 overflow-hidden p-0">
-                        <div className="item-borrow-header-v26 border-b border-(--hi-border) bg-(--hi-panel-strong) px-4 py-4">
-                            <span className="item-borrow-heading-icon-v26" aria-hidden="true">
-                                <ArrowRightLeft className="h-5 w-5" />
-                            </span>
-                            <div>
-                                <h2 className="font-semibold text-(--hi-text)">{t('inventory.borrow.section_title')}</h2>
-                                <p className="text-sm text-(--hi-text-soft)">{t('inventory.borrow.section_subtitle')}</p>
-                            </div>
-                        </div>
-
-                        <div className="item-borrow-body-v26 space-y-4 bg-(--hi-panel) p-4">
-                            {activeBorrow ? (
-                                <div className={`item-borrow-status-v26 rounded-2xl border px-4 py-3 ${activeBorrowReturnPending
-                                    ? 'border-amber-200 bg-amber-50 text-amber-800 dark:border-amber-500/30 dark:bg-amber-500/10 dark:text-amber-200'
-                                    : activeBorrowOverdue
-                                    ? 'border-rose-200 bg-rose-50 text-rose-700 dark:border-rose-500/30 dark:bg-rose-500/10 dark:text-rose-300'
-                                    : 'border-sky-200 bg-sky-50 text-sky-700 dark:border-sky-500/30 dark:bg-sky-500/10 dark:text-sky-300'
-                                    }`}>
-                                    <div className="flex flex-col gap-1">
-                                        <p className="font-medium">{getActiveBorrowTitle(activeBorrow)}</p>
-                                        {activeBorrowReturnPending && (
-                                            <p className="text-sm">{t('inventory.borrow.return_pending_hint', { defaultValue: 'The record will close after the lender confirms they received the item back.' })}</p>
-                                        )}
-                                        <p className="text-sm">{t('inventory.borrow.borrowed_at', { date: formatBorrowDateTime(activeBorrow.borrowed_at, i18n.language) })}</p>
-                                        {activeBorrow.due_date && (
-                                            <p className="text-sm">{t('inventory.borrow.due_date_label', { date: formatBorrowDate(activeBorrow.due_date, i18n.language) })}</p>
-                                        )}
-                                        {activeBorrow.note && (
-                                            <p className="text-sm">{t('inventory.borrow.note_label', { note: activeBorrow.note })}</p>
-                                        )}
-                                    </div>
-                                </div>
-                            ) : (
-                                <div className="item-borrow-status-v26 is-empty rounded-xl border border-dashed border-(--hi-border-strong) bg-(--hi-panel-muted) px-4 py-3">
-                                    <span aria-hidden="true"><ArrowRightLeft className="h-4 w-4" /></span>
-                                    <p className="text-sm text-(--hi-text-soft)">{t('inventory.borrow.no_active')}</p>
-                                </div>
-                            )}
-
-                            <div className="item-borrow-history-v26">
-                                <div className="mb-3 flex items-center justify-between">
-                                    <h3 className="flex items-center gap-2 text-sm font-semibold text-(--hi-text)">
-                                        <History className="h-4 w-4 text-(--hi-accent)" />
-                                        {t('inventory.borrow.history_title')}
-                                    </h3>
-                                    <span className="text-xs text-(--hi-text-muted)">{borrowHistory.length}</span>
-                                </div>
-
-                                {borrowHistoryLoading ? (
-                                    <div className="flex justify-center py-6"><div className="spinner"></div></div>
-                                ) : borrowHistory.length > 0 ? (
-                                    <div className="space-y-3">
-                                        {borrowHistory.map((entry) => (
-                                            <div key={entry.id} className="rounded-xl border border-(--hi-border) px-4 py-3">
-                                                <div className="flex flex-col gap-1">
-                                                    <p className="font-medium text-(--hi-text)">{getHistoryTitle(entry)}</p>
-                                                    {!entry.returned_at && activeBorrow && entry.id === activeBorrow.id && activeBorrow.return_requested_at && (
-                                                        <p className="text-sm text-(--hi-text-soft)">
-                                                            {t('inventory.borrow.return_pending_hint', { defaultValue: 'The record will close after the lender confirms they received the item back.' })}
-                                                        </p>
-                                                    )}
-                                                    <p className="text-sm text-(--hi-text-soft)">
-                                                        {t('inventory.borrow.borrowed_at', { date: formatBorrowDateTime(entry.borrowed_at, i18n.language) })}
-                                                    </p>
-                                                    {entry.returned_at && (
-                                                        <p className="text-sm text-(--hi-text-soft)">
-                                                            {t('inventory.borrow.returned_at', { date: formatBorrowDateTime(entry.returned_at, i18n.language) })}
-                                                        </p>
-                                                    )}
-                                                    {entry.due_date && (
-                                                        <p className="text-sm text-(--hi-text-soft)">
-                                                            {t('inventory.borrow.due_date_label', { date: formatBorrowDate(entry.due_date, i18n.language) })}
-                                                        </p>
-                                                    )}
-                                                    {entry.note && (
-                                                        <p className="text-sm text-(--hi-text-soft)">
-                                                            {t('inventory.borrow.note_label', { note: entry.note })}
-                                                        </p>
-                                                    )}
-                                                    {entry.return_note && (
-                                                        <p className="text-sm text-(--hi-text-soft)">
-                                                            {t('inventory.borrow.return_note_label', { note: entry.return_note })}
-                                                        </p>
-                                                    )}
-                                                </div>
-                                            </div>
-                                        ))}
-                                    </div>
-                                ) : (
-                                    <p className="item-borrow-empty-v26 rounded-xl border border-(--hi-border) bg-(--hi-panel-muted) px-4 py-3 text-sm text-(--hi-text-soft)">{t('inventory.borrow.no_history')}</p>
-                                )}
-                            </div>
-                        </div>
-                    </section>
-                </div>
-            </div>
-        );
-    }
 
     return (
         <div className="item-form-page mx-auto max-w-5xl animate-fade-in">

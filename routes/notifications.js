@@ -1,6 +1,7 @@
 import express from 'express';
 import db from '../database.js';
 import { authenticateToken, requireActiveHouse } from '../middleware/auth.js';
+import { buildItemMediaUrl } from '../utils/itemMediaUrl.js';
 import { decryptBorrowRecord, decryptItemRecord } from '../utils/protectedFields.js';
 
 const router = express.Router();
@@ -30,11 +31,25 @@ function daysUntil(dateValue, todayStr) {
 }
 
 function itemTarget(item) {
-    return `/items/${item.id}/edit`;
+    return `/items/${item.id}`;
+}
+
+function itemMedia({ photo_path, thumbnail_path, category_icon }) {
+    return { photo_path, thumbnail_path, category_icon };
 }
 
 function itemTitle(item) {
     return item.name || 'Untitled item';
+}
+
+/** Arayüzün satırda göstereceği eşya: ad, küçük fotoğraf, kategori simgesi. */
+function itemSummary(item) {
+    return {
+        id: item.id,
+        name: itemTitle(item),
+        thumbnail_path: buildItemMediaUrl(item.thumbnail_path || item.photo_path),
+        category_icon: item.category_icon || null
+    };
 }
 
 function pushItemDateNotification(notifications, {
@@ -66,6 +81,8 @@ function pushItemDateNotification(notifications, {
             bodyParams: { item: itemTitle(item), date: dateValue },
             body: `${itemTitle(item)}: ${dateValue}`,
             target: target || itemTarget(item),
+            item: itemSummary(item),
+            date: dateValue,
             sort_date: dateValue
         });
         return;
@@ -84,6 +101,8 @@ function pushItemDateNotification(notifications, {
             bodyParams: { item: itemTitle(item), count: remainingDays, date: dateValue },
             body: `${itemTitle(item)}: ${remainingDays} days left (${dateValue})`,
             target: target || itemTarget(item),
+            item: itemSummary(item),
+            date: dateValue,
             sort_date: dateValue
         });
     }
@@ -99,6 +118,7 @@ router.get('/', (req, res) => {
             SELECT
                 items.*,
                 categories.name AS category_name,
+                categories.icon AS category_icon,
                 rooms.name AS room_name,
                 locations.name AS location_name
             FROM items
@@ -123,6 +143,9 @@ router.get('/', (req, res) => {
                     bodyParams: { item: itemTitle(item), quantity, min: minQuantity },
                     body: `${itemTitle(item)}: ${quantity}/${minQuantity}`,
                     target: itemTarget(item),
+                    item: itemSummary(item),
+                    quantity,
+                    min_quantity: minQuantity,
                     sort_date: todayStr
                 });
             }
@@ -151,14 +174,15 @@ router.get('/', (req, res) => {
                 dateValue: item.warranty_expiry_date,
                 todayStr,
                 closeDateStr,
-                target: '/service'
+                target: itemTarget(item)
             });
         }
 
         const maintenanceTasks = db.prepare(`
-            SELECT im.*, items.name AS item_name
+            SELECT im.*, items.name AS item_name, items.photo_path, items.thumbnail_path, categories.icon AS category_icon
             FROM item_maintenance im
             JOIN items ON items.id = im.item_id AND items.house_key = im.house_key
+            LEFT JOIN categories ON categories.id = items.category_id AND categories.house_key = items.house_key
             WHERE im.house_key = ?
               AND im.next_due_date IS NOT NULL
               AND im.next_due_date <= ?
@@ -166,7 +190,7 @@ router.get('/', (req, res) => {
         `).all(req.user.house_key, closeDateStr, req.user.id);
 
         for (const task of maintenanceTasks) {
-            const item = decryptItemRecord({ id: task.item_id, name: task.item_name });
+            const item = decryptItemRecord({ ...itemMedia(task), id: task.item_id, name: task.item_name });
             const overdue = task.next_due_date < todayStr;
             notifications.push({
                 id: `maintenance-${task.id}`,
@@ -178,15 +202,19 @@ router.get('/', (req, res) => {
                 bodyKey: 'notifications.items.maintenance_body',
                 bodyParams: { item: itemTitle(item), task: task.task_name, date: task.next_due_date },
                 body: `${itemTitle(item)}: ${task.task_name} (${task.next_due_date})`,
-                target: '/service',
+                target: itemTarget(item),
+                item: itemSummary(item),
+                task: task.task_name,
+                date: task.next_due_date,
                 sort_date: task.next_due_date
             });
         }
 
         const activeBorrows = db.prepare(`
-            SELECT ib.*, items.name AS item_name
+            SELECT ib.*, items.name AS item_name, items.photo_path, items.thumbnail_path, categories.icon AS category_icon
             FROM item_borrows ib
             JOIN items ON items.id = ib.item_id AND items.house_key = ib.house_key
+            LEFT JOIN categories ON categories.id = items.category_id AND categories.house_key = items.house_key
             WHERE ib.house_key = ?
               AND ib.returned_at IS NULL
               AND ib.due_date IS NOT NULL
@@ -196,7 +224,7 @@ router.get('/', (req, res) => {
 
         for (const row of activeBorrows) {
             const borrow = decryptBorrowRecord(row);
-            const item = decryptItemRecord({ id: row.item_id, name: row.item_name });
+            const item = decryptItemRecord({ ...itemMedia(row), id: row.item_id, name: row.item_name });
             const overdue = borrow.due_date < todayStr;
             notifications.push({
                 id: `borrow-${borrow.id}`,
@@ -209,6 +237,8 @@ router.get('/', (req, res) => {
                 bodyParams: { item: itemTitle(item), date: borrow.due_date },
                 body: `${itemTitle(item)}: ${borrow.due_date}`,
                 target: itemTarget(item),
+                item: itemSummary(item),
+                date: borrow.due_date,
                 sort_date: borrow.due_date
             });
         }

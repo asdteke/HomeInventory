@@ -386,7 +386,7 @@ export default function QRScanner({ isOpen, onClose }: QRScannerProps) {
         if (isMountedRef.current) setIsScanning(false);
 
         // Check if it's a valid item URL
-        const itemMatch = decodedText.match(/\/items\/(\d+)\/edit/);
+        const itemMatch = decodedText.match(/\/items\/(\d+)(?:\/edit)?\/?(?:[?#]|$)/);
 
         if (itemMatch) {
             const itemId = itemMatch[1];
@@ -396,7 +396,7 @@ export default function QRScanner({ isOpen, onClose }: QRScannerProps) {
 
             setTimeout(() => {
                 onClose();
-                navigate(`/items/${itemId}/edit`);
+                navigate(`/items/${itemId}`);
             }, 1000);
         } else if (decodedText.includes(window.location.origin)) {
             setSuccess(t('scanner.found_page_redirect'));

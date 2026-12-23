@@ -600,7 +600,7 @@ export default function BarcodeScanner({
                 }
 
                 await stopScanner();
-                window.location.href = `/items/${productInfo.existingItem.id}/edit`;
+                window.location.href = `/items/${productInfo.existingItem.id}`;
             } else if (productInfo.name) {
                 await stopScanner();
                 onProductFound({

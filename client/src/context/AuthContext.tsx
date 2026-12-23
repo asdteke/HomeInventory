@@ -1,5 +1,7 @@
-import { createContext, useContext, useState, useEffect, ReactNode } from 'react';
+import { createContext, useContext, useState, useEffect, useRef, ReactNode } from 'react';
 import axios, { AxiosError } from 'axios';
+import { invalidateCache } from '../utils/apiCache';
+import { clearImages } from '../utils/imageStore';
 
 export interface User {
     id: number;
@@ -110,7 +112,18 @@ export const AuthProvider = ({ children }: AuthProviderProps) => {
     const [totpEnabled, setTotpEnabled] = useState<boolean>(false);
     const [loading, setLoading] = useState<boolean>(true);
 
+    // Bellekteki eşya verisi ve fotoğraflar oturumun kişisine ve evine aittir.
+    const cacheOwnerRef = useRef('');
+    const claimCaches = (owner: string) => {
+        if (cacheOwnerRef.current !== owner) {
+            invalidateCache();
+            clearImages();
+        }
+        cacheOwnerRef.current = owner;
+    };
+
     const resetAuthState = () => {
+        claimCaches('');
         setUser(null);
         setMembershipState('no_house');
         setPendingHouseRequest(null);
@@ -125,6 +138,7 @@ export const AuthProvider = ({ children }: AuthProviderProps) => {
     const fetchUser = async (): Promise<User | null> => {
         try {
             const response = await axios.get('/api/auth/me');
+            claimCaches(`${response.data.user?.id}:${response.data.user?.active_house_key || response.data.user?.house_key || ""}`);
             setUser(response.data.user);
             setMembershipState(response.data.membership_state || 'no_house');
             setPendingHouseRequest(response.data.pending_house_request || null);

@@ -75,7 +75,7 @@ export default function ItemQRCode({ itemId, size = 280 }: ItemQRCodeProps) {
             return '';
         }
 
-        return new URL(`/items/${itemId}/edit`, publicOrigin).toString();
+        return new URL(`/items/${itemId}`, publicOrigin).toString();
     }, [itemId, publicOrigin]);
 
     useEffect(() => {

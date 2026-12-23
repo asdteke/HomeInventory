@@ -908,19 +908,19 @@ export default function BoxManager() {
                                                 {selected ? <CheckSquare className="h-5 w-5" /> : <Square className="h-5 w-5" />}
                                             </button>
                                         )}
-                                        <Link to={`/items/${item.id}/edit`} className="box-content-thumb-v26">
+                                        <Link to={`/items/${item.id}`} className="box-content-thumb-v26">
                                             <SecureImage src={item.thumbnail_path || item.photo_path} alt="" className="h-full w-full object-cover" fallback={<Package className="h-5 w-5" />} />
                                         </Link>
                                         <div className="box-content-copy-v26">
                                             <span className="box-content-title-v26">
-                                                <Link to={`/items/${item.id}/edit`}>{item.name}</Link>
+                                                <Link to={`/items/${item.id}`}>{item.name}</Link>
                                                 {item.is_public !== undefined && !Boolean(item.is_public) && (
                                                     <em><Lock className="h-3 w-3" /> {t('boxes.private_item_badge')}</em>
                                                 )}
                                             </span>
                                             <span>{item.category_name || t('items.form.category')} · {t('items.form.quantity')}: {item.quantity}</span>
                                         </div>
-                                        <Link to={`/items/${item.id}/edit`} className="box-row-open-v26" aria-label={item.name}><ChevronRight className="h-5 w-5" /></Link>
+                                        <Link to={`/items/${item.id}`} className="box-row-open-v26" aria-label={item.name}><ChevronRight className="h-5 w-5" /></Link>
                                     </article>
                                 );
                             })}

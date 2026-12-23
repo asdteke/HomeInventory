@@ -1,19 +1,22 @@
-import React, { Suspense, lazy, useCallback, useEffect, useMemo, useRef, useState } from 'react';
-import { Link, NavLink, Outlet, useLocation, useNavigate } from 'react-router';
+import React, { Suspense, lazy, useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
+import { Link, Outlet, useLocation, useNavigate, useNavigationType } from 'react-router';
 import { useTranslation } from 'react-i18next';
 import { useAuth } from '../context/AuthContext';
 import {
-    ArrowRightLeft, Box, ChevronsUpDown, Home, KeyRound, LogOut, Menu, Moon, Package,
+    ArrowRightLeft, Box, Home, KeyRound, LogOut, Menu, Moon, Package,
     PanelLeft, Plus, ScanLine, Search, Settings, Shield, ShoppingCart, Sun, User, Wrench, X
 } from 'lucide-react';
 import BrandLogo from './BrandLogo';
 import CommandPalette from './CommandPalette';
+import PageLink from './PageLink';
 import { BRAND_NAME } from '../constants/branding';
 import { useTheme } from '../context/ThemeContext';
 import LanguageSwitcher from './LanguageSwitcher';
 import SegmentedToggle from './SegmentedToggle';
 import Tooltip from './Tooltip';
 import { ConfirmDialog } from './ModalDialog';
+import { glass } from '../lib/glass';
+import { pageCommitted } from '../lib/pageTransition';
 import { isLauncherShell, LAUNCHER_ACCOUNT_EVENT, LAUNCHER_NAVIGATE_EVENT, LAUNCHER_SHELL_ROUTES, publishLauncherState } from '../utils/launcherShell';
 
 const QRScanner = lazy(() => import('./QRScanner'));
@@ -39,20 +42,66 @@ function ShellLink({ entry, compact = false, onClick }: { entry: NavEntry; compa
     const active = isEntryActive(entry, pathname);
     const Icon = entry.icon;
     const link = (
-        <NavLink
+        <PageLink
             to={entry.to}
-            end={entry.end}
             onClick={onClick}
             aria-current={active ? 'page' : undefined}
             aria-label={compact ? entry.label : undefined}
-            className={`shell-link w-full ${active ? 'is-active' : ''}`}
+            className={`shell-link ${active ? 'is-active' : ''}`}
             data-shell-link={entry.to}
         >
             <Icon />
             <span className="truncate">{entry.label}</span>
-        </NavLink>
+        </PageLink>
     );
     return compact ? <Tooltip label={entry.label} side="right" className="w-full">{link}</Tooltip> : link;
+}
+
+/** Yazdıkça envanteri süzer; başka sayfadayken envantere götürür. */
+function TopSearch({ label }: { label: string }) {
+    const { t } = useTranslation();
+    const navigate = useNavigate();
+    const { pathname, search } = useLocation();
+    const onItems = pathname === '/items';
+    const current = onItems ? new URLSearchParams(search).get('search') || '' : '';
+    const [value, setValue] = useState(current);
+    const inputRef = useRef<HTMLInputElement>(null);
+
+    useEffect(() => {
+        if (document.activeElement !== inputRef.current) setValue(current);
+    }, [current]);
+
+    const change = (next: string) => {
+        setValue(next);
+        if (!onItems && !next.trim()) return;
+        const params = new URLSearchParams(onItems ? search : '');
+        if (next) params.set('search', next);
+        else params.delete('search');
+        navigate({ pathname: '/items', search: params.toString() }, { replace: onItems });
+    };
+
+    return (
+        <label className="shell-find glass" ref={glass}>
+            <Search aria-hidden="true" />
+            <input
+                ref={inputRef}
+                type="search"
+                value={value}
+                onChange={(event) => change(event.target.value)}
+                onKeyDown={(event) => {
+                    if (event.key !== 'Escape') return;
+                    if (value) change('');
+                    else event.currentTarget.blur();
+                }}
+                placeholder={t('inventory.search_placeholder')}
+                aria-label={label}
+                autoComplete="off"
+                spellCheck={false}
+                enterKeyHint="search"
+            />
+            {value && <button type="button" onClick={() => change('')} aria-label={t('common.clear', { defaultValue: 'Clear' })}><X /></button>}
+        </label>
+    );
 }
 
 export default function Layout() {
@@ -61,6 +110,7 @@ export default function Layout() {
     const { theme, setTheme } = useTheme();
     const navigate = useNavigate();
     const location = useLocation();
+    const navigationType = useNavigationType();
     const [sidebarOpen, setSidebarOpen] = useState(() => window.localStorage?.getItem('sidebar') !== 'compact');
     const [paletteOpen, setPaletteOpen] = useState(false);
     const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
@@ -107,6 +157,31 @@ export default function Layout() {
         document.addEventListener('keydown', handleKey);
         return () => document.removeEventListener('keydown', handleKey);
     }, []);
+
+    // Geri dönünce listenin kaldığı yer korunur; yeni sayfa baştan açılır.
+    const scrollPositions = useRef(new Map<string, number>());
+    const pageRef = useRef({ key: '', pathname: '' });
+    useEffect(() => {
+        window.history.scrollRestoration = 'manual';
+        const remember = () => scrollPositions.current.set(pageRef.current.key, window.scrollY);
+        window.addEventListener('scroll', remember, { passive: true });
+        return () => {
+            window.history.scrollRestoration = 'auto';
+            window.removeEventListener('scroll', remember);
+        };
+    }, []);
+    useLayoutEffect(() => {
+        const changedPage = pageRef.current.pathname !== location.pathname;
+        const returning = navigationType === 'POP';
+        const top = returning ? scrollPositions.current.get(location.key) || 0 : 0;
+        pageRef.current = { key: location.key, pathname: location.pathname };
+        if (changedPage && !location.hash) window.scrollTo(0, top);
+        pageCommitted();
+    }, [location, navigationType]);
+
+    // Etkin sayfanın arkasındaki yüzey bir öğeden ötekine kayar.
+    const navRef = useRef<HTMLElement>(null);
+    const [pillTop, setPillTop] = useState<number | null>(null);
 
     const openLogoutConfirm = () => {
         closeMobileMenu();
@@ -269,6 +344,15 @@ export default function Layout() {
         ...(isAdmin ? [{ to: '/admin', label: t('navigation.admin_panel'), icon: Shield }] : [])
     ]), [t, isAdmin]);
 
+    useLayoutEffect(() => {
+        const active = navRef.current?.querySelector<HTMLElement>('.shell-link.is-active');
+        if (!active || !navRef.current) {
+            setPillTop(null);
+            return;
+        }
+        setPillTop(active.getBoundingClientRect().top - navRef.current.getBoundingClientRect().top + navRef.current.scrollTop);
+    }, [location.pathname, navItems, sidebarOpen]);
+
     const accountLabel = t('layout.account_menu_aria', {
         name: user?.username || t('settings.account_overview.title', { defaultValue: 'Account overview' }),
         defaultValue: 'Open account menu for {{name}}'
@@ -328,7 +412,6 @@ export default function Layout() {
     );
     const accountMenuTitle = t('layout.account_menu_title', { defaultValue: 'Account menu' });
     const findLabel = t('palette.title', { defaultValue: 'Search' });
-    const isMac = /Mac|iPhone|iPad/.test(navigator.platform);
 
     return (
         <div className={`shell ${launcherShell ? 'is-launcher' : ''} ${sidebarOpen ? '' : 'is-compact'}`}>
@@ -339,15 +422,15 @@ export default function Layout() {
             )}
 
             {!launcherShell && (
-                <aside className="shell-side">
+                <aside className="shell-side glass" ref={glass}>
                     <div className="shell-brand">
-                        <Link to="/" aria-label={BRAND_NAME}>
+                        <PageLink to="/" aria-label={BRAND_NAME}>
                             <BrandLogo variant={sidebarOpen ? 'full' : 'symbol'} size="sm" />
-                        </Link>
+                        </PageLink>
                         <button
                             type="button"
                             onClick={toggleSidebar}
-                            className="icon-btn"
+                            className="shell-fold"
                             aria-label={sidebarOpen
                                 ? t('layout.collapse_sidebar', { defaultValue: 'Collapse sidebar' })
                                 : t('layout.expand_sidebar', { defaultValue: 'Expand sidebar' })}
@@ -356,13 +439,8 @@ export default function Layout() {
                         </button>
                     </div>
 
-                    <button type="button" className="shell-find" onClick={() => setPaletteOpen(true)} aria-label={findLabel}>
-                        <Search />
-                        <span>{findLabel}</span>
-                        <kbd>{isMac ? '⌘K' : 'Ctrl K'}</kbd>
-                    </button>
-
-                    <nav className="shell-nav" aria-label={t('navigation.menu')}>
+                    <nav className="shell-nav" aria-label={t('navigation.menu')} ref={navRef}>
+                        {pillTop !== null && <span className="shell-pill" style={{ transform: `translateY(${pillTop}px)` }} />}
                         {navItems.map((entry) => (
                             <React.Fragment key={entry.to}>
                                 {entry.divider && <hr />}
@@ -385,7 +463,6 @@ export default function Layout() {
                         >
                             <span className="avatar">{userInitial}</span>
                             <span className="shell-account-copy truncate">{user?.username}</span>
-                            {sidebarOpen && <ChevronsUpDown className="h-4 w-4 shrink-0 text-(--hi-text-muted)" />}
                         </button>
                     </div>
                 </aside>
@@ -401,12 +478,11 @@ export default function Layout() {
                 </div>
             )}
 
-            {!launcherShell && (
-                <header className="shell-top">
-                    <Link to="/" aria-label={BRAND_NAME}><BrandLogo variant="full" size="sm" /></Link>
-                    <button type="button" className="icon-btn" onClick={openScanner} aria-label={t('navigation.scan_item_qr', { defaultValue: 'Scan item QR' })}><ScanLine /></button>
-                </header>
-            )}
+            <div className="shell-top" role="search">
+                <TopSearch label={findLabel} />
+                <button type="button" className="shell-scan round glass" ref={glass} onClick={openScanner} aria-label={t('navigation.scan_item_qr', { defaultValue: 'Scan item QR' })}><ScanLine /></button>
+                <PageLink to="/items/new" className="shell-add"><Plus />{t('common.add', { defaultValue: 'Add' })}</PageLink>
+            </div>
 
             {mobileMenuOpen && (
                 <div className="drawer" onClick={(event) => event.target === event.currentTarget && closeMobileMenu()}>
@@ -432,6 +508,7 @@ export default function Layout() {
                                 </React.Fragment>
                             ))}
                         </nav>
+                        <button type="button" className="shell-link" onClick={() => { closeMobileMenu(); openScanner(); }}><ScanLine /><span>{t('navigation.scan_item_qr', { defaultValue: 'Scan item QR' })}</span></button>
                         <hr />
                         {preferences}
                         <hr />
@@ -442,18 +519,17 @@ export default function Layout() {
 
             <main className="shell-main">
                 <div className="shell-content">
-                    <div key={location.pathname} className="animate-fade-in">
-                        <Suspense
-                            fallback={(
-                                <div role="status" aria-live="polite" className="flex min-h-[42vh] items-center justify-center">
-                                    <div className="spinner" />
-                                    <span className="sr-only">{t('common.loading')}</span>
-                                </div>
-                            )}
-                        >
-                            <Outlet />
-                        </Suspense>
-                    </div>
+                    {/* Sınır sayfalar arasında kalıcı: yeni sayfa inene kadar eskisi ekranda durur. */}
+                    <Suspense
+                        fallback={(
+                            <div role="status" aria-live="polite" className="flex min-h-[42vh] items-center justify-center">
+                                <div className="spinner" />
+                                <span className="sr-only">{t('common.loading')}</span>
+                            </div>
+                        )}
+                    >
+                        <div key={location.pathname}><Outlet /></div>
+                    </Suspense>
                 </div>
             </main>
 
@@ -470,29 +546,31 @@ export default function Layout() {
             />
 
             <nav aria-label={t('navigation.menu')} className="shell-tabbar">
-                {navItems.slice(0, 2).map((entry) => {
-                    const active = isEntryActive(entry, location.pathname);
-                    return (
-                        <Link key={entry.to} to={entry.to} className={`shell-tab ${active ? 'is-active' : ''}`} aria-current={active ? 'page' : undefined}>
-                            <entry.icon />
-                            <span>{entry.label}</span>
-                        </Link>
-                    );
-                })}
-                <Link to="/items/new" aria-label={t('navigation.new_item')} className="shell-tab-add"><Plus /></Link>
-                <button type="button" className="shell-tab" onClick={() => setPaletteOpen(true)}><Search /><span>{findLabel}</span></button>
-                <button
-                    ref={mobileMenuButtonRef}
-                    type="button"
-                    className="shell-tab"
-                    onClick={() => setMobileMenuOpen(true)}
-                    aria-controls="mobile-navigation-drawer"
-                    aria-expanded={mobileMenuOpen}
-                    aria-haspopup="dialog"
-                >
-                    <Menu />
-                    <span>{t('navigation.menu')}</span>
-                </button>
+                <div className="shell-tabs glass" ref={glass}>
+                    {navItems.slice(0, 2).map((entry) => {
+                        const active = isEntryActive(entry, location.pathname);
+                        return (
+                            <PageLink key={entry.to} to={entry.to} className={`shell-tab ${active ? 'is-active' : ''}`} aria-current={active ? 'page' : undefined}>
+                                <entry.icon />
+                                <span>{entry.label}</span>
+                            </PageLink>
+                        );
+                    })}
+                    <button type="button" className="shell-tab" onClick={() => setPaletteOpen(true)}><Search /><span>{findLabel}</span></button>
+                    <button
+                        ref={mobileMenuButtonRef}
+                        type="button"
+                        className="shell-tab"
+                        onClick={() => setMobileMenuOpen(true)}
+                        aria-controls="mobile-navigation-drawer"
+                        aria-expanded={mobileMenuOpen}
+                        aria-haspopup="dialog"
+                    >
+                        <Menu />
+                        <span>{t('navigation.menu')}</span>
+                    </button>
+                </div>
+                <PageLink to="/items/new" aria-label={t('navigation.new_item')} className="shell-tab-add glass" ref={glass}><Plus /></PageLink>
             </nav>
 
             {paletteOpen && <CommandPalette onClose={closePalette} onScan={openScanner} links={navItems} />}

@@ -2,11 +2,12 @@ import { useEffect, useMemo, useRef, useState, type ComponentType } from 'react'
 import { createPortal } from 'react-dom';
 import { useNavigate } from 'react-router';
 import { useTranslation } from 'react-i18next';
-import { Box, CornerDownLeft, Plus, ScanLine, Search } from 'lucide-react';
+import { Box, DoorOpen, Plus, ScanLine, Search } from 'lucide-react';
 import ItemThumb from './ItemThumb';
-import RoomRef from './RoomRef';
 import { useItemIndex } from '../hooks/useItemIndex';
 import { useRooms } from '../hooks/useRooms';
+import { transitionPage } from '../lib/pageTransition';
+import { itemPlace } from '../utils/itemPlace';
 import { fetchWithCache, getCachedData } from '../utils/apiCache';
 import { getRoomPresentation } from '../utils/roomDisplay';
 import { matchScore } from '../utils/textSearch';
@@ -43,7 +44,7 @@ export default function CommandPalette({ onClose, onScan, links }: CommandPalett
     const inputRef = useRef<HTMLInputElement>(null);
     const listRef = useRef<HTMLDivElement>(null);
     const items = useItemIndex();
-    const { rooms, paintOf } = useRooms();
+    const rooms = useRooms();
 
     useEffect(() => {
         const previous = document.activeElement as HTMLElement | null;
@@ -58,7 +59,7 @@ export default function CommandPalette({ onClose, onScan, links }: CommandPalett
     }, []);
 
     const entries = useMemo<Entry[]>(() => {
-        const go = (to: string) => () => { onClose(); navigate(to, { viewTransition: true }); };
+        const go = (to: string) => () => { onClose(); transitionPage(() => navigate(to)); };
         const trimmed = query.trim();
         const ranked = <T,>(list: T[], score: (entry: T) => number) => list
             .map((entry) => ({ entry, value: score(entry) }))
@@ -77,18 +78,15 @@ export default function CommandPalette({ onClose, onScan, links }: CommandPalett
             ...foundItems.slice(0, trimmed ? ITEM_LIMIT : 4).map((item) => ({
                 key: `item-${item.id}`,
                 group: trimmed ? t('navigation.inventory') : t('palette.recent', { defaultValue: 'Recent items' }),
-                run: go(`/items/${item.id}/edit`),
+                run: go(`/items/${item.id}`),
                 body: (
                     <>
-                        <ItemThumb src={item.thumbnail_path} icon={item.category_icon} paint={paintOf(item.room_id, item.room_name)} />
+                        <ItemThumb src={item.thumbnail_path} icon={item.category_icon} />
                         <span className="palette-copy">
                             <strong>{item.name}</strong>
-                            <small>
-                                {item.room_id ? <RoomRef room={{ id: item.room_id, name: item.room_name }} paint={paintOf(item.room_id, item.room_name)} /> : t('house.unplaced', { defaultValue: 'No room yet' })}
-                                {(item.box_name || item.location_name) && <span className="truncate">{item.box_name || item.location_name}</span>}
-                            </small>
+                            <small>{itemPlace(item, language) || t('house.unplaced', { defaultValue: 'No room yet' })}</small>
                         </span>
-                        <span className="palette-meta">×{item.quantity}</span>
+                        {item.quantity > 1 && <span className="palette-meta">{item.quantity}</span>}
                     </>
                 )
             })),
@@ -99,7 +97,8 @@ export default function CommandPalette({ onClose, onScan, links }: CommandPalett
                 body: <><Search /><span>{t('palette.show_all', { count: foundItems.length, defaultValue: 'Show all {{count}} matches' })}</span></>
             }] : []),
             ...foundRooms.slice(0, 4).map((room) => ({
-                key: `room-${room.id}`, group: t('navigation.rooms'), run: go(`/items?room_id=${room.id}`), body: <RoomRef room={room} />
+                key: `room-${room.id}`, group: t('navigation.rooms'), run: go(`/items?room_id=${room.id}`), 
+                body: <><DoorOpen /><span className="truncate">{getRoomPresentation(room, language).name}</span></>
             })),
             ...foundBoxes.slice(0, 4).map((box) => ({
                 key: `box-${box.id}`, group: t('navigation.boxes'), run: go(`/organize/boxes/${box.id}`),
@@ -122,7 +121,7 @@ export default function CommandPalette({ onClose, onScan, links }: CommandPalett
                 body: <><link.icon /><span>{link.label}</span></>
             }))
         ];
-    }, [query, items, rooms, boxes, links, language, t, navigate, onClose, onScan, paintOf]);
+    }, [query, items, rooms, boxes, links, language, t, navigate, onClose, onScan]);
 
     useEffect(() => setActive(0), [query]);
     useEffect(() => {
@@ -169,7 +168,6 @@ export default function CommandPalette({ onClose, onScan, links }: CommandPalett
                                 onClick={entry.run}
                             >
                                 {entry.body}
-                                <CornerDownLeft className="palette-enter" aria-hidden="true" />
                             </div>
                         </div>
                     ))}
