@@ -98,7 +98,6 @@ const DEFAULT_IDENTICAL_TRANSLATION_ALLOWLIST = {
         "inventory.sort_name_desc",
         "items.form.barcode_optional",
         "items.form.location_optional",
-        "landing.hero.free_badge",
         "rooms.defaults.garage.name",
         "settings.about.version",
         "settings.version",
@@ -174,7 +173,6 @@ const DEFAULT_IDENTICAL_TRANSLATION_ALLOWLIST = {
     "it": new Set([
         "auth.login.password",
         "auth.register.password",
-        "landing.hero.free_badge",
         "rooms.defaults.garage.name",
         "settings.account",
         "settings.backup",

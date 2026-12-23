@@ -24,27 +24,22 @@ const DONORS = {
 
 const MANUAL_OVERRIDES = {
   haw: {
-    'landing.features.subtitle': 'Nā hiʻohiʻona a pau e maʻalahi ai ka mālama ʻana i ka home ma hoʻokahi paepae.',
     'borrow_requests.stats.active': 'Nā hōʻaiʻē hana',
     'borrow_requests.active.title': 'Nā hōʻaiʻē hana'
   },
   gd: {
-    'landing.features.subtitle': 'Na h-uile feart gus riaghladh na dachaigh a dhèanamh nas sìmplidhe ann an aon àrd-ùrlar.',
     'borrow_requests.stats.active': 'Iasadan gnìomhach',
     'borrow_requests.active.title': 'Iasadan gnìomhach'
   },
   eo: {
-    'landing.features.subtitle': 'Ĉiuj funkcioj por simpligi hejmadministradon en unu platformo.',
     'borrow_requests.stats.active': 'Aktivaj pruntoj',
     'borrow_requests.active.title': 'Aktivaj pruntoj'
   },
   hmn: {
-    'landing.features.subtitle': 'Txhua yam haujlwm los ua kom kev tswj tsev yooj yim hauv ib lub platform.',
     'borrow_requests.stats.active': 'Cov khoom qiv tam sim no',
     'borrow_requests.active.title': 'Cov khoom qiv tam sim no'
   },
   jv: {
-    'landing.features.subtitle': 'Kabeh fitur kanggo nggampangake manajemen omah ing siji platform.',
     'borrow_requests.stats.active': 'Pinjaman aktif',
     'borrow_requests.active.title': 'Pinjaman aktif'
   },
@@ -59,17 +54,14 @@ const MANUAL_OVERRIDES = {
     'admin.email.status_title': 'ສະຖານະອີເມວຂາອອກ'
   },
   mn: {
-    'landing.features.subtitle': 'Гэрийн менежментийг нэг платформ дээр хялбар болгох бүх боломж.',
     'borrow_requests.stats.active': 'Идэвхтэй зээлүүд',
     'borrow_requests.active.title': 'Идэвхтэй зээлүүд'
   },
   ny: {
-    'landing.features.subtitle': 'Zinthu zonse zothandiza kusamalira nyumba mu nsanja imodzi.',
     'borrow_requests.stats.active': 'Ngongole zogwira ntchito',
     'borrow_requests.active.title': 'Ngongole zogwira ntchito'
   },
   tg: {
-    'landing.features.subtitle': 'Ҳамаи имконот барои осон кардани идоракунии хона дар як платформа.',
     'borrow_requests.stats.active': 'Қарзҳои фаъол',
     'borrow_requests.active.title': 'Қарзҳои фаъол'
   },
@@ -80,7 +72,6 @@ const MANUAL_OVERRIDES = {
     'borrow_requests.active.title': 'Àwọn awin lọwọlọwọ'
   },
   yi: {
-    'landing.features.subtitle': 'אַלע פֿעיִקייטן צו גרינגער מאַכן היים־מאַנאַדזשמענט אין איין פּלאַטפֿאָרמע.',
     'borrow_requests.stats.active': 'אַקטיווע באָרגונגען',
     'borrow_requests.active.title': 'אַקטיווע באָרגונגען'
   }

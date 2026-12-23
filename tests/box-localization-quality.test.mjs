@@ -38,7 +38,6 @@ const additionalKeyPaths = [
     'activity.actions.box_restored',
     'activity.actions.box_deleted',
     'settings.house_info.share_info',
-    'landing.features.items.barcode.desc',
     'scanner.searching_inventory',
     'scanner.searching_online',
     'scanner.local_not_found',
@@ -89,7 +88,7 @@ test('v2.6 box and organization strings are genuinely localized in all 103 local
         .sort();
 
     assert.equal(languages.length, 103);
-    assert.equal(keyPaths.length, 178);
+    assert.equal(keyPaths.length, 177);
 
     for (const language of languages) {
         const locale = readJson(
@@ -137,7 +136,6 @@ test('server locale artifacts match the client for shared runtime strings', () =
         'auth.account_locked',
         'rate_limit.too_many_requests',
         'settings.house_info.share_info',
-        'landing.features.items.barcode.desc',
         'scanner.searching_inventory',
         'scanner.searching_online',
         'scanner.local_not_found',
