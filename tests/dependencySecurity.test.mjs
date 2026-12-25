@@ -71,8 +71,8 @@ test('security-sensitive dependencies stay above patched versions', () => {
     assert.ok(isAtLeast(bodyParserVersion, '1.20.9'), `body-parser ${bodyParserVersion} is below patched 1.20.9`);
     assert.ok(isAtLeast(shellQuoteVersion, '1.10.0'), `shell-quote ${shellQuoteVersion} is below patched 1.10.0`);
     assert.ok(isAtLeast(qsVersion, '6.16.1'), `qs ${qsVersion} is below patched 6.16.1`);
-    assert.ok(isAtLeast(axiosVersion, '1.18.1'), `root axios ${axiosVersion} is below patched 1.18.1`);
-    assert.ok(isAtLeast(clientAxiosVersion, '1.18.1'), `client axios ${clientAxiosVersion} is below patched 1.18.1`);
+    assert.ok(isAtLeast(axiosVersion, '1.22.0'), `root axios ${axiosVersion} is below patched 1.22.0`);
+    assert.ok(isAtLeast(clientAxiosVersion, '1.22.0'), `client axios ${clientAxiosVersion} is below patched 1.22.0`);
     assert.ok(isAtLeast(followRedirectsVersion, '1.16.2'), `root follow-redirects ${followRedirectsVersion} is below patched 1.16.2`);
     assert.ok(isAtLeast(clientFollowRedirectsVersion, '1.16.2'), `client follow-redirects ${clientFollowRedirectsVersion} is below patched 1.16.2`);
     assert.ok(isAtLeast(formDataVersion, '4.0.6'), `root form-data ${formDataVersion} is below patched 4.0.6`);
