@@ -2,6 +2,11 @@
 
 All notable changes to HomeInventory are documented here.
 
+## v2.10.2 - Security Maintenance Release
+
+- Updated `axios` to 1.23.0 in the server and web client to fix high-severity [CVE-2026-139876 / GHSA-6746-99mh-37fc](https://github.com/advisories/GHSA-6746-99mh-37fc) and moderate-severity [GHSA-26pv-57r2-4g6r](https://github.com/advisories/GHSA-26pv-57r2-4g6r).
+- Synchronized the server, web client and desktop launcher at 2.10.2. No database migration is required.
+
 ## v2.10.1 - Security Maintenance Release
 
 - Updated Vite to 8.3.8 in the web client and desktop launcher to fix critical [CVE-2026-140097](https://github.com/advisories/GHSA-p4f5-76q4-ffq7).
