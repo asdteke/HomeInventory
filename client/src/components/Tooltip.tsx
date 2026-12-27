@@ -7,6 +7,7 @@ export interface TooltipProps {
     side?: 'top' | 'right';
     className?: string;
     panelClassName?: string;
+    disabled?: boolean;
 }
 
 export default function Tooltip({
@@ -14,7 +15,8 @@ export default function Tooltip({
     children,
     side = 'top',
     className = '',
-    panelClassName = ''
+    panelClassName = '',
+    disabled = false
 }: TooltipProps) {
     const tooltipId = useId();
     const triggerRef = useRef<HTMLSpanElement>(null);
@@ -94,7 +96,7 @@ export default function Tooltip({
             }}
         >
             {child}
-            {isOpen && typeof document !== 'undefined' && createPortal(
+            {isOpen && !disabled && typeof document !== 'undefined' && createPortal(
                 <span
                     ref={panelRef}
                     id={tooltipId}

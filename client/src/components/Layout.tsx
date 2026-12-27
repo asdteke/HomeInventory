@@ -54,7 +54,7 @@ function ShellLink({ entry, compact = false, onClick }: { entry: NavEntry; compa
             <span className="truncate">{entry.label}</span>
         </PageLink>
     );
-    return compact ? <Tooltip label={entry.label} side="right" className="w-full">{link}</Tooltip> : link;
+    return onClick ? link : <Tooltip label={entry.label} side="right" className="w-full" disabled={!compact}>{link}</Tooltip>;
 }
 
 /** Yazdıkça envanteri süzer; başka sayfadayken envantere götürür. */
@@ -176,7 +176,7 @@ export default function Layout() {
         const top = returning ? scrollPositions.current.get(location.key) || 0 : 0;
         pageRef.current = { key: location.key, pathname: location.pathname };
         if (changedPage && !location.hash) window.scrollTo(0, top);
-        pageCommitted();
+        pageCommitted(changedPage);
     }, [location, navigationType]);
 
     // Etkin sayfanın arkasındaki yüzey bir öğeden ötekine kayar.
@@ -425,7 +425,8 @@ export default function Layout() {
                 <aside className="shell-side glass" ref={glass}>
                     <div className="shell-brand">
                         <PageLink to="/" aria-label={BRAND_NAME}>
-                            <BrandLogo variant={sidebarOpen ? 'full' : 'symbol'} size="sm" />
+                            <BrandLogo variant="full" size="sm" className="shell-logo-full" />
+                            <BrandLogo variant="symbol" size="sm" className="shell-logo-symbol" />
                         </PageLink>
                         <button
                             type="button"

@@ -1,6 +1,8 @@
-import { useCallback, useEffect, useState } from 'react';
+import { useCallback, useEffect, useState, type FormEvent } from 'react';
 import { useTranslation } from 'react-i18next';
-import { Fingerprint, Loader2, Pencil, Plus, Trash2, X } from 'lucide-react';
+import { Pencil, Trash2 } from 'lucide-react';
+import IconActionButton from './IconActionButton';
+import { Field, FormDialog, Row } from './settings/parts';
 import {
     PasskeyListResponse,
     PasskeySummary,
@@ -18,8 +20,6 @@ interface PasskeySettingsProps {
 }
 
 type PendingAction = { type: 'add' } | { type: 'remove'; passkey: PasskeySummary };
-
-const MODAL_CLOSE_BUTTON_CLASS = 'rounded-xl p-2 text-(--hi-text-soft) transition hover:bg-(--hi-panel-muted) hover:text-(--hi-text) focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-(--hi-accent) focus-visible:ring-offset-2 focus-visible:ring-offset-(--hi-panel-strong)';
 
 function defaultPasskeyName() {
     const agent = typeof navigator === 'undefined' ? '' : navigator.userAgent;
@@ -79,7 +79,7 @@ export default function PasskeySettings({ totpEnabled, onSuccess, onError }: Pas
         if (!submitting) setPendingAction(null);
     };
 
-    const handleSubmit = async (event: React.FormEvent) => {
+    const handleSubmit = async (event: FormEvent) => {
         event.preventDefault();
         if (!pendingAction) return;
         setSubmitting(true);
@@ -123,201 +123,107 @@ export default function PasskeySettings({ totpEnabled, onSuccess, onError }: Pas
     });
 
     return (
-        <div className="settings-passkeys-card rounded-xl border border-(--hi-border) bg-(--hi-panel-strong) p-6">
-            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-                <div className="min-w-0 flex-1">
-                    <h3 className="flex items-center gap-2.5 text-base font-semibold text-(--hi-text)">
-                        <Fingerprint className="h-5.5 w-5.5 text-(--hi-accent)" />
-                        {t('passkeys.title')}
-                    </h3>
-                    <p className="text-sm text-(--hi-text-soft) mt-2 leading-relaxed max-w-2xl">
-                        {t('passkeys.description')}
-                    </p>
-                </div>
-                {state.available && (
-                    <div className="shrink-0">
-                        <button
-                            type="button"
-                            onClick={() => openDialog({ type: 'add' })}
-                            className="btn-secondary py-2.5 px-5 text-sm font-semibold flex items-center gap-2"
+        <section>
+            <h3>{t('passkeys.title')}</h3>
+            {state.passkeys.length === 0 && !unavailableMessage && <p className="set-note">{t('passkeys.description')}</p>}
+            {unavailableMessage && <p className="set-note">{unavailableMessage}</p>}
+
+            {state.passkeys.map((passkey) => {
+                if (renamingId === passkey.id) {
+                    return (
+                        <form
+                            key={passkey.id}
+                            className="set-row"
+                            onSubmit={(event) => {
+                                event.preventDefault();
+                                void handleRename(passkey);
+                            }}
                         >
-                            <Plus className="w-4 h-4" />
-                            {t('passkeys.add')}
-                        </button>
-                    </div>
-                )}
-            </div>
-
-            {unavailableMessage && (
-                <p className="mt-4 rounded-xl border border-(--hi-border) bg-(--hi-panel-muted) px-4 py-3 text-sm text-(--hi-text-soft)">
-                    {unavailableMessage}
-                </p>
-            )}
-
-            {state.passkeys.length > 0 ? (
-                <ul className="mt-6 space-y-3 border-t border-(--hi-border) pt-6">
-                    {state.passkeys.map((passkey) => {
-                        const createdAt = formatDate(passkey.createdAt);
-                        const lastUsedAt = formatDate(passkey.lastUsedAt);
-                        return (
-                            <li key={passkey.id} className="flex flex-col gap-3 rounded-xl border border-(--hi-border) bg-(--hi-panel-muted) p-4 sm:flex-row sm:items-center sm:justify-between">
-                                <div className="min-w-0 flex-1">
-                                    {renamingId === passkey.id ? (
-                                        <form
-                                            className="flex flex-wrap items-center gap-2 sm:flex-nowrap"
-                                            onSubmit={(event) => {
-                                                event.preventDefault();
-                                                handleRename(passkey);
-                                            }}
-                                        >
-                                            <input
-                                                value={renameValue}
-                                                onChange={(event) => setRenameValue(event.target.value)}
-                                                maxLength={64}
-                                                className="input-field min-w-0 flex-1 basis-48 py-2 text-sm"
-                                                aria-label={t('passkeys.name_label')}
-                                                autoFocus
-                                            />
-                                            <button type="submit" className="btn-secondary shrink-0 whitespace-nowrap px-4 py-2 text-xs font-semibold">{t('common.save')}</button>
-                                            <button type="button" onClick={() => setRenamingId(null)} className="shrink-0 whitespace-nowrap px-3 py-2 text-xs text-(--hi-text-soft) hover:text-(--hi-text)">{t('common.cancel')}</button>
-                                        </form>
-                                    ) : (
-                                        <p className="flex flex-wrap items-center gap-2 font-semibold text-sm text-(--hi-text)">
-                                            {passkey.name}
-                                            {passkey.backedUp && (
-                                                <span className="app-meta-pill">{t('passkeys.synced')}</span>
-                                            )}
-                                            {!passkey.usableHere && (
-                                                <span className="app-meta-pill app-meta-pill-warning">{t('passkeys.other_address', { address: passkey.rpId })}</span>
-                                            )}
-                                        </p>
-                                    )}
-                                    <p className="text-xs text-(--hi-text-soft) mt-1">
-                                        {createdAt && t('passkeys.created_on', { date: createdAt })}
-                                        {createdAt && ' · '}
-                                        {lastUsedAt ? t('passkeys.last_used_on', { date: lastUsedAt }) : t('passkeys.never_used')}
-                                    </p>
-                                </div>
-                                {renamingId !== passkey.id && (
-                                    <div className="flex shrink-0 gap-2">
-                                        <button
-                                            type="button"
-                                            onClick={() => {
-                                                setRenamingId(passkey.id);
-                                                setRenameValue(passkey.name);
-                                            }}
-                                            className="inline-flex h-9 w-9 items-center justify-center rounded-lg text-(--hi-text-soft) transition hover:bg-(--hi-panel-strong) hover:text-(--hi-text)"
-                                            aria-label={t('passkeys.rename')}
-                                            title={t('passkeys.rename')}
-                                        >
-                                            <Pencil className="h-4 w-4" />
-                                        </button>
-                                        <button
-                                            type="button"
-                                            onClick={() => openDialog({ type: 'remove', passkey })}
-                                            className="inline-flex h-9 w-9 items-center justify-center rounded-lg text-(--hi-text-soft) transition hover:bg-red-500/10 hover:text-red-500"
-                                            aria-label={t('passkeys.remove')}
-                                            title={t('passkeys.remove')}
-                                        >
-                                            <Trash2 className="h-4 w-4" />
-                                        </button>
-                                    </div>
-                                )}
-                            </li>
-                        );
-                    })}
-                </ul>
-            ) : state.available && (
-                <p className="mt-4 text-sm text-(--hi-text-soft)">{t('passkeys.empty')}</p>
-            )}
-
-            {pendingAction && (
-                <div
-                    className="app-modal-backdrop house-action-backdrop fixed inset-0 z-80 flex items-center justify-center p-4 animate-fade-in"
-                    onMouseDown={(event) => {
-                        if (event.target === event.currentTarget) closeDialog();
-                    }}
-                >
-                    <div role="dialog" aria-modal="true" className="house-action-dialog w-full max-w-md overflow-hidden">
-                        <div className="house-action-dialog-header flex items-center justify-between gap-4">
-                            <h2 className="text-lg font-semibold text-(--hi-text)">
-                                {pendingAction.type === 'add' ? t('passkeys.add_title') : t('passkeys.remove_title')}
-                            </h2>
-                            <button type="button" onClick={closeDialog} aria-label={t('common.close')} className={MODAL_CLOSE_BUTTON_CLASS}>
-                                <X className="w-5 h-5" />
-                            </button>
-                        </div>
-                        <form onSubmit={handleSubmit} className="house-action-dialog-body space-y-4">
-                            <p className="text-sm text-(--hi-text-soft)">
-                                {pendingAction.type === 'add'
-                                    ? t('passkeys.confirm_identity')
-                                    : t('passkeys.remove_description', { name: pendingAction.passkey.name })}
-                            </p>
-
-                            {dialogError && (
-                                <div className="p-3 bg-red-50 dark:bg-red-500/10 border border-red-200 dark:border-red-500/30 rounded-xl text-sm text-red-600 dark:text-red-400">
-                                    {dialogError}
-                                </div>
-                            )}
-
-                            {pendingAction.type === 'add' && (
-                                <div>
-                                    <label className="mb-2 block text-sm font-medium text-(--hi-text)">{t('passkeys.name_label')}</label>
-                                    <input
-                                        value={name}
-                                        onChange={(event) => setName(event.target.value)}
-                                        maxLength={64}
-                                        className="input-field"
-                                    />
-                                </div>
-                            )}
-
-                            <div>
-                                <label className="mb-2 block text-sm font-medium text-(--hi-text)">{t('settings.two_factor.password_label')}</label>
-                                <input
-                                    type="password"
-                                    value={password}
-                                    onChange={(event) => setPassword(event.target.value)}
-                                    className="input-field"
-                                    autoComplete="current-password"
-                                    required
-                                />
-                            </div>
-
-                            {totpEnabled && (
-                                <div>
-                                    <label className="mb-2 block text-sm font-medium text-(--hi-text)">{t('settings.two_factor.totp_code_label')}</label>
-                                    <input
-                                        type="text"
-                                        value={totpCode}
-                                        onChange={(event) => setTotpCode(event.target.value)}
-                                        className="input-field text-center text-xl tracking-[0.3em] font-mono"
-                                        inputMode="numeric"
-                                        autoComplete="one-time-code"
-                                        maxLength={8}
-                                        required
-                                    />
-                                </div>
-                            )}
-
-                            <div className="house-action-dialog-actions pt-2">
-                                <button type="button" onClick={closeDialog} className="btn-secondary flex-1 py-3">
-                                    {t('common.cancel')}
-                                </button>
-                                <button
-                                    type="submit"
-                                    disabled={submitting}
-                                    className={`${pendingAction.type === 'add' ? 'btn-primary' : 'btn-danger'} flex-1 disabled:opacity-50`}
-                                >
-                                    {submitting
-                                        ? <Loader2 className="w-5 h-5 animate-spin mx-auto" />
-                                        : (pendingAction.type === 'add' ? t('passkeys.add_confirm') : t('passkeys.remove_confirm'))}
-                                </button>
+                            <input
+                                value={renameValue}
+                                onChange={(event) => setRenameValue(event.target.value)}
+                                maxLength={64}
+                                className="input-field min-w-0 flex-1 basis-48"
+                                aria-label={t('passkeys.name_label')}
+                                autoFocus
+                            />
+                            <div className="set-row-side">
+                                <button type="button" className="btn-ghost btn-sm" onClick={() => setRenamingId(null)}>{t('common.cancel')}</button>
+                                <button type="submit" className="btn-primary btn-sm">{t('common.save')}</button>
                             </div>
                         </form>
-                    </div>
+                    );
+                }
+                const createdAt = formatDate(passkey.createdAt);
+                const lastUsedAt = formatDate(passkey.lastUsedAt);
+                return (
+                    <Row
+                        key={passkey.id}
+                        title={passkey.name}
+                        detail={(
+                            <>
+                                {[
+                                    createdAt && t('passkeys.created_on', { date: createdAt }),
+                                    lastUsedAt ? t('passkeys.last_used_on', { date: lastUsedAt }) : t('passkeys.never_used'),
+                                    passkey.backedUp && t('passkeys.synced')
+                                ].filter(Boolean).join(', ')}
+                                {!passkey.usableHere && <span className="is-warn block">{t('passkeys.other_address', { address: passkey.rpId })}</span>}
+                            </>
+                        )}
+                    >
+                        <IconActionButton
+                            label={t('passkeys.rename')}
+                            icon={Pencil}
+                            onClick={() => {
+                                setRenamingId(passkey.id);
+                                setRenameValue(passkey.name);
+                            }}
+                        />
+                        <IconActionButton label={t('passkeys.remove')} icon={Trash2} tone="danger" onClick={() => openDialog({ type: 'remove', passkey })} />
+                    </Row>
+                );
+            })}
+
+            {state.available && (
+                <div className="set-acts">
+                    <button type="button" className="btn-secondary" onClick={() => openDialog({ type: 'add' })}>{t('passkeys.add')}</button>
                 </div>
             )}
-        </div>
+
+            <FormDialog
+                isOpen={Boolean(pendingAction)}
+                title={pendingAction?.type === 'remove' ? t('passkeys.remove_title') : t('passkeys.add_title')}
+                description={pendingAction?.type === 'remove' ? t('passkeys.remove_description', { name: pendingAction.passkey.name }) : t('passkeys.confirm_identity')}
+                error={dialogError}
+                submitLabel={pendingAction?.type === 'remove' ? t('passkeys.remove_confirm') : t('passkeys.add_confirm')}
+                busy={submitting}
+                danger={pendingAction?.type === 'remove'}
+                onClose={closeDialog}
+                onSubmit={handleSubmit}
+            >
+                {pendingAction?.type === 'add' && (
+                    <Field label={t('passkeys.name_label')}>
+                        <input value={name} onChange={(event) => setName(event.target.value)} maxLength={64} className="input-field" />
+                    </Field>
+                )}
+                <Field label={t('settings.two_factor.password_label')}>
+                    <input autoFocus type="password" value={password} onChange={(event) => setPassword(event.target.value)} className="input-field" autoComplete="current-password" required />
+                </Field>
+                {totpEnabled && (
+                    <Field label={t('settings.two_factor.totp_code_label')}>
+                        <input
+                            type="text"
+                            value={totpCode}
+                            onChange={(event) => setTotpCode(event.target.value)}
+                            className="input-field set-otp"
+                            inputMode="numeric"
+                            autoComplete="one-time-code"
+                            maxLength={8}
+                            required
+                        />
+                    </Field>
+                )}
+            </FormDialog>
+        </section>
     );
 }

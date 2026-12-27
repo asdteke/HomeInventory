@@ -1,24 +1,17 @@
-import { useEffect, useState, useMemo, useRef } from 'react';
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import axios from 'axios';
 import { useTranslation } from 'react-i18next';
-import {
-    Wrench,
-    Calendar,
-    Plus,
-    Trash2,
-    Edit,
-    CheckCircle2,
-    AlertTriangle,
-    Clock,
-    Info,
-    Package,
-    Loader2
-} from 'lucide-react';
-import { SectionHeader, LoadingState, NoticeBanner } from './ProductUI';
+import { Check, Pencil, Plus } from 'lucide-react';
+import ItemThumb from './ItemThumb';
+import PageLink from './PageLink';
+import { EmptyState, LoadingState } from './ProductUI';
 import ModalDialog, { ConfirmDialog } from './ModalDialog';
 import { FloatingToastStack, ToastTone } from './FloatingToast';
-import { formatDateForLanguage } from '../utils/appFormatting';
+import { useListMotion } from '../hooks/useListMotion';
 import { useToastQueue } from '../hooks/useToastQueue';
+import { fetchWithCache, getCachedData, hasCache, invalidateCache } from '../utils/apiCache';
+import { formatBorrowDate } from '../utils/borrowFormatting';
+import { formatRelativeDay } from '../utils/relativeDay';
 
 interface MaintenanceTask {
     id: number;
@@ -39,25 +32,14 @@ interface InventoryItem {
     id: number;
     name: string;
     room_name?: string;
+    thumbnail_path?: string | null;
+    category_icon?: string | null;
 }
-
-interface TaskCardProps {
-    task: MaintenanceTask;
-    isOverdue: boolean;
-    isPerforming: boolean;
-    onEdit: (task: MaintenanceTask) => void;
-    onPerform: (task: MaintenanceTask) => void;
-    onDelete: (task: MaintenanceTask) => void;
-    formatFreqText: (val: number | undefined, unit: string | undefined) => string;
-    t: any;
-    locale: string;
-}
-
-import { fetchWithCache, getCachedData, hasCache, invalidateCache } from '../utils/apiCache';
 
 const MAINTENANCE_URL = '/api/maintenance';
 const ITEM_OPTIONS_URL = '/api/items/options';
 const DASHBOARD_SUMMARY_URL = '/api/items/dashboard-summary';
+const NOTICES_URL = '/api/notifications';
 
 export default function MaintenancePage() {
     const { t, i18n } = useTranslation();
@@ -151,6 +133,10 @@ export default function MaintenancePage() {
         setIsFormOpen(true);
     };
 
+    const closeForm = useCallback(() => setIsFormOpen(false), []);
+    const closePerform = useCallback(() => setPerformingTask(null), []);
+    const closeDelete = useCallback(() => setDeletingTask(null), []);
+
     const handleFormSubmit = async (e: React.FormEvent) => {
         e.preventDefault();
 
@@ -189,6 +175,7 @@ export default function MaintenancePage() {
             setIsFormOpen(false);
             invalidateCache(MAINTENANCE_URL);
             invalidateCache(DASHBOARD_SUMMARY_URL);
+            invalidateCache(NOTICES_URL);
             fetchTasksAndItems();
         } catch (error: any) {
             if (!isActiveRef.current) return;
@@ -206,6 +193,7 @@ export default function MaintenancePage() {
             setDeletingTask(null);
             invalidateCache(MAINTENANCE_URL);
             invalidateCache(DASHBOARD_SUMMARY_URL);
+            invalidateCache(NOTICES_URL);
             fetchTasksAndItems();
         } catch (error) {
             if (!isActiveRef.current) return;
@@ -251,6 +239,7 @@ export default function MaintenancePage() {
                 });
                 invalidateCache(MAINTENANCE_URL);
                 invalidateCache(DASHBOARD_SUMMARY_URL);
+                invalidateCache(NOTICES_URL);
                 fetchTasksAndItems();
             }, remainingTime);
         } catch (error) {
@@ -292,367 +281,140 @@ export default function MaintenancePage() {
         return t('maintenance.freq.format', { val, unit: unitTranslation, defaultValue: `Her ${val} ${unitTranslation}` });
     };
 
-    if (loading) {
-        return <LoadingState title={t('common.loading')} description={t('maintenance.loading_desc', { defaultValue: 'Bakım takvimi yükleniyor...' })} />;
-    }
+    const planned = [...classifiedTasks.upcoming, ...classifiedTasks.oneTime];
+    const listRef = useListMotion<HTMLDivElement>(`${classifiedTasks.overdue.map((task) => task.id)}|${planned.map((task) => task.id)}`);
+    const itemsById = useMemo(() => new Map(inventoryItems.map((item) => [Number(item.id), item])), [inventoryItems]);
+    const language = i18n.resolvedLanguage || i18n.language || 'en';
+
+    if (loading) return <LoadingState title={t('common.loading')} />;
+
+    const taskRow = (task: MaintenanceTask, overdue: boolean) => {
+        const item = itemsById.get(Number(task.item_id));
+        const itemName = task.item_name || t('maintenance.card.untitled_item', { defaultValue: 'Untitled item' });
+        const performing = performingIds.has(task.id);
+        const due = formatRelativeDay(task.next_due_date, language) || task.next_due_date;
+        return (
+            <article key={task.id} className={`line task-line ${performing ? 'is-done' : ''}`} data-move={task.id}>
+                <PageLink to={`/items/${task.item_id}`} heroId={task.item_id} aria-label={itemName}>
+                    <ItemThumb className="is-small" src={item?.thumbnail_path} icon={item?.category_icon} heroId={task.item_id} />
+                </PageLink>
+                <div className="line-copy">
+                    <strong>{task.task_name}</strong>
+                    <small><span className={`task-due ${overdue ? 'is-warn' : ''}`}>{due}, </span>{itemName}, {formatFreqText(task.frequency_value, task.frequency_unit).toLocaleLowerCase(language)}</small>
+                    {task.description && <small className="line-note">{task.description}</small>}
+                    {task.last_performed_at && <small>{t('maintenance.card.last_performed', { defaultValue: 'Last done:' })} {formatBorrowDate(task.last_performed_at, language)}</small>}
+                </div>
+                <span className={`line-side ${overdue ? 'is-warn' : ''}`} title={formatBorrowDate(task.next_due_date, language)}>{due}</span>
+                <div className="line-acts">
+                    <button type="button" className="icon-btn" disabled={performing} onClick={() => handleOpenEditModal(task)} aria-label={`${t('common.edit')}: ${task.task_name}`}><Pencil /></button>
+                    <button type="button" className="icon-btn is-filled" disabled={performing} onClick={() => setPerformingTask(task)} aria-label={`${t('maintenance.actions.perform')}: ${task.task_name}`}><Check /></button>
+                </div>
+            </article>
+        );
+    };
 
     return (
-        <div className="maintenance-page-v25 animate-fade-in">
-            <header className="workspace-intro workspace-intro-with-action">
-                <div>
-                    <p className="workspace-eyebrow">{t('navigation.service', { defaultValue: 'Maintenance' })}</p>
-                    <h1>{t('maintenance.page.title', { defaultValue: 'Bakım & Periyodik Takip' })}</h1>
-                    <p>{t('maintenance.page.description', {
-                        defaultValue: 'Ev envanterinizdeki cihazların, filtrelerin veya güvenlik ekipmanlarının periyodik bakım takvimlerini yönetin.'
-                    })}</p>
-                </div>
-                <button onClick={handleOpenCreateModal} className="btn-primary maintenance-desktop-add cursor-pointer">
-                    <Plus className="h-4 w-4" />
-                    <span>{t('maintenance.actions.add_task', { defaultValue: 'Yeni Görev Ekle' })}</span>
-                </button>
+        <div ref={listRef}>
+            <header className="title-row clear-top">
+                <h1 className="page-title-lg truncate">{t('navigation.maintenance')}</h1>
+                {tasks.length > 0 && <button type="button" onClick={handleOpenCreateModal} className="btn-secondary title-act" aria-label={t('maintenance.actions.add_task')}><Plus /><span>{t('maintenance.actions.add_task')}</span></button>}
             </header>
 
-            {/* Overdue alerts */}
-            {classifiedTasks.overdue.length > 0 && (
-                <NoticeBanner
-                    tone="danger"
-                    icon={AlertTriangle}
-                    title={t('maintenance.alerts.overdue_title', { defaultValue: 'Süresi Geçmiş Görevleriniz Var!' })}
-                    description={t('maintenance.alerts.overdue_desc', {
-                        count: classifiedTasks.overdue.length,
-                        defaultValue: 'Zamanı geçmiş {{count}} bakım görevi bulunuyor. Gecikmeler cihaz ömrünü azaltabilir.'
-                    })}
+            {tasks.length === 0 && (
+                <EmptyState
+                    title={t('maintenance.empty.title')}
+                    description={t('maintenance.empty.desc')}
+                    actions={<button type="button" onClick={handleOpenCreateModal} className="btn-primary"><Plus />{t('maintenance.actions.add_task')}</button>}
                 />
             )}
-
-            {tasks.length === 0 ? (
-                <section className="workspace-empty maintenance-empty">
-                    <span className="workspace-empty-icon"><Wrench /></span>
-                    <div>
-                        <h2>{t('maintenance.empty.title', { defaultValue: 'Planlanmış bakım görevi bulunmuyor' })}</h2>
-                        <p>{t('maintenance.empty.desc', {
-                            defaultValue: 'Klima filtresi temizliği, kombi bakımı veya yangın dedektörü pil kontrolü gibi tekrarlayan görevleri ekleyerek başlayın.'
-                        })}</p>
-                    </div>
+            {classifiedTasks.overdue.length > 0 && (
+                <section aria-labelledby="tasks-overdue">
+                    <div className="heading-row is-first"><h2 id="tasks-overdue">{t('maintenance.sections.overdue')}</h2></div>
+                    <div className="lines">{classifiedTasks.overdue.map((task) => taskRow(task, true))}</div>
                 </section>
-            ) : (
-                <div className="grid gap-6 lg:grid-cols-12">
-                    {/* Overdue Tasks Column */}
-                    {classifiedTasks.overdue.length > 0 && (
-                        <div className="lg:col-span-12 space-y-4">
-                            <SectionHeader
-                                title={t('maintenance.sections.overdue', { defaultValue: 'Zamanı Geçen Görevler' })}
-                                description={t('maintenance.sections.overdue_desc', { defaultValue: 'Hemen yapılması gereken acil bakımlar.' })}
-                            />
-                            <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
-                                {classifiedTasks.overdue.map(task => (
-                                    <TaskCard
-                                        key={task.id}
-                                        task={task}
-                                        isOverdue={true}
-                                        isPerforming={performingIds.has(task.id)}
-                                        onEdit={handleOpenEditModal}
-                                        onPerform={setPerformingTask}
-                                        onDelete={setDeletingTask}
-                                        formatFreqText={formatFreqText}
-                                        t={t}
-                                        locale={i18n.language}
-                                    />
-                                ))}
-                            </div>
-                        </div>
-                    )}
-
-                    {/* Upcoming Tasks Column */}
-                    <div className="lg:col-span-12 space-y-4">
-                        <SectionHeader
-                            title={t('maintenance.sections.upcoming', { defaultValue: 'Planlı / Gelecek Görevler' })}
-                            description={t('maintenance.sections.upcoming_desc', { defaultValue: 'Önümüzdeki günlerde yaklaşan bakımlar.' })}
-                        />
-                        {classifiedTasks.upcoming.length === 0 && classifiedTasks.oneTime.length === 0 ? (
-                            <div className="card p-5! text-center text-(--hi-text-muted) text-sm">
-                                {t('maintenance.sections.no_upcoming', { defaultValue: 'Gelecekte planlanmış aktif görev yok.' })}
-                            </div>
-                        ) : (
-                            <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
-                                {[...classifiedTasks.upcoming, ...classifiedTasks.oneTime].map(task => (
-                                    <TaskCard
-                                        key={task.id}
-                                        task={task}
-                                        isOverdue={false}
-                                        isPerforming={performingIds.has(task.id)}
-                                        onEdit={handleOpenEditModal}
-                                        onPerform={setPerformingTask}
-                                        onDelete={setDeletingTask}
-                                        formatFreqText={formatFreqText}
-                                        t={t}
-                                        locale={i18n.language}
-                                    />
-                                ))}
-                            </div>
-                        )}
-                    </div>
-                </div>
+            )}
+            {tasks.length > 0 && (
+                <section aria-labelledby="tasks-planned">
+                    <div className={`heading-row ${classifiedTasks.overdue.length ? '' : 'is-first'}`}><h2 id="tasks-planned">{t('maintenance.group_planned', { defaultValue: 'Planned' })}</h2></div>
+                    {planned.length > 0
+                        ? <div className="lines">{planned.map((task) => taskRow(task, false))}</div>
+                        : <p className="quiet">{t('maintenance.sections.no_upcoming')}</p>}
+                </section>
             )}
 
-            {/* Task Create / Edit Modal Dialog */}
             <ModalDialog
                 isOpen={isFormOpen}
-                title={editingTask ? t('maintenance.modal.edit_title', { defaultValue: 'Görevi Düzenle' }) : t('maintenance.modal.create_title', { defaultValue: 'Yeni Bakım Görevi Planla' })}
-                onClose={() => setIsFormOpen(false)}
-                icon={Wrench}
-                tone="default"
+                title={editingTask ? t('maintenance.modal.edit_title') : t('maintenance.modal.create_title')}
+                onClose={closeForm}
                 footer={
                     <>
-                        <button type="button" onClick={() => setIsFormOpen(false)} className="btn-secondary px-5 py-2.5 cursor-pointer">
-                            {t('common.cancel', { defaultValue: 'İptal' })}
-                        </button>
-                        <button type="submit" form="maintenance-form" className="btn-primary px-5 py-2.5 cursor-pointer">
-                            {t('common.save', { defaultValue: 'Kaydet' })}
-                        </button>
+                        {editingTask && <button type="button" className="btn-ghost me-auto text-(--hi-danger)!" onClick={() => { closeForm(); setDeletingTask(editingTask); }}>{t('common.delete')}</button>}
+                        <button type="button" onClick={closeForm} className="btn-secondary">{t('common.cancel')}</button>
+                        <button type="submit" form="maintenance-form" className="btn-primary">{t('common.save')}</button>
                     </>
                 }
             >
-                <form id="maintenance-form" onSubmit={handleFormSubmit} className="flex flex-col gap-y-4">
-                    <div>
-                        <label className="mb-1.5 block text-sm font-medium text-(--hi-text)">
-                            {t('maintenance.form.item', { defaultValue: 'İlgili Eşya' })} *
-                        </label>
-                        {inventoryItems.length === 0 ? (
-                            <div className="text-sm text-red-500">
-                                {t('maintenance.form.no_items', { defaultValue: 'Bakım planlamak için önce envantere bir eşya eklemelisiniz.' })}
-                            </div>
-                        ) : (
-                            <select
-                                value={itemId}
-                                onChange={(e) => setItemId(e.target.value)}
-                                className="w-full rounded-xl border border-(--hi-border) bg-(--hi-bg-strong) px-4 py-3 text-(--hi-text) outline-hidden focus:border-(--hi-accent) transition text-sm cursor-pointer"
-                            >
-                                <option value="" disabled>-- {t('maintenance.form.select_item_placeholder', { defaultValue: 'Bir Eşya Seçin' })} --</option>
-                                {inventoryItems.map(item => (
-                                    <option key={item.id} value={item.id}>
-                                        {item.name} {item.room_name ? `(${item.room_name})` : ''}
-                                    </option>
-                                ))}
+                <form id="maintenance-form" onSubmit={handleFormSubmit} className="stack">
+                    <div className="field">
+                        <label htmlFor="task-name">{t('maintenance.form.task_name')}</label>
+                        <input id="task-name" type="text" value={taskName} onChange={(e) => setTaskName(e.target.value)} placeholder={t('maintenance.form.task_name_placeholder')} className="input-field" required />
+                    </div>
+                    <div className="field">
+                        <label htmlFor="task-item">{t('maintenance.form.item')}</label>
+                        {inventoryItems.length === 0 ? <p className="field-error">{t('maintenance.form.no_items')}</p> : (
+                            <select id="task-item" value={itemId} onChange={(e) => setItemId(e.target.value)} className="input-field">
+                                <option value="" disabled>{t('maintenance.form.select_item_placeholder')}</option>
+                                {inventoryItems.map((item) => <option key={item.id} value={item.id}>{item.name}{item.room_name ? ` (${item.room_name})` : ''}</option>)}
                             </select>
                         )}
                     </div>
-
-                    <div>
-                        <label className="mb-1.5 block text-sm font-medium text-(--hi-text)">
-                            {t('maintenance.form.task_name', { defaultValue: 'Görev / İşlem Adı' })} *
-                        </label>
-                        <input
-                            type="text"
-                            value={taskName}
-                            onChange={(e) => setTaskName(e.target.value)}
-                            placeholder={t('maintenance.form.task_name_placeholder', { defaultValue: 'Örn: Filtre Değişimi, Periyodik Kontrol...' })}
-                            className="w-full rounded-xl border border-(--hi-border) bg-(--hi-bg-strong) px-4 py-3 text-(--hi-text) outline-hidden focus:border-(--hi-accent) transition text-sm"
-                            required
-                        />
+                    <div className="field">
+                        <label htmlFor="task-date">{t('maintenance.form.next_due_date')}</label>
+                        <input id="task-date" type="date" value={nextDueDate} onChange={(e) => setNextDueDate(e.target.value)} className="input-field" required />
                     </div>
-
-                    <div>
-                        <label className="mb-1.5 block text-sm font-medium text-(--hi-text)">
-                            {t('maintenance.form.description', { defaultValue: 'Detay / Açıklama' })}
-                        </label>
-                        <textarea
-                            value={description}
-                            onChange={(e) => setDescription(e.target.value)}
-                            placeholder={t('maintenance.form.description_placeholder', { defaultValue: 'Görevin detayları, kullanılacak malzemeler vb...' })}
-                            className="w-full h-24 rounded-xl border border-(--hi-border) bg-(--hi-bg-strong) px-4 py-3 text-(--hi-text) outline-hidden focus:border-(--hi-accent) transition text-sm resize-none"
-                        />
-                    </div>
-
-                    <div className="grid grid-cols-2 gap-4">
-                        <div>
-                            <label className="mb-1.5 block text-sm font-medium text-(--hi-text)">
-                                {t('maintenance.form.frequency_value', { defaultValue: 'Tekrar Sıklığı' })}
-                            </label>
-                            <input
-                                type="number"
-                                min="1"
-                                value={freqValue}
-                                onChange={(e) => setFreqValue(e.target.value)}
-                                placeholder={t('maintenance.form.frequency_placeholder', { defaultValue: 'Örn: 6 (Boş bırakılırsa tek seferlik)' })}
-                                className="w-full rounded-xl border border-(--hi-border) bg-(--hi-bg-strong) px-4 py-3 text-sm text-(--hi-text) outline-hidden focus:border-(--hi-accent) transition-all duration-300"
-                            />
-                        </div>
-                        <div>
-                            <label className="mb-1.5 block text-sm font-medium text-(--hi-text)">
-                                {t('maintenance.form.frequency_unit', { defaultValue: 'Sıklık Birimi' })}
-                            </label>
-                            <select
-                                value={freqUnit}
-                                onChange={(e) => setFreqUnit(e.target.value)}
-                                disabled={!freqValue}
-                                className="w-full rounded-xl border border-(--hi-border) bg-(--hi-bg-strong) px-4 py-3 text-(--hi-text) outline-hidden focus:border-(--hi-accent) transition text-sm disabled:opacity-50 cursor-pointer"
-                            >
-                                <option value="days">{t('maintenance.freq.unit.days', { defaultValue: 'Gün' })}</option>
-                                <option value="weeks">{t('maintenance.freq.unit.weeks', { defaultValue: 'Hafta' })}</option>
-                                <option value="months">{t('maintenance.freq.unit.months', { defaultValue: 'Ay' })}</option>
-                                <option value="years">{t('maintenance.freq.unit.years', { defaultValue: 'Yıl' })}</option>
+                    <div className="field">
+                        <label htmlFor="task-frequency">{t('maintenance.form.frequency_value')}</label>
+                        <div className="grid grid-cols-2 gap-2">
+                            <input id="task-frequency" type="number" min="1" value={freqValue} onChange={(e) => setFreqValue(e.target.value)} className="input-field" aria-describedby="task-frequency-hint" />
+                            <select value={freqUnit} onChange={(e) => setFreqUnit(e.target.value)} disabled={!freqValue} className="input-field" aria-label={t('maintenance.form.frequency_unit')}>
+                                {['days', 'weeks', 'months', 'years'].map((unit) => <option key={unit} value={unit}>{t(`maintenance.freq.unit.${unit}`)}</option>)}
                             </select>
                         </div>
+                        <p id="task-frequency-hint" className="field-hint">{t('maintenance.form.frequency_hint', { defaultValue: 'Leave empty for a one-time task' })}</p>
                     </div>
-
-                    <div>
-                        <label className="mb-1.5 block text-sm font-medium text-(--hi-text)">
-                            {t('maintenance.form.next_due_date', { defaultValue: 'Sıradaki Planlanan Tarih' })} *
-                        </label>
-                        <input
-                            type="date"
-                            value={nextDueDate}
-                            onChange={(e) => setNextDueDate(e.target.value)}
-                            className="w-full rounded-xl border border-(--hi-border) bg-(--hi-bg-strong) px-4 py-3 text-(--hi-text) outline-hidden focus:border-(--hi-accent) transition text-sm cursor-pointer"
-                            required
-                        />
+                    <div className="field">
+                        <label htmlFor="task-description">{t('maintenance.form.description')}</label>
+                        <textarea id="task-description" value={description} onChange={(e) => setDescription(e.target.value)} placeholder={t('maintenance.form.description_placeholder')} className="input-field" />
                     </div>
                 </form>
             </ModalDialog>
 
-            {/* Confirm Log Performance Modal */}
             <ConfirmDialog
                 isOpen={!!performingTask}
-                title={t('maintenance.modal.perform_title', { defaultValue: 'Bakımı Tamamla' })}
-                description={t('maintenance.modal.perform_desc', {
-                    name: performingTask?.task_name,
-                    defaultValue: `"${performingTask?.task_name}" görevini bugün yapılmış olarak kaydetmek istiyor musunuz?`
-                })}
-                confirmLabel={t('maintenance.modal.perform_confirm', { defaultValue: 'Evet, Tamamlandı' })}
+                title={t('maintenance.modal.perform_title')}
+                description={t('maintenance.modal.perform_desc', { name: performingTask?.task_name })}
+                confirmLabel={t('maintenance.modal.perform_confirm')}
                 cancelLabel={t('common.cancel')}
-                onClose={() => setPerformingTask(null)}
+                onClose={closePerform}
                 onConfirm={handlePerformTask}
                 tone="default"
-                icon={CheckCircle2}
             >
-                {performingTask?.frequency_value && (
-                    <p className="mt-2 text-xs text-(--hi-text-muted)">
-                        {t('maintenance.modal.perform_recurrence_info', {
-                            defaultValue: 'Bu periyodik bir görevdir. Kaydettiğinizde sistem otomatik olarak bir sonraki bakım tarihini hesaplayacaktır.'
-                        })}
-                    </p>
-                )}
+                {performingTask?.frequency_value ? <p className="field-hint">{t('maintenance.modal.perform_recurrence_info')}</p> : null}
             </ConfirmDialog>
 
-            {/* Confirm Delete Modal */}
             <ConfirmDialog
                 isOpen={!!deletingTask}
-                title={t('maintenance.modal.delete_title', { defaultValue: 'Bakım Görevini Sil?' })}
-                description={t('maintenance.modal.delete_desc', {
-                    name: deletingTask?.task_name,
-                    defaultValue: `"${deletingTask?.task_name}" periyodik bakım programını silmek istediğinizden emin misiniz? Bu işlem geri alınamaz.`
-                })}
-                confirmLabel={t('common.delete', { defaultValue: 'Sil' })}
+                title={t('maintenance.modal.delete_title')}
+                description={t('maintenance.modal.delete_desc', { name: deletingTask?.task_name })}
+                confirmLabel={t('common.delete')}
                 cancelLabel={t('common.cancel')}
-                onClose={() => setDeletingTask(null)}
+                confirmButtonClassName="btn-danger"
+                onClose={closeDelete}
                 onConfirm={handleDeleteTask}
                 tone="danger"
-                icon={Trash2}
             />
 
             <FloatingToastStack toasts={toasts} onClose={closeToast} />
-        </div>
-    );
-}
-
-function TaskCard({ task, isOverdue, isPerforming, onEdit, onPerform, onDelete, formatFreqText, t, locale }: TaskCardProps) {
-    const nextDue = new Date(task.next_due_date);
-    const options: Intl.DateTimeFormatOptions = { year: 'numeric', month: 'long', day: 'numeric' };
-    const formattedDate = !isNaN(nextDue.getTime())
-        ? formatDateForLanguage(nextDue, locale, options)
-        : task.next_due_date;
-
-    const performStyle = isOverdue
-        ? 'border-red-200 bg-red-50/50 dark:border-red-500/20 dark:bg-red-500/5'
-        : 'border-(--hi-border) bg-(--hi-panel-strong)';
-
-    const borderLeftStyle = isOverdue
-        ? { borderLeft: '4px solid var(--hi-danger, #ef4444)' }
-        : { borderLeft: '4px solid var(--hi-border)' };
-
-    const completingClass = isPerforming ? 'is-completing' : '';
-
-    return (
-        <div
-            style={borderLeftStyle}
-            className={`group maintenance-task-card flex flex-col justify-between rounded-2xl border p-5 shadow-(--hi-shadow-soft) transition-all duration-200 hover:scale-[1.008] hover:shadow-(--hi-shadow) active:scale-[0.99] ${performStyle} ${completingClass}`}
-        >
-            <div className="space-y-3">
-                <div className="flex items-start justify-between gap-3">
-                    <div className="min-w-0">
-                        <span className="inline-flex items-center gap-1 text-[10px] font-semibold uppercase tracking-wider text-(--hi-accent)">
-                            <Clock className="w-3 h-3" />
-                            {formatFreqText(task.frequency_value, task.frequency_unit)}
-                        </span>
-                        <h3 className="mt-1 truncate text-base font-semibold leading-snug text-(--hi-text)" title={task.task_name}>
-                            {task.task_name}
-                        </h3>
-                        <p className="mt-0.5 truncate text-xs text-(--hi-text-soft) flex items-center gap-1">
-                            <Package className="w-3.5 h-3.5 text-(--hi-text-muted) shrink-0" />
-                            <span>{task.item_name || t('maintenance.card.untitled_item', { defaultValue: 'İsimsiz Eşya' })}</span>
-                        </p>
-                    </div>
-
-                    <div className="flex shrink-0 gap-1 opacity-100 transition-opacity sm:opacity-0 sm:group-hover:opacity-100 sm:group-focus-within:opacity-100">
-                        <button
-                            onClick={() => onEdit(task)}
-                            disabled={isPerforming}
-                            aria-label={t('common.edit', { defaultValue: 'Düzenle' })}
-                            className="rounded-lg p-1.5 text-(--hi-text-muted) hover:bg-(--hi-panel-muted) hover:text-(--hi-text) transition cursor-pointer active:scale-[0.98] disabled:opacity-50"
-                        >
-                            <Edit className="w-4 h-4" />
-                        </button>
-                        <button
-                            onClick={() => onDelete(task)}
-                            disabled={isPerforming}
-                            aria-label={t('common.delete', { defaultValue: 'Sil' })}
-                            className="rounded-lg p-1.5 text-(--hi-text-muted) hover:bg-red-500/10 hover:text-red-500 transition cursor-pointer active:scale-[0.98] disabled:opacity-50"
-                        >
-                            <Trash2 className="w-4 h-4" />
-                        </button>
-                    </div>
-                </div>
-
-                {task.description && (
-                    <p className="line-clamp-2 text-xs leading-relaxed text-(--hi-text-muted)">
-                        {task.description}
-                    </p>
-                )}
-
-                {task.last_performed_at && (
-                    <div className="flex items-center gap-1.5 rounded-lg bg-(--hi-bg-strong) px-2.5 py-1.5 w-fit border border-(--hi-border)/40 shadow-xs mt-2 animate-fade-in">
-                        <CheckCircle2 className="w-3.5 h-3.5 text-emerald-500" />
-                        <span className="text-[10px] font-bold text-(--hi-text-soft) uppercase tracking-wider">
-                            {t('maintenance.card.last_performed', { defaultValue: 'Son Yapılma:' })}
-                        </span>
-                        <span className="text-[10px] font-extrabold text-(--hi-text) tracking-wider">
-                            {task.last_performed_at}
-                        </span>
-                    </div>
-                )}
-            </div>
-
-            <div className="mt-5 border-t border-(--hi-border) pt-4 flex items-center justify-between gap-4">
-                <div className="min-w-0">
-                    <p className="text-[10px] uppercase tracking-wider text-(--hi-text-muted) font-medium">
-                        {t('maintenance.card.next_due_label', { defaultValue: 'Planlanan Tarih' })}
-                    </p>
-                    <p className={`text-sm font-semibold truncate flex items-center gap-1 ${isOverdue ? 'text-red-500 dark:text-red-400' : 'text-(--hi-text)'}`}>
-                        {isOverdue && <AlertTriangle className="w-3.5 h-3.5 text-red-500 shrink-0" />}
-                        <span>{formattedDate}</span>
-                    </p>
-                </div>
-
-                <button
-                    onClick={() => onPerform(task)}
-                    disabled={isPerforming}
-                    className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-(--hi-accent-soft) text-(--hi-accent) hover:bg-(--hi-accent) hover:text-white transition shadow-(--hi-shadow-soft) cursor-pointer disabled:opacity-50 active:scale-[0.98]"
-                    title={t('maintenance.card.complete_tooltip', { defaultValue: 'Bakımı Bugün Yapıldı Olarak İşaretle' })}
-                >
-                    {isPerforming ? <Loader2 className="w-4 h-4 animate-spin" /> : <Wrench className="w-4 h-4" />}
-                </button>
-            </div>
         </div>
     );
 }

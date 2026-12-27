@@ -1,3 +1,5 @@
+/* Kenar çubuğu daralırken içeriğin payı da aynı hareketle değişsin diye uzunluk olarak tanımlı. */
+@property --lead { syntax: '<length>'; inherits: true; initial-value: 0px; }
 @layer components {
   /* Cam yalnız içeriğin üstünde yüzen denetimlerde. Kenar kırılmasını lib/glass.ts ekler. */
   .glass {
@@ -42,35 +44,38 @@
   .shell-pref .segmented [role='tab'] { padding: 0 8px; font-size: 13.5px; }
 
   @media (min-width: 1024px) {
-    .shell { --lead: 260px; --trail: 32px; }
-    .shell.is-compact { --lead: 108px; }
+    .shell { --lead: 260px; --trail: 32px; --fold: 340ms cubic-bezier(.3, .9, .25, 1); transition: --lead var(--fold); }
+    .shell.is-compact { --lead: 100px; }
     .shell.is-launcher { --lead: 32px; }
     .shell-content { padding-block: 20px 80px; }
     .shell-tabbar { display: none !important; }
 
-    .shell-side { position: fixed; z-index: 30; inset-block: 12px; inset-inline-start: 12px; display: flex; flex-direction: column; width: 216px; padding: 18px 10px 10px; border-radius: 26px; view-transition-name: side; }
-    .shell-brand { display: flex; align-items: center; height: 30px; margin: 0 0 20px 10px; }
-    .shell-brand img { height: 30px !important; }
-    .shell-fold { display: grid; place-items: center; width: 30px; height: 30px; margin-inline-start: auto; border-radius: 10px; color: var(--hi-text-soft); opacity: 0; transition: opacity 160ms; }
+    .shell-side { position: fixed; z-index: 30; inset-block: 12px; inset-inline-start: 12px; display: flex; flex-direction: column; width: 216px; padding: 18px 10px 10px; border-radius: 26px; transition: width var(--fold); view-transition-name: side; }
+    .shell-brand { position: relative; overflow: clip; height: 30px; margin: 0 0 20px; transition: height var(--fold); }
+    .shell-brand a { position: absolute; top: 0; inset-inline-start: 10px; transition: inset-inline-start var(--fold); }
+    .shell-brand img { height: 30px !important; max-width: none; transition: opacity 180ms; }
+    .shell-logo-symbol { position: absolute; top: 0; inset-inline-start: 0; opacity: 0; }
+    .shell-fold { position: absolute; top: 0; inset-inline-end: 4px; display: grid; place-items: center; width: 30px; height: 30px; border-radius: 10px; color: var(--hi-text-soft); transition: top var(--fold), inset-inline-end var(--fold), background 160ms; }
     .shell-fold svg { width: 18px; height: 18px; }
-    .shell-side:hover .shell-fold, .shell-fold:focus-visible { opacity: 1; }
-    .shell-fold:hover { background: var(--hi-select); }
+    .shell-fold:hover { background: var(--hi-select); color: var(--hi-text); }
     .shell-nav { position: relative; display: grid; align-content: start; gap: 1px; flex: 1; min-height: 0; overflow-y: auto; scrollbar-width: none; }
     .shell-nav hr { height: 12px; border: 0; }
     .shell-pill { position: absolute; inset-inline: 0; top: 0; height: 38px; border-radius: 12px; background: var(--hi-select); transition: transform 380ms var(--ease-out); }
     .shell-link:hover:not(.is-active) { background: color-mix(in srgb, var(--hi-select) 50%, transparent); }
     .shell-account { position: relative; margin-top: 8px; }
-    .shell-account-button { display: flex; align-items: center; gap: 10px; width: 100%; padding: 8px 10px; border-radius: 14px; font-weight: 600; text-align: start; }
+    .shell-account-button { display: flex; align-items: center; gap: 10px; width: 100%; padding: 8px; overflow: clip; border-radius: 14px; font-weight: 600; text-align: start; }
     .shell-account-button:hover { background: var(--hi-select); }
     .shell-account .menu { position: absolute; inset-inline-start: 0; bottom: calc(100% + 8px); width: 268px; }
 
-    .is-compact .shell-side { width: 72px; }
-    .is-compact .shell-brand { flex-direction: column; gap: 6px; height: auto; margin: 0 0 12px; }
-    .is-compact .shell-brand img { height: 30px !important; }
-    .is-compact .shell-fold { margin: 0; }
-    .is-compact .shell-link { justify-content: center; padding: 0; }
-    .is-compact .shell-account-button { justify-content: center; padding: 8px 0; }
-    .is-compact :is(.shell-link span, .shell-account-copy) { display: none; }
+    /* Simgeler yerinden oynamaz; çubuk kapanırken yazılar söner. */
+    .shell-side :is(.shell-link span, .shell-account-copy) { transition: opacity 200ms 80ms; }
+    .is-compact .shell-side { width: 64px; }
+    .is-compact .shell-brand { height: 66px; }
+    .is-compact .shell-brand a { inset-inline-start: 4px; }
+    .is-compact .shell-logo-full { opacity: 0; }
+    .is-compact .shell-logo-symbol { opacity: 1; }
+    .is-compact .shell-fold { top: 38px; inset-inline-end: 7px; }
+    .is-compact .shell-side :is(.shell-link span, .shell-account-copy) { opacity: 0; transition: opacity 120ms; }
 
     .shell-top { display: flex; }
     /* Sağ üstteki denetimlerin altına girmesin diye başlık satırında bırakılan pay. */

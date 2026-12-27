@@ -1,24 +1,12 @@
 import { useEffect, useRef, useState } from 'react';
 import axios from 'axios';
 import { useTranslation } from 'react-i18next';
-import {
-    AlertTriangle,
-    ArchiveRestore,
-    CheckCircle2,
-    Clock,
-    DatabaseBackup,
-    Download,
-    FolderOpen,
-    ImageOff,
-    KeyRound,
-    RefreshCw,
-    Save,
-    Trash2,
-    Upload
-} from 'lucide-react';
+import { ArchiveRestore, Download, Trash2 } from 'lucide-react';
+import IconActionButton from './IconActionButton';
 import { ConfirmDialog } from './ModalDialog';
-import { PremiumCheckbox } from './PremiumCheckbox';
-import { EmptyState, NoticeBanner, SectionHeader } from './ProductUI';
+import { EmptyState, LoadingState, NoticeBanner } from './ProductUI';
+import { CheckLine, Field, Row } from './settings/parts';
+import Tooltip from './Tooltip';
 import { formatDateForLanguage, formatNumberForLanguage } from '../utils/appFormatting';
 
 // Admin view for instance-level database snapshots. Restores are staged on
@@ -235,265 +223,114 @@ export default function AdminBackupsSection({ onToast }: AdminBackupsSectionProp
         onToast({ title: t('autoBackup.pending_cancelled') });
     });
 
-    if (loading && !overview) {
-        return (
-            <div className="flex justify-center py-20">
-                <div className="spinner" />
-            </div>
-        );
-    }
-
     if (!overview) {
-        return (
+        return loading ? <LoadingState title={t('common.loading')} /> : (
             <EmptyState
-                icon={DatabaseBackup}
-                title={t('common.error', { defaultValue: 'Something went wrong' })}
+                title={t('common.error')}
                 description={loadError || ''}
-                actions={(
-                    <button type="button" onClick={loadOverview} className="btn-primary">
-                        <RefreshCw className="h-4 w-4" />
-                        <span>{t('admin.refresh', { defaultValue: 'Refresh' })}</span>
-                    </button>
-                )}
-                align="left"
+                actions={<button type="button" onClick={loadOverview} className="btn-primary">{t('common.retry')}</button>}
             />
         );
     }
 
     const { status, lastRestore } = overview;
+    const busy = busyAction !== null;
     const settingsChanged = scheduleDraft !== overview.settings.schedule || keepDraft !== String(overview.settings.keepLast);
     const keepValue = Number.parseInt(keepDraft, 10);
     const keepValid = Number.isInteger(keepValue) && keepValue >= 1 && keepValue <= overview.maxKeep;
 
     return (
-        <div className="space-y-6">
-            {overview.pendingRestore && (
+        <div className="adm-backups">
+            {overview.pendingRestore ? (
                 <NoticeBanner
-                    icon={ArchiveRestore}
                     tone="warning"
+                    className="adm-wide"
                     title={t('autoBackup.pending_title')}
                     description={t('autoBackup.pending_body', { name: overview.pendingRestore.source })}
-                    action={(
-                        <button
-                            type="button"
-                            onClick={handleCancelPending}
-                            disabled={busyAction !== null}
-                            className="btn-secondary"
-                        >
-                            {t('autoBackup.pending_cancel')}
-                        </button>
-                    )}
+                    action={<button type="button" onClick={handleCancelPending} disabled={busy} className="btn-secondary btn-sm">{t('autoBackup.pending_cancel')}</button>}
+                />
+            ) : lastRestore && (
+                <NoticeBanner
+                    tone={lastRestore.status === 'applied' ? 'success' : 'danger'}
+                    className="adm-wide"
+                    title={lastRestore.status === 'applied'
+                        ? t('autoBackup.last_restore_applied', { name: lastRestore.source, safety: lastRestore.safetySnapshot || '-' })
+                        : t('autoBackup.last_restore_failed')}
+                    description={lastRestore.status === 'applied' ? formatBackupDate(lastRestore.finishedAt, locale) : lastRestore.error || ''}
                 />
             )}
 
-            {lastRestore && !overview.pendingRestore && (
-                lastRestore.status === 'applied' ? (
-                    <NoticeBanner
-                        icon={CheckCircle2}
-                        tone="success"
-                        title={t('autoBackup.last_restore_applied', {
-                            name: lastRestore.source,
-                            safety: lastRestore.safetySnapshot || '—'
-                        })}
-                        description={formatBackupDate(lastRestore.finishedAt, locale)}
-                    />
-                ) : (
-                    <NoticeBanner
-                        icon={AlertTriangle}
-                        tone="danger"
-                        title={t('autoBackup.last_restore_failed')}
-                        description={lastRestore.error || ''}
-                    />
-                )
-            )}
-
-            <NoticeBanner
-                icon={KeyRound}
-                tone="info"
-                title={t('autoBackup.key_warning_title')}
-                description={t('autoBackup.key_warning_body')}
-            />
-
-            <div className="grid items-stretch gap-6 xl:grid-cols-[0.85fr_1.15fr]">
-                <section className="admin-v25-surface card mt-0! flex! h-full! flex-col! p-5!">
-                    <SectionHeader
-                        title={t('autoBackup.schedule_title')}
-                        description={t('autoBackup.schedule_body')}
-                    />
-
-                    <div className="mt-5 space-y-4">
-                        <label className="block">
-                            <span className="mb-2 block text-sm font-semibold text-(--hi-text)">{t('autoBackup.schedule_label')}</span>
-                            <select
-                                value={scheduleDraft}
-                                onChange={(event) => setScheduleDraft(event.target.value as BackupSchedule)}
-                                className="input-field"
-                            >
-                                {SCHEDULE_OPTIONS.map((option) => (
-                                    <option key={option} value={option}>{t(`autoBackup.schedule_${option}`)}</option>
-                                ))}
-                            </select>
-                        </label>
-
-                        <label className="block">
-                            <span className="mb-2 block text-sm font-semibold text-(--hi-text)">{t('autoBackup.keep_label')}</span>
-                            <input
-                                type="number"
-                                min={1}
-                                max={overview.maxKeep}
-                                value={keepDraft}
-                                onChange={(event) => setKeepDraft(event.target.value)}
-                                className="input-field"
-                            />
-                        </label>
-
-                        <button
-                            type="button"
-                            onClick={handleSaveSettings}
-                            disabled={!settingsChanged || !keepValid || busyAction !== null}
-                            className="btn-primary w-full disabled:opacity-60"
-                        >
-                            {busyAction === 'settings' ? <RefreshCw className="h-4 w-4 animate-spin" /> : <Save className="h-4 w-4" />}
-                            <span>{t('autoBackup.save')}</span>
-                        </button>
-
-                        <div className="admin-v25-row space-y-2 rounded-[1.1rem] border border-(--hi-border) bg-(--hi-panel-muted) px-4 py-3 text-sm text-(--hi-text-soft)">
-                            <p className="flex items-start gap-2">
-                                <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-(--hi-text-muted)" />
-                                <span>
-                                    {status.lastSuccessAt
-                                        ? t('autoBackup.last_success', { date: formatBackupDate(status.lastSuccessAt, locale) })
-                                        : t('autoBackup.empty_title')}
-                                </span>
-                            </p>
-                            {overview.nextRunAt && overview.settings.schedule !== 'off' && (
-                                <p className="flex items-start gap-2">
-                                    <Clock className="mt-0.5 h-4 w-4 shrink-0 text-(--hi-text-muted)" />
-                                    <span>{t('autoBackup.next_run', { date: formatBackupDate(overview.nextRunAt, locale) })}</span>
-                                </p>
-                            )}
-                            {status.lastResult === 'failed' && (
-                                <p className="flex items-start gap-2 text-red-600 dark:text-red-400">
-                                    <AlertTriangle className="mt-0.5 h-4 w-4 shrink-0" />
-                                    <span>{t('autoBackup.last_failed', { error: status.lastError || '—' })}</span>
-                                </p>
-                            )}
-                            <p className="flex items-start gap-2 break-all">
-                                <FolderOpen className="mt-0.5 h-4 w-4 shrink-0 text-(--hi-text-muted)" />
-                                <code className="text-xs">{overview.directory}</code>
-                            </p>
-                            <p className="flex items-start gap-2">
-                                <ImageOff className="mt-0.5 h-4 w-4 shrink-0 text-(--hi-text-muted)" />
-                                <span>{t('autoBackup.uploads_note')}</span>
-                            </p>
-                        </div>
-                    </div>
-                </section>
-
-                <section className="admin-v25-surface card mt-0! flex! h-full! flex-col! p-5!">
-                    <SectionHeader
-                        title={t('autoBackup.list_title')}
-                        description={t('autoBackup.list_body')}
-                        action={(
-                            <div className="flex flex-wrap gap-2">
-                                <button
-                                    type="button"
-                                    onClick={() => fileInputRef.current?.click()}
-                                    disabled={busyAction !== null}
-                                    className="btn-secondary"
-                                >
-                                    {busyAction === 'upload' ? <RefreshCw className="h-4 w-4 animate-spin" /> : <Upload className="h-4 w-4" />}
-                                    <span>{t('autoBackup.upload')}</span>
-                                </button>
-                                <button
-                                    type="button"
-                                    onClick={handleBackupNow}
-                                    disabled={busyAction !== null || overview.running}
-                                    className="btn-primary"
-                                >
-                                    {busyAction === 'create' ? <RefreshCw className="h-4 w-4 animate-spin" /> : <DatabaseBackup className="h-4 w-4" />}
-                                    <span>{t('autoBackup.backup_now')}</span>
-                                </button>
-                            </div>
-                        )}
-                    />
-                    <input
-                        ref={fileInputRef}
-                        type="file"
-                        accept=".db,.sqlite,.sqlite3,application/vnd.sqlite3,application/x-sqlite3"
-                        onChange={handleUpload}
-                        className="hidden"
-                    />
-
-                    {overview.backups.length > 0 ? (
-                        <ul className="mt-5 space-y-3">
-                            {overview.backups.map((entry) => (
-                                <li
-                                    key={entry.name}
-                                    className="admin-v25-row flex flex-col gap-3 rounded-[1.1rem] border border-(--hi-border) bg-(--hi-panel-muted) px-4 py-3 sm:flex-row sm:items-center sm:justify-between"
-                                >
-                                    <div className="min-w-0">
-                                        <p className="text-sm font-semibold text-(--hi-text)">{formatBackupDate(entry.createdAt, locale)}</p>
-                                        <p className="mt-1 flex flex-wrap items-center gap-2 text-xs text-(--hi-text-muted)">
-                                            <span className={`app-meta-pill whitespace-nowrap ${entry.kind === 'prerestore' ? 'app-meta-pill-warning' : ''}`}>
-                                                {t(`autoBackup.kind_${entry.kind}`)}
-                                            </span>
-                                            <span>{formatBytes(entry.size, locale)}</span>
-                                            <span className="truncate font-mono" title={entry.name}>{entry.name}</span>
-                                        </p>
-                                    </div>
-                                    <div className="flex shrink-0 flex-wrap gap-2">
-                                        <a
-                                            href={`/api/admin/backups/${encodeURIComponent(entry.name)}/download`}
-                                            download={entry.name}
-                                            className="btn-secondary"
-                                            aria-label={`${t('autoBackup.download')} ${entry.name}`}
-                                        >
-                                            <Download className="h-4 w-4" />
-                                            <span>{t('autoBackup.download')}</span>
-                                        </a>
-                                        <button
-                                            type="button"
-                                            onClick={() => {
-                                                setRestoreAcknowledged(false);
-                                                setPendingRestore(entry);
-                                            }}
-                                            disabled={busyAction !== null}
-                                            className="btn-secondary"
-                                        >
-                                            <ArchiveRestore className="h-4 w-4" />
-                                            <span>{t('autoBackup.restore')}</span>
-                                        </button>
-                                        <button
-                                            type="button"
-                                            onClick={() => setPendingDelete(entry)}
-                                            disabled={busyAction !== null}
-                                            className="btn-secondary"
-                                            aria-label={`${t('autoBackup.delete')} ${entry.name}`}
-                                        >
-                                            <Trash2 className="h-4 w-4" />
-                                        </button>
-                                    </div>
-                                </li>
-                            ))}
-                        </ul>
-                    ) : (
-                        <EmptyState
-                            icon={DatabaseBackup}
-                            title={t('autoBackup.empty_title')}
-                            description={t('autoBackup.empty_body')}
-                            align="left"
+            <section>
+                <h2>{t('autoBackup.list_title')}</h2>
+                {overview.backups.length === 0 && <p className="set-note">{t('autoBackup.empty_body')}</p>}
+                {overview.backups.map((entry) => (
+                    <Row
+                        key={entry.name}
+                        title={<span title={entry.name}>{formatBackupDate(entry.createdAt, locale)}</span>}
+                        detail={<>{t(`autoBackup.kind_${entry.kind}`)}, {formatBytes(entry.size, locale)}<span className="adm-file">{entry.name}</span></>}
+                    >
+                        <Tooltip label={t('autoBackup.download')}>
+                            <a href={`/api/admin/backups/${encodeURIComponent(entry.name)}/download`} download={entry.name} className="icon-btn" aria-label={`${t('autoBackup.download')} ${entry.name}`}><Download /></a>
+                        </Tooltip>
+                        <IconActionButton
+                            label={t('autoBackup.restore')}
+                            icon={ArchiveRestore}
+                            disabled={busy}
+                            onClick={() => {
+                                setRestoreAcknowledged(false);
+                                setPendingRestore(entry);
+                            }}
                         />
-                    )}
-                </section>
-            </div>
+                        <IconActionButton label={t('autoBackup.delete')} icon={Trash2} tone="danger" disabled={busy} onClick={() => setPendingDelete(entry)} />
+                    </Row>
+                ))}
+                <div className="set-acts">
+                    <button type="button" onClick={handleBackupNow} disabled={busy || overview.running} className="btn-primary">
+                        {busyAction === 'create' ? t('common.saving') : t('autoBackup.backup_now')}
+                    </button>
+                    <button type="button" onClick={() => fileInputRef.current?.click()} disabled={busy} className="btn-secondary">
+                        {busyAction === 'upload' ? t('settings.data_management.uploading') : t('autoBackup.upload')}
+                    </button>
+                </div>
+                <input
+                    ref={fileInputRef}
+                    type="file"
+                    accept=".db,.sqlite,.sqlite3,application/vnd.sqlite3,application/x-sqlite3"
+                    onChange={handleUpload}
+                    className="hidden"
+                />
+                <p className="set-note">{t('autoBackup.uploads_note')} {t('autoBackup.key_warning_body')}</p>
+            </section>
+
+            <section>
+                <h2>{t('autoBackup.schedule_title')}</h2>
+                <div className="adm-schedule">
+                    <Field label={t('autoBackup.schedule_label')}>
+                        <select value={scheduleDraft} onChange={(event) => setScheduleDraft(event.target.value as BackupSchedule)} className="input-field">
+                            {SCHEDULE_OPTIONS.map((option) => <option key={option} value={option}>{t(`autoBackup.schedule_${option}`)}</option>)}
+                        </select>
+                    </Field>
+                    <Field label={t('autoBackup.keep_label')}>
+                        <input type="number" min={1} max={overview.maxKeep} value={keepDraft} onChange={(event) => setKeepDraft(event.target.value)} aria-invalid={!keepValid} className="input-field" />
+                    </Field>
+                    <button type="button" onClick={handleSaveSettings} disabled={!settingsChanged || !keepValid || busy} className="btn-secondary">
+                        {busyAction === 'settings' ? t('common.saving') : t('common.save')}
+                    </button>
+                </div>
+                {status.lastResult === 'failed' && <p role="alert" className="set-note is-warn">{t('autoBackup.last_failed', { error: status.lastError || '-' })}</p>}
+                <p className="set-note">
+                    {status.lastSuccessAt && <>{t('autoBackup.last_success', { date: formatBackupDate(status.lastSuccessAt, locale) })}<br /></>}
+                    {overview.nextRunAt && overview.settings.schedule !== 'off' && t('autoBackup.next_run', { date: formatBackupDate(overview.nextRunAt, locale) })}
+                </p>
+                <p className="set-note"><code>{overview.directory}</code></p>
+            </section>
 
             <ConfirmDialog
                 isOpen={Boolean(pendingDelete)}
                 title={t('autoBackup.delete_title')}
                 description={t('autoBackup.delete_body', { name: pendingDelete?.name || '' })}
                 confirmLabel={t('autoBackup.delete')}
-                cancelLabel={t('common.cancel', { defaultValue: 'Cancel' })}
+                cancelLabel={t('common.cancel')}
                 confirmButtonClassName="btn-danger"
                 tone="danger"
                 confirming={busyAction === 'delete'}
@@ -506,10 +343,9 @@ export default function AdminBackupsSection({ onToast }: AdminBackupsSectionProp
                 title={t('autoBackup.restore_title')}
                 description={t('autoBackup.restore_body', { date: formatBackupDate(pendingRestore?.createdAt, locale) })}
                 confirmLabel={t('autoBackup.restore_confirm')}
-                cancelLabel={t('common.cancel', { defaultValue: 'Cancel' })}
+                cancelLabel={t('common.cancel')}
                 confirmButtonClassName="btn-danger"
                 tone="danger"
-                icon={ArchiveRestore}
                 confirming={busyAction === 'restore'}
                 confirmDisabled={!restoreAcknowledged}
                 onClose={() => {
@@ -520,18 +356,10 @@ export default function AdminBackupsSection({ onToast }: AdminBackupsSectionProp
                 }}
                 onConfirm={handleConfirmRestore}
             >
-                <div className="space-y-3">
-                    <div className="rounded-2xl border border-(--hi-border) bg-(--hi-panel-muted) px-4 py-3">
-                        <p className="font-mono text-xs break-all text-(--hi-text)">{pendingRestore?.name}</p>
-                        <p className="mt-2 text-sm leading-6 text-(--hi-text-soft)">{t('autoBackup.restore_steps')}</p>
-                    </div>
-                    <label className="app-premium-checkbox-container flex items-start gap-3 rounded-2xl border border-(--hi-border) px-4 py-3 text-sm text-(--hi-text)">
-                        <PremiumCheckbox
-                            checked={restoreAcknowledged}
-                            onChange={(event) => setRestoreAcknowledged(event.target.checked)}
-                        />
-                        <span>{t('autoBackup.restore_ack')}</span>
-                    </label>
+                <div className="grid gap-4">
+                    <p className="adm-file">{pendingRestore?.name}</p>
+                    <p>{t('autoBackup.restore_steps')}</p>
+                    <CheckLine checked={restoreAcknowledged} onChange={setRestoreAcknowledged} title={t('autoBackup.restore_ack')} />
                 </div>
             </ConfirmDialog>
         </div>

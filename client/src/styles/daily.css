@@ -116,6 +116,7 @@
   .vault-search { position: relative; flex: 1; min-width: 0; } .vault-search svg { position: absolute; top: 50%; inset-inline-start: 14px; width: 18px; height: 18px; translate: 0 -50%; color: var(--hi-text-soft); pointer-events: none; } .vault-search input { padding-inline-start: 42px; }
   @media (max-width: 760px) { .vault-filters { flex-wrap: wrap; } .vault-search { flex-basis: 100%; } .vault-filters select { flex: 1; width: 0; } }
   .vault-pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px 12px; }
+  .vault-pair :is(.field, .input-field) { min-width: 0; }
   @media (max-width: 420px) { .vault-pair { gap: 16px 10px; } }
   .vault-photo-field { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; } .vault-photo-field .photo { width: 88px; flex: none; margin-inline-end: 6px; }
   .vault-photo-large { aspect-ratio: 16 / 10; }
@@ -138,15 +139,18 @@
   .scanner { position: fixed; inset: 0; z-index: 110; display: grid; place-items: center; height: 100dvh; color: #fff; background: rgb(0 0 0 / .72); overscroll-behavior: none; animation: fade 160ms both; }
   .scanner-view { position: relative; width: 100%; height: 100dvh; overflow: hidden; background: #0b0b0c; }
   @media (min-width: 700px) and (min-height: 600px) { .scanner-view { width: 460px; height: min(720px, 90dvh); border-radius: 36px; } }
-  .scanner-view h2 { position: absolute; top: calc(22px + env(safe-area-inset-top)); inset-inline: 68px; font-size: 17px; text-align: center; text-shadow: 0 1px 12px rgb(0 0 0 / .5); }
+  .scanner-view h2 { position: absolute; z-index: 1; top: calc(22px + env(safe-area-inset-top)); inset-inline: 68px; font-size: 17px; text-align: center; text-shadow: 0 1px 12px rgb(0 0 0 / .5); }
   .scanner-close { position: absolute; z-index: 1; top: calc(12px + env(safe-area-inset-top)); inset-inline-end: 12px; }
   .scanner-camera, .scanner-camera > [id$='-reader'] { position: absolute !important; inset: 0; width: 100%; height: 100%; overflow: hidden; border: 0 !important; }
   .scanner-camera { container-type: size; }
-  .scanner-camera > [id$='-reader'] video { width: 100% !important; height: 100% !important; max-width: none !important; object-fit: cover !important; }
+  /* Kütüphane okunacak alanı videonun kutusundan hesaplar; kutu görüntünün oranında kalmazsa kod ezilip okunmaz.
+     Bu yüzden video kendi oranıyla büyür, taşanı kesilir. */
+  .scanner-camera > [id$='-reader'] video { position: absolute; top: 50%; left: 50%; width: auto !important; height: 100% !important; min-width: 100%; max-width: none !important; object-fit: cover; transform: translate(-50%, -50%); }
+  @container (min-aspect-ratio: 16 / 9) { .scanner-camera > [id$='-reader'] video { width: 100% !important; height: auto !important; min-height: 100%; } }
   /* Kütüphane kırpma alanını kendi çiziyor; çerçeveyi biz çizdiğimiz için onunki gizli. */
   .scanner-camera > [id$='-reader'] [id^='qr-shaded-region'] { border: 0 !important; background-color: transparent !important; }
   .scanner-camera > [id$='-reader'] [id^='qr-shaded-region'] > div { display: none !important; }
-  .scanner-reticle { --corner: 34px; position: absolute; inset: 0; width: min(320px, 82cqw); aspect-ratio: 1.72; margin: auto; border-radius: 28px; opacity: .4; pointer-events: none; transition: opacity 240ms, transform 320ms var(--ease-out); }
+  .scanner-reticle { --corner: 34px; position: absolute; inset: 0; width: min(320px, 82cqw); aspect-ratio: 1.72; margin: auto; border-radius: 28px; box-shadow: 0 0 0 200vmax rgb(0 0 0 / .42); opacity: .4; pointer-events: none; transition: opacity 240ms, transform 320ms var(--ease-out); }
   .scanner-reticle--qr { width: min(280px, 72cqw, 72cqh); aspect-ratio: 1; border-radius: 36px; --corner: 48px; }
   .scanner-reticle::before {
     content: ''; position: absolute; inset: 0; border: 3.5px solid #fff; border-radius: inherit; transition: border-color 160ms;
@@ -165,6 +169,7 @@
   .scanner-zoom button.is-active { background: #fff; color: #000; }
   .scanner-result { position: absolute; inset-inline: 0; bottom: 0; display: grid; gap: 10px; max-height: calc(100% - 72px); overflow: auto; padding: 28px 24px calc(20px + env(safe-area-inset-bottom)); border-radius: 32px 32px 0 0; background: var(--hi-bg-elevated); animation: sheet-up 320ms var(--ease-out) both; }
   .scanner-result img { width: 100%; height: 180px; object-fit: contain; border-radius: 20px; background: #fff; }
+  .scanner-result .btn-secondary { background: rgb(255 255 255 / .1); }
   .scanner-result h3 { font-size: 21px; } .scanner-result p { color: var(--hi-text-soft); }
   .scanner-result :is(.btn-primary, .btn-secondary, .btn-ghost) { min-height: 48px; } .scanner-result .btn-primary { margin-top: 10px; }
   @media (prefers-reduced-motion: reduce) { .scanner, .scanner-result, .viewer, .viewer-media img { animation: none; } .scanner-reticle { transition: none; } }

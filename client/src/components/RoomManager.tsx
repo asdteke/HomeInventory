@@ -1,14 +1,19 @@
-import { useState, useEffect } from 'react';
+import { useEffect, useState } from 'react';
 import axios from 'axios';
 import { useTranslation } from 'react-i18next';
-import { Plus, Edit3, Trash2, X, FolderOpen } from 'lucide-react';
-import { EmptyState, NoticeBanner } from './ProductUI';
+import { DoorOpen, Pencil, Plus, Trash2 } from 'lucide-react';
 import FloatingToast from './FloatingToast';
-import IconActionButton from './IconActionButton';
-import { ConfirmDialog } from './ModalDialog';
+import ItemThumb from './ItemThumb';
+import ModalDialog, { ConfirmDialog } from './ModalDialog';
+import { OrganizeBar } from './OrganizationHub';
+import OverflowMenu from './OverflowMenu';
+import PageLink from './PageLink';
+import { EmptyState, LoadingState } from './ProductUI';
+import { fetchWithCache, getCachedData, hasCache, invalidateCache } from '../utils/apiCache';
 import { getRoomPresentation } from '../utils/roomDisplay';
-import { invalidateCache } from '../utils/apiCache';
 
+const ROOMS_URL = '/api/rooms';
+const PREVIEWS_URL = '/api/items/room-previews';
 const ITEM_CACHE_PATTERN = /^\/api\/items/;
 
 export interface Room {
@@ -18,188 +23,163 @@ export interface Room {
     translations?: Record<string, { name: string; description?: string }>;
 }
 
+interface RoomPreview {
+    id: number;
+    count: number;
+    items: Array<{ id: number; thumbnail_path?: string | null; category_icon?: string | null }>;
+}
+
 export default function RoomManager() {
     const { t, i18n } = useTranslation();
-    const [rooms, setRooms] = useState<Room[]>([]);
-    const [loading, setLoading] = useState<boolean>(true);
-    const [showForm, setShowForm] = useState<boolean>(false);
-    const [editingId, setEditingId] = useState<number | null>(null);
+    const language = i18n.resolvedLanguage || i18n.language;
+    const [rooms, setRooms] = useState<Room[]>(() => getCachedData(ROOMS_URL)?.rooms || []);
+    const [previews, setPreviews] = useState<RoomPreview[]>(() => getCachedData(PREVIEWS_URL)?.rooms || []);
+    const [loading, setLoading] = useState(!hasCache(ROOMS_URL));
+    const [editing, setEditing] = useState<Room | 'new' | null>(null);
     const [formData, setFormData] = useState({ name: '', description: '' });
-    const [error, setError] = useState<string>('');
+    const [saving, setSaving] = useState(false);
+    const [error, setError] = useState('');
     const [pendingDeleteRoom, setPendingDeleteRoom] = useState<Room | null>(null);
-    const [deleteSubmitting, setDeleteSubmitting] = useState<boolean>(false);
-    const [toast, setToast] = useState<{ title: string; description: string; tone?: 'success' | 'danger' | 'warning' } | null>(null);
-
-    useEffect(() => { fetchRooms(); }, []);
+    const [deleteSubmitting, setDeleteSubmitting] = useState(false);
+    const [toast, setToast] = useState<{ title: string; description?: string; tone?: 'success' | 'danger' | 'warning' } | null>(null);
 
     const fetchRooms = async () => {
-        try {
-            const res = await axios.get('/api/rooms');
-            setRooms(res.data.rooms);
-        } catch (e) {
-            console.error(e);
-        } finally {
-            setLoading(false);
-        }
+        const [roomResult] = await Promise.allSettled([
+            fetchWithCache(ROOMS_URL, (data) => setRooms(data.rooms || [])),
+            fetchWithCache(PREVIEWS_URL, (data) => setPreviews(data.rooms || []))
+        ]);
+        if (roomResult.status === 'rejected') setToast({ title: t('rooms.load_error'), tone: 'danger' });
+        setLoading(false);
     };
 
-    const handleSubmit = async (e: React.FormEvent) => {
-        e.preventDefault(); setError('');
-        try {
-            if (editingId) await axios.put(`/api/rooms/${editingId}`, formData);
-            else await axios.post('/api/rooms', formData);
-            invalidateCache('/api/rooms');
-            invalidateCache(ITEM_CACHE_PATTERN);
-            fetchRooms(); resetForm();
-        } catch (err: any) {
-            setError(err.response?.data?.error || t('common.error'));
-        }
+    useEffect(() => { void fetchRooms(); }, []);
+
+    const refresh = () => {
+        invalidateCache(ROOMS_URL);
+        invalidateCache(ITEM_CACHE_PATTERN);
+        return fetchRooms();
     };
 
-    const handleEdit = (room: Room) => {
+    const openForm = (room: Room | 'new') => {
+        const presentation = room === 'new' ? null : getRoomPresentation(room, language);
+        setFormData({ name: presentation?.name || '', description: presentation?.description || '' });
         setError('');
-        const roomPresentation = getRoomPresentation(room, i18n.resolvedLanguage || i18n.language);
-        setFormData({
-            name: roomPresentation.name,
-            description: roomPresentation.description || ''
-        });
-        setEditingId(room.id); setShowForm(true);
+        setEditing(room);
+    };
+
+    const handleSubmit = async (event: React.FormEvent) => {
+        event.preventDefault();
+        if (saving || !editing) return;
+        setError('');
+        setSaving(true);
+        try {
+            if (editing === 'new') await axios.post(ROOMS_URL, formData);
+            else await axios.put(`${ROOMS_URL}/${editing.id}`, formData);
+            setEditing(null);
+            await refresh();
+        } catch (submitError: any) {
+            setError(submitError.response?.data?.error || t('common.error'));
+        } finally {
+            setSaving(false);
+        }
     };
 
     const handleDelete = async () => {
         if (!pendingDeleteRoom) return;
-
         setDeleteSubmitting(true);
-        setError('');
         try {
-            await axios.delete(`/api/rooms/${pendingDeleteRoom.id}`);
-            invalidateCache('/api/rooms');
-            invalidateCache(ITEM_CACHE_PATTERN);
-            setRooms((currentRooms) => currentRooms.filter((room) => room.id !== pendingDeleteRoom.id));
+            await axios.delete(`${ROOMS_URL}/${pendingDeleteRoom.id}`);
+            setRooms((current) => current.filter((room) => room.id !== pendingDeleteRoom.id));
             setToast({
                 title: t('rooms.delete_success_title', { defaultValue: 'Room deleted' }),
                 description: t('rooms.delete_success_body', { defaultValue: 'The room was removed and related items can now be reassigned.' })
             });
-            setPendingDeleteRoom(null);
+            void refresh();
         } catch (deleteError: any) {
-            setError(deleteError.response?.data?.error || t('rooms.delete_error'));
+            setToast({ title: t('common.error'), description: deleteError.response?.data?.error || t('rooms.delete_error'), tone: 'danger' });
         } finally {
+            setPendingDeleteRoom(null);
             setDeleteSubmitting(false);
         }
     };
 
-    const resetForm = () => {
-        setFormData({ name: '', description: '' });
-        setEditingId(null);
-        setShowForm(false);
-        setError('');
-    };
+    if (loading) return <LoadingState title={t('common.loading')} />;
 
-    if (loading) return <div className="flex justify-center py-20"><div className="spinner"></div></div>;
+    // Hazır odaların açıklaması herkeste aynıdır; yalnız kullanıcının yazdığı gösterilir.
+    const stockDescriptions = new Set(Object.values(t('rooms.defaults', { returnObjects: true, defaultValue: {} }) as Record<string, any>).map((entry) => entry?.description));
+    const previewById = new Map(previews.map((preview) => [preview.id, preview]));
+    const sortedRooms = [...rooms].sort((a, b) => (previewById.get(b.id)?.count || 0) - (previewById.get(a.id)?.count || 0));
 
     return (
-        <div className="manager-page-v25 room-manager-v25 animate-fade-in">
-            <header className="workspace-intro workspace-intro-with-action manager-intro-v25">
-                <div>
-                    <h1>{t('rooms.title')}</h1>
-                    <p>{t('rooms.subtitle', { count: rooms.length })}</p>
-                </div>
-                <button type="button" onClick={() => setShowForm(true)} aria-label={t('rooms.new_room')} className="btn-primary manager-create-v25">
-                    <Plus className="w-5 h-5" /> <span>{t('rooms.new_room')}</span>
-                </button>
-            </header>
-
-            {error && (
-                <NoticeBanner
-                    tone="danger"
-                    title={t('common.error', { defaultValue: 'Something went wrong' })}
-                    description={error}
-                />
-            )}
-
-            {showForm && (
-                <section className="manager-form-v25">
-                    <div className="flex items-center justify-between mb-4">
-                        <h3 className="text-lg font-semibold text-(--hi-text)">{editingId ? t('rooms.edit_title') : t('rooms.new_title')}</h3>
-                        <button type="button" onClick={resetForm} aria-label={t('common.close')} className="rounded-xl p-2 text-(--hi-text-soft) transition hover:bg-(--hi-panel-muted) hover:text-(--hi-text) focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-(--hi-accent) focus-visible:ring-offset-2 focus-visible:ring-offset-(--hi-panel-strong)"><X className="w-5 h-5" /></button>
-                    </div>
-                    <form onSubmit={handleSubmit} className="flex flex-col gap-y-4">
-                        <div>
-                            <label className="mb-2 block text-sm font-medium text-(--hi-text)">{t('rooms.name_label')}</label>
-                            <input type="text" value={formData.name} onChange={(e) => setFormData({ ...formData, name: e.target.value })} className="input-field" placeholder={t('rooms.name_placeholder')} required />
-                        </div>
-                        <div>
-                            <label className="mb-2 block text-sm font-medium text-(--hi-text)">{t('rooms.description_label')}</label>
-                            <input type="text" value={formData.description} onChange={(e) => setFormData({ ...formData, description: e.target.value })} className="input-field" placeholder={t('rooms.desc_placeholder')} />
-                        </div>
-                        <div className="flex gap-3 pt-2">
-                            <button type="submit" className="btn-secondary">{editingId ? t('common.save') : t('common.add')}</button>
-                            <button type="button" onClick={resetForm} className="btn-secondary">{t('common.cancel')}</button>
-                        </div>
-                    </form>
-                </section>
-            )}
+        <>
+            <h1 className="page-title-lg clear-top truncate">{t('rooms.title')}</h1>
+            <OrganizeBar />
 
             {rooms.length === 0 ? (
                 <EmptyState
-                    icon={FolderOpen}
                     title={t('rooms.empty_title', { defaultValue: 'No rooms yet' })}
                     description={t('rooms.empty_description', { defaultValue: 'Create rooms like kitchen, storage, or garage so item locations stay consistent and easier to search.' })}
-                    actions={(
-                        <button type="button" onClick={() => setShowForm(true)} className="btn-secondary">
-                            <Plus className="w-4 h-4" />
-                            <span>{t('rooms.new_room')}</span>
-                        </button>
-                    )}
+                    actions={<button type="button" onClick={() => openForm('new')} className="btn-primary">{t('rooms.new_room')}</button>}
                 />
             ) : (
-                <div className="manager-list-v25">
-                    {rooms.map((room) => {
-                        const roomPresentation = getRoomPresentation(room, i18n.resolvedLanguage || i18n.language);
-
+                <div className="rooms mt-5">
+                    {sortedRooms.map((room) => {
+                        const { name, description } = getRoomPresentation(room, language);
+                        const preview = previewById.get(room.id);
                         return (
-                        <article key={room.id} className="manager-row-v25">
-                            <div className="flex items-start justify-between gap-3">
-                                <div className="min-w-0 flex flex-1 items-start gap-3">
-                                    <div className="mt-0.5 flex h-10 w-10 shrink-0 items-center justify-center rounded-[0.95rem] border border-(--hi-border) bg-(--hi-accent-soft) text-(--hi-accent)">
-                                        <FolderOpen className="h-[18px] w-[18px]" />
-                                    </div>
-                                    <div className="min-w-0 flex-1">
-                                        <h3 className="truncate text-base font-semibold leading-6 text-(--hi-text)">
-                                            {roomPresentation.name}
-                                        </h3>
-                                        {roomPresentation.description && (
-                                            <p className="mt-1 text-sm leading-6 text-(--hi-text-soft)">
-                                                {roomPresentation.description}
-                                            </p>
-                                        )}
-                                    </div>
-                                </div>
-                                <div className="flex shrink-0 items-center gap-1 rounded-full border border-(--hi-border) bg-(--hi-panel-muted) p-1">
-                                    <IconActionButton
-                                        label={t('rooms.edit_action', { defaultValue: 'Edit room' })}
-                                        icon={Edit3}
-                                        onClick={() => handleEdit(room)}
-                                        className="rounded-full"
-                                    />
-                                    <IconActionButton
-                                        label={t('rooms.delete_action', { defaultValue: 'Delete room' })}
-                                        icon={Trash2}
-                                        tone="danger"
-                                        onClick={() => setPendingDeleteRoom(room)}
-                                        className="rounded-full"
-                                    />
-                                </div>
+                            <div key={room.id} className="tile-cell">
+                                <PageLink to={`/items?room_id=${room.id}`} className="room-tile">
+                                    <span className="room-mosaic" data-count={preview?.items.length || 0} aria-hidden="true">
+                                        {preview?.items.map((item) => <ItemThumb key={item.id} src={item.thumbnail_path} icon={item.category_icon} />)}
+                                        {!preview?.items.length && <DoorOpen className="mosaic-empty" />}
+                                    </span>
+                                    <strong className="truncate">{name}</strong>
+                                    <small className="block truncate">{t('boxes.item_count', { count: preview?.count || 0 })}</small>
+                                    {description && !stockDescriptions.has(description) && <small className="block truncate">{description}</small>}
+                                </PageLink>
+                                <OverflowMenu
+                                    look="tile"
+                                    label={t('boxes.more_actions_for', { name })}
+                                    actions={[
+                                        { label: t('common.edit'), icon: Pencil, onSelect: () => openForm(room) },
+                                        { label: t('common.delete'), icon: Trash2, onSelect: () => setPendingDeleteRoom(room), danger: true }
+                                    ]}
+                                />
                             </div>
-                        </article>
-                    )})}
+                        );
+                    })}
+                    <button type="button" className="tile-new" onClick={() => openForm('new')}><Plus aria-hidden="true" /><span>{t('rooms.new_room')}</span></button>
                 </div>
             )}
+
+            <ModalDialog
+                isOpen={Boolean(editing)}
+                title={editing === 'new' ? t('rooms.new_title') : t('rooms.edit_title')}
+                onClose={() => !saving && setEditing(null)}
+                footer={(
+                    <>
+                        <button type="button" onClick={() => setEditing(null)} disabled={saving} className="btn-secondary">{t('common.cancel')}</button>
+                        <button type="submit" form="room-form" disabled={saving} className="btn-primary">{saving ? t('common.loading') : editing === 'new' ? t('common.add') : t('common.save')}</button>
+                    </>
+                )}
+            >
+                <form id="room-form" onSubmit={handleSubmit} className="form-stack">
+                    <label className="field">
+                        <span className="field-label">{t('rooms.name_label')}</span>
+                        <input autoFocus type="text" value={formData.name} onChange={(event) => setFormData({ ...formData, name: event.target.value })} className="input-field" placeholder={t('rooms.name_placeholder')} aria-invalid={Boolean(error)} required />
+                    </label>
+                    <label className="field">
+                        <span className="field-label">{t('rooms.description_label')}</span>
+                        <input type="text" value={formData.description} onChange={(event) => setFormData({ ...formData, description: event.target.value })} className="input-field" placeholder={t('rooms.desc_placeholder')} />
+                    </label>
+                    {error && <p className="field-error" role="alert">{error}</p>}
+                </form>
+            </ModalDialog>
 
             <ConfirmDialog
                 isOpen={Boolean(pendingDeleteRoom)}
                 title={t('rooms.delete_title', { defaultValue: 'Delete this room?' })}
-                description={t('rooms.delete_description', { defaultValue: 'Deleting a room can make item locations less clear until they are reassigned.' })}
+                description={<><strong>{pendingDeleteRoom ? getRoomPresentation(pendingDeleteRoom, language).name : ''}</strong><br />{t('rooms.delete_warning', { defaultValue: 'Items assigned here may need a new room so search, counts, and placement history stay trustworthy.' })}</>}
                 confirmLabel={deleteSubmitting ? t('common.deleting', { defaultValue: 'Deleting...' }) : t('common.delete')}
                 cancelLabel={t('common.cancel')}
                 confirmButtonClassName="btn-danger"
@@ -207,24 +187,9 @@ export default function RoomManager() {
                 confirming={deleteSubmitting}
                 onClose={() => !deleteSubmitting && setPendingDeleteRoom(null)}
                 onConfirm={handleDelete}
-            >
-                <div className="rounded-2xl border border-(--hi-border) bg-(--hi-panel-muted) px-4 py-3">
-                    <p className="font-medium text-(--hi-text)">
-                        {pendingDeleteRoom ? getRoomPresentation(pendingDeleteRoom, i18n.resolvedLanguage || i18n.language).name : ''}
-                    </p>
-                    <p className="mt-1 text-sm leading-6 text-(--hi-text-soft)">
-                        {t('rooms.delete_warning', { defaultValue: 'Items assigned here may need a new room so search, counts, and placement history stay trustworthy.' })}
-                    </p>
-                </div>
-            </ConfirmDialog>
-
-            <FloatingToast
-                open={Boolean(toast)}
-                title={toast?.title}
-                description={toast?.description}
-                tone={toast?.tone}
-                onClose={() => setToast(null)}
             />
-        </div>
+
+            <FloatingToast open={Boolean(toast)} title={toast?.title} description={toast?.description} tone={toast?.tone} onClose={() => setToast(null)} />
+        </>
     );
 }

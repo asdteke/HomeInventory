@@ -1,7 +1,8 @@
 import React, { useEffect, useRef, useState, useCallback } from 'react';
 import axios from 'axios';
-import { X, Camera, Loader2, Package, Search, Plus, ExternalLink, Flashlight, CheckCircle, AlertCircle } from 'lucide-react';
+import { ExternalLink, Flashlight, Plus, Search, X } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
+import { glass } from '../lib/glass';
 import { loadScannerRuntime } from '../utils/scannerRuntime';
 
 // Beep sound for successful scan
@@ -454,7 +455,7 @@ export default function BarcodeScanner({
 
             setFlashOn(nextFlashState);
             setFlashSupported(true);
-            setFlashFeedback({ text: nextFlashState ? t('scanner.flash_on') : '', type: 'success' });
+            setFlashFeedback({ text: '', type: 'success' });
             console.log(`[BarcodeScanner] Torch ${nextFlashState ? 'enabled' : 'disabled'}`);
         } catch (e: any) {
             console.log('[BarcodeScanner] Torch change failed:', e?.message || e);
@@ -668,163 +669,87 @@ export default function BarcodeScanner({
 
     if (!isOpen) return null;
 
+    const missing = productInfo?.source === 'notfound' || productInfo?.source === 'error';
+
     return (
-        <div className="scanner-overlay">
-            <section className="scanner-shell" role="dialog" aria-modal="true" aria-labelledby="barcode-scanner-title">
-                <header className="scanner-header">
-                    <div className="scanner-heading">
-                        <span className="scanner-heading-icon"><Camera className="h-5 w-5" /></span>
-                        <div className="scanner-heading-copy">
-                            <h2 id="barcode-scanner-title">{t('scanner.title')}</h2>
-                            <p>{t('scanner.hint')}</p>
+        <div className="scanner dark" onKeyDown={(event) => { if (event.key === 'Escape') { event.preventDefault(); event.stopPropagation(); void handleClose(); } }}>
+            <section className="scanner-view" role="dialog" aria-modal="true" aria-labelledby="barcode-scanner-title">
+                <h2 id="barcode-scanner-title">{t('scanner.title')}</h2>
+                <button type="button" onClick={handleClose} className="round glass scanner-close" ref={glass} aria-label={t('common.close')} autoFocus><X /></button>
+
+                {!productInfo ? (
+                    <>
+                        <div className="scanner-camera">
+                            <div id="barcode-reader" />
+                            {!error && <div className={`scanner-reticle ${isScanning ? 'is-live' : ''} ${scanDetected ? 'is-detected' : ''}`} aria-hidden="true" />}
                         </div>
-                    </div>
-                    <button type="button" onClick={handleClose} className="scanner-close" aria-label={t('common.close')}>
-                        <X className="h-5 w-5" />
-                    </button>
-                </header>
-
-                <div className="scanner-body">
-                    {!productInfo ? (
-                        <>
-                            <div className="scanner-stage">
-                                <div className="scanner-camera">
-                                    <div id="barcode-reader" />
-                                    <div className={`scanner-reticle ${scanDetected ? 'is-detected' : ''}`} aria-hidden="true"><span /></div>
-                                    {isScanning && <div className="scanner-scanline" aria-hidden="true" />}
-                                    {!isScanning && !error && (
-                                        <div className="scanner-permission-note">
-                                            <Camera className="h-3.5 w-3.5" />
-                                            <span>{t('scanner.init')}</span>
-                                        </div>
-                                    )}
-                                    {(preparingScanner || (loading && !isScanning)) && !error && (
-                                        <div className="scanner-state-cover">
-                                            <div className="scanner-state-card">
-                                                <Loader2 className="scanner-spinner h-5 w-5" />
-                                                <span>{status || t('scanner.init')}</span>
-                                            </div>
-                                        </div>
-                                    )}
-                                    {flashFeedback.text && (
-                                        <div className={`scanner-feedback ${flashFeedback.type === 'success' ? 'is-success' : flashFeedback.type === 'error' ? 'is-error' : ''}`}>
-                                            {flashFeedback.text}
-                                        </div>
-                                    )}
+                        {error ? (
+                            <div className="scanner-message" role="alert">
+                                <p>{error}</p>
+                                <div className="flex gap-2">
+                                    {isScanning && <button type="button" onClick={() => setError('')} className="btn-secondary">{t('common.close')}</button>}
+                                    <button type="button" className="btn-primary" onClick={async () => { await stopScanner(); await startScanner(); }}>{t('scanner.retry')}</button>
                                 </div>
-
-                                {isScanning && (
-                                    <div className="scanner-toolbar">
-                                        <button
-                                            type="button"
-                                            onClick={toggleFlash}
-                                            disabled={flashSupported === false || isFlashChanging}
-                                            className={`scanner-control ${flashOn ? 'is-on' : ''}`}
-                                            title={flashSupported === false ? t('scanner.flash_unsupported') : (flashOn ? 'Flaşı Kapat' : 'Flaşı Aç')}
-                                            aria-label={flashSupported === false ? t('scanner.flash_unsupported') : (flashOn ? 'Flaşı Kapat' : 'Flaşı Aç')}
-                                        >
-                                            <Flashlight className="h-5 w-5" />
-                                        </button>
-                                        <div className="scanner-zoom" aria-label={t('scanner.zoom_hint')}>
-                                            {BARCODE_ZOOM_PRESETS.filter((preset) => preset <= maxZoom).map((preset) => (
-                                                <button
-                                                    key={preset}
-                                                    type="button"
-                                                    onClick={() => changeZoom(preset)}
-                                                    disabled={zoomSupported === false || isZoomChanging}
-                                                    className={Math.abs(zoomLevel - preset) < 0.1 ? 'is-active' : ''}
-                                                    aria-pressed={Math.abs(zoomLevel - preset) < 0.1}
-                                                >
-                                                    {preset.toFixed(preset % 1 === 0 ? 0 : 1)}×
-                                                </button>
-                                            ))}
-                                        </div>
-                                    </div>
-                                )}
-
-                                {error && (
-                                    <div className="scanner-alert" role="alert">
-                                        <AlertCircle className="h-5 w-5" />
-                                        <div className="scanner-alert-copy">
-                                            <strong>{t('common.error')}</strong>
-                                            <span>{error}</span>
-                                            <div className="scanner-alert-actions">
-                                                <button type="button" className="scanner-alert-button" onClick={async () => { await stopScanner(); await startScanner(); }}>
-                                                    {t('scanner.retry')}
-                                                </button>
-                                            </div>
-                                        </div>
-                                        <button type="button" onClick={() => setError('')} className="scanner-alert-dismiss" aria-label={t('common.close')}>
-                                            <X className="h-4 w-4" />
-                                        </button>
-                                    </div>
-                                )}
                             </div>
-
-                            <div className="scanner-guidance">
-                                <span className="scanner-guidance-icon">{loading ? <Loader2 className="scanner-spinner h-4 w-4" /> : <Search className="h-4 w-4" />}</span>
-                                <p>{status || t('scanner.hint')}<small>{t('scanner.zoom_hint')}</small></p>
-                            </div>
-                        </>
-                    ) : (
-                        <div className="scanner-result animate-slide-up">
-                            <div className="scanner-result-heading">
-                                {productInfo.source === 'local' ? <Package className="h-5 w-5" /> : productInfo.source === 'online' ? <CheckCircle className="h-5 w-5" /> : <Plus className="h-5 w-5" />}
-                                <span>{productInfo.source === 'local'
-                                    ? t('scanner.found_local')
-                                    : productInfo.source === 'online'
-                                        ? t('scanner.found_online')
-                                        : t('scanner.new_product')}</span>
-                            </div>
-                            {productInfo.image && <img src={productInfo.image} alt={productInfo.name || ''} className="scanner-result-image" />}
-                            <h3>{productInfo.name ? `${productInfo.brand ? `${productInfo.brand} ` : ''}${productInfo.name}` : productInfo.source === 'local-miss' ? t('scanner.local_not_found') : t('scanner.not_found_db')}</h3>
-                            <p>{productInfo.source === 'local' ? t('scanner.found_local_msg') : productInfo.source === 'online' ? (productInfo.sourceName || t('scanner.found_online')) : productInfo.source === 'local-miss' ? t('scanner.local_not_found_msg') : t('scanner.not_found_db')}</p>
-                            <div className="scanner-result-code">{t('scanner.barcode', { code: productInfo.barcode })}</div>
-                            {error && (
-                                <div className="scanner-alert" role="alert">
-                                    <AlertCircle className="h-5 w-5" />
-                                    <div className="scanner-alert-copy">
-                                        <strong>{t('common.error')}</strong>
-                                        <span>{error}</span>
-                                    </div>
-                                </div>
-                            )}
-                            {productInfo.source === 'local-miss' && (
-                                <div className="scanner-online-consent">
-                                    <p>{t('scanner.online_search_privacy')}</p>
-                                    <button type="button" onClick={handleOnlineSearch} disabled={loading} className="scanner-result-link">
-                                        {loading ? <Loader2 className="scanner-spinner h-4 w-4" /> : <Search className="h-4 w-4" />}
-                                        {loading ? t('scanner.searching_online') : t('scanner.search_online')}
-                                    </button>
-                                </div>
-                            )}
-                            {(productInfo.source === 'notfound' || productInfo.source === 'error') && (
-                                <>
-                                    <button type="button" onClick={handleGoogleSearch} className="scanner-result-link">
-                                        <ExternalLink className="h-4 w-4" /> {t('scanner.google_search')}
-                                    </button>
-                                    {onQuickAdd && (
-                                        <button type="button" onClick={handleQuickAdd} className="scanner-result-link">
-                                            <Plus className="h-4 w-4" /> {t('scanner.quick_add')}
-                                        </button>
-                                    )}
-                                </>
-                            )}
-                            <div className="scanner-result-actions">
-                                <button type="button" onClick={handleRescan} className="scanner-result-action">{t('scanner.rescan')}</button>
-                                <button type="button" onClick={handleUseProduct} disabled={loading} className="scanner-result-action scanner-result-action--primary">
-                                    {loading
-                                        ? t('common.loading')
-                                        : productInfo.existingItem && onExistingItemFound
-                                            ? existingItemActionLabel || t('common.select')
-                                            : (productInfo.source === 'notfound' || productInfo.source === 'error')
-                                                ? t('common.select')
-                                                : (t('common.select') || 'Seç')}
+                        ) : (
+                            <p className="scanner-hint" role="status">
+                                {(preparingScanner || loading) && <span className="spinner" />}
+                                {flashFeedback.text || status || t(isScanning ? 'scanner.hint' : 'scanner.init')}
+                            </p>
+                        )}
+                        {isScanning && (
+                            <div className="scanner-tools">
+                                <button
+                                    type="button"
+                                    onClick={toggleFlash}
+                                    disabled={flashSupported === false || isFlashChanging}
+                                    className={`round glass ${flashOn ? 'is-on' : ''}`}
+                                    ref={glass}
+                                    aria-label={flashSupported === false ? t('scanner.flash_unsupported') : t('scanner.torch', { defaultValue: 'Torch' })}
+                                    aria-pressed={flashOn}
+                                >
+                                    <Flashlight />
                                 </button>
+                                {maxZoom > 1 && (
+                                    <div className="scanner-zoom glass" ref={glass} role="group" aria-label={t('scanner.zoom_hint')}>
+                                        {BARCODE_ZOOM_PRESETS.filter((preset) => preset <= maxZoom).map((preset) => (
+                                            <button
+                                                key={preset}
+                                                type="button"
+                                                onClick={() => changeZoom(preset)}
+                                                disabled={zoomSupported === false || isZoomChanging}
+                                                className={Math.abs(zoomLevel - preset) < 0.1 ? 'is-active' : ''}
+                                                aria-pressed={Math.abs(zoomLevel - preset) < 0.1}
+                                            >
+                                                {preset}×
+                                            </button>
+                                        ))}
+                                    </div>
+                                )}
                             </div>
-                        </div>
-                    )}
-                </div>
+                        )}
+                    </>
+                ) : (
+                    <div className="scanner-result" aria-live="polite">
+                        {productInfo.image && <img src={productInfo.image} alt={productInfo.name || ''} />}
+                        <h3>{productInfo.name ? `${productInfo.brand ? `${productInfo.brand} ` : ''}${productInfo.name}` : productInfo.source === 'local-miss' ? t('scanner.local_not_found') : t('scanner.new_product')}</h3>
+                        <p>{productInfo.source === 'local' ? t('scanner.found_local_msg') : productInfo.source === 'online' ? (productInfo.sourceName || t('scanner.found_online')) : productInfo.source === 'local-miss' ? t('scanner.local_not_found_msg') : t('scanner.not_found_db')}</p>
+                        <p className="tabular-nums">{t('scanner.barcode', { code: productInfo.barcode })}</p>
+                        {error && <p className="field-error" role="alert">{error}</p>}
+                        <button type="button" onClick={handleUseProduct} disabled={loading} className="btn-primary">
+                            {loading ? t('common.loading') : productInfo.existingItem && onExistingItemFound ? existingItemActionLabel || t('common.select') : t('common.select')}
+                        </button>
+                        {productInfo.source === 'local-miss' && (
+                            <>
+                                <button type="button" onClick={handleOnlineSearch} disabled={loading} className="btn-secondary"><Search />{loading ? t('scanner.searching_online') : t('scanner.search_online')}</button>
+                                <p className="field-hint">{t('scanner.online_search_privacy')}</p>
+                            </>
+                        )}
+                        {missing && <button type="button" onClick={handleGoogleSearch} className="btn-secondary"><ExternalLink />{t('scanner.google_search')}</button>}
+                        {missing && onQuickAdd && <button type="button" onClick={handleQuickAdd} disabled={loading} className="btn-secondary"><Plus />{t('scanner.quick_add')}</button>}
+                        <button type="button" onClick={handleRescan} className="btn-ghost">{t('scanner.rescan')}</button>
+                    </div>
+                )}
             </section>
         </div>
     );

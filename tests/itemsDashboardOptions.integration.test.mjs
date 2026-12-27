@@ -360,7 +360,10 @@ test('dashboard summary and item options return compact, scoped inventory data',
     );
     assert.deepEqual(
         Object.keys(options.data.items[0]).sort(),
-        ['id', 'min_quantity', 'name', 'quantity', 'room_name']
+        [
+            'box_code', 'box_name', 'category_icon', 'category_name', 'id', 'location_name',
+            'min_quantity', 'name', 'quantity', 'room_id', 'room_name', 'thumbnail_path'
+        ]
     );
     assert.equal(options.data.items.some((item) => item.name === 'Outsider Item'), false);
 

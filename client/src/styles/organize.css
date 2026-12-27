@@ -32,6 +32,7 @@
   .setting-row { display: flex; align-items: center; justify-content: space-between; gap: 16px; min-height: 44px; cursor: pointer; }
   .setting-row small { display: block; font-size: 13px; color: var(--hi-text-muted); }
 
+  .form-stack legend { margin-bottom: 7px; }
   .radio-pair { display: grid; grid-template-columns: 1fr 1fr; gap: 2px; padding: 3px; border-radius: 22px; background: var(--hi-fill); }
   .radio-pair label { display: grid; place-items: center; min-height: 40px; border-radius: 19px; font-size: 15px; font-weight: 600; color: var(--hi-text-soft); cursor: pointer; }
   .radio-pair input { position: absolute; opacity: 0; pointer-events: none; }
@@ -67,7 +68,9 @@
   .item-form h1 { margin-bottom: 16px; }
   .item-form > .photo-field { margin-bottom: 24px; }
   .item-form .fold:last-child { border-bottom: 1px solid var(--hi-border); }
-  .form-submit { position: sticky; z-index: 20; bottom: calc(88px + env(safe-area-inset-bottom)); display: flex; gap: 10px; padding-top: 10px; pointer-events: none; }
+  .item-form .fold .item-task:first-child { border-top: 0; }
+  .shell:has(.item-form) .shell-tabbar { display: none; }
+  .form-submit { position: sticky; z-index: 20; bottom: calc(16px + env(safe-area-inset-bottom)); display: flex; gap: 10px; padding-top: 10px; pointer-events: none; }
   .form-submit > * { pointer-events: auto; min-height: 48px; border-radius: 24px; }
   .form-submit .btn-primary { flex: 1; box-shadow: var(--hi-shadow-lift); }
   .form-submit .btn-ghost { position: relative; padding-inline: 20px; color: var(--hi-text); }
@@ -186,6 +189,7 @@
 @page { size: A4; margin: 10mm; }
 
 @media print {
+  html:has(.label-page), html:has(.label-page) :is(body, #root, .shell, .shell-content) { background: #fff !important; }
   :is(.shell-side, .shell-top, .shell-tabbar, .back-button, .toast-region, .label-head) { display: none !important; }
   .shell-content { padding: 0 !important; }
 

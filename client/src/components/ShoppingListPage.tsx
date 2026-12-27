@@ -1,25 +1,15 @@
-import { useEffect, useState, useMemo } from 'react';
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import axios from 'axios';
 import { useTranslation } from 'react-i18next';
-import {
-    ShoppingCart,
-    Plus,
-    Minus,
-    Trash2,
-    CheckCircle2,
-    ListPlus,
-    ChevronDown,
-    ChevronUp,
-    RefreshCw,
-    Package,
-    Check,
-    X
-} from 'lucide-react';
-import { SectionHeader, LoadingState } from './ProductUI';
+import { ChevronDown, Minus, Plus, Trash2, X } from 'lucide-react';
+import ItemThumb from './ItemThumb';
+import { EmptyState, LoadingState } from './ProductUI';
 import { ConfirmDialog } from './ModalDialog';
 import { FloatingToastStack, ToastTone } from './FloatingToast';
-import SegmentedToggle from './SegmentedToggle';
+import { useListMotion } from '../hooks/useListMotion';
 import { useToastQueue } from '../hooks/useToastQueue';
+import { fetchWithCache, getCachedData, hasCache, invalidateCache } from '../utils/apiCache';
+import { itemPlace } from '../utils/itemPlace';
 
 interface ShoppingItem {
     id: number;
@@ -44,10 +34,16 @@ interface InventoryItem {
     name: string;
     quantity: number;
     min_quantity: number;
+    room_id?: number | null;
     room_name?: string;
+    location_name?: string;
+    box_name?: string;
+    thumbnail_path?: string | null;
+    category_icon?: string | null;
 }
 
-const SHOPPING_ITEM_EXIT_MS = 220;
+/** İşaretin çizilip adın üstünün çizilmesine yetecek süre; satır bundan sonra yerine kayar. */
+const SHOPPING_ITEM_EXIT_MS = 380;
 const DISMISSED_STOCK_SUGGESTIONS_KEY = 'shopping_dismissed_stock_suggestions_v1';
 
 function readDismissedStockSuggestionSignature() {
@@ -58,15 +54,16 @@ function readDismissedStockSuggestionSignature() {
     return window.localStorage.getItem(DISMISSED_STOCK_SUGGESTIONS_KEY) || '';
 }
 
-import { fetchWithCache, getCachedData, hasCache, invalidateCache } from '../utils/apiCache';
-
 const SHOPPING_URL = '/api/shopping';
 const ITEM_OPTIONS_URL = '/api/items/options';
 const ITEM_CACHE_PATTERN = /^\/api\/items/;
 const DASHBOARD_SUMMARY_URL = '/api/items/dashboard-summary';
+const NOTICES_URL = '/api/notifications';
+const PICKER_LIMIT = 60;
 
 export default function ShoppingListPage() {
-    const { t } = useTranslation();
+    const { t, i18n } = useTranslation();
+    const language = i18n.resolvedLanguage || i18n.language || 'en';
 
     // Initialize states from SWR cache
     const [items, setItems] = useState<ShoppingItem[]>(() => getCachedData(SHOPPING_URL)?.items || []);
@@ -81,12 +78,18 @@ export default function ShoppingListPage() {
     const [itemName, setItemName] = useState('');
     const [quantity, setQuantity] = useState(1);
     const [addingItem, setAddingItem] = useState(false);
-    const [addType, setAddType] = useState<'inventory' | 'custom'>('inventory');
     const [selectedItemId, setSelectedItemId] = useState('');
+    const [pickerOpen, setPickerOpen] = useState(false);
+    const [activeOption, setActiveOption] = useState(-1);
+    const inputRef = useRef<HTMLInputElement>(null);
 
     // Modal & Toast states
     const [deletingItem, setDeletingItem] = useState<ShoppingItem | null>(null);
-    const [isCompletedOpen, setIsCompletedOpen] = useState(false);
+    const [completedChoice, setCompletedChoice] = useState<boolean | null>(null);
+    const [editingId, setEditingId] = useState<number | null>(null);
+    const [announcement, setAnnouncement] = useState('');
+    // Sunucuya gidip henüz dönmemiş işaretler; araya giren yenileme bunları geri almasın.
+    const pendingRef = useRef(new Map<number, Partial<ShoppingItem>>());
     const { toasts, showToast: enqueueToast, closeToast } = useToastQueue();
     const [isBulkAdding, setIsBulkAdding] = useState(false);
     const [dismissedStockSuggestionSignature, setDismissedStockSuggestionSignature] = useState(readDismissedStockSuggestionSignature);
@@ -103,7 +106,7 @@ export default function ShoppingListPage() {
         try {
             await Promise.all([
                 fetchWithCache(SHOPPING_URL, (data) => {
-                    setItems(data.items || []);
+                    setItems((data.items || []).map((item: ShoppingItem) => ({ ...item, ...pendingRef.current.get(item.id) })));
                     setSuggestions(data.suggestions || []);
                 }),
                 fetchWithCache(ITEM_OPTIONS_URL, (data) => {
@@ -144,32 +147,21 @@ export default function ShoppingListPage() {
     const handleAddManualItem = async (e: React.FormEvent) => {
         e.preventDefault();
 
-        let payload: { item_name: string; quantity: number; item_id?: number } = {
-            item_name: '',
-            quantity: Math.max(1, quantity)
-        };
-
-        if (addType === 'inventory') {
-            if (!selectedItemId) {
-                showToast(t('shopping.toast.select_item_error', { defaultValue: 'Lütfen envanterden bir ürün seçin.' }), 'danger');
-                return;
-            }
-            const selectedItem = inventoryItems.find(item => item.id.toString() === selectedItemId);
-            if (!selectedItem) return;
-            payload.item_id = selectedItem.id;
-            payload.item_name = selectedItem.name;
-        } else {
-            if (!itemName.trim()) {
-                showToast(t('shopping.toast.empty_name', { defaultValue: 'Lütfen ürün adı girin.' }), 'danger');
-                return;
-            }
-            payload.item_name = itemName.trim();
+        const selectedItem = selectedItemId ? inventoryItems.find((item) => item.id.toString() === selectedItemId) : undefined;
+        const name = selectedItem?.name || itemName.trim();
+        if (!name) {
+            showToast(t('shopping.toast.empty_name'), 'danger');
+            inputRef.current?.focus();
+            return;
         }
+        const payload: { item_name: string; quantity: number; item_id?: number } = { item_name: name, quantity: Math.max(1, quantity) };
+        if (selectedItem) payload.item_id = selectedItem.id;
 
+        setPickerOpen(false);
         setAddingItem(true);
         try {
             await axios.post('/api/shopping', payload);
-            showToast(t('shopping.toast.added', { defaultValue: 'Ürün alışveriş listesine eklendi.' }));
+            setAnnouncement(t('shopping.toast.added'));
             setItemName('');
             setSelectedItemId('');
             setQuantity(1);
@@ -193,10 +185,7 @@ export default function ShoppingListPage() {
                 item_name: suggestion.item_name,
                 quantity: suggestion.suggested_quantity
             });
-            showToast(t('shopping.toast.added_suggestion', {
-                name: suggestion.item_name,
-                defaultValue: `"${suggestion.item_name}" alışveriş listesine eklendi.`
-            }));
+            setAnnouncement(t('shopping.toast.added_suggestion', { name: suggestion.item_name }));
             invalidateCache(SHOPPING_URL);
             invalidateCache(DASHBOARD_SUMMARY_URL);
             fetchShoppingData();
@@ -226,62 +215,46 @@ export default function ShoppingListPage() {
         }
     };
 
+    const patchItem = (id: number, patch: Partial<ShoppingItem>) => setItems((current) => current.map((item) => (item.id === id ? { ...item, ...patch } : item)));
+
     const handleToggleComplete = async (item: ShoppingItem) => {
         if (completingIds.has(item.id)) return;
-
         const newStatus = item.is_completed === 1 ? 0 : 1;
 
-        setCompletingIds(prev => {
-            const next = new Set(prev);
-            next.add(item.id);
+        setEditingId(null);
+        setCompletingIds((current) => new Set(current).add(item.id));
+        const settle = () => setCompletingIds((current) => {
+            const next = new Set(current);
+            next.delete(item.id);
             return next;
         });
-
+        let moved = false;
         const transitionTimer = window.setTimeout(() => {
-            setItems(prevItems => prevItems.map(currentItem => (
-                currentItem.id === item.id
-                    ? { ...currentItem, is_completed: newStatus }
-                    : currentItem
-            )));
+            moved = true;
+            pendingRef.current.set(item.id, { ...pendingRef.current.get(item.id), is_completed: newStatus });
+            patchItem(item.id, { is_completed: newStatus });
+            settle();
         }, SHOPPING_ITEM_EXIT_MS);
 
-        const cleanupTimer = window.setTimeout(() => {
-            setCompletingIds(prev => {
-                const next = new Set(prev);
-                next.delete(item.id);
-                return next;
-            });
-        }, SHOPPING_ITEM_EXIT_MS + 90);
-
         try {
-            await axios.put(`/api/shopping/${item.id}`, {
-                is_completed: newStatus
-            });
+            await axios.put(`/api/shopping/${item.id}`, { is_completed: newStatus });
+            // Satır yerine geçmeden listeyi yenileme; hareket yarıda kesilir.
+            if (!moved) await new Promise((resolve) => { window.setTimeout(resolve, SHOPPING_ITEM_EXIT_MS); });
+            pendingRef.current.delete(item.id);
             if (item.item_id) {
                 invalidateCache(ITEM_CACHE_PATTERN);
+                invalidateCache(NOTICES_URL);
             }
             invalidateCache(SHOPPING_URL);
             fetchShoppingData();
-            if (newStatus === 1) {
-                showToast(t('shopping.toast.completed', { name: item.item_name, defaultValue: `"${item.item_name}" alındı olarak işaretlendi.` }));
-            } else {
-                showToast(t('shopping.toast.reactivated', { name: item.item_name, defaultValue: `"${item.item_name}" aktif listeye geri taşındı.` }));
-            }
+            setAnnouncement(t(newStatus === 1 ? 'shopping.toast.completed' : 'shopping.toast.reactivated', { name: item.item_name }));
         } catch (error) {
             console.error('Toggle complete error:', error);
             window.clearTimeout(transitionTimer);
-            window.clearTimeout(cleanupTimer);
-            setItems(prevItems => prevItems.map(currentItem => (
-                currentItem.id === item.id
-                    ? { ...currentItem, is_completed: item.is_completed }
-                    : currentItem
-            )));
-            showToast(t('shopping.toast.update_error', { defaultValue: 'Güncelleme sırasında hata oluştu.' }), 'danger');
-            setCompletingIds(prev => {
-                const next = new Set(prev);
-                next.delete(item.id);
-                return next;
-            });
+            pendingRef.current.delete(item.id);
+            patchItem(item.id, { is_completed: item.is_completed });
+            settle();
+            showToast(t('shopping.toast.update_error'), 'danger');
         }
     };
 
@@ -289,19 +262,22 @@ export default function ShoppingListPage() {
         const newQty = Math.max(1, item.quantity + delta);
         if (newQty === item.quantity) return;
 
+        const pending = { ...pendingRef.current.get(item.id), quantity: newQty };
+        pendingRef.current.set(item.id, pending);
+        patchItem(item.id, { quantity: newQty });
+        // Art arda basışlarda yalnız son istek bekleyen değeri kaldırır.
+        const release = () => pendingRef.current.get(item.id) === pending && pendingRef.current.delete(item.id);
         try {
-            await axios.put(`/api/shopping/${item.id}`, {
-                quantity: newQty
-            });
-            if (item.item_id && item.is_completed === 1) {
-                invalidateCache(ITEM_CACHE_PATTERN);
-            }
-            invalidateCache(SHOPPING_URL);
-            fetchShoppingData();
+            await axios.put(`/api/shopping/${item.id}`, { quantity: newQty });
+            release();
+            if (item.item_id && item.is_completed === 1) invalidateCache(ITEM_CACHE_PATTERN);
         } catch (error) {
             console.error('Update quantity error:', error);
-            showToast(t('shopping.toast.update_error', { defaultValue: 'Miktar güncellenirken hata oluştu.' }), 'danger');
+            release();
+            showToast(t('shopping.toast.update_error'), 'danger');
         }
+        invalidateCache(SHOPPING_URL);
+        fetchShoppingData();
     };
 
     const handleDeleteItem = async () => {
@@ -324,7 +300,6 @@ export default function ShoppingListPage() {
     const handleClearCompleted = async () => {
         if (completedItems.length === 0) return;
         try {
-            setLoading(true);
             await Promise.all(completedItems.map(item => axios.delete(`/api/shopping/${item.id}`)));
             showToast(t('shopping.toast.cleared_completed', { defaultValue: 'Alınan ürünler temizlendi.' }));
             invalidateCache(SHOPPING_URL);
@@ -332,416 +307,173 @@ export default function ShoppingListPage() {
         } catch (error) {
             console.error('Clear completed error:', error);
             showToast(t('shopping.toast.clear_error', { defaultValue: 'Temizleme sırasında hata oluştu.' }), 'danger');
-            setLoading(false);
         }
     };
 
-    if (loading) {
-        return <LoadingState title={t('common.loading')} description={t('shopping.loading_desc', { defaultValue: 'Alışveriş listesi hazırlanıyor...' })} />;
-    }
+    const itemsById = useMemo(() => new Map(inventoryItems.map((item) => [Number(item.id), item])), [inventoryItems]);
+    const query = itemName.trim().toLocaleLowerCase(language);
+    const options = useMemo(() => (pickerOpen && !selectedItemId
+        ? inventoryItems.filter((item) => item.name.toLocaleLowerCase(language).includes(query)).slice(0, query ? 6 : PICKER_LIMIT)
+        : []), [inventoryItems, language, pickerOpen, query, selectedItemId]);
+    const isCompletedOpen = completedChoice ?? completedItems.length <= 8;
+    const listRef = useListMotion<HTMLDivElement>([
+        activeItems.map((item) => item.id), completedItems.map((item) => item.id), showStockSuggestions && stockSuggestionSignature, isCompletedOpen
+    ].join('|'));
+    const closeDelete = useCallback(() => setDeletingItem(null), []);
+
+    const pickOption = (item: InventoryItem) => {
+        setSelectedItemId(String(item.id));
+        setItemName(item.name);
+        setQuantity(Math.max(1, item.min_quantity - item.quantity));
+        setPickerOpen(false);
+        setActiveOption(-1);
+        inputRef.current?.focus();
+    };
+    const handleComposerKey = (event: React.KeyboardEvent) => {
+        if (event.key === 'ArrowDown' || event.key === 'ArrowUp') {
+            event.preventDefault();
+            if (!pickerOpen) setPickerOpen(true);
+            else if (options.length) setActiveOption((current) => (current + (event.key === 'ArrowDown' ? 1 : -1) + options.length) % options.length);
+        } else if (event.key === 'Enter' && options[activeOption]) {
+            event.preventDefault();
+            pickOption(options[activeOption]);
+        } else if (event.key === 'Escape') {
+            setPickerOpen(false);
+            setActiveOption(-1);
+        }
+    };
+
+    if (loading) return <LoadingState title={t('common.loading')} />;
+
+    const row = (item: ShoppingItem) => {
+        const linked = item.item_id ? itemsById.get(Number(item.item_id)) : undefined;
+        const done = item.is_completed === 1;
+        const checked = completingIds.has(item.id) ? !done : done;
+        const editing = editingId === item.id;
+        return (
+            <li key={item.id} className={`line shop-row ${checked ? 'is-checked' : ''} ${editing ? 'is-editing' : ''}`} data-move={`s${item.id}`} data-move-from={item.item_id ? `i${item.item_id}` : undefined}>
+                <button type="button" role="checkbox" aria-checked={checked} className="shop-hit" onClick={() => handleToggleComplete(item)} aria-label={`${item.item_name}, ${item.quantity}`} title={t(done ? 'shopping.actions.reactivate_item' : 'shopping.actions.mark_completed')}>
+                    <span className="shop-tick" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m6.5 12.5 3.8 3.8 7.2-8.1" pathLength="1" /></svg></span>
+                    <span className="line-copy">
+                        <strong><span className="shop-name">{item.item_name}</span></strong>
+                        {linked && <small>{t('shopping.form.current_stock')}: {linked.quantity}</small>}
+                    </span>
+                    {linked && <ItemThumb className="is-small" src={linked.thumbnail_path} icon={linked.category_icon} />}
+                </button>
+                {done ? <span className="line-side">{item.quantity}</span> : (
+                    <button type="button" className="shop-qty" aria-expanded={editing} aria-label={`${t('shopping.form.quantity')}: ${item.quantity}`} onClick={() => setEditingId(editing ? null : item.id)}>{item.quantity}</button>
+                )}
+                <div className={`shop-tools ${done ? 'is-open' : ''}`}>
+                    {!done && (
+                        <span className="stepper">
+                            <button type="button" onClick={() => handleUpdateQuantity(item, -1)} disabled={item.quantity <= 1} aria-label={t('shopping.actions.decrease_qty')}><Minus /></button>
+                            <output>{item.quantity}</output>
+                            <button type="button" onClick={() => handleUpdateQuantity(item, 1)} aria-label={t('shopping.actions.increase_qty')}><Plus /></button>
+                        </span>
+                    )}
+                    <button type="button" className="icon-btn is-danger" onClick={() => setDeletingItem(item)} aria-label={`${t('common.delete')}: ${item.item_name}`}><Trash2 /></button>
+                </div>
+            </li>
+        );
+    };
 
     return (
-        <div className="shopping-page-v25 animate-fade-in">
-            <header className="workspace-intro shopping-intro-v25">
-                <div>
-                    <h1>{t('shopping.page.title', { defaultValue: 'Alışveriş Listesi' })}</h1>
-                    <p>{t('shopping.page.description', {
-                        defaultValue: 'Ev envanterinde azalan stoklu ürünleri görün ve kolayca alışveriş listenizi yönetin.'
-                    })}</p>
-                </div>
-                <div className="shopping-intro-count" aria-label={t('shopping.sections.active_count', { count: activeItems.length, defaultValue: `${activeItems.length} Ürün` })}>
-                    <strong>{activeItems.length}</strong>
-                    <span>{t('shopping.sections.active_list', { defaultValue: 'Alınacak Ürünler' })}</span>
-                </div>
-            </header>
+        <div ref={listRef}>
+            <h1 className="page-title-lg clear-top truncate">{t('navigation.shopping')}</h1>
+            <p className="sr-only" role="status">{announcement}</p>
 
-            {/* Low stock suggestions */}
-            {showStockSuggestions && (
-                <section className="shopping-suggestions-v25">
-                    <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
-                        <div className="flex items-center gap-3">
-                            <span className="flex h-10 w-10 items-center justify-center rounded-xl border border-(--hi-border) bg-(--hi-panel-muted) text-(--hi-text-soft) shadow-xs">
-                                <Package className="h-5 w-5" />
-                            </span>
-                            <div>
-                                <h3 className="text-base font-bold text-(--hi-text)">
-                                    {t('shopping.suggestions.title', { defaultValue: 'Stok Önerileri' })}
-                                </h3>
-                                <p className="text-xs text-(--hi-text-muted) font-medium">
-                                    {t('shopping.suggestions.desc', { defaultValue: 'Asgari stok sınırının altındaki envanter öğeleri.' })}
-                                </p>
-                            </div>
-                        </div>
-                        <div className="flex flex-wrap items-center gap-2 self-start sm:self-auto">
-                            <button
-                                onClick={handleBulkAddLowStock}
-                                disabled={isBulkAdding}
-                                className="btn-primary shadow-none! text-xs px-4 py-2 cursor-pointer"
-                            >
-                                {isBulkAdding ? (
-                                    <RefreshCw className="h-4 w-4 animate-spin" />
-                                ) : (
-                                    <ListPlus className="h-4 w-4" />
-                                )}
-                                <span>{t('shopping.suggestions.add_all', { defaultValue: 'Tüm Eksikleri Ekle' })}</span>
-                            </button>
-                            <button
-                                type="button"
-                                onClick={dismissStockSuggestions}
-                                className="inline-flex h-10 w-10 items-center justify-center rounded-xl border border-(--hi-border) text-(--hi-text-soft) transition hover:border-(--hi-border-strong) hover:bg-(--hi-panel-muted) hover:text-(--hi-text)"
-                                aria-label={t('common.close')}
-                                title={t('common.close')}
-                            >
-                                <X className="h-4 w-4" />
-                            </button>
-                        </div>
-                    </div>
+            <form onSubmit={handleAddManualItem} noValidate className="shop-add" onBlur={(event) => { if (!event.currentTarget.contains(event.relatedTarget as Node)) setPickerOpen(false); }}>
+                <div className="shop-field">
+                    <input
+                        ref={inputRef}
+                        type="text"
+                        role="combobox"
+                        aria-expanded={options.length > 0}
+                        aria-controls="shop-options"
+                        aria-autocomplete="list"
+                        aria-activedescendant={options[activeOption] ? `shop-option-${options[activeOption].id}` : undefined}
+                        aria-label={t('shopping.form.item_name')}
+                        autoComplete="off"
+                        enterKeyHint="done"
+                        className="input-field"
+                        placeholder={t('shopping.form.item_name_placeholder')}
+                        value={itemName}
+                        onChange={(event) => { setItemName(event.target.value); setSelectedItemId(''); setActiveOption(-1); setPickerOpen(Boolean(event.target.value.trim())); }}
+                        onKeyDown={handleComposerKey}
+                    />
+                    <button type="button" className="icon-btn" aria-label={t('shopping.form.select_inventory_item')} aria-expanded={pickerOpen} onClick={() => { if (selectedItemId) { setSelectedItemId(''); setItemName(''); } setPickerOpen(!pickerOpen); inputRef.current?.focus(); }}><ChevronDown /></button>
+                    {options.length > 0 && (
+                        <ul id="shop-options" role="listbox" aria-label={t('shopping.form.select_inventory_item')} className="menu shop-options">
+                            {options.map((item, index) => (
+                                <li key={item.id} id={`shop-option-${item.id}`} role="option" aria-selected={index === activeOption} className="palette-entry" onMouseDown={(event) => event.preventDefault()} onMouseEnter={() => setActiveOption(index)} onClick={() => pickOption(item)}>
+                                    <ItemThumb src={item.thumbnail_path} icon={item.category_icon} />
+                                    <span className="palette-copy"><strong>{item.name}</strong><small>{itemPlace(item, language)}</small></span>
+                                    <span className="palette-meta">{t('shopping.form.current_stock')}: {item.quantity}</span>
+                                </li>
+                            ))}
+                        </ul>
+                    )}
+                    {pickerOpen && inventoryItems.length === 0 && !query && <p className="menu shop-options p-4!">{t('shopping.form.no_inventory_items')}</p>}
+                </div>
+                <span className="stepper">
+                    <button type="button" onClick={() => setQuantity(Math.max(1, quantity - 1))} disabled={quantity <= 1} aria-label={t('shopping.actions.decrease_qty')}><Minus /></button>
+                    <input type="text" inputMode="numeric" value={quantity} onFocus={(event) => event.target.select()} onChange={(event) => setQuantity(Math.max(1, parseInt(event.target.value, 10) || 1))} aria-label={t('shopping.form.quantity')} />
+                    <button type="button" onClick={() => setQuantity(quantity + 1)} aria-label={t('shopping.actions.increase_qty')}><Plus /></button>
+                </span>
+                <button type="submit" disabled={addingItem} className="btn-primary">{t('common.add')}</button>
+            </form>
 
-                    <div className="shopping-suggestion-list-v25">
-                        {suggestions.map((suggestion) => (
-                            <div
-                                key={suggestion.item_id}
-                                className="shopping-suggestion-row-v25 group"
-                            >
-                                <div className="min-w-0">
-                                    <p className="text-sm font-bold truncate text-(--hi-text) group-hover:text-(--hi-secondary-strong) transition-colors" title={suggestion.item_name}>
-                                        {suggestion.item_name}
-                                    </p>
-                                    <p className="text-[11px] text-(--hi-text-muted) font-medium mt-0.5">
-                                        {t('shopping.suggestions.stock_status', {
-                                            current: suggestion.current_quantity,
-                                            min: suggestion.min_quantity,
-                                            defaultValue: `Mevcut: ${suggestion.current_quantity} / Hedef: ${suggestion.min_quantity}`
-                                        })}
-                                    </p>
-                                </div>
-                                <button
-                                    onClick={() => handleAddSuggestion(suggestion)}
-                                    className="flex h-7 items-center justify-center gap-1 rounded-lg bg-(--hi-bg) hover:bg-(--hi-secondary-soft) border border-(--hi-border) hover:border-(--hi-secondary)/20 text-xs font-semibold px-2.5 text-(--hi-text-soft) hover:text-(--hi-secondary-strong) transition-all duration-200 shrink-0 cursor-pointer"
-                                >
-                                    <Plus className="h-3.5 w-3.5" />
-                                    <span>{t('shopping.suggestions.add_qty', { qty: suggestion.suggested_quantity, defaultValue: `${suggestion.suggested_quantity} Ekle` })}</span>
-                                </button>
-                            </div>
-                        ))}
-                    </div>
+            <div className={`shop ${showStockSuggestions ? 'has-side' : ''}`}>
+                <section className="shop-list" aria-label={t('shopping.sections.active_list')}>
+                    {activeItems.length === 0 ? <EmptyState title={t('shopping.empty.title')} /> : <ul className="lines is-single">{activeItems.map(row)}</ul>}
                 </section>
-            )}
 
-            {/* Main 2-Column Premium Grid Layout */}
-            <div className="shopping-workspace-v25 grid gap-6 lg:grid-cols-12">
-                {/* LEFT COLUMN: Shopping List Section & History */}
-                <div className="lg:col-span-8 space-y-5">
-                    <section className="shopping-list-section-v25">
-                        <div className="shopping-section-heading-v27 flex items-center justify-between pb-2 border-b">
-                            <SectionHeader
-                                title={t('shopping.sections.active_list', { defaultValue: 'Alınacak Ürünler' })}
-                                description={t('shopping.sections.active_desc', { defaultValue: 'Sepetinize ekleyeceğiniz güncel alışveriş öğeleri.' })}
-                            />
-                            <span className="inline-flex items-center px-2.5 py-1 rounded-full text-xs font-bold bg-(--hi-accent-soft) text-(--hi-accent) border border-(--hi-accent)/20">
-                                {t('shopping.sections.active_count', { count: activeItems.length, defaultValue: `${activeItems.length} Ürün` })}
-                            </span>
+                {showStockSuggestions && (
+                    <section className="shop-side" aria-labelledby="shop-low">
+                        <div className="heading-row">
+                            <h2 id="shop-low">{t('home.running_low', { defaultValue: 'Running low' })}</h2>
+                            <button type="button" className="icon-btn" onClick={dismissStockSuggestions} aria-label={t('common.close')}><X /></button>
                         </div>
-
-                        {activeItems.length === 0 ? (
-                            <div className="workspace-empty shopping-empty-v25">
-                                <span className="workspace-empty-icon"><ShoppingCart aria-hidden="true" /></span>
-                                <div className="min-w-0">
-                                    <h2>{t('shopping.empty.title', { defaultValue: 'Alışveriş listeniz boş' })}</h2>
-                                    <p>{t('shopping.empty.desc', {
-                                        defaultValue: 'Yukarıdaki önerilerden eksik stokları ekleyebilir veya sağdaki form ile manuel ürün ekleyebilirsiniz.'
-                                    })}</p>
-                                </div>
-                            </div>
-                        ) : (
-                            <div className="shopping-list-scroll">
-                                {activeItems.map((item) => {
-                                    const isCompleting = completingIds.has(item.id);
-                                    return (
-                                        <div
-                                            key={item.id}
-                                            className={`shopping-item-card shopping-item-card-active ${isCompleting ? 'is-checking-off' : ''} group`}
-                                        >
-                                        <div className="shopping-item-main">
-                                            <button
-                                                onClick={() => handleToggleComplete(item)}
-                                                disabled={isCompleting}
-                                                className="shopping-check-button"
-                                                aria-label={t('shopping.actions.mark_completed', { defaultValue: 'Mark as completed' })}
-                                            >
-                                                <span className="shopping-check-glyph">
-                                                    <Check className="h-3.5 w-3.5 stroke-3" />
-                                                </span>
-                                            </button>
-                                            <div className="min-w-0">
-                                                <p className="shopping-item-title" title={item.item_name}>
-                                                    {item.item_name}
-                                                </p>
-                                                {item.item_id && (
-                                                    <span className="shopping-inventory-badge">
-                                                        <Package className="h-3 w-3" />
-                                                        {t('shopping.card.linked_inventory', { defaultValue: 'Envanterde Kayıtlı' })}
-                                                    </span>
-                                                )}
-                                            </div>
-                                        </div>
-
-                                        <div className="shopping-item-actions">
-                                            <div className="shopping-quantity-stepper">
-                                                <button
-                                                    onClick={() => handleUpdateQuantity(item, -1)}
-                                                    disabled={item.quantity <= 1}
-                                                    className="shopping-quantity-button"
-                                                    aria-label={t('shopping.actions.decrease_qty', { defaultValue: 'Decrease quantity' })}
-                                                >
-                                                    <Minus className="h-3.5 w-3.5" />
-                                                </button>
-                                                <span className="shopping-quantity-value">
-                                                    {item.quantity}
-                                                </span>
-                                                <button
-                                                    onClick={() => handleUpdateQuantity(item, 1)}
-                                                    className="shopping-quantity-button"
-                                                    aria-label={t('shopping.actions.increase_qty', { defaultValue: 'Increase quantity' })}
-                                                >
-                                                    <Plus className="h-3.5 w-3.5" />
-                                                </button>
-                                            </div>
-
-                                            <button
-                                                onClick={() => setDeletingItem(item)}
-                                                className="shopping-delete-button"
-                                                aria-label={t('shopping.actions.delete_item', { defaultValue: 'Delete item' })}
-                                            >
-                                                <Trash2 className="h-4.5 w-4.5" />
-                                            </button>
-                                        </div>
+                        <div className="lines is-single">
+                            {suggestions.map((suggestion) => {
+                                const item = itemsById.get(Number(suggestion.item_id));
+                                return (
+                                    <div key={suggestion.item_id} className="line" data-move={`i${suggestion.item_id}`}>
+                                        <ItemThumb className="is-small" src={item?.thumbnail_path} icon={item?.category_icon} />
+                                        <span className="line-copy">
+                                            <strong>{suggestion.item_name}</strong>
+                                            <small title={t('shopping.suggestions.stock_status', { current: suggestion.current_quantity, min: suggestion.min_quantity })}><span className="is-warn">{suggestion.current_quantity}/{suggestion.min_quantity}</span></small>
+                                        </span>
+                                        <button type="button" className="btn-secondary btn-sm" onClick={() => handleAddSuggestion(suggestion)} aria-label={`${suggestion.item_name}: ${t('shopping.suggestions.add_qty', { qty: suggestion.suggested_quantity })}`}><Plus />{suggestion.suggested_quantity}</button>
                                     </div>
                                 );
                             })}
-                            </div>
-                        )}
+                        </div>
+                        <button type="button" onClick={handleBulkAddLowStock} disabled={isBulkAdding} className="btn-secondary w-full mt-4">{t('shopping.suggestions.add_all')}</button>
                     </section>
+                )}
 
-                    {/* Completed Drawer with custom emerald checked animations */}
-                    {completedItems.length > 0 && (
-                        <section className="shopping-completed-section-v25">
-                            <div
-                                onClick={() => setIsCompletedOpen(!isCompletedOpen)}
-                                onKeyDown={(e) => {
-                                    if (e.key === 'Enter' || e.key === ' ') {
-                                        e.preventDefault();
-                                        setIsCompletedOpen(!isCompletedOpen);
-                                    }
-                                }}
-                                role="button"
-                                tabIndex={0}
-                                className="flex w-full items-center justify-between focus:outline-hidden cursor-pointer group/accordion select-none"
-                            >
-                                <div className="flex items-center gap-2.5">
-                                    <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-emerald-500/10 text-emerald-500 shadow-xs border border-emerald-500/15">
-                                        <CheckCircle2 className="h-4.5 w-4.5" />
-                                    </span>
-                                    <span className="text-sm font-bold text-(--hi-text) group-hover/accordion:text-emerald-500 transition-colors">
-                                        {t('shopping.sections.completed_list', { count: completedItems.length, defaultValue: `Alınan Ürünler (${completedItems.length})` })}
-                                    </span>
-                                </div>
-                                <div className="flex items-center gap-4">
-                                    <button
-                                        onClick={(e) => {
-                                            e.stopPropagation();
-                                            handleClearCompleted();
-                                        }}
-                                        className="text-xs font-bold text-red-500/80 hover:text-red-500 transition-all cursor-pointer bg-red-500/5 px-2.5 py-1 rounded-md border border-red-500/10 hover:bg-red-500/10"
-                                    >
-                                        {t('shopping.actions.clear_completed', { defaultValue: 'Geçmişi Temizle' })}
-                                    </button>
-                                    <span className="text-(--hi-text-muted) group-hover/accordion:text-(--hi-text-soft) transition-colors">
-                                        {isCompletedOpen ? (
-                                            <ChevronUp className="h-4.5 w-4.5" />
-                                        ) : (
-                                            <ChevronDown className="h-4.5 w-4.5" />
-                                        )}
-                                    </span>
-                                </div>
-                            </div>
-
-                            {isCompletedOpen && (
-                                <div className="space-y-2 pt-3 border-t border-(--hi-border)/60 transition-all duration-300">
-                                    {completedItems.map((item) => {
-                                        const isCompleting = completingIds.has(item.id);
-                                        return (
-                                            <div
-                                                key={item.id}
-                                                className={`shopping-item-card shopping-item-card-completed ${isCompleting ? 'is-restoring' : ''} group`}
-                                            >
-                                            <div className="shopping-item-main">
-                                                <button
-                                                    onClick={() => handleToggleComplete(item)}
-                                                    disabled={isCompleting}
-                                                    className="shopping-check-button is-checked"
-                                                    aria-label={t('shopping.actions.reactivate_item', { defaultValue: 'Move back to active list' })}
-                                                >
-                                                    <span className="shopping-check-glyph">
-                                                        <Check className="h-3.5 w-3.5 stroke-[3.5]" />
-                                                    </span>
-                                                </button>
-                                                <p className="shopping-item-title shopping-item-title-completed" title={item.item_name}>
-                                                    {item.item_name}
-                                                </p>
-                                            </div>
-                                            <div className="shopping-item-actions">
-                                                <span className="shopping-completed-quantity">
-                                                    x{item.quantity}
-                                                </span>
-                                                <button
-                                                    onClick={() => setDeletingItem(item)}
-                                                    className="shopping-delete-button is-visible"
-                                                    aria-label={t('shopping.actions.delete_item', { defaultValue: 'Delete item' })}
-                                                >
-                                                    <Trash2 className="h-4 w-4" />
-                                                </button>
-                                            </div>
-                                        </div>
-                                    );
-                                })}
-                                </div>
-                            )}
-                        </section>
-                    )}
-                </div>
-
-                {/* RIGHT COLUMN: Glassmorphic Floating Controller Form */}
-                <div className="lg:col-span-4">
-                    <aside className="shopping-add-panel-v25">
-                        <div className="pb-2 border-b border-(--hi-border)/60">
-                            <SectionHeader
-                                title={t('shopping.sections.add_item', { defaultValue: 'Manuel Ürün Ekle' })}
-                                description={t('shopping.sections.add_desc', { defaultValue: 'Listeye el ile özel bir ürün ekleyin.' })}
-                            />
+                {completedItems.length > 0 && (
+                    <section className="shop-done" aria-labelledby="shop-done">
+                        <div className="heading-row">
+                            <h2><button type="button" id="shop-done" className="shop-fold" aria-expanded={isCompletedOpen} onClick={() => setCompletedChoice(!isCompletedOpen)}>{t('shopping.sections.completed_list', { count: completedItems.length })}<ChevronDown /></button></h2>
+                            <button type="button" className="btn-ghost btn-sm" onClick={handleClearCompleted}>{t('common.clear')}</button>
                         </div>
-
-                        <div className="space-y-4">
-                            <SegmentedToggle
-                                ariaLabel={t('shopping.form.add_type', { defaultValue: 'Ekleme Yöntemi' })}
-                                value={addType}
-                                onChange={(val) => {
-                                    setAddType(val as 'inventory' | 'custom');
-                                    setSelectedItemId('');
-                                    setItemName('');
-                                    setQuantity(1);
-                                }}
-                                fullWidth
-                                className="shopping-add-type-v25"
-                                options={[
-                                    {
-                                        value: 'inventory',
-                                        label: t('shopping.form.add_type_inventory', { defaultValue: 'Envanter Eşyası' }),
-                                        icon: Package
-                                    },
-                                    {
-                                        value: 'custom',
-                                        label: t('shopping.form.add_type_custom', { defaultValue: 'Özel Ürün' }),
-                                        icon: Plus
-                                    }
-                                ]}
-                            />
-
-                            <form onSubmit={handleAddManualItem} className="flex flex-col gap-y-4">
-                                {addType === 'inventory' ? (
-                                    <div className="space-y-1.5">
-                                        <label className="block text-[11px] font-bold text-(--hi-text-soft) uppercase tracking-wider">
-                                            {t('shopping.form.select_inventory_item', { defaultValue: 'Envanterden Eşya Seç' })} <span className="text-(--hi-accent)">*</span>
-                                        </label>
-                                        {inventoryItems.length === 0 ? (
-                                            <p className="text-xs text-(--hi-danger) font-medium">
-                                                {t('shopping.form.no_inventory_items', { defaultValue: 'Envanterinizde henüz eşya yok.' })}
-                                            </p>
-                                        ) : (
-                                            <select
-                                                value={selectedItemId}
-                                                onChange={(e) => {
-                                                    const val = e.target.value;
-                                                    setSelectedItemId(val);
-                                                    const item = inventoryItems.find(i => i.id.toString() === val);
-                                                    if (item) {
-                                                        const diff = Math.max(1, item.min_quantity - item.quantity);
-                                                        setQuantity(diff);
-                                                    }
-                                                }}
-                                                className="w-full rounded-xl border border-(--hi-border) bg-(--hi-bg-strong) px-4 py-3 text-sm text-(--hi-text) outline-hidden focus:border-(--hi-accent) focus:ring-2 focus:ring-(--hi-accent)/20 transition-all duration-300 cursor-pointer"
-                                                required
-                                            >
-                                                <option value="" disabled>-- {t('shopping.form.select_item_placeholder', { defaultValue: 'Bir eşya seçin' })} --</option>
-                                                {inventoryItems.map(item => (
-                                                    <option key={item.id} value={item.id}>
-                                                        {item.name} {item.room_name ? `(${item.room_name})` : ''} - ({t('shopping.form.current_stock', { defaultValue: 'Mevcut' })}: {item.quantity})
-                                                    </option>
-                                                ))}
-                                            </select>
-                                        )}
-                                    </div>
-                                ) : (
-                                    <div className="space-y-1.5">
-                                        <label className="block text-[11px] font-bold text-(--hi-text-soft) uppercase tracking-wider">
-                                            {t('shopping.form.item_name', { defaultValue: 'Ürün Adı' })} <span className="text-(--hi-accent)">*</span>
-                                        </label>
-                                        <input
-                                            type="text"
-                                            value={itemName}
-                                            onChange={(e) => setItemName(e.target.value)}
-                                            placeholder={t('shopping.form.item_name_placeholder', { defaultValue: 'Örn: Süt, Deterjan, Filtre Kahve...' })}
-                                            className="w-full rounded-xl border border-(--hi-border) bg-(--hi-bg-strong) px-4 py-3 text-sm text-(--hi-text) outline-hidden focus:border-(--hi-accent) focus:ring-2 focus:ring-(--hi-accent)/20 transition-all duration-300"
-                                            required
-                                        />
-                                    </div>
-                                )}
-
-                                <div className="space-y-1.5">
-                                    <label className="block text-[11px] font-bold text-(--hi-text-soft) uppercase tracking-wider">
-                                        {t('shopping.form.quantity', { defaultValue: 'Adet / Miktar' })}
-                                    </label>
-                                    <input
-                                        type="number"
-                                        min="1"
-                                        value={quantity}
-                                        onChange={(e) => setQuantity(Math.max(1, parseInt(e.target.value, 10) || 1))}
-                                        className="w-full rounded-xl border border-(--hi-border) bg-(--hi-bg-strong) px-4 py-3 text-sm text-(--hi-text) outline-hidden focus:border-(--hi-accent) focus:ring-2 focus:ring-(--hi-accent)/20 transition-all duration-300"
-                                    />
-                                </div>
-
-                                <button
-                                    type="submit"
-                                    disabled={addingItem}
-                                    className="btn-primary w-full! cursor-pointer"
-                                >
-                                    <Plus className="h-5 w-5" />
-                                    <span className="text-sm">
-                                        {addingItem
-                                            ? t('common.saving', { defaultValue: 'Ekleme yapılıyor...' })
-                                            : t('shopping.actions.add_item', { defaultValue: 'Alışveriş Listesine Ekle' })}
-                                    </span>
-                                </button>
-                            </form>
-                        </div>
-                    </aside>
-                </div>
+                        {isCompletedOpen && <ul className="lines is-single">{completedItems.map(row)}</ul>}
+                    </section>
+                )}
             </div>
 
-            {/* Confirm Delete Item Modal */}
             <ConfirmDialog
                 isOpen={!!deletingItem}
-                title={t('shopping.modal.delete_title', { defaultValue: 'Ürünü Listeden Sil?' })}
-                description={t('shopping.modal.delete_desc', {
-                    name: deletingItem?.item_name,
-                    defaultValue: `"${deletingItem?.item_name}" ürününü alışveriş listenizden kaldırmak istediğinizden emin misiniz?`
-                })}
-                confirmLabel={t('common.delete', { defaultValue: 'Sil' })}
+                title={t('shopping.modal.delete_title')}
+                description={t('shopping.modal.delete_desc', { name: deletingItem?.item_name })}
+                confirmLabel={t('common.delete')}
                 cancelLabel={t('common.cancel')}
-                onClose={() => setDeletingItem(null)}
+                confirmButtonClassName="btn-danger"
+                onClose={closeDelete}
                 onConfirm={handleDeleteItem}
                 tone="danger"
-                icon={Trash2}
             />
 
             <FloatingToastStack toasts={toasts} onClose={closeToast} />

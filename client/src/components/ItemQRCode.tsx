@@ -1,7 +1,5 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
-import { Check, Copy, Download, RefreshCw } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
-import Tooltip from './Tooltip';
 import FloatingToast from './FloatingToast';
 import { copyTextToClipboard } from '../utils/clipboard';
 import { ASSET_VERSION, QR_LOGO_PATH, SITE_URL } from '../constants/branding';
@@ -69,7 +67,6 @@ export default function ItemQRCode({ itemId, size = 280 }: ItemQRCodeProps) {
     const [logoDataUrl, setLogoDataUrl] = useState<string>('');
     const [publicOrigin, setPublicOrigin] = useState<string>(() => getPreferredPublicOrigin());
     const qrRenderSize = useMemo(() => Math.min(Math.max(size + 70, 330), 380), [size]);
-    const qrDisplaySize = useMemo(() => Math.min(Math.max(size - 24, 220), 252), [size]);
     const itemUrl = useMemo(() => {
         if (!itemId || !publicOrigin) {
             return '';
@@ -252,97 +249,39 @@ export default function ItemQRCode({ itemId, size = 280 }: ItemQRCodeProps) {
     if (!itemId) return null;
 
     return (
-        <div className="item-qr-v25 pt-4">
-            <div className="item-qr-v25-layout grid gap-5 xl:grid-cols-[minmax(180px,228px)_minmax(0,1fr)] xl:items-center">
-                <div className="mx-auto w-full max-w-[228px]">
-                    <div className="item-qr-v25-code rounded-[1.75rem] p-3">
-                        <div
-                            className="group relative mx-auto aspect-square w-full"
-                            style={{ maxWidth: `${qrDisplaySize}px` }}
-                        >
-                            {!loading && !qrError && qrMarkup ? (
-                                <div
-                                    className="item-qr-v25-markup w-full max-w-full [&>svg]:block [&>svg]:h-auto [&>svg]:w-full"
-                                    dangerouslySetInnerHTML={{ __html: qrMarkup }}
-                                />
-                            ) : null}
+        <div className="item-qr">
+            {/* Kod koyu temada da beyaz zeminde durur; yoksa okunmaz. */}
+            <div className="item-qr-code">
+                {loading
+                    ? <span className="spinner" role="status" aria-label={t('item_qr.loading')} />
+                    : qrError
+                        ? <p role="alert">{qrError}</p>
+                        : <div dangerouslySetInnerHTML={{ __html: qrMarkup }} />}
+            </div>
 
-                            {!loading && !qrError ? null : (
-                                <div
-                                    aria-hidden="true"
-                                    className="item-qr-v25-placeholder pointer-events-none absolute inset-0 rounded-[1.45rem] bg-white"
-                                />
-                            )}
+            <div
+                ref={linkPreviewRef}
+                role="textbox"
+                tabIndex={0}
+                aria-readonly="true"
+                aria-label={t('item_qr.link_preview_aria', { defaultValue: 'Preview of the direct item link' })}
+                className="item-qr-link"
+            >
+                {itemUrl || t('item_qr.url_loading', { defaultValue: 'Loading URL...' })}
+            </div>
+            {copyFallbackVisible && (
+                <p className="field-hint" role="status">
+                    {t('item_qr.copy_manual_help', { defaultValue: 'Tarayıcı otomatik kopyalamaya izin vermedi. Bağlantı seçildi; elle kopyalayabilirsiniz.' })}
+                </p>
+            )}
 
-                            {loading ? (
-                                <div className="absolute inset-0 z-10 flex items-center justify-center">
-                                    <RefreshCw className="h-8 w-8 animate-spin text-(--hi-accent)" />
-                                </div>
-                            ) : qrError ? (
-                                <p className="absolute inset-0 z-10 flex items-center justify-center px-5 text-center text-sm leading-6 text-(--hi-text-soft)">
-                                    {qrError}
-                                </p>
-                            ) : null}
-                        </div>
-                    </div>
-                </div>
-
-                <div className="min-w-0 space-y-3">
-                    <div className="item-qr-v25-actions grid gap-2 sm:grid-cols-2 xl:max-w-88">
-                        <Tooltip label={t('item_qr.copy_url_safe', { defaultValue: 'Copy link' })} className="w-full">
-                            <button
-                                type="button"
-                                onClick={handleCopyUrl}
-                                aria-label={t('item_qr.copy_url_aria', { defaultValue: 'Copy item link' })}
-                                disabled={!itemUrl || loading || Boolean(qrError)}
-                                className="btn-secondary min-h-[44px] w-full justify-center rounded-2xl py-2.5"
-                            >
-                                {copied ? <Check className="h-4 w-4 text-(--hi-accent)" /> : <Copy className="h-4 w-4" />}
-                                {copied ? t('item_qr.copied') : t('item_qr.copy_url_safe', { defaultValue: 'Copy link' })}
-                            </button>
-                        </Tooltip>
-
-                        <Tooltip label={t('item_qr.download', { defaultValue: 'Download QR' })} className="w-full">
-                            <button
-                                type="button"
-                                onClick={handleDownloadQr}
-                                aria-label={t('item_qr.download_aria', { defaultValue: 'Download QR code' })}
-                                disabled={loading || Boolean(qrError)}
-                                className="btn-primary min-h-[44px] w-full justify-center rounded-2xl py-2.5"
-                            >
-                                <Download className="h-4 w-4" />
-                                {t('item_qr.download')}
-                            </button>
-                        </Tooltip>
-                    </div>
-
-                    <div className="item-qr-v25-link max-w-full rounded-[1.15rem] px-3 py-2.5">
-                        <p className="text-[11px] font-semibold uppercase tracking-[0.18em] text-(--hi-text-muted)">
-                            {t('item_qr.link_preview_label', { defaultValue: 'Direct item link' })}
-                        </p>
-                        <div
-                            ref={linkPreviewRef}
-                            role="textbox"
-                            tabIndex={0}
-                            aria-readonly="true"
-                            aria-label={t('item_qr.link_preview_aria', { defaultValue: 'Preview of the direct item link' })}
-                            title={itemUrl}
-                            className="item-qr-v25-url mt-1 break-all rounded-[0.85rem] px-2.5 py-1.5 font-mono text-[11px] leading-5 text-(--hi-text-soft) outline-hidden focus-visible:ring-2 focus-visible:ring-[rgba(45,82,65,0.18)]"
-                        >
-                            {itemUrl || t('item_qr.url_loading', { defaultValue: 'Loading URL...' })}
-                        </div>
-                    </div>
-
-                    {copyFallbackVisible && (
-                        <p className="max-w-[24rem] rounded-[0.8rem] border border-(--hi-secondary) bg-(--hi-secondary-soft) px-3 py-2 text-xs leading-5 text-(--hi-text)">
-                            {t('item_qr.copy_manual_help', { defaultValue: 'Tarayıcı otomatik kopyalamaya izin vermedi. Bağlantı seçildi; elle kopyalayabilirsiniz.' })}
-                        </p>
-                    )}
-
-                    <p className="max-w-2xl text-sm leading-6 text-(--hi-text-soft)">
-                        {t('item_qr.helper', { defaultValue: 'Scan to open this item instantly, or copy the direct link when needed.' })}
-                    </p>
-                </div>
+            <div className="item-acts mt-0! w-full">
+                <button type="button" onClick={handleDownloadQr} aria-label={t('item_qr.download_aria', { defaultValue: 'Download QR code' })} disabled={loading || Boolean(qrError)} className="btn-primary">
+                    {t('item_qr.download')}
+                </button>
+                <button type="button" onClick={handleCopyUrl} aria-label={t('item_qr.copy_url_aria', { defaultValue: 'Copy item link' })} disabled={!itemUrl || loading || Boolean(qrError)} className="btn-secondary">
+                    {copied ? t('item_qr.copied') : t('item_qr.copy_url_safe', { defaultValue: 'Copy link' })}
+                </button>
             </div>
 
             <FloatingToast
