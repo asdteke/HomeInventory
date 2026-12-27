@@ -123,6 +123,8 @@
   .dialog-scrim { position: fixed; inset: 0; z-index: 80; display: flex; align-items: center; justify-content: center; padding: 16px; background: var(--scrim); animation: fade 160ms both; }
   .dialog { display: flex; flex-direction: column; width: 100%; max-height: min(88dvh, 900px); overflow: hidden; border-radius: 28px; background: var(--hi-bg-elevated); color: var(--hi-text); box-shadow: var(--hi-shadow); animation: pop 240ms var(--ease-out) both; }
   .dialog, .drawer-panel { outline: none; }
+  /* Koyu temada yükseltilmiş yüzey alan rengine eşittir; içindeki alanlar bir ton açılır. */
+  .dark :is(.dialog, .drawer-panel, .menu) { --hi-fill: #2a2a2d; --hi-fill-strong: #38383c; }
   .sheet-grip { display: none; flex: none; width: 36px; height: 5px; margin: 8px auto -8px; border-radius: 3px; background: var(--hi-border-strong); }
   .sheet-grip.is-always { display: block; margin: -4px auto 7px; }
   .dialog-head { display: flex; align-items: flex-start; gap: 12px; padding: 20px 20px 0 24px; }
