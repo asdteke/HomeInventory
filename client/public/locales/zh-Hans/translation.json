@@ -83,7 +83,16 @@
             "box": "箱子",
             "no_box": "没有盒子",
             "box_help": "将此物品分配到一个箱子。分配后，它将跟随箱子保存的位置。",
-            "box_location_title": "将使用箱子位置"
+            "box_location_title": "将使用箱子位置",
+            "error_date": "请按“日.月.年”格式填写日期。",
+            "error_price": "请用数字填写价格，最多两位小数。",
+            "error_currency": "请填写货币代码。",
+            "error_warranty_start": "请填写保修开始日期或发票日期。",
+            "error_warranty_duration": "请填写保修期限。",
+            "date_format": "日.月.年",
+            "pick_date": "从日历中选择",
+            "invoice_warranty": "发票和保修",
+            "file_limit": "PDF、图片或文本文件，最大 10 MB"
         },
         "messages": {
             "quick_add_success": "✓ \"{{barcode}}\" 快速添加 - 你以后可以编辑",
@@ -210,7 +219,8 @@
         "record_count": "{{count}} 记录",
         "copied": "已复制",
         "print_copy_link": "复制链接",
-        "print_launcher_hint": "没有弹出打印对话框？应用窗口可能不支持打印。请复制此页面链接，在浏览器中打开后打印或另存为 PDF。"
+        "print_launcher_hint": "没有弹出打印对话框？应用窗口可能不支持打印。请复制此页面链接，在浏览器中打开后打印或另存为 PDF。",
+        "move": "移动"
     },
     "auth": {
         "login": {
@@ -490,7 +500,7 @@
             "contains_email": "密码不得包含您的电子邮件信息"
         },
         "account_locked": "登录失败次数过多。请在 {{minutes}} 分钟后重试。",
-        "password_guidance_v270": "密码必须至少为 {{min}} 字符 · 12+ ★"
+        "password_guidance_v270": "至少 {{min}} 个字符，建议 {{recommended}} 个或更多，可以使用空格。"
     },
     "navigation": {
         "home": "主页",
@@ -504,7 +514,7 @@
         "logout": "登出",
         "menu": "菜单",
         "personal_vault": "个人保险库",
-        "borrow_requests": "借阅请求",
+        "borrow_requests": "借用管理",
         "scan_item_qr": "商品二维码",
         "logout_aria": "退出您的账户",
         "logout_title": "退出？",
@@ -871,7 +881,12 @@
             "skipped_boxes": "已跳过 {{count}} 个已有盒子。",
             "preview_maintenance": "维护任务",
             "skipped_maintenance": "已跳过 {{count}} 个已有维护任务。",
-            "restored_maintenance": "已恢复 {{count}} 个维护任务。"
+            "restored_maintenance": "已恢复 {{count}} 个维护任务。",
+            "restore_row": "从备份恢复",
+            "restore_row_detail": "保留现有记录，补充缺少的记录。",
+            "choose_file": "选择文件",
+            "open_log": "查看",
+            "unlock_failed": "密码短语错误，或文件已损坏。"
         },
         "about": {
             "title": "关于应用程序",
@@ -980,7 +995,8 @@
             "revoke_devices_desc": "删除所有记住的设备，下次登录需要二次验证",
             "devices_revoked": "已删除 {{count}} 个受信任设备",
             "devices_error": "无法撤销设备",
-            "preparing_setup": "正在准备你的认证器设置......"
+            "preparing_setup": "正在准备你的认证器设置......",
+            "confirm_saved_first": "关闭前请确认已保存验证码。"
         },
         "danger_zone": {
             "title": "帐号",
@@ -1003,7 +1019,8 @@
             "security": "安全",
             "data": "数据",
             "preferences": "偏好设置",
-            "about": "关于"
+            "about": "关于",
+            "borrow": "借用请求"
         },
         "workspace_section": {
             "eyebrow": "账户和房屋",
@@ -1077,6 +1094,11 @@
             "description": "审查受保护的商品变更、库存更新、附件和批量操作的历史记录。",
             "encrypted_title": "活动记录会被保护保存",
             "encrypted_body": "新的活动操作和详情会加密存储在数据库中，只有在你的活动会话中才会解密。"
+        },
+        "install": {
+            "title": "安装为应用",
+            "apple": "在 Safari 中点按“分享”，再点“添加到主屏幕”。",
+            "action": "安装"
         }
     },
     "inventory": {
@@ -1241,7 +1263,8 @@
             "item_label": "物品标签"
         },
         "all_boxes": "所有箱子",
-        "box_filter_label": "按箱子过滤"
+        "box_filter_label": "按箱子过滤",
+        "show_results": "显示 {{count}} 件物品"
     },
     "categories": {
         "title": "类别",
@@ -1291,7 +1314,29 @@
         "update_error": "错误更新类别",
         "color_required": "颜色必须采用 #RRGGBB 格式",
         "empty_description": "创建几个类别，以便新物品遵循相同的结构，并且以后更容易扫描。",
-        "empty_title": "还没有类别"
+        "empty_title": "还没有类别",
+        "icons": {
+            "general": "常规",
+            "kitchen": "厨房",
+            "electronics": "电子产品",
+            "hobbies": "爱好",
+            "furniture": "家具",
+            "clothing": "衣物",
+            "books": "书籍",
+            "tools": "工具",
+            "sports": "运动",
+            "games": "游戏",
+            "music": "音乐",
+            "garden": "花园",
+            "lighting": "照明",
+            "appliances": "家电",
+            "cleaning": "清洁",
+            "repair": "维修",
+            "bags": "包袋",
+            "health": "健康",
+            "kids": "儿童",
+            "gifts": "礼物"
+        }
     },
     "rooms": {
         "title": "房间",
@@ -1535,7 +1580,11 @@
             "format_hint": "支持 HTML。例如：<b>加粗</b>，<i>斜体</i>，<a href=\"...\">链接</a>",
             "from_label": "发件人",
             "load_failed_title": "无法加载电子邮件工具",
-            "success_title": "电子邮件已发送"
+            "success_title": "电子邮件已发送",
+            "limit_label": "上限",
+            "recipient": "收件人",
+            "message_label": "消息",
+            "limit_reached": "已达发送上限，请一分钟后重试。"
         },
         "overview": {
             "email_warning_title": "电子邮件投递尚未配置",
@@ -1594,6 +1643,24 @@
                 "system": "系统健康",
                 "system_body": "{{count}} 小时正常运行",
                 "storage_chip": "{{count}} MB 上传"
+            },
+            "tab": "概览",
+            "facts": {
+                "new_today": "今日新增",
+                "new_week": "近 7 天新增",
+                "locked": "登录已锁定",
+                "memberships": "成员关系",
+                "join_requests": "待处理的加入请求",
+                "shared": "共享",
+                "private": "私密",
+                "lent": "借出中",
+                "server": "服务器",
+                "memory": "内存使用",
+                "uptime": "运行时间",
+                "hours": "{{value}} 小时",
+                "uploads": "上传文件",
+                "email_ready": "已就绪",
+                "email_missing": "未设置"
             }
         },
         "meta": {
@@ -1625,6 +1692,51 @@
     "landing": {
         "nav": {
             "login": "登录"
+        },
+        "title": "家里什么东西在哪儿，一清二楚。",
+        "lead": "拍张照，选个房间。要用电钻时，搜一下就找到了。",
+        "start": "创建账户",
+        "search_label": "在示例家中搜索",
+        "search_placeholder": "试试看：物品或房间",
+        "boxes": {
+            "title": "不开盒子，也能看到里面。",
+            "text": "贴上标签，用手机扫一扫。试试下面这几个。",
+            "scan": "扫描标签"
+        },
+        "loans": {
+            "title": "东西在谁那里，记得住。",
+            "text": "记下借给了谁、何时归还。过期了会提醒你。"
+        },
+        "vault": {
+            "title": "你的保险库只有你能看。",
+            "text": "内容在你自己的设备上加密。服务器看到的只是一堆乱码。",
+            "you": "你",
+            "server": "服务器",
+            "passport": "护照号码",
+            "door": "门锁密码",
+            "wifi": "Wi-Fi 密码"
+        },
+        "own": {
+            "title": "在你自己的电脑上运行。",
+            "text": "记录由你自己保管。免费、开源、无需订阅。",
+            "download": "下载应用",
+            "server": "服务器或 NAS",
+            "source": "源代码"
+        },
+        "end": "从一个房间开始吧。",
+        "demo": {
+            "drill": "充电电钻",
+            "camera": "相机",
+            "plant": "虎尾兰",
+            "headphones": "耳机",
+            "kettle": "水壶",
+            "guitar": "原声吉他",
+            "suitcase": "行李箱",
+            "lamp": "台灯",
+            "radio": "收音机",
+            "books": "菜谱书",
+            "mug": "马克杯",
+            "bottle": "橄榄油"
         }
     },
     "intro": {
@@ -1720,7 +1832,8 @@
         "local_not_found": "您的库存中没有该产品",
         "local_not_found_msg": "您可以直接使用条形码或选择在线产品搜索。",
         "search_online": "网上搜索",
-        "online_search_privacy": "在线搜索将检查公共产品数据库中是否有此条形码。"
+        "online_search_privacy": "在线搜索将检查公共产品数据库中是否有此条形码。",
+        "torch": "手电筒"
     },
     "item_qr": {
         "hint_mobile": "📱 使用手机扫描此二维码以快速访问该物品",
@@ -2268,7 +2381,8 @@
         "joined": "你已经加入了学院",
         "invalid_key": "无效的房屋钥匙",
         "members_loaded": "众议员满载",
-        "key_copied": "房屋钥匙复制"
+        "key_copied": "房屋钥匙复制",
+        "unplaced": "尚未分配房间"
     },
     "errors": {
         "generic": "发生了错误",
@@ -2448,7 +2562,8 @@
             "has_tasks": "{{count}} 个任务",
             "new_item_warning_title": "项目保存待处理",
             "new_item_warning_desc": "您必须先保存此项目，才能添加维护计划。",
-            "manage_desc": "管理此设备或项目的维护计划。"
+            "manage_desc": "管理此设备或项目的维护计划。",
+            "frequency_hint": "一次性任务请留空"
         },
         "fields": {
             "task_name": "任务名称",
@@ -2468,7 +2583,8 @@
         },
         "detail_card_desc": "此项目计划进行定期或一次性维护跟踪。",
         "no_tasks": "未分配此项目的维护任务。",
-        "confirm_delete": "此任务将被删除。您确定吗？"
+        "confirm_delete": "此任务将被删除。您确定吗？",
+        "group_planned": "已计划"
     },
     "error_boundary": {
         "title": "有些东西需要刷新",
@@ -2548,7 +2664,9 @@
             "borrow_close_title": "借款，快到期了",
             "date_body": "{{item}}: {{date}}",
             "remaining_body": "{{item}}：{{count}}剩余天数（{{date}}）"
-        }
+        },
+        "group_urgent": "紧急",
+        "group_next": "接下来"
     },
     "service": {
         "title": "服务与保修中心",
@@ -2832,5 +2950,23 @@
             "unknown_origin": "此地址无法使用通行密钥。",
             "unsupported_browser": "此浏览器不支持通行密钥。"
         }
+    },
+    "home": {
+        "title": "我的家",
+        "attention": "需要查看",
+        "running_low": "快用完了"
+    },
+    "palette": {
+        "title": "搜索",
+        "placeholder": "搜索物品、房间或页面",
+        "recent": "最近添加",
+        "show_all": "显示全部结果",
+        "actions": "操作",
+        "add_named": "添加“{{name}}”",
+        "pages": "页面"
+    },
+    "offline": {
+        "title": "无网络连接",
+        "body": "无法连接到你的 {{brandName}} 服务器。连接恢复后会自动打开。"
     }
 }

@@ -83,7 +83,16 @@
             "box": "Hộp",
             "no_box": "Không có hộp",
             "box_help": "Gán mục này vào một hộp. Khi được gán, nó theo vị trí đã lưu của hộp.",
-            "box_location_title": "Vị trí hộp sẽ được sử dụng"
+            "box_location_title": "Vị trí hộp sẽ được sử dụng",
+            "error_date": "Nhập ngày theo dạng ngày.tháng.năm.",
+            "error_price": "Nhập giá bằng số, tối đa hai chữ số thập phân.",
+            "error_currency": "Nhập mã tiền tệ.",
+            "error_warranty_start": "Thêm ngày bắt đầu bảo hành hoặc ngày hóa đơn.",
+            "error_warranty_duration": "Thêm thời hạn bảo hành.",
+            "date_format": "NN.TT.NNNN",
+            "pick_date": "chọn trên lịch",
+            "invoice_warranty": "Hóa đơn và bảo hành",
+            "file_limit": "PDF, ảnh hoặc văn bản, tối đa 10 MB"
         },
         "messages": {
             "quick_add_success": "✓ \"{{barcode}}\" đã được thêm nhanh - bạn có thể chỉnh sửa sau",
@@ -210,7 +219,8 @@
         "record_count": "{{count}} bản ghi",
         "copied": "Đã sao chép",
         "print_copy_link": "Sao chép liên kết",
-        "print_launcher_hint": "Hộp thoại in không mở? Cửa sổ ứng dụng có thể không hỗ trợ in. Hãy sao chép liên kết trang này và mở trong trình duyệt để in hoặc lưu thành PDF."
+        "print_launcher_hint": "Hộp thoại in không mở? Cửa sổ ứng dụng có thể không hỗ trợ in. Hãy sao chép liên kết trang này và mở trong trình duyệt để in hoặc lưu thành PDF.",
+        "move": "Chuyển"
     },
     "auth": {
         "login": {
@@ -490,7 +500,7 @@
             "contains_email": "Mật khẩu không được chứa thông tin email của bạn"
         },
         "account_locked": "Quá nhiều lần đăng nhập thất bại. Vui lòng thử lại sau {{minutes}} phút.",
-        "password_guidance_v270": "Mật khẩu phải dài ít nhất {{min}} ký tự · 12+ ★"
+        "password_guidance_v270": "Cần ít nhất {{min}} ký tự. Nên dùng {{recommended}} ký tự trở lên; được dùng dấu cách."
     },
     "navigation": {
         "home": "Trang chủ",
@@ -560,7 +570,7 @@
             "title": "Trang chủ",
             "description_ready": "Tìm kiếm trong kho hàng của bạn, xem lại các bổ sung gần đây và nhanh chóng sang nhiệm vụ tiếp theo.",
             "description_empty": "Bắt đầu xây dựng một hồ sơ nhà yên tĩnh, có thể tìm kiếm từ một điểm khởi đầu rõ ràng.",
-            "loading_description": "Đang chuẩn bị chế độ xem nhà của bạn. Các mục mới thêm và tìm kiếm nhanh sẽ xuất hiện trong chốc lát."
+            "loading_description": "Đang chuẩn bị trang nhà của bạn."
         },
         "top_bar": {
             "beta": "Phiên bản Beta",
@@ -646,10 +656,10 @@
         "search_item": "Tìm Kiếm Mục",
         "alerts": {
             "expired_title": "Các mặt hàng đã hết hạn!",
-            "expired_desc": "Có {{count}} mặt hàng đã hết hạn trong kho của bạn. Vui lòng kiểm tra chúng để đảm bảo an toàn.",
+            "expired_desc": "Món đồ đã hết hạn: {{count}}.",
             "view_items": "Xem mặt hàng",
             "maintenance_title": "Các nhiệm vụ bảo trì quá hạn!",
-            "maintenance_desc": "Có {{count}} nhiệm vụ bảo trì quá hạn. Thực hiện bảo trì để kéo dài tuổi thọ của thiết bị.",
+            "maintenance_desc": "Công việc quá hạn: {{count}}.",
             "go_to_maintenance": "Đi đến Bảo trì",
             "low_stock_title": "Cảnh báo hàng tồn kho thấp",
             "low_stock_desc": "{{count}} mặt hàng đã giảm xuống dưới hạn mức tồn kho tối thiểu của bạn.",
@@ -871,7 +881,12 @@
             "skipped_boxes": "{{count}} hộp hiện có đã bị bỏ qua.",
             "preview_maintenance": "Nhiệm vụ bảo trì",
             "skipped_maintenance": "Đã bỏ qua {{count}} nhiệm vụ bảo trì hiện có.",
-            "restored_maintenance": "Đã khôi phục {{count}} nhiệm vụ bảo trì."
+            "restored_maintenance": "Đã khôi phục {{count}} nhiệm vụ bảo trì.",
+            "restore_row": "Khôi phục từ bản sao lưu",
+            "restore_row_detail": "Giữ bản ghi hiện có, thêm bản ghi còn thiếu.",
+            "choose_file": "Chọn tệp",
+            "open_log": "Xem",
+            "unlock_failed": "Sai cụm mật khẩu hoặc tệp bị hỏng."
         },
         "about": {
             "title": "Về ứng dụng",
@@ -980,7 +995,8 @@
             "revoke_devices_desc": "Xóa tất cả các thiết bị đã nhớ, yêu cầu 2FA khi đăng nhập lần tiếp theo",
             "devices_revoked": "{{count}} thiết bị tin cậy đã bị xóa",
             "devices_error": "Không thể thu hồi các thiết bị",
-            "preparing_setup": "Chuẩn bị thiết lập trình xác thực của bạn..."
+            "preparing_setup": "Chuẩn bị thiết lập trình xác thực của bạn...",
+            "confirm_saved_first": "Hãy xác nhận đã lưu mã trước khi đóng."
         },
         "danger_zone": {
             "title": "Tài khoản",
@@ -1003,7 +1019,8 @@
             "security": "Bảo mật",
             "data": "Dữ liệu",
             "preferences": "Tùy chọn",
-            "about": "Giới thiệu"
+            "about": "Giới thiệu",
+            "borrow": "Yêu cầu mượn"
         },
         "workspace_section": {
             "eyebrow": "Tài khoản và nhà",
@@ -1077,6 +1094,11 @@
             "description": "Xem lại lịch sử được bảo vệ của các thay đổi mặt hàng, cập nhật kho, tệp đính kèm và hành động hàng loạt.",
             "encrypted_title": "Bản ghi hoạt động được lưu trữ được bảo vệ",
             "encrypted_body": "Các hành động và chi tiết hoạt động mới được lưu trữ được mã hóa trong cơ sở dữ liệu và chỉ được giải mã cho phiên hoạt động của bạn."
+        },
+        "install": {
+            "title": "Cài như một ứng dụng",
+            "apple": "Trong Safari, chạm Chia sẻ, rồi chọn Thêm vào Màn hình chính.",
+            "action": "Cài đặt"
         }
     },
     "inventory": {
@@ -1241,7 +1263,8 @@
             "item_label": "Nhãn mặt hàng"
         },
         "all_boxes": "Tất cả các hộp",
-        "box_filter_label": "Lọc theo hộp"
+        "box_filter_label": "Lọc theo hộp",
+        "show_results": "Hiện {{count}} món đồ"
     },
     "categories": {
         "title": "Danh Mục",
@@ -1291,7 +1314,29 @@
         "update_error": "Lỗi cập nhật danh mục",
         "color_required": "Màu phải ở định dạng #RRGGBB",
         "empty_description": "Tạo một vài danh mục để các mục mới theo cùng một cấu trúc và dễ dàng xem lại sau.",
-        "empty_title": "Chưa có danh mục nào"
+        "empty_title": "Chưa có danh mục nào",
+        "icons": {
+            "general": "Chung",
+            "kitchen": "Nhà bếp",
+            "electronics": "Điện tử",
+            "hobbies": "Sở thích",
+            "furniture": "Nội thất",
+            "clothing": "Quần áo",
+            "books": "Sách",
+            "tools": "Dụng cụ",
+            "sports": "Thể thao",
+            "games": "Trò chơi",
+            "music": "Âm nhạc",
+            "garden": "Vườn",
+            "lighting": "Đèn",
+            "appliances": "Đồ gia dụng",
+            "cleaning": "Vệ sinh",
+            "repair": "Sửa chữa",
+            "bags": "Túi",
+            "health": "Sức khỏe",
+            "kids": "Trẻ em",
+            "gifts": "Quà tặng"
+        }
     },
     "rooms": {
         "title": "Phòng",
@@ -1533,7 +1578,11 @@
             "format_hint": "HTML được hỗ trợ. Ví dụ: <b>in đậm</b>, <i>nghiêng</i>, <a href=\"...\">liên kết</a>",
             "from_label": "Người gửi",
             "load_failed_title": "Công cụ email không thể tải",
-            "success_title": "Email đã được gửi"
+            "success_title": "Email đã được gửi",
+            "limit_label": "Giới hạn",
+            "recipient": "Người nhận",
+            "message_label": "Tin nhắn",
+            "limit_reached": "Đã đạt giới hạn gửi. Hãy thử lại sau một phút."
         },
         "overview": {
             "email_warning_title": "Giao email chưa được cấu hình",
@@ -1592,6 +1641,24 @@
                 "system": "Tình trạng hệ thống",
                 "system_body": "{{count}} giờ hoạt động",
                 "storage_chip": "{{count}} MB tải lên"
+            },
+            "tab": "Tổng quan",
+            "facts": {
+                "new_today": "Mới hôm nay",
+                "new_week": "Mới trong 7 ngày qua",
+                "locked": "Bị khóa đăng nhập",
+                "memberships": "Tư cách thành viên",
+                "join_requests": "Yêu cầu tham gia đang chờ",
+                "shared": "Được chia sẻ",
+                "private": "Riêng tư",
+                "lent": "Đang cho mượn",
+                "server": "Máy chủ",
+                "memory": "Bộ nhớ đã dùng",
+                "uptime": "Thời gian hoạt động",
+                "hours": "{{value}} giờ",
+                "uploads": "Tệp tải lên",
+                "email_ready": "Sẵn sàng",
+                "email_missing": "Chưa thiết lập"
             }
         },
         "meta": {
@@ -1625,6 +1692,51 @@
     "landing": {
         "nav": {
             "login": "Đăng nhập"
+        },
+        "title": "Biết rõ mọi thứ trong nhà đang ở đâu.",
+        "lead": "Chụp ảnh và chọn phòng. Khi cần máy khoan, chỉ việc tìm là thấy.",
+        "start": "Tạo tài khoản",
+        "search_label": "Tìm trong nhà mẫu",
+        "search_placeholder": "Thử xem: món đồ hoặc phòng",
+        "boxes": {
+            "title": "Xem trong hộp mà không cần mở.",
+            "text": "Dán nhãn lên hộp rồi quét bằng điện thoại. Hãy thử một trong các hộp này.",
+            "scan": "Quét nhãn"
+        },
+        "loans": {
+            "title": "Nhớ ai đang giữ đồ.",
+            "text": "Ghi lại ai mượn và khi nào trả. Quá ngày bạn sẽ được nhắc."
+        },
+        "vault": {
+            "title": "Chỉ bạn đọc được kho của mình.",
+            "text": "Dữ liệu được mã hóa trên thiết bị của bạn. Máy chủ chỉ thấy những ký tự vô nghĩa.",
+            "you": "Bạn",
+            "server": "Máy chủ",
+            "passport": "Số hộ chiếu",
+            "door": "Mã cửa",
+            "wifi": "Mật khẩu Wi-Fi"
+        },
+        "own": {
+            "title": "Chạy trên máy tính của chính bạn.",
+            "text": "Dữ liệu ở lại với bạn. Miễn phí, mã nguồn mở, không thuê bao.",
+            "download": "Tải ứng dụng",
+            "server": "Máy chủ hoặc NAS",
+            "source": "Mã nguồn"
+        },
+        "end": "Bắt đầu với một căn phòng.",
+        "demo": {
+            "drill": "Máy khoan pin",
+            "camera": "Máy ảnh",
+            "plant": "Cây lưỡi hổ",
+            "headphones": "Tai nghe",
+            "kettle": "Ấm đun nước",
+            "guitar": "Đàn guitar mộc",
+            "suitcase": "Va li",
+            "lamp": "Đèn bàn",
+            "radio": "Đài radio",
+            "books": "Sách nấu ăn",
+            "mug": "Cốc",
+            "bottle": "Dầu ô liu"
         }
     },
     "intro": {
@@ -1720,7 +1832,8 @@
         "local_not_found": "Không có trong kho của bạn",
         "local_not_found_msg": "Bạn có thể sử dụng mã vạch như hiện tại hoặc chọn tìm kiếm sản phẩm trực tuyến.",
         "search_online": "Tìm kiếm trực tuyến",
-        "online_search_privacy": "Tìm kiếm trực tuyến sẽ kiểm tra cơ sở dữ liệu sản phẩm công cộng để tìm mã vạch này."
+        "online_search_privacy": "Tìm kiếm trực tuyến sẽ kiểm tra cơ sở dữ liệu sản phẩm công cộng để tìm mã vạch này.",
+        "torch": "Đèn pin"
     },
     "item_qr": {
         "hint_mobile": "📱 Quét mã QR này bằng điện thoại của bạn để truy cập mục nhanh chóng",
@@ -2268,7 +2381,8 @@
         "joined": "Bạn đã tham gia nhà",
         "invalid_key": "Khóa nhà không hợp lệ",
         "members_loaded": "Đã tải thành viên nhà",
-        "key_copied": "Đã sao chép khóa nhà"
+        "key_copied": "Đã sao chép khóa nhà",
+        "unplaced": "Chưa có phòng"
     },
     "errors": {
         "generic": "Đã xảy ra lỗi",
@@ -2448,7 +2562,8 @@
             "has_tasks": "{{count}} Nhiệm vụ",
             "new_item_warning_title": "Lưu mục đang chờ",
             "new_item_warning_desc": "Bạn phải lưu mục này trước để thêm lịch bảo trì.",
-            "manage_desc": "Quản lý lịch bảo trì cho thiết bị hoặc mục này."
+            "manage_desc": "Quản lý lịch bảo trì cho thiết bị hoặc mục này.",
+            "frequency_hint": "Để trống nếu chỉ làm một lần"
         },
         "fields": {
             "task_name": "Tên nhiệm vụ",
@@ -2468,7 +2583,8 @@
         },
         "detail_card_desc": "Theo dõi bảo trì định kỳ hoặc một lần được lên lịch cho mục này.",
         "no_tasks": "Không có nhiệm vụ bảo trì nào được gán cho mục này.",
-        "confirm_delete": "Nhiệm vụ này sẽ bị xóa. Bạn có chắc không?"
+        "confirm_delete": "Nhiệm vụ này sẽ bị xóa. Bạn có chắc không?",
+        "group_planned": "Đã lên kế hoạch"
     },
     "error_boundary": {
         "title": "Một cái gì đó cần được làm mới",
@@ -2548,7 +2664,9 @@
             "borrow_close_title": "Vay lợi nhuận đến hạn sớm",
             "date_body": "{{item}}: {{date}}",
             "remaining_body": "{{item}}: {{count}} ngày còn lại ({{date}})"
-        }
+        },
+        "group_urgent": "Khẩn cấp",
+        "group_next": "Tiếp theo"
     },
     "service": {
         "title": "Trung tâm dịch vụ và bảo hành",
@@ -2832,5 +2950,23 @@
             "unknown_origin": "Khóa truy cập không khả dụng tại địa chỉ này.",
             "unsupported_browser": "Trình duyệt này không hỗ trợ khóa truy cập."
         }
+    },
+    "home": {
+        "title": "Nhà của tôi",
+        "attention": "Cần xem",
+        "running_low": "Sắp hết"
+    },
+    "palette": {
+        "title": "Tìm kiếm",
+        "placeholder": "Tìm món đồ, phòng hoặc trang",
+        "recent": "Mới thêm",
+        "show_all": "Xem tất cả kết quả",
+        "actions": "Thao tác",
+        "add_named": "Thêm “{{name}}”",
+        "pages": "Trang"
+    },
+    "offline": {
+        "title": "Không có kết nối",
+        "body": "Không thể kết nối đến máy chủ {{brandName}} của bạn. Trang sẽ tự mở khi có kết nối lại."
     }
 }

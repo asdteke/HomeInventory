@@ -83,7 +83,16 @@
             "box": "Boaty",
             "no_box": "Tsy misy boaty",
             "box_help": "Omeo boaty iray ity zavatra ity. Rehefa omena, dia manaraka ny toerana voatahiry ao amin'ny boaty izy.",
-            "box_location_title": "Ny toerana ao amin'ny boaty no ho ampiasaina"
+            "box_location_title": "Ny toerana ao amin'ny boaty no ho ampiasaina",
+            "error_date": "Soraty ho andro.volana.taona ny daty.",
+            "error_price": "Soraty ho isa misy desimaly roa farafahabetsany ny vidiny.",
+            "error_currency": "Soraty ny kaodin'ny vola.",
+            "error_warranty_start": "Ampio ny daty fanombohan'ny antoka na ny datin'ny faktiora.",
+            "error_warranty_duration": "Ampio ny faharetan'ny antoka.",
+            "date_format": "AA.VV.TTTT",
+            "pick_date": "misafidiana ao amin'ny kalandrie",
+            "invoice_warranty": "Faktiora sy antoka",
+            "file_limit": "PDF, sary na lahatsoratra, hatramin'ny 10 MB"
         },
         "messages": {
             "quick_add_success": "✓ \"{{barcode}}\" nampiana haingana - afaka manova aoriana ianao",
@@ -210,7 +219,8 @@
         "record_count": "{{count}} firaketana",
         "copied": "Copied",
         "print_copy_link": "Copy link",
-        "print_launcher_hint": "No print dialog opened? The app window may not support printing. Copy this page link and open it in your browser to print or save as PDF."
+        "print_launcher_hint": "No print dialog opened? The app window may not support printing. Copy this page link and open it in your browser to print or save as PDF.",
+        "move": "Afindrao"
     },
     "auth": {
         "login": {
@@ -390,7 +400,7 @@
             "storage_hint": "Tehirizo ao amin'ny mpitantana ny tenimiafina na toerana hafa azo antoka ivelan'ny aterineto izany.",
             "copied": "Nadika"
         },
-        "password_requirements": "Ampiasao farafahakeliny {{min}} litera miaraka amin'ny sora-baventy, sora-tanana, isa, ary mari-pamantarana.",
+        "password_requirements": "Mampiasà litera {{min}} farafahakeliny.",
         "logout": "Fandehanana",
         "logging_in": "Miditra amin'ny ...",
         "welcome": "Tongasoa eto amin'ny {{brandName}}",
@@ -490,7 +500,7 @@
             "contains_email": "Tsy tokony hahitana ny mombamomba ny mailaka ny tenimiafina"
         },
         "account_locked": "Fametrahana fidirana tsy nahomby loatra. Azafady, andramo indray ao anatin'ny {{minutes}} minitra.",
-        "password_guidance_v270": "Ny tenimiafina dia tsy maintsy manana tarehintsoratra {{min}} farafahakeliny · 12+ ★"
+        "password_guidance_v270": "Litera {{min}} farafahakeliny. {{recommended}} na mihoatra no atolotra; azo atao ny mampiasa elanelana."
     },
     "navigation": {
         "home": "Trano",
@@ -503,14 +513,14 @@
         "admin_panel": "Tabilao Admin",
         "logout": "Fivoahana",
         "menu": "Menio",
-        "personal_vault": "Taham-pahamehana manokana",
+        "personal_vault": "Vata Fiarovana",
         "borrow_requests": "Fangatahana Mindrana",
         "scan_item_qr": "QR zavatra",
         "logout_aria": "Mivoaka amin'ny kaontinao",
         "logout_title": "Hivoaka ve ianao?",
         "logout_description": "Haverina any amin'ny efijery fidirana ianao ary mila miditra indray mba hitantanana ny tahiry ao an-tokantrano.",
         "logout_warning": "Ampiasao izany rehefa vita amin'ny fitaovana iombonana na manokana ianao.",
-        "maintenance": "Fandaharam-potoana fikojakojana",
+        "maintenance": "Fikojakojana",
         "shopping": "Lisitry ny fividianana",
         "activity": "Hetsika",
         "notifications": "Fampahafantarana",
@@ -560,7 +570,7 @@
             "title": "Trano",
             "description_ready": "Karohy ny tahirinao, jereo ny fanampim-baovao farany, ary mandehana haingana amin'ny asa manaraka.",
             "description_empty": "Atombohy ny fananganana firaketana an-trano milamina sy azo tadiavina avy amin'ny teboka fanombohana mazava iray.",
-            "loading_description": "Manomana ny fijery ny tranonao. Hiseho tsy ho ela ny fanampim-baovao farany sy ny fikarohana haingana."
+            "loading_description": "Manomana ny topimaso momba ny tranonao."
         },
         "top_bar": {
             "beta": "Beta",
@@ -646,10 +656,10 @@
         "search_item": "Fikarohana Item",
         "alerts": {
             "expired_title": "Lasa lany daty ny entana!",
-            "expired_desc": "Misy entana {{count}} lany daty ao amin'ny lisitry ny entanao. Azafady jereo ireo ho fiarovana anao.",
+            "expired_desc": "Entana lany daty: {{count}}.",
             "view_items": "Jereo ny entana",
             "maintenance_title": "Asa fikojakojana tara!",
-            "maintenance_desc": "Misy asa fikojakojana {{count}} tsy vita. Ataovy ny fikojakojana mba haharetan'ny fitaovanao.",
+            "maintenance_desc": "Asa tara: {{count}}.",
             "go_to_maintenance": "Mankanesa any amin'ny Fikojakojana",
             "low_stock_title": "Fampitandremana Tahiry Ambany",
             "low_stock_desc": "{{count}} ny entana no latsaky ny fetra tahiry farany ambany napetrakao.",
@@ -871,7 +881,12 @@
             "skipped_boxes": "{{count}} boaty efa misy no tsy nasiana.",
             "preview_maintenance": "Asa fikojakojana",
             "skipped_maintenance": "Asa fikojakojana {{count}} efa misy no tsy noraisina.",
-            "restored_maintenance": "Asa fikojakojana {{count}} no naverina."
+            "restored_maintenance": "Asa fikojakojana {{count}} no naverina.",
+            "restore_row": "Avereno avy amin'ny kopia tahiry",
+            "restore_row_detail": "Tazonina ny rakitra efa misy, ampiana izay tsy hita.",
+            "choose_file": "Misafidiana rakitra",
+            "open_log": "Jereo",
+            "unlock_failed": "Diso ny andian-teny miafina, na simba ny rakitra."
         },
         "about": {
             "title": "Momba ny Fampiharana",
@@ -980,7 +995,8 @@
             "revoke_devices_desc": "Esory ny fitaovana rehetra tsaroana, mitaky 2FA amin'ny fidirana manaraka",
             "devices_revoked": "ny {{count}} fitaovana azo itokisana dia nesorina",
             "devices_error": "Tsy nahomby ny fanafoanana ny fitaovana",
-            "preparing_setup": "Manomana ny fanamarinana ny fanamarinana anao ..."
+            "preparing_setup": "Manomana ny fanamarinana ny fanamarinana anao ...",
+            "confirm_saved_first": "Hamafiso fa voatahirinao ny kaody alohan'ny hanidiana."
         },
         "danger_zone": {
             "title": "Kaonty",
@@ -1003,7 +1019,8 @@
             "security": "Fiarovana",
             "data": "Angona",
             "preferences": "Safidy",
-            "about": "Momba"
+            "about": "Momba",
+            "borrow": "Fangatahana findramana"
         },
         "workspace_section": {
             "eyebrow": "Kaonty sy trano",
@@ -1077,6 +1094,11 @@
             "description": "Diniho ny tantara voaaro momba ny fanovana zavatra, fanavaozana tahiry, fanampin-javatra, ary hetsika betsaka.",
             "encrypted_title": "Ny firaketana hetsika dia voaaro amin'ny fitehirizana",
             "encrypted_body": "Ny hetsika vaovao sy ny antsipirihany dia tehirizina voarakitra ao anaty angon-drakitra ary afahana fotsiny amin'ny fivoriana mavitrika misy anao."
+        },
+        "install": {
+            "title": "Apetraho toy ny rindranasa",
+            "apple": "Ao amin'ny Safari, tsindrio ny Share, avy eo ny Add to Home Screen.",
+            "action": "Apetraho"
         }
     },
     "inventory": {
@@ -1241,7 +1263,8 @@
             "item_label": "Marika Entana"
         },
         "all_boxes": "Boat rehetra",
-        "box_filter_label": "Sivana araka ny boaty"
+        "box_filter_label": "Sivana araka ny boaty",
+        "show_results": "Asehoy ny entana {{count}}"
     },
     "categories": {
         "title": "Sokajy",
@@ -1291,7 +1314,29 @@
         "update_error": "Nisy olana tamin'ny fanavaozana ny sokajy",
         "color_required": "Ny loko dia tsy maintsy amin'ny endrika #RRGGBB",
         "empty_description": "Mametraha sokajy vitsivitsy mba hanaraka ny firafitra mitovy ny entana vaovao ary ho mora jerena any aoriana.",
-        "empty_title": "Tsy misy sokajy mbola"
+        "empty_title": "Tsy misy sokajy mbola",
+        "icons": {
+            "general": "Ankapobeny",
+            "kitchen": "Lakozia",
+            "electronics": "Elektronika",
+            "hobbies": "Fialam-boly",
+            "furniture": "Fanaka",
+            "clothing": "Fitafiana",
+            "books": "Boky",
+            "tools": "Fitaovana",
+            "sports": "Fanatanjahantena",
+            "games": "Lalao",
+            "music": "Mozika",
+            "garden": "Zaridaina",
+            "lighting": "Jiro",
+            "appliances": "Fitaovana ao an-trano",
+            "cleaning": "Fanadiovana",
+            "repair": "Fanamboarana",
+            "bags": "Kitapo",
+            "health": "Fahasalamana",
+            "kids": "Ankizy",
+            "gifts": "Fanomezana"
+        }
     },
     "rooms": {
         "title": "Efitrano",
@@ -1533,7 +1578,11 @@
             "format_hint": "Tena tohanana ny HTML. Ohatra: <b>matevina</b>, <i>miendrika italic</i>, <a href=\"...\">rohy</a>",
             "from_label": "Mpandefa",
             "load_failed_title": "Tsy afaka nalaina ny fitaovana mailaka",
-            "success_title": "Nalefa ny mailaka"
+            "success_title": "Nalefa ny mailaka",
+            "limit_label": "Fetra",
+            "recipient": "Mpandray",
+            "message_label": "Hafatra",
+            "limit_reached": "Tratra ny fetran'ny fandefasana. Andramo indray rehefa afaka iray minitra."
         },
         "overview": {
             "email_warning_title": "Tsy voaomana ny fandefasana mailaka",
@@ -1592,6 +1641,24 @@
                 "system": "Fahasalaman'ny rafitra",
                 "system_body": "{{count}} ora nampandehanana",
                 "storage_chip": "{{count}} MB fampakaram-boky"
+            },
+            "tab": "Topimaso",
+            "facts": {
+                "new_today": "Vaovao androany",
+                "new_week": "Vaovao tato anatin'ny 7 andro",
+                "locked": "Voahidy ny fidirana",
+                "memberships": "Fidirana ho mpikambana",
+                "join_requests": "Fangatahana hiditra miandry",
+                "shared": "Zaraina",
+                "private": "Manokana",
+                "lent": "Ampindramina",
+                "server": "Mpizara",
+                "memory": "Fampiasana fitadidiana",
+                "uptime": "Fotoana niasana",
+                "hours": "Ora {{value}}",
+                "uploads": "Rakitra nalefa",
+                "email_ready": "Vonona",
+                "email_missing": "Tsy mbola namboarina"
             }
         },
         "meta": {
@@ -1625,6 +1692,51 @@
     "landing": {
         "nav": {
             "login": "Midira"
+        },
+        "title": "Fantaro hoe aiza ny zava-drehetra ao an-tranonao.",
+        "lead": "Makà sary ary misafidiana efitra. Rehefa mila ny perseza ianao, karohy fotsiny.",
+        "start": "Mamorona kaonty",
+        "search_label": "Karohy ao amin'ny trano santionany",
+        "search_placeholder": "Andramo: entana na efitra",
+        "boxes": {
+            "title": "Jereo ny ao anaty boaty tsy manokatra azy.",
+            "text": "Apetaho etikety izy ary skanio amin'ny findainao. Andramo ny iray amin'ireto.",
+            "scan": "Skanio ny etikety"
+        },
+        "loans": {
+            "title": "Tsarovy hoe iza no mitazona azy.",
+            "text": "Soraty hoe iza no nindrana azy ary rahoviana no tokony hiverina. Hahazo fampatsiahivana ianao rehefa dila ny andro."
+        },
+        "vault": {
+            "title": "Ianao ihany no afaka mamaky ny vatasaronao.",
+            "text": "Afenina amin'ny kaody eo amin'ny fitaovanao izy io. Litera tsy misy dikany ihany no hitan'ny mpizara.",
+            "you": "Ianao",
+            "server": "Ny mpizara",
+            "passport": "Laharan'ny pasipaoro",
+            "door": "Kaodin'ny varavarana",
+            "wifi": "Tenimiafin'ny Wi-Fi"
+        },
+        "own": {
+            "title": "Mandeha amin'ny solosainao manokana izy.",
+            "text": "Mijanona eo aminao ny rakitrao. Maimaim-poana, loharano malalaka, tsy misy famandrihana.",
+            "download": "Alaivo ny rindranasa",
+            "server": "Mpizara na NAS",
+            "source": "Kaody loharano"
+        },
+        "end": "Atombohy amin'ny efitra iray.",
+        "demo": {
+            "drill": "Perseza tsy misy tariby",
+            "camera": "Fakantsary",
+            "plant": "Zavamaniry sansevieria",
+            "headphones": "Fihainoana an-doha",
+            "kettle": "Fampangotrahana rano",
+            "guitar": "Gitara akostika",
+            "suitcase": "Valizy",
+            "lamp": "Jiro ambony latabatra",
+            "radio": "Radio",
+            "books": "Boky fahandro",
+            "mug": "Kaopy",
+            "bottle": "Menaka oliva"
         }
     },
     "intro": {
@@ -1720,7 +1832,8 @@
         "local_not_found": "Tsy ao amin'ny tahirinao",
         "local_not_found_msg": "Azonao ampiasaina toy ny izy ity barcode na misafidy fikarohana vokatra amin'ny aterineto.",
         "search_online": "Mikaroka amin'ny Internet",
-        "online_search_privacy": "Ny fikarohana an-tserasera dia hanamarina ny angon-drakitra momba ny vokatra ho an'ny daholobe momba ity barcode ity."
+        "online_search_privacy": "Ny fikarohana an-tserasera dia hanamarina ny angon-drakitra momba ny vokatra ho an'ny daholobe momba ity barcode ity.",
+        "torch": "Jiro paosy"
     },
     "item_qr": {
         "hint_mobile": "📱 Skànao ity kaody QR ity amin'ny findainao mba hahafahanao miditra amin'ny zavatra haingana",
@@ -1883,7 +1996,7 @@
         }
     },
     "vault": {
-        "title": "Taham-pahamehana manokana",
+        "title": "Vata Fiarovana",
         "subtitle": "Faritra manokana izay afaka esorina amin'ny fanalahidy ao amin'ny mpitety tranonkala ihany ary tsy azon'ny mpizara vakiana mivantana.",
         "status_unlocked": "Taham-pahamehana nosokafana",
         "status_locked": "Taham-pahamehana voaaro",
@@ -2268,7 +2381,8 @@
         "joined": "Niditra tao an-trano ianao",
         "invalid_key": "Fanalahidin'ny trano tsy manan-kery",
         "members_loaded": "Mpikambana ao amin'ny Antenimieram-pirenena feno",
-        "key_copied": "Ny fanalahidin'ny trano dia nadika"
+        "key_copied": "Ny fanalahidin'ny trano dia nadika",
+        "unplaced": "Tsy mbola misy efitra"
     },
     "errors": {
         "generic": "Nisy hadisoana nitranga",
@@ -2448,7 +2562,8 @@
             "has_tasks": "Asa {{count}}",
             "new_item_warning_title": "Tsy mbola voatahiry ny entana",
             "new_item_warning_desc": "Tsy maintsy tazoninao aloha ity entana ity vao afaka manampy fandaharam-potoana fikojakojana.",
-            "manage_desc": "Tantano ny fandaharam-potoana fikojakojana ho an'ity fitaovana na entana ity."
+            "manage_desc": "Tantano ny fandaharam-potoana fikojakojana ho an'ity fitaovana na entana ity.",
+            "frequency_hint": "Avelao ho foana raha asa indray mandeha"
         },
         "fields": {
             "task_name": "Anaran'ny Asa",
@@ -2468,7 +2583,8 @@
         },
         "detail_card_desc": "Fanaraha-maso fikojakojana tsy tapaka na indray mandeha voalahatra ho an'ity entana ity.",
         "no_tasks": "Tsy misy asa fikojakojana natokana ho an'ity entana ity.",
-        "confirm_delete": "Hesorina ity asa ity. Azonao antoka ve?"
+        "confirm_delete": "Hesorina ity asa ity. Azonao antoka ve?",
+        "group_planned": "Voaomana"
     },
     "error_boundary": {
         "title": "Misy zavatra mila famelombelomana",
@@ -2548,7 +2664,9 @@
             "borrow_close_title": "Fampindramana ho voaloa tsy ho ela",
             "date_body": "{{item}}: {{date}}",
             "remaining_body": "{{item}}: andro {{count}} sisa ({{date}})"
-        }
+        },
+        "group_urgent": "Maika",
+        "group_next": "Manaraka"
     },
     "service": {
         "title": "Foibe Fanompoana sy Antoka",
@@ -2832,5 +2950,23 @@
             "unknown_origin": "Tsy misy passkey amin'ity adiresy ity.",
             "unsupported_browser": "Tsy manohana passkey ity mpitety ity."
         }
+    },
+    "home": {
+        "title": "Ny tranoko",
+        "attention": "Mila jerena",
+        "running_low": "Efa ho lany"
+    },
+    "palette": {
+        "title": "Karohy",
+        "placeholder": "Karohy entana, efitra na pejy",
+        "recent": "Nampiana vao haingana",
+        "show_all": "Asehoy ny valiny rehetra",
+        "actions": "Hetsika",
+        "add_named": "Ampio “{{name}}”",
+        "pages": "Pejy"
+    },
+    "offline": {
+        "title": "Tsy misy fifandraisana",
+        "body": "Tsy azo idirana ny mpizara {{brandName}} anao. Hisokatra ho azy izy rehefa miverina ny fifandraisana."
     }
 }

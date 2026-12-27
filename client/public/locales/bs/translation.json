@@ -83,7 +83,16 @@
             "box": "Kutija",
             "no_box": "Nema kutije",
             "box_help": "Dodijelite ovaj predmet jednoj kutiji. Dok je dodijeljen, slijedi spremljenu lokaciju kutije.",
-            "box_location_title": "Lokacija kutije će biti korištena"
+            "box_location_title": "Lokacija kutije će biti korištena",
+            "error_date": "Napišite datum kao dan.mjesec.godina.",
+            "error_price": "Napišite cijenu kao broj s najviše dvije decimale.",
+            "error_currency": "Napišite oznaku valute.",
+            "error_warranty_start": "Dodajte početak garancije ili datum računa.",
+            "error_warranty_duration": "Dodajte trajanje garancije.",
+            "date_format": "DD.MM.GGGG",
+            "pick_date": "izaberi iz kalendara",
+            "invoice_warranty": "Račun i garancija",
+            "file_limit": "PDF, slika ili tekst, do 10 MB"
         },
         "messages": {
             "quick_add_success": "✓ „{{barcode}}“ brzo dodano - kasnije možete urediti",
@@ -210,7 +219,8 @@
         "record_count": "{{count}} zapisa",
         "copied": "Copied",
         "print_copy_link": "Copy link",
-        "print_launcher_hint": "No print dialog opened? The app window may not support printing. Copy this page link and open it in your browser to print or save as PDF."
+        "print_launcher_hint": "No print dialog opened? The app window may not support printing. Copy this page link and open it in your browser to print or save as PDF.",
+        "move": "Premjesti"
     },
     "auth": {
         "login": {
@@ -490,7 +500,7 @@
             "contains_email": "Lozinka ne smije sadržavati informacije o vašoj e-pošti"
         },
         "account_locked": "Previše neuspješnih pokušaja prijave. Molimo pokušajte ponovo za {{minutes}} minuta.",
-        "password_guidance_v270": "Lozinka mora imati najmanje {{min}} karaktera · 12+ ★"
+        "password_guidance_v270": "Najmanje {{min}} znakova. Preporučuje se {{recommended}} ili više; razmaci su dozvoljeni."
     },
     "navigation": {
         "home": "Početna",
@@ -560,7 +570,7 @@
             "title": "Početna",
             "description_ready": "Pretražite svoj inventar, pregledajte nedavne dodatke i brzo prijeđite na naredni zadatak.",
             "description_empty": "Počnite graditi miran, pretraživ način vođenja evidencije doma sa jedne jasne početne tačke.",
-            "loading_description": "Priprema vašeg prikaza doma. Nedavni dodaci i brza pretraga će se uskoro pojaviti."
+            "loading_description": "Pripremamo početni prikaz."
         },
         "top_bar": {
             "beta": "Beta",
@@ -646,10 +656,10 @@
         "search_item": "Stavka pretrage",
         "alerts": {
             "expired_title": "Predmeti su istekli!",
-            "expired_desc": "U vašem inventaru je {{count}} isteklih predmeta. Molimo provjerite ih radi vaše sigurnosti.",
+            "expired_desc": "Predmeti kojima je istekao rok: {{count}}.",
             "view_items": "Pogledajte stavke",
             "maintenance_title": "Zakasnili zadaci održavanja!",
-            "maintenance_desc": "Postoji {{count}} zakasnelih zadataka održavanja. Obavite održavanje kako biste produžili vijek trajanja vaših uređaja.",
+            "maintenance_desc": "Zadaci koji kasne: {{count}}.",
             "go_to_maintenance": "Idite na održavanje",
             "low_stock_title": "Upozorenje na nizak nivo zaliha",
             "low_stock_desc": "{{count}} artikala je palo ispod vašeg minimalnog limita zaliha.",
@@ -871,7 +881,12 @@
             "skipped_boxes": "{{count}} postojećih kutija preskočeno.",
             "preview_maintenance": "Zadaci održavanja",
             "skipped_maintenance": "{{count}} postojećih zadataka održavanja preskočeno.",
-            "restored_maintenance": "{{count}} zadataka održavanja vraćeno."
+            "restored_maintenance": "{{count}} zadataka održavanja vraćeno.",
+            "restore_row": "Vrati iz rezervne kopije",
+            "restore_row_detail": "Postojeći zapisi ostaju, a oni koji nedostaju se dodaju.",
+            "choose_file": "Izaberi datoteku",
+            "open_log": "Otvori",
+            "unlock_failed": "Pogrešna lozinka ili je datoteka oštećena."
         },
         "about": {
             "title": "O aplikaciji",
@@ -980,7 +995,8 @@
             "revoke_devices_desc": "Ukloni sve zapamćene uređaje, zahtijevajući 2FA pri sljedećem prijavljivanju",
             "devices_revoked": "{{count}} pouzdani uređaj(i) uklonjeno",
             "devices_error": "Neuspješno opozivanje uređaja",
-            "preparing_setup": "Pripremam tvoj autentifikator..."
+            "preparing_setup": "Pripremam tvoj autentifikator...",
+            "confirm_saved_first": "Prije zatvaranja potvrdite da ste sačuvali kodove."
         },
         "danger_zone": {
             "title": "Račun",
@@ -1003,7 +1019,8 @@
             "security": "Sigurnost",
             "data": "Podaci",
             "preferences": "Preferencije",
-            "about": "O"
+            "about": "O",
+            "borrow": "Zahtjevi za posudbu"
         },
         "workspace_section": {
             "eyebrow": "Račun i kuće",
@@ -1077,6 +1094,11 @@
             "description": "Pregledajte zaštićenu historiju promjena stavki, ažuriranja zaliha, privitaka i grupnih radnji.",
             "encrypted_title": "Evidencije aktivnosti su zaštićene",
             "encrypted_body": "Nove radnje i detalji aktivnosti se pohranjuju enkriptovani u bazi podataka i dekriptiraju se samo za vašu aktivnu sesiju."
+        },
+        "install": {
+            "title": "Instaliraj kao aplikaciju",
+            "apple": "U Safariju dodirnite „Podijeli“, zatim „Dodaj na početni ekran“.",
+            "action": "Instaliraj"
         }
     },
     "inventory": {
@@ -1241,7 +1263,8 @@
             "item_label": "Etiketa stavke"
         },
         "all_boxes": "Sve kutije",
-        "box_filter_label": "Filtriraj po kutiji"
+        "box_filter_label": "Filtriraj po kutiji",
+        "show_results": "Prikaži predmete: {{count}}"
     },
     "categories": {
         "title": "Kategorije",
@@ -1291,7 +1314,29 @@
         "update_error": "Kategorija ažuriranja grešaka",
         "color_required": "Boja mora biti u formatu #RRGGBB",
         "empty_description": "Napravite nekoliko kategorija kako bi novi predmeti pratili istu strukturu i kako bi ih bilo lakše pregledati kasnije.",
-        "empty_title": "Još nema kategorija"
+        "empty_title": "Još nema kategorija",
+        "icons": {
+            "general": "Općenito",
+            "kitchen": "Kuhinja",
+            "electronics": "Elektronika",
+            "hobbies": "Hobiji",
+            "furniture": "Namještaj",
+            "clothing": "Odjeća",
+            "books": "Knjige",
+            "tools": "Alat",
+            "sports": "Sport",
+            "games": "Igre",
+            "music": "Muzika",
+            "garden": "Bašta",
+            "lighting": "Rasvjeta",
+            "appliances": "Kućanski aparati",
+            "cleaning": "Čišćenje",
+            "repair": "Popravke",
+            "bags": "Torbe",
+            "health": "Zdravlje",
+            "kids": "Djeca",
+            "gifts": "Pokloni"
+        }
     },
     "rooms": {
         "title": "Sobe",
@@ -1533,7 +1578,11 @@
             "format_hint": "HTML je podržan. Na primjer: <b>podebljano</b>, <i>kurziv</i>, <a href=\"...\">link</a>",
             "from_label": "Pošiljalac",
             "load_failed_title": "Alati za e-poštu se nisu mogli učitati",
-            "success_title": "E-poruka poslana"
+            "success_title": "E-poruka poslana",
+            "limit_label": "Ograničenje",
+            "recipient": "Primalac",
+            "message_label": "Poruka",
+            "limit_reached": "Dostignuto je ograničenje slanja. Pokušajte ponovo za minutu."
         },
         "overview": {
             "email_warning_title": "Dostava e-pošte nije konfigurirana",
@@ -1569,7 +1618,7 @@
                 "categories_global_body": "Sve definicije kategorija pohranjene u svakom domaćinstvu.",
                 "locations_global": "Sačuvane lokacije",
                 "locations_global_body": "Zapisnici imenovanih lokacija kreirani unutar soba.",
-                "active_borrows": "Aktivni pozajmljeni >>> Zapisnici pozajmljivanja koji su još uvijek otvoreni.",
+                "active_borrows": "Aktivne posudbe",
                 "active_borrows_body": "Zapisnici posudbe koji su još uvijek otvoreni."
             },
             "email_warning_body": "Administratori i dalje mogu pregledavati platformu, ali akcije slanja e-pošte trenutno nisu dostupne dok se Resend ne konfigurira.",
@@ -1592,6 +1641,24 @@
                 "system": "Zdravlje sistema",
                 "system_body": "{{count}} sati rada",
                 "storage_chip": "{{count}} MB prenosa"
+            },
+            "tab": "Pregled",
+            "facts": {
+                "new_today": "Novi danas",
+                "new_week": "Novi u zadnjih 7 dana",
+                "locked": "Zaključana prijava",
+                "memberships": "Članstva",
+                "join_requests": "Zahtjevi za pridruživanje na čekanju",
+                "shared": "Dijeljeni",
+                "private": "Privatni",
+                "lent": "Posuđeno",
+                "server": "Server",
+                "memory": "Memorija",
+                "uptime": "Vrijeme rada",
+                "hours": "{{value}} h",
+                "uploads": "Otpremljene datoteke",
+                "email_ready": "Spremno",
+                "email_missing": "Nije postavljeno"
             }
         },
         "meta": {
@@ -1625,6 +1692,51 @@
     "landing": {
         "nav": {
             "login": "Prijava"
+        },
+        "title": "Znajte gdje je svaka stvar u kući.",
+        "lead": "Slikajte stvar i izaberite sobu. Kad vam zatreba bušilica, samo je potražite.",
+        "start": "Napravi nalog",
+        "search_label": "Pretraži primjer doma",
+        "search_placeholder": "Probajte: predmet ili soba",
+        "boxes": {
+            "title": "Vidite šta je u kutiji bez otvaranja.",
+            "text": "Zalijepite naljepnicu i skenirajte je telefonom. Probajte na nekoj od ovih.",
+            "scan": "Skeniraj naljepnicu"
+        },
+        "loans": {
+            "title": "Zapamtite kod koga je.",
+            "text": "Zapišite ko je posudio stvar i kada je treba vratiti. Kad taj dan prođe, dobit ćete podsjetnik."
+        },
+        "vault": {
+            "title": "Samo vi možete čitati svoj sef.",
+            "text": "Šifrira se na vašem uređaju. Server vidi samo besmislene znakove.",
+            "you": "Vi",
+            "server": "Server",
+            "passport": "Broj pasoša",
+            "door": "Šifra za vrata",
+            "wifi": "Wi-Fi lozinka"
+        },
+        "own": {
+            "title": "Radi na vašem računaru.",
+            "text": "Vaši zapisi ostaju kod vas. Besplatno, otvorenog koda, bez pretplate.",
+            "download": "Preuzmi aplikaciju",
+            "server": "Server ili NAS",
+            "source": "Izvorni kod"
+        },
+        "end": "Počnite s jednom sobom.",
+        "demo": {
+            "drill": "Akumulatorska bušilica",
+            "camera": "Fotoaparat",
+            "plant": "Sansevijerija",
+            "headphones": "Slušalice",
+            "kettle": "Kuhalo za vodu",
+            "guitar": "Akustična gitara",
+            "suitcase": "Kofer",
+            "lamp": "Stolna lampa",
+            "radio": "Radio",
+            "books": "Kuharice",
+            "mug": "Šolja",
+            "bottle": "Maslinovo ulje"
         }
     },
     "intro": {
@@ -1720,7 +1832,8 @@
         "local_not_found": "Nije u vašem inventaru",
         "local_not_found_msg": "Možete koristiti barkod takav kakav jest ili odabrati online pretragu proizvoda.",
         "search_online": "Traži na mreži",
-        "online_search_privacy": "Online pretraga će provjeriti javne baze podataka proizvoda za ovaj bar kod."
+        "online_search_privacy": "Online pretraga će provjeriti javne baze podataka proizvoda za ovaj bar kod.",
+        "torch": "Lampa"
     },
     "item_qr": {
         "hint_mobile": "📱 Skenirajte ovaj QR kod svojim telefonom da brzo pristupite predmetu",
@@ -2268,7 +2381,8 @@
         "joined": "Pridružio si se kući",
         "invalid_key": "Nevažeći kućni ključ",
         "members_loaded": "Članovi Doma su utovareni",
-        "key_copied": "Ključ kuće kopiran"
+        "key_copied": "Ključ kuće kopiran",
+        "unplaced": "Još bez sobe"
     },
     "errors": {
         "generic": "Došlo je do greške",
@@ -2448,7 +2562,8 @@
             "has_tasks": "{{count}} Zadaci",
             "new_item_warning_title": "Stavka čuva u toku",
             "new_item_warning_desc": "Prvo morate sačuvati ovu stavku da biste dodali raspored održavanja.",
-            "manage_desc": "Upravljajte rasporedima održavanja za ovaj uređaj ili predmet."
+            "manage_desc": "Upravljajte rasporedima održavanja za ovaj uređaj ili predmet.",
+            "frequency_hint": "Ostavite prazno za jednokratan zadatak"
         },
         "fields": {
             "task_name": "Naziv zadatka",
@@ -2468,7 +2583,8 @@
         },
         "detail_card_desc": "Praćenje periodičnog ili jednokratnog održavanja zakazano za ovaj predmet.",
         "no_tasks": "Nema zadataka održavanja dodijeljenih ovom predmetu.",
-        "confirm_delete": "Ovaj zadatak će biti obrisan. Da li ste sigurni?"
+        "confirm_delete": "Ovaj zadatak će biti obrisan. Da li ste sigurni?",
+        "group_planned": "Planirano"
     },
     "error_boundary": {
         "title": "Nešto treba osvježenje",
@@ -2548,7 +2664,9 @@
             "borrow_close_title": "Vraćanje pozajmljenog uskoro",
             "date_body": "{{item}}: {{date}}",
             "remaining_body": "{{item}}: preostalo {{count}} dana ({{date}})"
-        }
+        },
+        "group_urgent": "Hitno",
+        "group_next": "Sljedeće"
     },
     "service": {
         "title": "Centar za servis i garanciju",
@@ -2832,5 +2950,23 @@
             "unknown_origin": "Pristupni ključevi nisu dostupni na ovoj adresi.",
             "unsupported_browser": "Ovaj preglednik ne podržava pristupne ključeve."
         }
+    },
+    "home": {
+        "title": "Moj dom",
+        "attention": "Treba pogledati",
+        "running_low": "Pri kraju"
+    },
+    "palette": {
+        "title": "Pretraga",
+        "placeholder": "Pretražite predmete, sobe ili stranice",
+        "recent": "Nedavno dodano",
+        "show_all": "Prikaži sve rezultate",
+        "actions": "Radnje",
+        "add_named": "Dodaj „{{name}}“",
+        "pages": "Stranice"
+    },
+    "offline": {
+        "title": "Nema veze",
+        "body": "Server {{brandName}} nije dostupan. Otvorit će se sam kada se veza vrati."
     }
 }

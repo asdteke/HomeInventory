@@ -83,7 +83,16 @@
             "box": "Kuti",
             "no_box": "Asnjë kuti",
             "box_help": "Cakto këtë send në një kuti. Ndërsa është i caktuar, ai ndjek vendndodhjen e ruajtur të kutisë.",
-            "box_location_title": "Do të përdoret vendndodhja e kutisë"
+            "box_location_title": "Do të përdoret vendndodhja e kutisë",
+            "error_date": "Shkruajeni datën si ditë.muaj.vit.",
+            "error_price": "Shkruajeni çmimin si numër me jo më shumë se dy shifra dhjetore.",
+            "error_currency": "Shkruani kodin e monedhës.",
+            "error_warranty_start": "Shtoni datën e fillimit të garancisë ose të faturës.",
+            "error_warranty_duration": "Shtoni kohëzgjatjen e garancisë.",
+            "date_format": "DD.MM.VVVV",
+            "pick_date": "zgjidh nga kalendari",
+            "invoice_warranty": "Fatura dhe garancia",
+            "file_limit": "PDF, figurë ose tekst, deri në 10 MB"
         },
         "messages": {
             "quick_add_success": "✓ \"{{barcode}}\" u shtua shpejt - mund ta redaktoni më vonë",
@@ -210,7 +219,8 @@
         "record_count": "{{count}} regjistra",
         "copied": "Copied",
         "print_copy_link": "Copy link",
-        "print_launcher_hint": "No print dialog opened? The app window may not support printing. Copy this page link and open it in your browser to print or save as PDF."
+        "print_launcher_hint": "No print dialog opened? The app window may not support printing. Copy this page link and open it in your browser to print or save as PDF.",
+        "move": "Zhvendos"
     },
     "auth": {
         "login": {
@@ -490,7 +500,7 @@
             "contains_email": "Fjalëkalimi nuk duhet të përmbajë informacionin tuaj të emailit"
         },
         "account_locked": "Shumë tentime të dështuara për hyrje. Ju lutem provoni përsëri pas {{minutes}} minutash.",
-        "password_guidance_v270": "Fjalëkalimi duhet të jetë të paktën {{min}} karaktere · 12+ ★"
+        "password_guidance_v270": "Të paktën {{min}} karaktere. Rekomandohen {{recommended}} ose më shumë; lejohen hapësirat."
     },
     "navigation": {
         "home": "Shtëpia",
@@ -560,7 +570,7 @@
             "title": "Shtëpi",
             "description_ready": "Kërkoni në inventarin tuaj, shqyrtoni shtesat e fundit dhe kaloni shpejt te detyra tjetër.",
             "description_empty": "Filloni të ndërtoni një regjistër të qetë dhe të kërkueshëm të shtëpisë nga një pikë e qartë nisjeje.",
-            "loading_description": "Duke përgatitur pamjen tuaj të shtëpisë. Shtesat e fundit dhe kërkimi i shpejtë do të shfaqen pas pak."
+            "loading_description": "Po përgatitet pamja e shtëpisë."
         },
         "top_bar": {
             "beta": "Beta",
@@ -646,10 +656,10 @@
         "search_item": "Kërko Artikull",
         "alerts": {
             "expired_title": "Artikujt kanë skaduar!",
-            "expired_desc": "Ka {{count}} artikuj të skaduar në inventarin tuaj. Ju lutemi kontrollojini për sigurinë tuaj.",
+            "expired_desc": "Artikuj të skaduar: {{count}}.",
             "view_items": "Shiko Artikujt",
             "maintenance_title": "Detyrat e Mirëmbajtjes së Mbetura Pas Afatit!",
-            "maintenance_desc": "Ka {{count}} detyra mirëmbajtjeje të mbetura pas afatit. Kryeni mirëmbajtje për të zgjatur jetën e pajisjeve tuaja.",
+            "maintenance_desc": "Mirëmbajtje të vonuara: {{count}}.",
             "go_to_maintenance": "Shko te Mirëmbajtja",
             "low_stock_title": "Alarm për Stok të Ulët",
             "low_stock_desc": "{{count}} artikuj kanë rënë nën kufirin tuaj minimal të stokut.",
@@ -871,7 +881,12 @@
             "skipped_boxes": "{{count}} kuti ekzistuese u anashkaluan.",
             "preview_maintenance": "Detyrat e mirëmbajtjes",
             "skipped_maintenance": "{{count}} detyra ekzistuese mirëmbajtjeje u anashkaluan.",
-            "restored_maintenance": "{{count}} detyra mirëmbajtjeje u rikthyen."
+            "restored_maintenance": "{{count}} detyra mirëmbajtjeje u rikthyen.",
+            "restore_row": "Rikthe nga kopja rezervë",
+            "restore_row_detail": "Regjistrimet ekzistuese ruhen, ato që mungojnë shtohen.",
+            "choose_file": "Zgjidh skedar",
+            "open_log": "Shiko",
+            "unlock_failed": "Fraza e kalimit është gabim ose skedari është i dëmtuar."
         },
         "about": {
             "title": "Rreth Aplikacionit",
@@ -980,7 +995,8 @@
             "revoke_devices_desc": "Hiq të gjitha pajisjet e ruajtura, duke kërkuar 2FA në hyrjen tjetër",
             "devices_revoked": "{{count}} pajisje e besuar u larguan",
             "devices_error": "Dështoi revokimi i pajisjeve",
-            "preparing_setup": "Përgatitja e konfigurimit tuaj të vërtetuesit..."
+            "preparing_setup": "Përgatitja e konfigurimit tuaj të vërtetuesit...",
+            "confirm_saved_first": "Para se ta mbyllni, konfirmoni që i ruajtët kodet."
         },
         "danger_zone": {
             "title": "Llogaria",
@@ -1003,7 +1019,8 @@
             "security": "Siguria",
             "data": "Të dhënat",
             "preferences": "Preferencat",
-            "about": "Rreth"
+            "about": "Rreth",
+            "borrow": "Kërkesat për huazim"
         },
         "workspace_section": {
             "eyebrow": "Llogaria dhe shtëpitë",
@@ -1077,6 +1094,11 @@
             "description": "Rishikoni historinë e mbrojtur të ndryshimeve të artikullit, azhurnimeve të stokut, bashkëngjitjeve dhe veprimeve në masë.",
             "encrypted_title": "Regjistrat e aktivitetit ruhen të mbrojtur",
             "encrypted_body": "Veprimet dhe detajet e reja të aktivitetit ruhen të koduara në bazën e të dhënave dhe deshifrohen vetëm për sesionin tuaj aktiv."
+        },
+        "install": {
+            "title": "Instalo si aplikacion",
+            "apple": "Në Safari, prekni Ndaj, pastaj Shto në ekranin bazë.",
+            "action": "Instalo"
         }
     },
     "inventory": {
@@ -1241,7 +1263,8 @@
             "item_label": "Etiketa e Artikullit"
         },
         "all_boxes": "Të gjitha kutitë",
-        "box_filter_label": "Filtroni sipas kutisë"
+        "box_filter_label": "Filtroni sipas kutisë",
+        "show_results": "Shfaq artikujt ({{count}})"
     },
     "categories": {
         "title": "Kategoritë",
@@ -1286,12 +1309,34 @@
         "deleted": "Kategoria e fshirë",
         "not_found": "Kategoria nuk u gjet",
         "name_required": "Name required",
-        "load_error": "Error loading",
+        "load_error": "Ngarkimi dështoi",
         "add_error": "Error adding",
         "update_error": "Error updating",
         "color_required": "Ngjyra duhet të jetë në formatin #RRGGBB",
         "empty_description": "Krijoni disa kategori në mënyrë që artikujt e rinj të ndjekin të njëjtën strukturë dhe të jenë më të lehtë për t'u skanuar më vonë.",
-        "empty_title": "Asnjë kategori ende"
+        "empty_title": "Asnjë kategori ende",
+        "icons": {
+            "general": "Të përgjithshme",
+            "kitchen": "Kuzhina",
+            "electronics": "Elektronikë",
+            "hobbies": "Hobi",
+            "furniture": "Mobilie",
+            "clothing": "Veshje",
+            "books": "Libra",
+            "tools": "Vegla",
+            "sports": "Sport",
+            "games": "Lojëra",
+            "music": "Muzikë",
+            "garden": "Kopsht",
+            "lighting": "Ndriçim",
+            "appliances": "Pajisje shtëpiake",
+            "cleaning": "Pastrim",
+            "repair": "Riparime",
+            "bags": "Çanta",
+            "health": "Shëndet",
+            "kids": "Fëmijë",
+            "gifts": "Dhurata"
+        }
     },
     "rooms": {
         "title": "Dhomat",
@@ -1363,7 +1408,7 @@
         "deleted": "Dhoma e fshirë",
         "not_found": "Dhoma nuk u gjet",
         "name_required": "Name required",
-        "load_error": "Error loading",
+        "load_error": "Ngarkimi dështoi",
         "add_error": "Error adding",
         "update_error": "Error updating",
         "empty_description": "Krijoni dhoma si kuzhinë, depo ose garazh që vendndodhja e artikujve të mbetet e qëndrueshme dhe më e lehtë për t'u kërkuar.",
@@ -1533,7 +1578,11 @@
             "format_hint": "HTML mbështetet. Për shembull: <b>bold</b>, <i>italic</i>, <a href=\"...\">lidhje</a>",
             "from_label": "Dërguesi",
             "load_failed_title": "Mjete email-i nuk mund të ngarkohen",
-            "success_title": "Email-i është dërguar"
+            "success_title": "Email-i është dërguar",
+            "limit_label": "Kufiri",
+            "recipient": "Marrësi",
+            "message_label": "Mesazhi",
+            "limit_reached": "U arrit kufiri i dërgimit. Provoni përsëri pas një minute."
         },
         "overview": {
             "email_warning_title": "Dërgimi i postës elektronike nuk është konfiguruar",
@@ -1592,6 +1641,24 @@
                 "system": "Shëndeti i sistemit",
                 "system_body": "{{count}} orë kohë pune",
                 "storage_chip": "{{count}} MB ngarkime"
+            },
+            "tab": "Përmbledhje",
+            "facts": {
+                "new_today": "Të rinj sot",
+                "new_week": "Të rinj në 7 ditët e fundit",
+                "locked": "Hyrja e bllokuar",
+                "memberships": "Anëtarësime",
+                "join_requests": "Kërkesa për bashkim në pritje",
+                "shared": "Të ndara",
+                "private": "Private",
+                "lent": "Të huazuara",
+                "server": "Serveri",
+                "memory": "Përdorimi i memories",
+                "uptime": "Koha në punë",
+                "hours": "{{value}} orë",
+                "uploads": "Ngarkimet",
+                "email_ready": "Gati",
+                "email_missing": "I pakonfiguruar"
             }
         },
         "meta": {
@@ -1617,7 +1684,7 @@
         "attempts_reset": "Attempts reset",
         "stats_loaded": "Stats loaded",
         "logs_loaded": "Regjistrat e ngarkuar",
-        "load_error": "Error loading",
+        "load_error": "Ngarkimi dështoi",
         "action_error": "Action error",
         "load_failed_body": "Rruga e administratorit është hapur, por të dhënat e përmbledhjes nuk mbërritën. Mund të provoni përsëri pa u larguar nga faqja.",
         "load_failed_title": "Përmbledhja e administratorit nuk mund të ngarkohet"
@@ -1625,6 +1692,51 @@
     "landing": {
         "nav": {
             "login": "Hyr"
+        },
+        "title": "Dijeni ku ndodhet çdo gjë në shtëpi.",
+        "lead": "Bëni një foto dhe zgjidhni dhomën. Kur t'ju duhet trapani, thjesht kërkojeni.",
+        "start": "Krijo llogari",
+        "search_label": "Kërko në shtëpinë shembull",
+        "search_placeholder": "Provo: artikull ose dhomë",
+        "boxes": {
+            "title": "Shihni brenda kutisë pa e hapur.",
+            "text": "Ngjitni një etiketë dhe skanojeni me telefon. Provoni njërën nga këto.",
+            "scan": "Skano etiketën"
+        },
+        "loans": {
+            "title": "Mbani mend kush e ka.",
+            "text": "Shënoni kush e mori hua dhe kur duhet kthyer. Kur të kalojë dita, merrni një kujtesë."
+        },
+        "vault": {
+            "title": "Vetëm ju mund ta lexoni kasafortën tuaj.",
+            "text": "Ajo enkriptohet në pajisjen tuaj. Serveri sheh vetëm shenja pa kuptim.",
+            "you": "Ju",
+            "server": "Serveri",
+            "passport": "Numri i pasaportës",
+            "door": "Kodi i derës",
+            "wifi": "Fjalëkalimi i Wi-Fi"
+        },
+        "own": {
+            "title": "Punon në kompjuterin tuaj.",
+            "text": "Të dhënat mbeten te ju. Falas, me kod të hapur, pa abonim.",
+            "download": "Shkarko aplikacionin",
+            "server": "Server ose NAS",
+            "source": "Kodi burimor"
+        },
+        "end": "Filloni me një dhomë.",
+        "demo": {
+            "drill": "Trapan me bateri",
+            "camera": "Aparat fotografik",
+            "plant": "Sansevierë",
+            "headphones": "Kufje",
+            "kettle": "Çajnik",
+            "guitar": "Kitarë akustike",
+            "suitcase": "Valixhe",
+            "lamp": "Llambë tavoline",
+            "radio": "Radio",
+            "books": "Libra gatimi",
+            "mug": "Filxhan",
+            "bottle": "Vaj ulliri"
         }
     },
     "intro": {
@@ -1720,7 +1832,8 @@
         "local_not_found": "Nuk është në inventarin tuaj",
         "local_not_found_msg": "Mund të përdorni barkodin ashtu si është ose të zgjidhni një kërkim produkti në internet.",
         "search_online": "Kërkoni në internet",
-        "online_search_privacy": "Kërkimi në internet do të kontrollojë bazat e të dhënave të produkteve publike për këtë barkod."
+        "online_search_privacy": "Kërkimi në internet do të kontrollojë bazat e të dhënave të produkteve publike për këtë barkod.",
+        "torch": "Elektrik dore"
     },
     "item_qr": {
         "hint_mobile": "📱 Skano këtë kod QR me telefonin tënd për të hyrë në artikull shpejt",
@@ -2237,7 +2350,7 @@
         "not_found": "Vendndodhja nuk u gjet",
         "name_required": "Name required",
         "room_required": "Room required",
-        "load_error": "Error loading",
+        "load_error": "Ngarkimi dështoi",
         "add_error": "Error adding",
         "update_error": "Error updating",
         "delete_error": "Error deleting"
@@ -2268,7 +2381,8 @@
         "joined": "Joined house",
         "invalid_key": "Invalid key",
         "members_loaded": "Members loaded",
-        "key_copied": "Key copied"
+        "key_copied": "Key copied",
+        "unplaced": "Ende pa dhomë"
     },
     "errors": {
         "generic": "Ndodhi një gabim",
@@ -2448,7 +2562,8 @@
             "has_tasks": "{{count}} Detyra",
             "new_item_warning_title": "Ruajtja e Artikullit në Pritje",
             "new_item_warning_desc": "Ju duhet ta ruani këtë artikull më parë për të shtuar një orar mirëmbajtjeje.",
-            "manage_desc": "Menaxhoni oraret e mirëmbajtjes për këtë pajisje ose artikull."
+            "manage_desc": "Menaxhoni oraret e mirëmbajtjes për këtë pajisje ose artikull.",
+            "frequency_hint": "Lëreni bosh për punë që bëhet një herë"
         },
         "fields": {
             "task_name": "Emri i Detyrës",
@@ -2468,7 +2583,8 @@
         },
         "detail_card_desc": "Gjurmimi i mirëmbajtjes periodike ose një herë e caktuar për këtë artikull.",
         "no_tasks": "Nuk ka detyra mirëmbajtjeje të caktuara për këtë artikull.",
-        "confirm_delete": "Kjo detyrë do të fshihet. A jeni të sigurt?"
+        "confirm_delete": "Kjo detyrë do të fshihet. A jeni të sigurt?",
+        "group_planned": "Të planifikuara"
     },
     "error_boundary": {
         "title": "Diçka ka nevojë për një rifreskim",
@@ -2548,7 +2664,9 @@
             "borrow_close_title": "Kthimi i huazimit i afërt",
             "date_body": "{{item}}: {{date}}",
             "remaining_body": "{{item}}: {{count}} ditë të mbetura ({{date}})"
-        }
+        },
+        "group_urgent": "Urgjente",
+        "group_next": "Në radhë"
     },
     "service": {
         "title": "Qendra e Shërbimit dhe Garancisë",
@@ -2832,5 +2950,23 @@
             "unknown_origin": "Çelësat e kalimit nuk janë të disponueshëm në këtë adresë.",
             "unsupported_browser": "Ky shfletues nuk i mbështet çelësat e kalimit."
         }
+    },
+    "home": {
+        "title": "Shtëpia ime",
+        "attention": "Për t'u parë",
+        "running_low": "Drejt mbarimit"
+    },
+    "palette": {
+        "title": "Kërko",
+        "placeholder": "Kërko artikuj, dhoma ose faqe",
+        "recent": "Shtuar së fundi",
+        "show_all": "Shfaq të gjitha rezultatet",
+        "actions": "Veprime",
+        "add_named": "Shto “{{name}}”",
+        "pages": "Faqet"
+    },
+    "offline": {
+        "title": "Pa lidhje",
+        "body": "Serveri juaj {{brandName}} nuk mund të arrihet. Do të hapet vetë kur të kthehet lidhja."
     }
 }

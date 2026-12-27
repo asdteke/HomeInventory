@@ -83,7 +83,16 @@
             "box": "Kaxxa",
             "no_box": "Nru kaxxa",
             "box_help": "Assenja dan l-oġġett għal kaxxa waħda. Waqt li tkun assenjat, isegwi l-post salvjat tal-kaxxa.",
-            "box_location_title": "Il-post tal-kaxxa se jintuża"
+            "box_location_title": "Il-post tal-kaxxa se jintuża",
+            "error_date": "Ikteb id-data bħala jum.xahar.sena.",
+            "error_price": "Ikteb il-prezz bħala numru b'mhux aktar minn żewġ deċimali.",
+            "error_currency": "Ikteb il-kodiċi tal-munita.",
+            "error_warranty_start": "Żid id-data tal-bidu tal-garanzija jew tal-fattura.",
+            "error_warranty_duration": "Żid it-tul tal-garanzija.",
+            "date_format": "JJ.XX.SSSS",
+            "pick_date": "agħżel mill-kalendarju",
+            "invoice_warranty": "Fattura u garanzija",
+            "file_limit": "PDF, stampa jew test, sa 10 MB"
         },
         "messages": {
             "quick_add_success": "✓ \"{{barcode}}\" ġie miżjud malajr - tista' teditja aktar tard",
@@ -210,7 +219,8 @@
         "record_count": "{{count}} rekord",
         "copied": "Copied",
         "print_copy_link": "Copy link",
-        "print_launcher_hint": "No print dialog opened? The app window may not support printing. Copy this page link and open it in your browser to print or save as PDF."
+        "print_launcher_hint": "No print dialog opened? The app window may not support printing. Copy this page link and open it in your browser to print or save as PDF.",
+        "move": "Mexxi"
     },
     "auth": {
         "login": {
@@ -490,20 +500,20 @@
             "contains_email": "Il-password m'għandhiex tinkludi l-informazzjoni tal-email tiegħek"
         },
         "account_locked": "Too many failed login attempts. Jekk jogħġbok erġa' pprova fi {{minutes}} minuti.",
-        "password_guidance_v270": "Il-password trid tkun twila mill-inqas {{min}} · 12+ ★"
+        "password_guidance_v270": "Mill-inqas {{min}} karattri. Huma rakkomandati {{recommended}} jew aktar; l-ispazji huma permessi."
     },
     "navigation": {
         "home": "Dar",
         "inventory": "Inventarju",
-        "rooms": "Kamra",
+        "rooms": "Kmamar",
         "categories": "Kategoriji",
-        "settings": "Settings",
+        "settings": "Issettjar",
         "new_item": "Oġġett Ġdid",
         "share_house": "Aqsmu d-Dar",
         "admin_panel": "Pannell tal-Amministratur",
         "logout": "Iddeskrivi",
         "menu": "Menu",
-        "personal_vault": "Cavette Personali",
+        "personal_vault": "Kaxxaforti Personali",
         "borrow_requests": "Talbiet ta' Self",
         "scan_item_qr": "QR tal-oġġett",
         "logout_aria": "Idħol barra mill-kont tiegħek",
@@ -545,7 +555,7 @@
             "empty": "Xejn ma ġie miżjud sal-lum"
         },
         "rooms": {
-            "title": "Kamra",
+            "title": "Kmamar",
             "manage": "Immaniġġja"
         },
         "quick_actions": {
@@ -553,14 +563,14 @@
             "add_item": "Żid Oġġett",
             "search_item": "Fittex Oġġett",
             "categories": "Kategoriji",
-            "settings": "Settings"
+            "settings": "Issettjar"
         },
         "page": {
             "kicker": "Dar",
             "title": "Dar",
             "description_ready": "Fittex l-inventarju tiegħek, irrevedi t-testi riċenti, u għamel moviment malajr lejn it-task li jmiss.",
             "description_empty": "Ibda tibni rekord ta' dar kalm u faċilment tista' tfittxih minn punt ta' bidu ċar.",
-            "loading_description": "Qed tipprepara l-veduta tad-dar tiegħek. It-testi riċenti u t-tfittxija rapida se jidher f'mument."
+            "loading_description": "Qed titħejja d-dehra tad-dar tiegħek."
         },
         "top_bar": {
             "beta": "Beta",
@@ -646,10 +656,10 @@
         "search_item": "Fittex Oġġett",
         "alerts": {
             "expired_title": "Oġġetti Lluxati!",
-            "expired_desc": "Hemm {{count}} oġġetti lluxati fl-inventarju tiegħek. Jekk jogħġbok iċċekkja għal sigurtà tiegħek.",
+            "expired_desc": "Oġġetti skaduti: {{count}}.",
             "view_items": "Ara l-Oġġetti",
             "maintenance_title": "Xogħlijiet ta' Manutenzjoni Skaduti!",
-            "maintenance_desc": "Hemm {{count}} xogħlijiet ta' manutenzjoni skaduti. Ipprovdi manutenzjoni biex twessa' l-ħajja utli ta' apparat tiegħek.",
+            "maintenance_desc": "Xogħlijiet li għadda żmienhom: {{count}}.",
             "go_to_maintenance": "Mur għall-Manutenzjoni",
             "low_stock_title": "Twissija ta' Stokk Baxx",
             "low_stock_desc": "{{count}} oġġetti naqsu taħt il-limitu minimu tas-stokk tiegħek.",
@@ -672,7 +682,7 @@
         "contact": "Kuntatt:"
     },
     "settings": {
-        "title": "Settings",
+        "title": "Issettjar",
         "subtitle": "Ippreferenzi tal-amministrazzjoni tal-applikazzjoni",
         "messages": {
             "house_switched": "✅ {{name}} attivat!",
@@ -871,7 +881,12 @@
             "skipped_boxes": "{{count}} kaxxi eżistenti injorati.",
             "preview_maintenance": "Kompiti ta' manutenzjoni",
             "skipped_maintenance": "{{count}} kompiti ta' manutenzjoni eżistenti nqabżu.",
-            "restored_maintenance": "{{count}} kompiti ta' manutenzjoni ġew restawrati."
+            "restored_maintenance": "{{count}} kompiti ta' manutenzjoni ġew restawrati.",
+            "restore_row": "Irrestawra minn backup",
+            "restore_row_detail": "Ir-rekords eżistenti jinżammu, dawk neqsin jiżdiedu.",
+            "choose_file": "Agħżel fajl",
+            "open_log": "Ara",
+            "unlock_failed": "Passphrase ħażina, jew il-fajl għandu l-ħsara."
         },
         "about": {
             "title": "Dwar l-Applikazzjoni",
@@ -980,7 +995,8 @@
             "revoke_devices_desc": "Neħħi l-apparati kollha miftakra, li talbet 2FA fil-login li jmiss",
             "devices_revoked": "{{count}} apparat affidabbli tnaddaf",
             "devices_error": "Falli rtirar tal-apparati",
-            "preparing_setup": "Qed tipprepara s-setup tal-awtentikatur tiegħek..."
+            "preparing_setup": "Qed tipprepara s-setup tal-awtentikatur tiegħek...",
+            "confirm_saved_first": "Qabel tagħlaq, ikkonferma li ssejvjajt il-kodiċijiet."
         },
         "danger_zone": {
             "title": "Kont",
@@ -1003,7 +1019,8 @@
             "security": "Sigurtà",
             "data": "Data",
             "preferences": "Preferenzi",
-            "about": "Dwar"
+            "about": "Dwar",
+            "borrow": "Talbiet ta' self"
         },
         "workspace_section": {
             "eyebrow": "Kont u djar",
@@ -1077,6 +1094,11 @@
             "description": "Irrevedi l-istorja protetta ta' bidliet fl-oġġetti, aġġornamenti tas-sħab, attachments, u azzjonijiet f'bulk.",
             "encrypted_title": "Ir-rekords ta' attività huma maħżuna protetti",
             "encrypted_body": "Azzjonijiet u dettalji ġodda ta' attività huma maħżuna encrypted fid-database u ġew dekriptjati biss għal sessjoni attiva tiegħek."
+        },
+        "install": {
+            "title": "Installa bħala app",
+            "apple": "F'Safari, agħfas Aqsam, imbagħad Żid mal-Iskrin Ewlieni.",
+            "action": "Installa"
         }
     },
     "inventory": {
@@ -1241,7 +1263,8 @@
             "item_label": "Tikketta tal-Oġġett"
         },
         "all_boxes": "Il-kaxxijiet kollha",
-        "box_filter_label": "Iffiltra skont il-kaxxa"
+        "box_filter_label": "Iffiltra skont il-kaxxa",
+        "show_results": "Uri l-oġġetti ({{count}})"
     },
     "categories": {
         "title": "Kategoriji",
@@ -1286,12 +1309,34 @@
         "deleted": "Kategorija mħassra",
         "not_found": "Kategorija mhux misjuba",
         "name_required": "Name required",
-        "load_error": "Error loading",
+        "load_error": "Ma setax jitgħabba",
         "add_error": "Error adding",
         "update_error": "Error updating",
         "color_required": "Il-kulur irid ikun fil-format #RRGGBB",
         "empty_description": "Oħloq ftit kategoriji biex oġġetti ġodda jsegwu l-istess struktura u jkunu aktar faċli biex jiġu skanati aktar tard.",
-        "empty_title": "L-ebda kategoriji għadhom"
+        "empty_title": "L-ebda kategoriji għadhom",
+        "icons": {
+            "general": "Ġenerali",
+            "kitchen": "Kċina",
+            "electronics": "Elettronika",
+            "hobbies": "Passatempi",
+            "furniture": "Għamara",
+            "clothing": "Ħwejjeġ",
+            "books": "Kotba",
+            "tools": "Għodda",
+            "sports": "Sport",
+            "games": "Logħob",
+            "music": "Mużika",
+            "garden": "Ġnien",
+            "lighting": "Dawl",
+            "appliances": "Apparat tad-dar",
+            "cleaning": "Tindif",
+            "repair": "Tiswija",
+            "bags": "Basktijiet",
+            "health": "Saħħa",
+            "kids": "Tfal",
+            "gifts": "Rigali"
+        }
     },
     "rooms": {
         "title": "Kmamar",
@@ -1363,7 +1408,7 @@
         "deleted": "Kamra mħassra",
         "not_found": "Kamra mhux misjuba",
         "name_required": "Name required",
-        "load_error": "Error loading",
+        "load_error": "Ma setax jitgħabba",
         "add_error": "Error adding",
         "update_error": "Error updating",
         "empty_description": "Oħloq kmamar bħal kċina, post ta 'ħażna, jew garaxx sabiex il-postijiet tal-oġġetti jibqgħu konsistenti u faċli biex tfittex.",
@@ -1533,7 +1578,11 @@
             "format_hint": "HTML huwa appoġġjat. Per eżempju: <b>bold</b>, <i>italic</i>, <a href=\"...\">link</a>",
             "from_label": "Mittenti",
             "load_failed_title": "Il-għodod tal-email ma setgħux jitħaddmu",
-            "success_title": "L-email tħadala"
+            "success_title": "L-email tħadala",
+            "limit_label": "Limitu",
+            "recipient": "Riċevitur",
+            "message_label": "Messaġġ",
+            "limit_reached": "Intlaħaq il-limitu tal-bgħit. Erġa' pprova wara minuta."
         },
         "overview": {
             "email_warning_title": "Il-konsenja tal-email mhix konfigurata",
@@ -1592,6 +1641,24 @@
                 "system": "Ikkumdità tas-sistema",
                 "system_body": "{{count}} siegħat ta' uptime",
                 "storage_chip": "Tella' fajls ta' {{count}} MB"
+            },
+            "tab": "Ħarsa ġenerali",
+            "facts": {
+                "new_today": "Ġodda llum",
+                "new_week": "Ġodda fl-aħħar 7 ijiem",
+                "locked": "Dħul imsakkar",
+                "memberships": "Sħubiji",
+                "join_requests": "Talbiet pendenti biex jingħaqdu",
+                "shared": "Kondiviżi",
+                "private": "Privati",
+                "lent": "Mislufa",
+                "server": "Server",
+                "memory": "Użu tal-memorja",
+                "uptime": "Ħin ta' tħaddim",
+                "hours": "{{value}} siegħa",
+                "uploads": "Fajls imtellgħin",
+                "email_ready": "Lest",
+                "email_missing": "Mhux issettjat"
             }
         },
         "meta": {
@@ -1617,7 +1684,7 @@
         "attempts_reset": "Attempts reset",
         "stats_loaded": "Stats loaded",
         "logs_loaded": "Logs imtellgħin",
-        "load_error": "Error loading",
+        "load_error": "Ma setax jitgħabba",
         "action_error": "Action error",
         "load_failed_body": "Ir-rotta tal-amministratur hija miftuħa, iżda l-informazzjoni ta' veduta ġenerali ma waslitx. Tista' tipprova mill-ġdid mingħajr ma titlaq mill-paġna.",
         "load_failed_title": "Veduta ġenerali tal-amministratur ma setgħetx titħaddem"
@@ -1625,6 +1692,51 @@
     "landing": {
         "nav": {
             "login": "Illoggja"
+        },
+        "title": "Kun af fejn qiegħed kollox fid-dar tiegħek.",
+        "lead": "Ħu ritratt u agħżel kamra. Meta jkollok bżonn it-trapan, sempliċement fittxu.",
+        "start": "Oħloq kont",
+        "search_label": "Fittex fid-dar eżempju",
+        "search_placeholder": "Ipprova: oġġett jew kamra",
+        "boxes": {
+            "title": "Ara ġol-kaxxa mingħajr ma tiftaħha.",
+            "text": "Waħħal tikketta fuqha u skennjaha bil-mowbajl. Ipprova waħda minn dawn.",
+            "scan": "Skennja t-tikketta"
+        },
+        "loans": {
+            "title": "Ftakar min għandu l-oġġett.",
+            "text": "Niżżel min issellfu u meta għandu jerġa' lura. Meta jgħaddi dak il-jum, tirċievi tfakkira."
+        },
+        "vault": {
+            "title": "Int biss tista' taqra l-vault tiegħek.",
+            "text": "Jiġi kriptat fuq l-apparat tiegħek stess. Is-server jara biss taħwid bla sens.",
+            "you": "Int",
+            "server": "Is-server",
+            "passport": "Numru tal-passaport",
+            "door": "Kodiċi tal-bieb",
+            "wifi": "Password tal-Wi-Fi"
+        },
+        "own": {
+            "title": "Jaħdem fuq il-kompjuter tiegħek stess.",
+            "text": "Ir-rekords tiegħek jibqgħu għandek. B'xejn, sors miftuħ, bla abbonament.",
+            "download": "Niżżel l-app",
+            "server": "Server jew NAS",
+            "source": "Kodiċi tas-sors"
+        },
+        "end": "Ibda b'kamra waħda.",
+        "demo": {
+            "drill": "Trapan bla wajer",
+            "camera": "Kamera",
+            "plant": "Pjanta sansevieria",
+            "headphones": "Headphones",
+            "kettle": "Kitla",
+            "guitar": "Kitarra akustika",
+            "suitcase": "Bagalja",
+            "lamp": "Lampa tal-iskrivanija",
+            "radio": "Radju",
+            "books": "Kotba tat-tisjir",
+            "mug": "Magg",
+            "bottle": "Żejt taż-żebbuġa"
         }
     },
     "intro": {
@@ -1720,7 +1832,8 @@
         "local_not_found": "Mhux fl-inventarju tiegħek",
         "local_not_found_msg": "Tista' tuża l-barcode kif inhu jew tagħżel tfittxija tal-prodott online.",
         "search_online": "Fittex online",
-        "online_search_privacy": "It-tfittxija onlajn se tiċċekkja d-databases tal-prodotti pubbliċi għal dan il-barcode."
+        "online_search_privacy": "It-tfittxija onlajn se tiċċekkja d-databases tal-prodotti pubbliċi għal dan il-barcode.",
+        "torch": "Torċa"
     },
     "item_qr": {
         "hint_mobile": "📱 Iskenja dan il-kodiċi QR bil-mowbajl tiegħek biex taċċessa l-oġġett malajr",
@@ -1883,7 +1996,7 @@
         }
     },
     "vault": {
-        "title": "Cavette Personali",
+        "title": "Kaxxaforti Personali",
         "subtitle": "Spazju personali li jiġi dekripta biss fil-browser u mhux aċċessibbli mis-server bħala test sempliċi.",
         "status_unlocked": "Cavette miftuħa",
         "status_locked": "Cavette magħluqa",
@@ -2237,7 +2350,7 @@
         "not_found": "Post mhux misjub",
         "name_required": "Name required",
         "room_required": "Room required",
-        "load_error": "Error loading",
+        "load_error": "Ma setax jitgħabba",
         "add_error": "Error adding",
         "update_error": "Error updating",
         "delete_error": "Error deleting"
@@ -2268,7 +2381,8 @@
         "joined": "Joined house",
         "invalid_key": "Invalid key",
         "members_loaded": "Members loaded",
-        "key_copied": "Key copied"
+        "key_copied": "Key copied",
+        "unplaced": "Għad m'hemmx kamra"
     },
     "errors": {
         "generic": "Seħħ żball",
@@ -2448,7 +2562,8 @@
             "has_tasks": "{{count}} Kompiti",
             "new_item_warning_title": "Oġġett Issejvja Pendenti",
             "new_item_warning_desc": "Iridu tissejvjaha l-ikona qabel ma żżid skeda ta' manutenzjoni.",
-            "manage_desc": "Immaniġġja l-iskejjel ta' manutenzjoni għal dan l-apparat jew oġġett."
+            "manage_desc": "Immaniġġja l-iskejjel ta' manutenzjoni għal dan l-apparat jew oġġett.",
+            "frequency_hint": "Ħalli vojt għal xogħol ta' darba"
         },
         "fields": {
             "task_name": "Isem it-Task",
@@ -2468,7 +2583,8 @@
         },
         "detail_card_desc": "Monitoraġġ ta' manutenzjoni periodika jew darba waħda skedat għal dan l-oġġett.",
         "no_tasks": "L-ebda kompitu ta' manutenzjoni ma ġie assenjat għal dan l-oġġett.",
-        "confirm_delete": "Din it-task se tiġi mħassra. Int żgur?"
+        "confirm_delete": "Din it-task se tiġi mħassra. Int żgur?",
+        "group_planned": "Ippjanati"
     },
     "error_boundary": {
         "title": "Xi ħaġa teħtieġ rinnovazzjoni",
@@ -2548,7 +2664,9 @@
             "borrow_close_title": "Ritorn ta' self li ġej dalwaqt",
             "date_body": "{{item}}: {{date}}",
             "remaining_body": "{{item}}: baqgħu {{count}} ijiem ({{date}})"
-        }
+        },
+        "group_urgent": "Urġenti",
+        "group_next": "Li jmiss"
     },
     "service": {
         "title": "Ċentru tas-Servizz u tal-Garanzija",
@@ -2832,5 +2950,23 @@
             "unknown_origin": "Il-passkeys mhumiex disponibbli f'dan l-indirizz.",
             "unsupported_browser": "Dan il-browser ma jappoġġjax il-passkeys."
         }
+    },
+    "home": {
+        "title": "Id-dar tiegħi",
+        "attention": "Iridu titwila",
+        "running_low": "Qed jispiċċaw"
+    },
+    "palette": {
+        "title": "Fittex",
+        "placeholder": "Fittex oġġetti, kmamar jew paġni",
+        "recent": "Miżjuda dan l-aħħar",
+        "show_all": "Uri r-riżultati kollha",
+        "actions": "Azzjonijiet",
+        "add_named": "Żid “{{name}}”",
+        "pages": "Paġni"
+    },
+    "offline": {
+        "title": "M'hemmx konnessjoni",
+        "body": "Is-server {{brandName}} tiegħek ma jistax jintlaħaq. Jinfetaħ waħdu meta terġa' tiġi l-konnessjoni."
     }
 }

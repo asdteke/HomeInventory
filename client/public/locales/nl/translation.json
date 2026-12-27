@@ -83,7 +83,16 @@
             "box": "Doos",
             "no_box": "Geen doos",
             "box_help": "Wijs dit item aan één doos toe. Terwijl het is toegewezen, volgt het de opgeslagen locatie van de doos.",
-            "box_location_title": "Dooslocatie zal worden gebruikt"
+            "box_location_title": "Dooslocatie zal worden gebruikt",
+            "error_date": "Schrijf de datum als dag.maand.jaar.",
+            "error_price": "Schrijf de prijs als getal met hoogstens twee decimalen.",
+            "error_currency": "Vul de valutacode in.",
+            "error_warranty_start": "Vul het begin van de garantie of de factuurdatum in.",
+            "error_warranty_duration": "Vul de garantieduur in.",
+            "date_format": "DD.MM.JJJJ",
+            "pick_date": "kies uit kalender",
+            "invoice_warranty": "Factuur en garantie",
+            "file_limit": "PDF, afbeelding of tekst, tot 10 MB"
         },
         "messages": {
             "quick_add_success": "✓ \"{{barcode}}\" snel toegevoegd - je kunt later bewerken",
@@ -210,7 +219,8 @@
         "record_count": "{{count}} records",
         "copied": "Gekopieerd",
         "print_copy_link": "Link kopiëren",
-        "print_launcher_hint": "Geen afdrukvenster verschenen? Het appvenster ondersteunt afdrukken mogelijk niet. Kopieer de paginalink en open die in je browser om af te drukken of als pdf op te slaan."
+        "print_launcher_hint": "Geen afdrukvenster verschenen? Het appvenster ondersteunt afdrukken mogelijk niet. Kopieer de paginalink en open die in je browser om af te drukken of als pdf op te slaan.",
+        "move": "Verplaatsen"
     },
     "auth": {
         "login": {
@@ -490,7 +500,7 @@
             "contains_email": "Het wachtwoord mag uw e-mailgegevens niet bevatten"
         },
         "account_locked": "Te veel mislukte aanmeldpogingen. Probeer het over {{minutes}} minuten opnieuw.",
-        "password_guidance_v270": "Het wachtwoord moet minstens {{min}} tekens lang zijn · 12+ ★"
+        "password_guidance_v270": "Minstens {{min}} tekens. {{recommended}} of meer wordt aanbevolen; spaties zijn toegestaan."
     },
     "navigation": {
         "home": "Startpagina",
@@ -504,7 +514,7 @@
         "logout": "Uitloggen",
         "menu": "Menu",
         "personal_vault": "Persoonlijke Kluis",
-        "borrow_requests": "Leningsaanvragen",
+        "borrow_requests": "Uitleen",
         "scan_item_qr": "Artikel QR",
         "logout_aria": "Log uit van uw account",
         "logout_title": "Uitloggen?",
@@ -560,7 +570,7 @@
             "title": "Startpagina",
             "description_ready": "Doorzoek je voorraad, bekijk recente toevoegingen en ga snel door naar de volgende taak.",
             "description_empty": "Begin met het opbouwen van een rustig, doorzoekbaar huizenrecord vanuit één duidelijk startpunt.",
-            "loading_description": "Uw woningweergave wordt voorbereid. Recente toevoegingen en snelle zoekacties verschijnen binnenkort."
+            "loading_description": "Je startscherm wordt klaargezet."
         },
         "top_bar": {
             "beta": "Bèta",
@@ -646,10 +656,10 @@
         "search_item": "Item zoeken",
         "alerts": {
             "expired_title": "Items zijn verlopen!",
-            "expired_desc": "Er zijn {{count}} verlopen items in uw voorraad. Controleer ze alstublieft voor uw veiligheid.",
+            "expired_desc": "Verlopen items: {{count}}.",
             "view_items": "Bekijk items",
             "maintenance_title": "Achterstallige onderhoudstaken!",
-            "maintenance_desc": "Er zijn {{count}} achterstallige onderhoudstaken. Voer onderhoud uit om de levensduur van uw apparaten te verlengen.",
+            "maintenance_desc": "Achterstallig onderhoud: {{count}}.",
             "go_to_maintenance": "Ga naar onderhoud",
             "low_stock_title": "Laag voorraadwaarschuwing",
             "low_stock_desc": "{{count}} artikelen zijn onder uw minimumvoorraadlimiet gevallen.",
@@ -871,7 +881,12 @@
             "skipped_boxes": "{{count}} bestaande dozen overgeslagen.",
             "preview_maintenance": "Onderhoudstaken",
             "skipped_maintenance": "{{count}} bestaande onderhoudstaken overgeslagen.",
-            "restored_maintenance": "{{count}} onderhoudstaken hersteld."
+            "restored_maintenance": "{{count}} onderhoudstaken hersteld.",
+            "restore_row": "Herstellen uit back-up",
+            "restore_row_detail": "Bestaande gegevens blijven, ontbrekende worden toegevoegd.",
+            "choose_file": "Bestand kiezen",
+            "open_log": "Bekijken",
+            "unlock_failed": "Verkeerde wachtzin of het bestand is beschadigd."
         },
         "about": {
             "title": "Over de applicatie",
@@ -980,7 +995,8 @@
             "revoke_devices_desc": "Verwijder alle onthouden apparaten, waardoor 2FA bij de volgende aanmelding vereist is",
             "devices_revoked": "{{count}} vertrouwd apparaat(en) verwijderd",
             "devices_error": "Kon apparaten niet intrekken",
-            "preparing_setup": "Je authenticator-installatie voorbereiden..."
+            "preparing_setup": "Je authenticator-installatie voorbereiden...",
+            "confirm_saved_first": "Bevestig voor het sluiten dat je de codes hebt bewaard."
         },
         "danger_zone": {
             "title": "Verslag",
@@ -1003,7 +1019,8 @@
             "security": "Beveiliging",
             "data": "Gegevens",
             "preferences": "Voorkeuren",
-            "about": "Over"
+            "about": "Over",
+            "borrow": "Leenverzoeken"
         },
         "workspace_section": {
             "eyebrow": "Account en huizen",
@@ -1077,6 +1094,11 @@
             "description": "Bekijk de beschermde geschiedenis van itemwijzigingen, voorraadupdates, bijlagen en bulkacties.",
             "encrypted_title": "Activiteitsrecords worden beschermd opgeslagen",
             "encrypted_body": "Nieuwe activiteitsacties en details worden versleuteld in de database opgeslagen en alleen voor uw actieve sessie ontsleuteld."
+        },
+        "install": {
+            "title": "Als app installeren",
+            "apple": "Tik in Safari op Deel en dan op Zet op beginscherm.",
+            "action": "Installeren"
         }
     },
     "inventory": {
@@ -1241,7 +1263,8 @@
             "item_label": "Artikellabel"
         },
         "all_boxes": "Alle dozen",
-        "box_filter_label": "Filter op doos"
+        "box_filter_label": "Filter op doos",
+        "show_results": "Toon {{count}} items"
     },
     "categories": {
         "title": "Categorieën",
@@ -1291,7 +1314,29 @@
         "update_error": "Fout bij bijwerken categorie",
         "color_required": "De kleur moet de indeling #RRGGBB hebben",
         "empty_description": "Maak een paar categorieën zodat nieuwe items dezelfde structuur volgen en later gemakkelijker te scannen zijn.",
-        "empty_title": "Nog geen categorieën"
+        "empty_title": "Nog geen categorieën",
+        "icons": {
+            "general": "Algemeen",
+            "kitchen": "Keuken",
+            "electronics": "Elektronica",
+            "hobbies": "Hobby’s",
+            "furniture": "Meubels",
+            "clothing": "Kleding",
+            "books": "Boeken",
+            "tools": "Gereedschap",
+            "sports": "Sport",
+            "games": "Spellen",
+            "music": "Muziek",
+            "garden": "Tuin",
+            "lighting": "Verlichting",
+            "appliances": "Apparaten",
+            "cleaning": "Schoonmaak",
+            "repair": "Reparatie",
+            "bags": "Tassen",
+            "health": "Gezondheid",
+            "kids": "Kinderen",
+            "gifts": "Cadeaus"
+        }
     },
     "rooms": {
         "title": "Kamers",
@@ -1533,7 +1578,11 @@
             "format_hint": "HTML wordt ondersteund. Bijvoorbeeld: <b>vet</b>, <i>cursief</i>, <a href=\"...\">link</a>",
             "from_label": "Afzender",
             "load_failed_title": "E-mailtools konden niet laden",
-            "success_title": "E-mail verzonden"
+            "success_title": "E-mail verzonden",
+            "limit_label": "Limiet",
+            "recipient": "Ontvanger",
+            "message_label": "Bericht",
+            "limit_reached": "Verzendlimiet bereikt. Probeer het over een minuut opnieuw."
         },
         "overview": {
             "email_warning_title": "E-mailbezorging is niet geconfigureerd",
@@ -1592,6 +1641,24 @@
                 "system": "Systeemgezondheid",
                 "system_body": "{{count}} uur uptime",
                 "storage_chip": "{{count}} MB-uploads"
+            },
+            "tab": "Overzicht",
+            "facts": {
+                "new_today": "Vandaag nieuw",
+                "new_week": "Nieuw in de laatste 7 dagen",
+                "locked": "Aanmelden geblokkeerd",
+                "memberships": "Lidmaatschappen",
+                "join_requests": "Open aanvragen om lid te worden",
+                "shared": "Gedeeld",
+                "private": "Privé",
+                "lent": "Uitgeleend",
+                "server": "Server",
+                "memory": "Geheugengebruik",
+                "uptime": "Tijd actief",
+                "hours": "{{value}} u",
+                "uploads": "Geüploade bestanden",
+                "email_ready": "Klaar",
+                "email_missing": "Niet ingesteld"
             }
         },
         "meta": {
@@ -1625,6 +1692,51 @@
     "landing": {
         "nav": {
             "login": "Inloggen"
+        },
+        "title": "Weet waar alles in huis ligt.",
+        "lead": "Maak een foto en kies een kamer. Heb je de boor nodig, dan zoek je hem gewoon op.",
+        "start": "Account maken",
+        "search_label": "Zoek in het voorbeeldhuis",
+        "search_placeholder": "Probeer: item of kamer",
+        "boxes": {
+            "title": "Kijk in de doos zonder hem te openen.",
+            "text": "Plak er een etiket op en scan het met je telefoon. Probeer er een van deze.",
+            "scan": "Etiket scannen"
+        },
+        "loans": {
+            "title": "Onthoud wie het heeft.",
+            "text": "Noteer wie het heeft geleend en wanneer het terug moet. Is die dag voorbij, dan krijg je een herinnering."
+        },
+        "vault": {
+            "title": "Alleen jij kunt je kluis lezen.",
+            "text": "Ze wordt op je eigen apparaat versleuteld. De server ziet alleen onleesbare tekens.",
+            "you": "Jij",
+            "server": "De server",
+            "passport": "Paspoortnummer",
+            "door": "Deurcode",
+            "wifi": "Wifi-wachtwoord"
+        },
+        "own": {
+            "title": "Draait op je eigen computer.",
+            "text": "Je gegevens blijven bij jou. Gratis, open source, geen abonnement.",
+            "download": "App downloaden",
+            "server": "Server of NAS",
+            "source": "Broncode"
+        },
+        "end": "Begin met één kamer.",
+        "demo": {
+            "drill": "Accuboormachine",
+            "camera": "Fototoestel",
+            "plant": "Vrouwentong",
+            "headphones": "Koptelefoon",
+            "kettle": "Waterkoker",
+            "guitar": "Akoestische gitaar",
+            "suitcase": "Koffer",
+            "lamp": "Bureaulamp",
+            "radio": "Radio",
+            "books": "Kookboeken",
+            "mug": "Mok",
+            "bottle": "Olijfolie"
         }
     },
     "intro": {
@@ -1720,7 +1832,8 @@
         "local_not_found": "Niet in uw voorraad",
         "local_not_found_msg": "U kunt de streepjescode zo gebruiken of kiezen voor een online productzoekfunctie.",
         "search_online": "Zoek online",
-        "online_search_privacy": "Online zoeken controleert openbare productdatabases op deze streepjescode."
+        "online_search_privacy": "Online zoeken controleert openbare productdatabases op deze streepjescode.",
+        "torch": "Zaklamp"
     },
     "item_qr": {
         "hint_mobile": "📱 Scan deze QR-code met je telefoon om snel toegang te krijgen tot het item",
@@ -2268,7 +2381,8 @@
         "joined": "U bent lid geworden van het huis",
         "invalid_key": "Ongeldige huissleutel",
         "members_loaded": "Huisleden geladen",
-        "key_copied": "Huissleutel gekopieerd"
+        "key_copied": "Huissleutel gekopieerd",
+        "unplaced": "Nog geen kamer"
     },
     "errors": {
         "generic": "Er is een fout opgetreden",
@@ -2448,7 +2562,8 @@
             "has_tasks": "{{count}} Taken",
             "new_item_warning_title": "Item opslaan in behandeling",
             "new_item_warning_desc": "Je moet dit item eerst opslaan om een onderhoudsschema toe te voegen.",
-            "manage_desc": "Beheer onderhoudsschema's voor dit apparaat of item."
+            "manage_desc": "Beheer onderhoudsschema's voor dit apparaat of item.",
+            "frequency_hint": "Laat leeg voor een eenmalige taak"
         },
         "fields": {
             "task_name": "Taaknaam",
@@ -2468,7 +2583,8 @@
         },
         "detail_card_desc": "Periodiek of eenmalig onderhoud bijhouden dat voor dit item is gepland.",
         "no_tasks": "Geen onderhoudstaken toegewezen aan dit item.",
-        "confirm_delete": "Deze taak zal worden verwijderd. Weet je het zeker?"
+        "confirm_delete": "Deze taak zal worden verwijderd. Weet je het zeker?",
+        "group_planned": "Gepland"
     },
     "error_boundary": {
         "title": "Er moet iets vernieuwd worden",
@@ -2548,7 +2664,9 @@
             "borrow_close_title": "Teruggave lening binnenkort",
             "date_body": "{{item}}: {{date}}",
             "remaining_body": "{{item}}: nog {{count}} dagen ({{date}})"
-        }
+        },
+        "group_urgent": "Dringend",
+        "group_next": "Hierna"
     },
     "service": {
         "title": "Service- en garantiebureau",
@@ -2832,5 +2950,23 @@
             "unknown_origin": "Toegangssleutels zijn niet beschikbaar op dit adres.",
             "unsupported_browser": "Deze browser ondersteunt geen toegangssleutels."
         }
+    },
+    "home": {
+        "title": "Mijn huis",
+        "attention": "Even nakijken",
+        "running_low": "Bijna op"
+    },
+    "palette": {
+        "title": "Zoeken",
+        "placeholder": "Zoek items, kamers of pagina’s",
+        "recent": "Onlangs toegevoegd",
+        "show_all": "Alle resultaten tonen",
+        "actions": "Acties",
+        "add_named": "‘{{name}}’ toevoegen",
+        "pages": "Pagina’s"
+    },
+    "offline": {
+        "title": "Geen verbinding",
+        "body": "Je {{brandName}}-server is niet bereikbaar. De app opent vanzelf zodra de verbinding terug is."
     }
 }

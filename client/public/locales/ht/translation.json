@@ -83,7 +83,16 @@
             "box": "Bwat",
             "no_box": "Pa gen bwat",
             "box_help": "Asiyen atik sa a nan yon bwat. Pandan li asiyen, li swiv kote a sove nan bwat la.",
-            "box_location_title": "Kote bwat la ap itilize"
+            "box_location_title": "Kote bwat la ap itilize",
+            "error_date": "Ekri dat la konsa: jou.mwa.ane.",
+            "error_price": "Ekri pri a ak yon nonm ki gen de desimal pou pi plis.",
+            "error_currency": "Ekri kòd lajan an.",
+            "error_warranty_start": "Ajoute dat garanti a kòmanse oswa dat fakti a.",
+            "error_warranty_duration": "Ajoute konbyen tan garanti a dire.",
+            "date_format": "JJ.MM.AAAA",
+            "pick_date": "chwazi nan almanak",
+            "invoice_warranty": "Fakti ak garanti",
+            "file_limit": "PDF, imaj oswa tèks, jiska 10 MB"
         },
         "messages": {
             "quick_add_success": "✓ \"{{barcode}}\" te ajoute rapid - ou ka modifye pita",
@@ -210,7 +219,8 @@
         "record_count": "{{count}} dosye",
         "copied": "Copied",
         "print_copy_link": "Copy link",
-        "print_launcher_hint": "No print dialog opened? The app window may not support printing. Copy this page link and open it in your browser to print or save as PDF."
+        "print_launcher_hint": "No print dialog opened? The app window may not support printing. Copy this page link and open it in your browser to print or save as PDF.",
+        "move": "Deplase"
     },
     "auth": {
         "login": {
@@ -490,14 +500,14 @@
             "contains_email": "Modpas pa dwe gen enfòmasyon imel ou"
         },
         "account_locked": "Twòp tantativ koneksyon echwe. Tanpri eseye ankò nan {{minutes}} minit.",
-        "password_guidance_v270": "Modpas dwe omwen {{min}} karaktè long · 12+ ★"
+        "password_guidance_v270": "Omwen {{min}} karaktè. {{recommended}} oswa plis rekòmande; espas yo aksepte."
     },
     "navigation": {
         "home": "Akèy",
         "inventory": "Envantè",
         "rooms": "Chanm",
         "categories": "Kategori",
-        "settings": "Anviwònman",
+        "settings": "Paramèt",
         "new_item": "Nouvo Atik",
         "share_house": "Pataje Kay",
         "admin_panel": "Panel Administratè",
@@ -553,14 +563,14 @@
             "add_item": "Ajoute Atik",
             "search_item": "Chèche Atik",
             "categories": "Kategori",
-            "settings": "Anviwònman"
+            "settings": "Paramèt"
         },
         "page": {
             "kicker": "Kay",
             "title": "Kay",
             "description_ready": "Rechèch nan envantè ou, revize dènye ajoute yo, epi deplase rapidman nan pwochen travay la.",
             "description_empty": "Kòmanse konstwi yon dosye kay kalm ak fasil pou chèche soti nan yon sèl pwen klè.",
-            "loading_description": "Ap prepare vizyon kay ou. Dènye ajoute yo ak rechèch rapid yo pral parèt nan yon moman."
+            "loading_description": "N ap prepare apèsi lakay ou."
         },
         "top_bar": {
             "beta": "Beta",
@@ -649,7 +659,7 @@
             "expired_desc": "Gen {{count}} atik ki ekspire nan envantè ou. Tanpri tcheke yo pou sekirite ou.",
             "view_items": "Wè Atik yo",
             "maintenance_title": "Tach Antretyen Ki Anreta!",
-            "maintenance_desc": "Gen {{count}} tach antretyen ki anreta. Fè antretyen pou pwolonje lavi aparèy ou yo.",
+            "maintenance_desc": "Travay an reta: {{count}}.",
             "go_to_maintenance": "Ale nan Antretyen",
             "low_stock_title": "Alèt Stock Ba",
             "low_stock_desc": "{{count}} atik tonbe anba limit estòk minimòm ou.",
@@ -672,7 +682,7 @@
         "contact": "Kontakte:"
     },
     "settings": {
-        "title": "Anviwònman",
+        "title": "Paramèt",
         "subtitle": "Jere preferans aplikasyon an",
         "messages": {
             "house_switched": "{{name}} aktive!",
@@ -871,7 +881,12 @@
             "skipped_boxes": "{{count}} bwat ki egziste deja pa pran an kont.",
             "preview_maintenance": "Travay antretyen",
             "skipped_maintenance": "{{count}} travay antretyen ki egziste deja pa pran an kont.",
-            "restored_maintenance": "{{count}} travay antretyen restore."
+            "restored_maintenance": "{{count}} travay antretyen restore.",
+            "restore_row": "Restore apati yon kopi sekou",
+            "restore_row_detail": "Dosye ki la yo ap rete, sa ki manke yo ap ajoute.",
+            "choose_file": "Chwazi fichye",
+            "open_log": "Wè",
+            "unlock_failed": "Fraz sekrè a pa bon, oswa fichye a domaje."
         },
         "about": {
             "title": "Konsènan Aplikasyon",
@@ -980,7 +995,8 @@
             "revoke_devices_desc": "Retire tout aparèy yo sonje, mande 2FA sou pwochen koneksyon",
             "devices_revoked": "{{count}} aparèy konfyans retire",
             "devices_error": "Echwe pou revoke aparèy yo",
-            "preparing_setup": "Prepare ou otantifikasyon konfigirasyon ..."
+            "preparing_setup": "Prepare ou otantifikasyon konfigirasyon ...",
+            "confirm_saved_first": "Konfime ou sove kòd yo anvan ou fèmen."
         },
         "danger_zone": {
             "title": "Kont",
@@ -1003,7 +1019,8 @@
             "security": "Sekirite",
             "data": "Done",
             "preferences": "Preferans",
-            "about": "Sou"
+            "about": "Sou",
+            "borrow": "Demann prete"
         },
         "workspace_section": {
             "eyebrow": "Kont ak kay",
@@ -1077,6 +1094,11 @@
             "description": "Revize istwa pwoteje chanjman atik yo, mizajou stock yo, anèks yo, ak aksyon an foul.",
             "encrypted_title": "Dosye aktivite yo estoke pwoteje",
             "encrypted_body": "Nouvo aksyon ak detay aktivite yo estoke an kripte nan baz done a epi yo sèlman dechifre pou sesyon aktif ou."
+        },
+        "install": {
+            "title": "Enstale kòm yon aplikasyon",
+            "apple": "Nan Safari, peze Share, apre sa Add to Home Screen.",
+            "action": "Enstale"
         }
     },
     "inventory": {
@@ -1241,7 +1263,8 @@
             "item_label": "Etikèt Atik"
         },
         "all_boxes": "Tout bwat yo",
-        "box_filter_label": "Filtè pa bwat"
+        "box_filter_label": "Filtè pa bwat",
+        "show_results": "Montre {{count}} atik"
     },
     "categories": {
         "title": "Kategori",
@@ -1291,7 +1314,29 @@
         "update_error": "Erè mete ajou kategori",
         "color_required": "Koulè a dwe nan fòma #RRGGBB",
         "empty_description": "Kreye kèk kategori pou nouvo atik yo swiv menm estrikti a epi yo pi fasil pou browse pita.",
-        "empty_title": "Pa gen kategori ankò"
+        "empty_title": "Pa gen kategori ankò",
+        "icons": {
+            "general": "Jeneral",
+            "kitchen": "Kwizin",
+            "electronics": "Elektwonik",
+            "hobbies": "Pastan",
+            "furniture": "Mèb",
+            "clothing": "Rad",
+            "books": "Liv",
+            "tools": "Zouti",
+            "sports": "Espò",
+            "games": "Jwèt",
+            "music": "Mizik",
+            "garden": "Jaden",
+            "lighting": "Limyè",
+            "appliances": "Aparèy kay",
+            "cleaning": "Netwayaj",
+            "repair": "Reparasyon",
+            "bags": "Sak",
+            "health": "Sante",
+            "kids": "Timoun",
+            "gifts": "Kado"
+        }
     },
     "rooms": {
         "title": "Chanm",
@@ -1533,7 +1578,11 @@
             "format_hint": "HTML sipòte. Pou egzanp: <b>gra</b>, <i>italik</i>, <a href=\"...\">lyen</a>",
             "from_label": "Voye",
             "load_failed_title": "Zouti imèl yo pa t ka chaje",
-            "success_title": "Imèl voye"
+            "success_title": "Imèl voye",
+            "limit_label": "Limit",
+            "recipient": "Destinatè",
+            "message_label": "Mesaj",
+            "limit_reached": "Ou rive nan limit voye a. Eseye ankò nan yon minit."
         },
         "overview": {
             "email_warning_title": "Delivrans imèl pa konfigire",
@@ -1592,6 +1641,24 @@
                 "system": "Sante sistèm",
                 "system_body": "{{count}} èdtan nan fonksyònman",
                 "storage_chip": "{{count}} MB telechajman"
+            },
+            "tab": "Apèsi",
+            "facts": {
+                "new_today": "Nouvo jodi a",
+                "new_week": "Nouvo nan 7 dènye jou yo",
+                "locked": "Koneksyon bloke",
+                "memberships": "Manm yo",
+                "join_requests": "Demann pou antre k ap tann",
+                "shared": "Pataje",
+                "private": "Prive",
+                "lent": "Nan prete",
+                "server": "Sèvè",
+                "memory": "Itilizasyon memwa",
+                "uptime": "Tan li ap mache",
+                "hours": "{{value}} èdtan",
+                "uploads": "Fichye telechaje",
+                "email_ready": "Pare",
+                "email_missing": "Poko konfigire"
             }
         },
         "meta": {
@@ -1625,6 +1692,51 @@
     "landing": {
         "nav": {
             "login": "Konekte"
+        },
+        "title": "Konnen kote chak bagay lakay ou ye.",
+        "lead": "Pran yon foto epi chwazi yon chanm. Lè ou bezwen dril la, jis chèche l.",
+        "start": "Kreye yon kont",
+        "search_label": "Chèche nan kay egzanp lan",
+        "search_placeholder": "Eseye: atik oswa chanm",
+        "boxes": {
+            "title": "Wè sa ki andedan bwat la san ou pa louvri l.",
+            "text": "Kole yon etikèt sou li epi eskane l ak telefòn ou. Eseye youn nan sa yo.",
+            "scan": "Eskane etikèt la"
+        },
+        "loans": {
+            "title": "Sonje kiyès ki genyen l.",
+            "text": "Note kiyès ki prete l ak kilè pou l tounen. W ap resevwa yon rapèl lè jou a pase."
+        },
+        "vault": {
+            "title": "Se ou sèl ki ka li kòf ou a.",
+            "text": "Li chifre sou pwòp aparèy ou. Tout sa sèvè a janm wè se karaktè san sans.",
+            "you": "Ou menm",
+            "server": "Sèvè a",
+            "passport": "Nimewo paspò",
+            "door": "Kòd pòt",
+            "wifi": "Modpas Wi-Fi"
+        },
+        "own": {
+            "title": "Li mache sou pwòp òdinatè ou.",
+            "text": "Dosye ou yo rete avè ou. Gratis, kòd louvri, san abònman.",
+            "download": "Telechaje aplikasyon an",
+            "server": "Sèvè oswa NAS",
+            "source": "Kòd sous"
+        },
+        "end": "Kòmanse ak yon sèl chanm.",
+        "demo": {
+            "drill": "Dril san fil",
+            "camera": "Kamera",
+            "plant": "Plant lang bèlmè",
+            "headphones": "Kas ekoutè",
+            "kettle": "Bouywa",
+            "guitar": "Gita akoustik",
+            "suitcase": "Valiz",
+            "lamp": "Lanp biwo",
+            "radio": "Radyo",
+            "books": "Liv kizin",
+            "mug": "Tas",
+            "bottle": "Lwil doliv"
         }
     },
     "intro": {
@@ -1720,7 +1832,8 @@
         "local_not_found": "Pa nan envantè ou",
         "local_not_found_msg": "Ou ka itilize kòd bato a jan li ye a oswa chwazi yon rechèch pwodwi sou entènèt.",
         "search_online": "Chèche sou entènèt",
-        "online_search_privacy": "Rechèch sou entènèt pral tcheke baz done pwodwi piblik pou kòd bar sa a."
+        "online_search_privacy": "Rechèch sou entènèt pral tcheke baz done pwodwi piblik pou kòd bar sa a.",
+        "torch": "Flach"
     },
     "item_qr": {
         "hint_mobile": "📱 Eskane QR kòd sa a ak telefòn ou pou jwenn aksè nan atik la rapid",
@@ -2152,7 +2265,7 @@
                 "what": "Ki done nou kolekte epi trete",
                 "why": "Poukisa nou trete li",
                 "sharing": "Depo ak transfè",
-                "rights": "Pou kesyon sou kondisyon ki aplike pou enstalasyon sa a:"
+                "rights": "Dwa ou yo"
             }
         },
         "terms_description": "Tèm yo pou enstalasyon {{brandName}} sa a eksplike itilizasyon akseptab, responsablite sekirite ou, ak konsekans efase kont lan nan yon fòma ki pi klè, pi fasil pou li.",
@@ -2268,7 +2381,8 @@
         "joined": "Ou rantre nan kay la",
         "invalid_key": "Invalid kle kay",
         "members_loaded": "Manm Kay chaje",
-        "key_copied": "House kle kopye"
+        "key_copied": "House kle kopye",
+        "unplaced": "Poko gen chanm"
     },
     "errors": {
         "generic": "Yon erè te rive",
@@ -2448,7 +2562,8 @@
             "has_tasks": "{{count}} Travay",
             "new_item_warning_title": "Atik la anreta pou sove",
             "new_item_warning_desc": "Ou dwe sove atik sa a anvan pou ajoute yon orè antretyen.",
-            "manage_desc": "Jere orè antretyen pou aparèy oswa atik sa a."
+            "manage_desc": "Jere orè antretyen pou aparèy oswa atik sa a.",
+            "frequency_hint": "Kite l vid pou yon travay yon sèl fwa"
         },
         "fields": {
             "task_name": "Non Tâche",
@@ -2468,7 +2583,8 @@
         },
         "detail_card_desc": "Swivi antre oswa antre yon sèl fwa pwograme pou atik sa a.",
         "no_tasks": "Pa gen okenn travay antre ki asiyen pou atik sa a.",
-        "confirm_delete": "Travay sa a ap efase. Èske ou sèten?"
+        "confirm_delete": "Travay sa a ap efase. Èske ou sèten?",
+        "group_planned": "Planifye"
     },
     "error_boundary": {
         "title": "Yon bagay bezwen rafrechi",
@@ -2548,7 +2664,9 @@
             "borrow_close_title": "Prè retounen pwòch dat",
             "date_body": "{{item}}: {{date}}",
             "remaining_body": "{{item}}: {{count}} jou rete ({{date}})"
-        }
+        },
+        "group_urgent": "Ijan",
+        "group_next": "Apre sa"
     },
     "service": {
         "title": "Sèvis ak Sant Garanti",
@@ -2832,5 +2950,23 @@
             "unknown_origin": "Passkey yo pa disponib sou adrès sa a.",
             "unsupported_browser": "Navigatè sa a pa sipòte passkey."
         }
+    },
+    "home": {
+        "title": "Lakay mwen",
+        "attention": "Bezwen yon gade",
+        "running_low": "Prèske fini"
+    },
+    "palette": {
+        "title": "Chèche",
+        "placeholder": "Chèche atik, chanm oswa paj",
+        "recent": "Ajoute dènyèman",
+        "show_all": "Montre tout rezilta yo",
+        "actions": "Aksyon",
+        "add_named": "Ajoute “{{name}}”",
+        "pages": "Paj yo"
+    },
+    "offline": {
+        "title": "Pa gen koneksyon",
+        "body": "Nou pa ka jwenn sèvè {{brandName}} ou a. L ap louvri poukont li lè koneksyon an tounen."
     }
 }

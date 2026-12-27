@@ -83,7 +83,16 @@
             "box": "Lodziņš",
             "no_box": "Nav kastes",
             "box_help": "Piesaistiet šo priekšmetu vienam lodziņam. Kamēr tas ir piesaistīts, tas seko lodziņa saglabātajai atrašanās vietai.",
-            "box_location_title": "Tiks izmantota lodziņa atrašanās vieta"
+            "box_location_title": "Tiks izmantota lodziņa atrašanās vieta",
+            "error_date": "Ierakstiet datumu kā diena.mēnesis.gads.",
+            "error_price": "Ierakstiet cenu kā skaitli ar ne vairāk kā divām zīmēm aiz komata.",
+            "error_currency": "Ierakstiet valūtas kodu.",
+            "error_warranty_start": "Pievienojiet garantijas sākumu vai rēķina datumu.",
+            "error_warranty_duration": "Pievienojiet garantijas ilgumu.",
+            "date_format": "DD.MM.GGGG",
+            "pick_date": "izvēlēties kalendārā",
+            "invoice_warranty": "Rēķins un garantija",
+            "file_limit": "PDF, attēls vai teksts, līdz 10 MB"
         },
         "messages": {
             "quick_add_success": "✓ „{{barcode}}” ātra pievienošana - vēlāk var rediģēt",
@@ -210,7 +219,8 @@
         "record_count": "{{count}} ieraksti",
         "copied": "Copied",
         "print_copy_link": "Copy link",
-        "print_launcher_hint": "No print dialog opened? The app window may not support printing. Copy this page link and open it in your browser to print or save as PDF."
+        "print_launcher_hint": "No print dialog opened? The app window may not support printing. Copy this page link and open it in your browser to print or save as PDF.",
+        "move": "Pārvietot"
     },
     "auth": {
         "login": {
@@ -490,7 +500,7 @@
             "contains_email": "Parole nedrīkst saturēt jūsu e-pasta informāciju"
         },
         "account_locked": "Pārāk daudz neveiksmīgu pieteikšanās mēģinājumu. Lūdzu, mēģiniet vēlreiz pēc {{minutes}} minūtēm.",
-        "password_guidance_v270": "Parolei jābūt vismaz {{min}} garai · 12+ ★"
+        "password_guidance_v270": "Vismaz {{min}} rakstzīmes. Ieteicamas {{recommended}} vai vairāk; atstarpes ir atļautas."
     },
     "navigation": {
         "home": "Sākums",
@@ -560,7 +570,7 @@
             "title": "Sākums",
             "description_ready": "Meklējiet savu inventāru, pārskatiet nesenos papildinājumus un ātri pārejiet pie nākamā uzdevuma.",
             "description_empty": "Sāciet veidot mierīgu, meklējamu mājas ierakstu no viena skaidra sākumpunkta.",
-            "loading_description": "Tiek gatavots jūsu mājas skats. Pēdējie papildinājumi un ātrā meklēšana parādīsies drīz."
+            "loading_description": "Gatavojam sākuma skatu."
         },
         "top_bar": {
             "beta": "Beta versija",
@@ -646,10 +656,10 @@
         "search_item": "Meklēt preci",
         "alerts": {
             "expired_title": "Preces ir beigušas derīguma termiņu!",
-            "expired_desc": "Jūsu krājumā ir {{count}} beigušās derīguma termiņa preces. Lūdzu, pārbaudiet tās savas drošības labad.",
+            "expired_desc": "Priekšmeti ar beigušos termiņu: {{count}}.",
             "view_items": "Skatīt preces",
             "maintenance_title": "Nokavētie apkopes uzdevumi!",
-            "maintenance_desc": "Ir {{count}} nokavētas apkopes darbības. Veiciet apkopi, lai pagarinātu savas ierīces kalpošanas laiku.",
+            "maintenance_desc": "Nokavētie darbi: {{count}}.",
             "go_to_maintenance": "Dodieties uz Apkopes",
             "low_stock_title": "Zema krājumu brīdinājums",
             "low_stock_desc": "{{count}} preces ir nokritušas zem jūsu minimālā krājumu limita.",
@@ -871,7 +881,12 @@
             "skipped_boxes": "{{count}} esošās kastes izlaistas.",
             "preview_maintenance": "Apkopes uzdevumi",
             "skipped_maintenance": "Izlaisti {{count}} esošie apkopes uzdevumi.",
-            "restored_maintenance": "Atjaunoti {{count}} apkopes uzdevumi."
+            "restored_maintenance": "Atjaunoti {{count}} apkopes uzdevumi.",
+            "restore_row": "Atjaunot no kopijas",
+            "restore_row_detail": "Esošie ieraksti paliek, trūkstošie tiek pievienoti.",
+            "choose_file": "Izvēlēties failu",
+            "open_log": "Atvērt",
+            "unlock_failed": "Nepareiza paroles frāze, vai arī fails ir bojāts."
         },
         "about": {
             "title": "Par lietotni",
@@ -980,7 +995,8 @@
             "revoke_devices_desc": "Noņemt visas iecerētās ierīces, kurām nepieciešama 2FA nākamajā pieteikšanās reizē",
             "devices_revoked": "{{count}} uzticamās(-ās) ierīces(-es) noņemtas",
             "devices_error": "neizdevās atsaukt ierīces",
-            "preparing_setup": "Tiek sagatavota autentifikatora iestatīšana..."
+            "preparing_setup": "Tiek sagatavota autentifikatora iestatīšana...",
+            "confirm_saved_first": "Pirms aizvēršanas apstipriniet, ka saglabājāt kodus."
         },
         "danger_zone": {
             "title": "Konts",
@@ -1003,7 +1019,8 @@
             "security": "Drošība",
             "data": "Dati",
             "preferences": "Iestatījumi",
-            "about": "Par"
+            "about": "Par",
+            "borrow": "Aizņemšanās pieprasījumi"
         },
         "workspace_section": {
             "eyebrow": "Konts un mājas",
@@ -1077,6 +1094,11 @@
             "description": "Pārskatiet aizsargāto preču izmaiņu, krājumu atjauninājumu, pielikumu un masu darbību vēsturi.",
             "encrypted_title": "Darbību ieraksti tiek glabāti aizsargāti",
             "encrypted_body": "Jaunas darbības darbības un detaļas tiek glabātas šifrētā veidā datubāzē un tiek atšifrētas tikai jūsu aktīvās sesijas laikā."
+        },
+        "install": {
+            "title": "Instalēt kā lietotni",
+            "apple": "Safari pieskarieties Kopīgot, pēc tam Pievienot sākuma ekrānam.",
+            "action": "Instalēt"
         }
     },
     "inventory": {
@@ -1241,7 +1263,8 @@
             "item_label": "Preces etiķete"
         },
         "all_boxes": "Visi lodziņi",
-        "box_filter_label": "Filtrēt pēc lodziņa"
+        "box_filter_label": "Filtrēt pēc lodziņa",
+        "show_results": "Rādīt priekšmetus: {{count}}"
     },
     "categories": {
         "title": "Kategorijas",
@@ -1286,12 +1309,34 @@
         "deleted": "Kategorija svītrota",
         "not_found": "Kategorija nav atrasta",
         "name_required": "Name required",
-        "load_error": "Error loading",
+        "load_error": "Neizdevās ielādēt",
         "add_error": "Error adding",
         "update_error": "Error updating",
         "color_required": "Krāsai jābūt #RRGGBB formātā",
         "empty_description": "Izveidojiet dažas kategorijas, lai jauni priekšmeti sekotu tai pašai struktūrai un tos vēlāk būtu vieglāk pārskatīt.",
-        "empty_title": "Vēl nav kategoriju"
+        "empty_title": "Vēl nav kategoriju",
+        "icons": {
+            "general": "Vispārīgi",
+            "kitchen": "Virtuve",
+            "electronics": "Elektronika",
+            "hobbies": "Vaļasprieki",
+            "furniture": "Mēbeles",
+            "clothing": "Apģērbs",
+            "books": "Grāmatas",
+            "tools": "Instrumenti",
+            "sports": "Sports",
+            "games": "Spēles",
+            "music": "Mūzika",
+            "garden": "Dārzs",
+            "lighting": "Apgaismojums",
+            "appliances": "Sadzīves tehnika",
+            "cleaning": "Uzkopšana",
+            "repair": "Remonts",
+            "bags": "Somas",
+            "health": "Veselība",
+            "kids": "Bērni",
+            "gifts": "Dāvanas"
+        }
     },
     "rooms": {
         "title": "Istabas",
@@ -1363,7 +1408,7 @@
         "deleted": "Numurs svītrots",
         "not_found": "Numurs nav atrasts",
         "name_required": "Name required",
-        "load_error": "Error loading",
+        "load_error": "Neizdevās ielādēt",
         "add_error": "Error adding",
         "update_error": "Error updating",
         "empty_description": "Izveidojiet telpas, piemēram, virtuvi, noliktavu vai garāžu, lai priekšmetu atrašanās vietas būtu konsekventas un vieglāk meklējamas.",
@@ -1533,7 +1578,11 @@
             "format_hint": "HTML tiek atbalstīts. Piemēram: <b>treknraksts</b>, <i>kursīvs</i>, <a href=\"...\">saite</a>",
             "from_label": "Sūtītājs",
             "load_failed_title": "E-pasta rīki nevarēja ielādēt",
-            "success_title": "E-pasts nosūtīts"
+            "success_title": "E-pasts nosūtīts",
+            "limit_label": "Ierobežojums",
+            "recipient": "Saņēmējs",
+            "message_label": "Ziņojums",
+            "limit_reached": "Sasniegts sūtīšanas ierobežojums. Mēģiniet vēlreiz pēc minūtes."
         },
         "overview": {
             "email_warning_title": "E-pasta piegāde nav konfigurēta",
@@ -1592,6 +1641,24 @@
                 "system": "Sistēmas veselība",
                 "system_body": "{{count}} stundu darbības laiks",
                 "storage_chip": "{{count}} MB augšupielādes"
+            },
+            "tab": "Pārskats",
+            "facts": {
+                "new_today": "Jauni šodien",
+                "new_week": "Jauni pēdējās 7 dienās",
+                "locked": "Bloķēta pierakstīšanās",
+                "memberships": "Dalības",
+                "join_requests": "Gaidošie pievienošanās pieprasījumi",
+                "shared": "Koplietotie",
+                "private": "Privātie",
+                "lent": "Aizdoti",
+                "server": "Serveris",
+                "memory": "Atmiņas lietojums",
+                "uptime": "Darbības laiks",
+                "hours": "{{value}} st.",
+                "uploads": "Augšupielādētie faili",
+                "email_ready": "Gatavs",
+                "email_missing": "Nav iestatīts"
             }
         },
         "meta": {
@@ -1617,7 +1684,7 @@
         "attempts_reset": "Attempts reset",
         "stats_loaded": "Stats loaded",
         "logs_loaded": "Ielādēti baļķi",
-        "load_error": "Error loading",
+        "load_error": "Neizdevās ielādēt",
         "action_error": "Action error",
         "load_failed_body": "Admina maršruts ir atvērts, bet pārskata dati nav saņemti. Jūs varat mēģināt vēlreiz, neizejot no lapas.",
         "load_failed_title": "Admina pārskats nevarēja ielādēt"
@@ -1625,6 +1692,51 @@
     "landing": {
         "nav": {
             "login": "Pieslēgties"
+        },
+        "title": "Ziniet, kur mājās atrodas katra lieta.",
+        "lead": "Nofotografējiet lietu un izvēlieties telpu. Kad vajag urbi, vienkārši sameklējiet to.",
+        "start": "Izveidot kontu",
+        "search_label": "Meklēt parauga mājā",
+        "search_placeholder": "Izmēģiniet: priekšmets vai telpa",
+        "boxes": {
+            "title": "Ieskatieties kastē, to neatverot.",
+            "text": "Uzlīmējiet uzlīmi un noskenējiet ar tālruni. Izmēģiniet kādu no šīm.",
+            "scan": "Skenēt uzlīmi"
+        },
+        "loans": {
+            "title": "Atcerieties, pie kā tā ir.",
+            "text": "Pierakstiet, kas lietu aizņēmās un kad tā jāatdod. Kad diena paiet, saņemat atgādinājumu."
+        },
+        "vault": {
+            "title": "Savu seifu varat izlasīt tikai jūs.",
+            "text": "Tas tiek šifrēts jūsu ierīcē. Serveris redz tikai nesakarīgas zīmes.",
+            "you": "Jūs",
+            "server": "Serveris",
+            "passport": "Pases numurs",
+            "door": "Durvju kods",
+            "wifi": "Wi-Fi parole"
+        },
+        "own": {
+            "title": "Darbojas jūsu datorā.",
+            "text": "Jūsu ieraksti paliek pie jums. Bez maksas, atvērts kods, bez abonementa.",
+            "download": "Lejupielādēt lietotni",
+            "server": "Serveris vai NAS",
+            "source": "Pirmkods"
+        },
+        "end": "Sāciet ar vienu telpu.",
+        "demo": {
+            "drill": "Akumulatora urbjmašīna",
+            "camera": "Fotoaparāts",
+            "plant": "Sansevjēra",
+            "headphones": "Austiņas",
+            "kettle": "Tējkanna",
+            "guitar": "Akustiskā ģitāra",
+            "suitcase": "Čemodāns",
+            "lamp": "Galda lampa",
+            "radio": "Radio",
+            "books": "Pavārgrāmatas",
+            "mug": "Krūze",
+            "bottle": "Olīveļļa"
         }
     },
     "intro": {
@@ -1720,7 +1832,8 @@
         "local_not_found": "Nav jūsu krājumos",
         "local_not_found_msg": "Jūs varat izmantot svītrkodu kā tādu vai izvēlēties tiešsaistes produktu meklēšanu.",
         "search_online": "Meklēt tiešsaistē",
-        "online_search_privacy": "Tiešsaistes meklēšana pārbaudīs šo svītrkodu publiskajās produktu datubāzēs."
+        "online_search_privacy": "Tiešsaistes meklēšana pārbaudīs šo svītrkodu publiskajās produktu datubāzēs.",
+        "torch": "Lukturītis"
     },
     "item_qr": {
         "hint_mobile": "📱 Skenējiet šo QR kodu ar savu telefonu, lai ātri piekļūtu precei",
@@ -2237,7 +2350,7 @@
         "not_found": "Atrašanās vieta nav atrasta",
         "name_required": "Name required",
         "room_required": "Room required",
-        "load_error": "Error loading",
+        "load_error": "Neizdevās ielādēt",
         "add_error": "Error adding",
         "update_error": "Error updating",
         "delete_error": "Error deleting"
@@ -2268,7 +2381,8 @@
         "joined": "Joined house",
         "invalid_key": "Invalid key",
         "members_loaded": "Members loaded",
-        "key_copied": "Key copied"
+        "key_copied": "Key copied",
+        "unplaced": "Vēl nav telpas"
     },
     "errors": {
         "generic": "Radās kļūda",
@@ -2448,7 +2562,8 @@
             "has_tasks": "{{count}} uzdevumi",
             "new_item_warning_title": "Vienuma saglabāšana gaida",
             "new_item_warning_desc": "Lai pievienotu apkopes grafiku, vispirms jāielādē šis vienums.",
-            "manage_desc": "Pārvaldīt apkopes grafikus šim ierīcei vai vienumam."
+            "manage_desc": "Pārvaldīt apkopes grafikus šim ierīcei vai vienumam.",
+            "frequency_hint": "Vienreizējam darbam atstājiet tukšu"
         },
         "fields": {
             "task_name": "Uzdevuma nosaukums",
@@ -2468,7 +2583,8 @@
         },
         "detail_card_desc": "Šī vienuma plānotā periodiskā vai vienreizējā apkope.",
         "no_tasks": "Šim vienumam nav piešķirtu apkopes uzdevumu.",
-        "confirm_delete": "Šis uzdevums tiks dzēsts. Vai esat pārliecināts?"
+        "confirm_delete": "Šis uzdevums tiks dzēsts. Vai esat pārliecināts?",
+        "group_planned": "Plānotie"
     },
     "error_boundary": {
         "title": "Kaut kas ir jāatsvaidzina",
@@ -2548,7 +2664,9 @@
             "borrow_close_title": "Drīzumā jāatdod aizdevums",
             "date_body": "{{item}}: {{date}}",
             "remaining_body": "{{item}}: atlikušas {{count}} dienas ({{date}})"
-        }
+        },
+        "group_urgent": "Steidzami",
+        "group_next": "Nākamie"
     },
     "service": {
         "title": "Servisa un garantijas centrs",
@@ -2832,5 +2950,23 @@
             "unknown_origin": "Piekļuves atslēgas šajā adresē nav pieejamas.",
             "unsupported_browser": "Šī pārlūkprogramma neatbalsta piekļuves atslēgas."
         }
+    },
+    "home": {
+        "title": "Manas mājas",
+        "attention": "Jāpārbauda",
+        "running_low": "Iet uz beigām"
+    },
+    "palette": {
+        "title": "Meklēšana",
+        "placeholder": "Meklējiet priekšmetus, telpas vai lapas",
+        "recent": "Nesen pievienotie",
+        "show_all": "Rādīt visus rezultātus",
+        "actions": "Darbības",
+        "add_named": "Pievienot “{{name}}”",
+        "pages": "Lapas"
+    },
+    "offline": {
+        "title": "Nav savienojuma",
+        "body": "Serveris {{brandName}} nav sasniedzams. Tas atvērsies pats, kad savienojums atjaunosies."
     }
 }

@@ -58,7 +58,8 @@
         "record_count": "{{count}} Datensätze",
         "copied": "Kopiert",
         "print_copy_link": "Link kopieren",
-        "print_launcher_hint": "Kein Druckdialog erschienen? Das App-Fenster unterstützt das Drucken möglicherweise nicht. Kopieren Sie den Seitenlink und öffnen Sie ihn im Browser, um zu drucken oder als PDF zu speichern."
+        "print_launcher_hint": "Kein Druckdialog erschienen? Das App-Fenster unterstützt das Drucken möglicherweise nicht. Kopieren Sie den Seitenlink und öffnen Sie ihn im Browser, um zu drucken oder als PDF zu speichern.",
+        "move": "Verschieben"
     },
     "auth": {
         "login": {
@@ -351,7 +352,7 @@
         "admin_panel": "Admin-Panel",
         "logout": "Abmelden",
         "menu": "Menü",
-        "personal_vault": "Persönliches Tresor",
+        "personal_vault": "Persönlicher Tresor",
         "borrow_requests": "Leihzentrum",
         "scan_item_qr": "Artikel QR",
         "logout_aria": "Melden Sie sich von Ihrem Konto ab",
@@ -408,7 +409,7 @@
             "title": "Startseite",
             "description_ready": "Durchsuchen Sie Ihr Inventar, überprüfen Sie kürzliche Ergänzungen und wechseln Sie schnell zur nächsten Aufgabe.",
             "description_empty": "Beginnen Sie, eine ruhige, durchsuchbare Hausakte von einem klaren Ausgangspunkt aus aufzubauen.",
-            "loading_description": "Ihre Hausansicht wird vorbereitet. Kürzliche Ergänzungen und die Schnellübersicht erscheinen in einem Moment."
+            "loading_description": "Deine Startansicht wird vorbereitet."
         },
         "top_bar": {
             "beta": "Beta",
@@ -494,10 +495,10 @@
         "search_item": "Artikel suchen",
         "alerts": {
             "expired_title": "Gegenstände sind abgelaufen!",
-            "expired_desc": "Es gibt {{count}} abgelaufene Gegenstände in deinem Inventar. Bitte überprüfe sie zu deiner Sicherheit.",
+            "expired_desc": "Abgelaufene Gegenstände: {{count}}.",
             "view_items": "Artikel anzeigen",
             "maintenance_title": "Überfällige Wartungsaufgaben!",
-            "maintenance_desc": "Es gibt {{count}} überfällige Wartungsaufgaben. Führen Sie Wartungsarbeiten durch, um die Lebensdauer Ihrer Geräte zu verlängern.",
+            "maintenance_desc": "Überfällige Wartungen: {{count}}.",
             "go_to_maintenance": "Zur Wartung",
             "low_stock_title": "Wenig Bestand Alarm",
             "low_stock_desc": "{{count}} Artikel sind unter Ihre Mindestbestandsgrenze gefallen.",
@@ -599,7 +600,16 @@
             "box": "Kasten",
             "no_box": "Keine Kiste",
             "box_help": "Weisen Sie dieses Objekt einer Box zu. Während der Zuweisung folgt es dem gespeicherten Standort der Box.",
-            "box_location_title": "Boxstandort wird verwendet"
+            "box_location_title": "Boxstandort wird verwendet",
+            "error_date": "Gib das Datum als Tag.Monat.Jahr ein.",
+            "error_price": "Gib den Preis als Zahl mit höchstens zwei Nachkommastellen ein.",
+            "error_currency": "Gib den Währungscode ein.",
+            "error_warranty_start": "Gib den Garantiebeginn oder das Rechnungsdatum an.",
+            "error_warranty_duration": "Gib die Garantiedauer an.",
+            "date_format": "TT.MM.JJJJ",
+            "pick_date": "aus Kalender wählen",
+            "invoice_warranty": "Rechnung und Garantie",
+            "file_limit": "PDF, Bild oder Text, bis 10 MB"
         },
         "qrcode": {
             "title": "QR-Code",
@@ -871,7 +881,12 @@
             "skipped_boxes": "{{count}} vorhandene Kisten übersprungen.",
             "preview_maintenance": "Wartungsaufgaben",
             "skipped_maintenance": "{{count}} vorhandene Wartungsaufgaben übersprungen.",
-            "restored_maintenance": "{{count}} Wartungsaufgaben wiederhergestellt."
+            "restored_maintenance": "{{count}} Wartungsaufgaben wiederhergestellt.",
+            "restore_row": "Aus Sicherung wiederherstellen",
+            "restore_row_detail": "Vorhandene Einträge bleiben, fehlende werden ergänzt.",
+            "choose_file": "Datei wählen",
+            "open_log": "Ansehen",
+            "unlock_failed": "Falsches Kennwort oder die Datei ist beschädigt."
         },
         "about": {
             "title": "Über die Anwendung",
@@ -980,7 +995,8 @@
             "revoke_devices_desc": "Alle gespeicherten Geräte entfernen, nächstes Login erfordert 2FA",
             "devices_revoked": "{{count}} vertrauenswürdiges Gerät(e) entfernt",
             "devices_error": "Geräte konnten nicht widerrufen werden",
-            "preparing_setup": "Bereite deine Authentifikator-Einrichtung vor..."
+            "preparing_setup": "Bereite deine Authentifikator-Einrichtung vor...",
+            "confirm_saved_first": "Bestätige vor dem Schließen, dass du die Codes gespeichert hast."
         },
         "danger_zone": {
             "title": "Konto",
@@ -1003,7 +1019,8 @@
             "security": "Sicherheit",
             "data": "Daten",
             "preferences": "Einstellungen",
-            "about": "Über"
+            "about": "Über",
+            "borrow": "Leihanfragen"
         },
         "workspace_section": {
             "eyebrow": "Konto und Häuser",
@@ -1077,6 +1094,11 @@
             "description": "Überprüfen Sie die geschützte Historie von Artikeländerungen, Lagerbestandsaktualisierungen, Anhängen und Massenaktionen.",
             "encrypted_title": "Aktivitätsaufzeichnungen werden geschützt gespeichert",
             "encrypted_body": "Neue Aktivitätsaktionen und Details werden verschlüsselt in der Datenbank gespeichert und nur für Ihre aktive Sitzung entschlüsselt."
+        },
+        "install": {
+            "title": "Als App installieren",
+            "apple": "Tippe in Safari auf „Teilen“ und dann auf „Zum Home-Bildschirm“.",
+            "action": "Installieren"
         }
     },
     "inventory": {
@@ -1241,7 +1263,8 @@
             "item_label": "Artikel Etikett"
         },
         "all_boxes": "Alle Boxen",
-        "box_filter_label": "Nach Box filtern"
+        "box_filter_label": "Nach Box filtern",
+        "show_results": "{{count}} Gegenstände anzeigen"
     },
     "categories": {
         "title": "Kategorien",
@@ -1291,7 +1314,29 @@
         "update_error": "Fehler beim Aktualisieren der Kategorie",
         "color_required": "Die Farbe muss im Format #RRGGBB sein",
         "empty_description": "Erstellen Sie einige Kategorien, damit neue Artikel derselben Struktur folgen und später leichter durchsucht werden können.",
-        "empty_title": "Noch keine Kategorien"
+        "empty_title": "Noch keine Kategorien",
+        "icons": {
+            "general": "Allgemein",
+            "kitchen": "Küche",
+            "electronics": "Elektronik",
+            "hobbies": "Hobbys",
+            "furniture": "Möbel",
+            "clothing": "Kleidung",
+            "books": "Bücher",
+            "tools": "Werkzeug",
+            "sports": "Sport",
+            "games": "Spiele",
+            "music": "Musik",
+            "garden": "Garten",
+            "lighting": "Beleuchtung",
+            "appliances": "Haushaltsgeräte",
+            "cleaning": "Putzen",
+            "repair": "Reparatur",
+            "bags": "Taschen",
+            "health": "Gesundheit",
+            "kids": "Kinder",
+            "gifts": "Geschenke"
+        }
     },
     "rooms": {
         "title": "Räume",
@@ -1533,7 +1578,11 @@
             "format_hint": "HTML wird unterstützt. Zum Beispiel: <b>fett</b>, <i>kursiv</i>, <a href=\"...\">Link</a>",
             "from_label": "Absender",
             "load_failed_title": "E-Mail-Tools konnten nicht geladen werden",
-            "success_title": "E-Mail gesendet"
+            "success_title": "E-Mail gesendet",
+            "limit_label": "Limit",
+            "recipient": "Empfänger",
+            "message_label": "Nachricht",
+            "limit_reached": "Sendelimit erreicht. Versuche es in einer Minute erneut."
         },
         "overview": {
             "email_warning_title": "E-Mail-Versand ist nicht konfiguriert",
@@ -1592,6 +1641,24 @@
                 "system": "Systemgesundheit",
                 "system_body": "{{count}} Stunden Betriebszeit",
                 "storage_chip": "{{count}} MB hochgeladen"
+            },
+            "tab": "Übersicht",
+            "facts": {
+                "new_today": "Heute neu",
+                "new_week": "Neu in den letzten 7 Tagen",
+                "locked": "Anmeldung gesperrt",
+                "memberships": "Mitgliedschaften",
+                "join_requests": "Offene Beitrittsanfragen",
+                "shared": "Geteilt",
+                "private": "Privat",
+                "lent": "Verliehen",
+                "server": "Server",
+                "memory": "Speichernutzung",
+                "uptime": "Laufzeit",
+                "hours": "{{value}} Std.",
+                "uploads": "Hochgeladene Dateien",
+                "email_ready": "Bereit",
+                "email_missing": "Nicht eingerichtet"
             }
         },
         "meta": {
@@ -1625,6 +1692,51 @@
     "landing": {
         "nav": {
             "login": "Anmelden"
+        },
+        "title": "Wisse, wo bei dir zu Hause alles ist.",
+        "lead": "Mach ein Foto und wähle einen Raum. Wenn du die Bohrmaschine brauchst, suchst du einfach danach.",
+        "start": "Konto erstellen",
+        "search_label": "Im Beispielhaus suchen",
+        "search_placeholder": "Probier es: Gegenstand oder Raum",
+        "boxes": {
+            "title": "Sieh in die Kiste, ohne sie zu öffnen.",
+            "text": "Kleb ein Etikett drauf und scanne es mit dem Handy. Probier eins davon.",
+            "scan": "Etikett scannen"
+        },
+        "loans": {
+            "title": "Merk dir, wer es hat.",
+            "text": "Notiere, wer es ausgeliehen hat und wann es zurückkommt. Ist der Tag vorbei, wirst du erinnert."
+        },
+        "vault": {
+            "title": "Nur du kannst deinen Tresor lesen.",
+            "text": "Er wird auf deinem eigenen Gerät verschlüsselt. Der Server sieht nur unlesbare Zeichen.",
+            "you": "Du",
+            "server": "Der Server",
+            "passport": "Passnummer",
+            "door": "Türcode",
+            "wifi": "WLAN-Passwort"
+        },
+        "own": {
+            "title": "Läuft auf deinem eigenen Computer.",
+            "text": "Deine Einträge bleiben bei dir. Kostenlos, Open Source, ohne Abo.",
+            "download": "App herunterladen",
+            "server": "Server oder NAS",
+            "source": "Quellcode"
+        },
+        "end": "Fang mit einem Raum an.",
+        "demo": {
+            "drill": "Akkubohrer",
+            "camera": "Kamera",
+            "plant": "Bogenhanf",
+            "headphones": "Kopfhörer",
+            "kettle": "Wasserkocher",
+            "guitar": "Akustikgitarre",
+            "suitcase": "Koffer",
+            "lamp": "Schreibtischlampe",
+            "radio": "Radio",
+            "books": "Kochbücher",
+            "mug": "Tasse",
+            "bottle": "Olivenöl"
         }
     },
     "intro": {
@@ -1720,7 +1832,8 @@
         "local_not_found": "Nicht in Ihrem Inventar",
         "local_not_found_msg": "Sie können den Barcode unverändert verwenden oder eine Online-Produktsuche auswählen.",
         "search_online": "Online suchen",
-        "online_search_privacy": "Die Online-Suche durchsucht öffentliche Produktdatenbanken nach diesem Barcode."
+        "online_search_privacy": "Die Online-Suche durchsucht öffentliche Produktdatenbanken nach diesem Barcode.",
+        "torch": "Licht"
     },
     "item_qr": {
         "hint_mobile": "📱 Scannen Sie diesen QR-Code mit Ihrem Telefon, um schnell auf den Artikel zuzugreifen",
@@ -2268,7 +2381,8 @@
         "joined": "Sie sind dem Haus beigetreten",
         "invalid_key": "Ungültiger Hausschlüssel",
         "members_loaded": "Hausmitglieder geladen",
-        "key_copied": "Hausschlüssel kopiert"
+        "key_copied": "Hausschlüssel kopiert",
+        "unplaced": "Noch ohne Raum"
     },
     "errors": {
         "generic": "Ein Fehler ist aufgetreten",
@@ -2448,7 +2562,8 @@
             "has_tasks": "{{count}} Aufgaben",
             "new_item_warning_title": "Elementspeicherung ausstehend",
             "new_item_warning_desc": "Sie müssen diesen Artikel zuerst speichern, um einen Wartungsplan hinzuzufügen.",
-            "manage_desc": "Verwalten Sie Wartungspläne für dieses Gerät oder diesen Artikel."
+            "manage_desc": "Verwalten Sie Wartungspläne für dieses Gerät oder diesen Artikel.",
+            "frequency_hint": "Für eine einmalige Aufgabe leer lassen"
         },
         "fields": {
             "task_name": "Aufgabenname",
@@ -2468,7 +2583,8 @@
         },
         "detail_card_desc": "Periodische oder einmalige Wartungsverfolgung für diesen Artikel geplant.",
         "no_tasks": "Keine Wartungsaufgaben diesem Artikel zugewiesen.",
-        "confirm_delete": "Diese Aufgabe wird gelöscht. Bist du sicher?"
+        "confirm_delete": "Diese Aufgabe wird gelöscht. Bist du sicher?",
+        "group_planned": "Geplant"
     },
     "error_boundary": {
         "title": "Irgendetwas braucht eine Auffrischung",
@@ -2548,7 +2664,9 @@
             "borrow_close_title": "Rückgabe von Leihartikeln bald fällig",
             "date_body": "{{item}}: {{date}}",
             "remaining_body": "{{item}}: noch {{count}} Tage ({{date}})"
-        }
+        },
+        "group_urgent": "Dringend",
+        "group_next": "Als Nächstes"
     },
     "service": {
         "title": "Service- und Garantiezentrum",
@@ -2832,5 +2950,23 @@
             "unknown_origin": "Passkeys sind unter dieser Adresse nicht verfügbar.",
             "unsupported_browser": "Dieser Browser unterstützt keine Passkeys."
         }
+    },
+    "home": {
+        "title": "Mein Zuhause",
+        "attention": "Ansehen nötig",
+        "running_low": "Geht zur Neige"
+    },
+    "palette": {
+        "title": "Suchen",
+        "placeholder": "Gegenstände, Räume oder Seiten suchen",
+        "recent": "Zuletzt hinzugefügt",
+        "show_all": "Alle Ergebnisse anzeigen",
+        "actions": "Aktionen",
+        "add_named": "„{{name}}“ hinzufügen",
+        "pages": "Seiten"
+    },
+    "offline": {
+        "title": "Keine Verbindung",
+        "body": "Dein {{brandName}}-Server ist nicht erreichbar. Es öffnet sich von selbst, sobald die Verbindung wieder da ist."
     }
 }

@@ -83,7 +83,16 @@
             "box": "Kotak",
             "no_box": "Tidak ada kotak",
             "box_help": "Tetapkan item ini ke satu kotak. Saat ditetapkan, item ini mengikuti lokasi yang tersimpan di kotak.",
-            "box_location_title": "Lokasi kotak akan digunakan"
+            "box_location_title": "Lokasi kotak akan digunakan",
+            "error_date": "Tulis tanggal sebagai hari.bulan.tahun.",
+            "error_price": "Tulis harga berupa angka dengan paling banyak dua desimal.",
+            "error_currency": "Tulis kode mata uang.",
+            "error_warranty_start": "Isi tanggal mulai garansi atau tanggal faktur.",
+            "error_warranty_duration": "Isi lama garansi.",
+            "date_format": "HH.BB.TTTT",
+            "pick_date": "pilih dari kalender",
+            "invoice_warranty": "Faktur dan garansi",
+            "file_limit": "PDF, gambar, atau teks, maksimal 10 MB"
         },
         "messages": {
             "quick_add_success": "✓ \"{{barcode}}\" berhasil ditambahkan cepat - Anda bisa mengeditnya nanti",
@@ -210,7 +219,8 @@
         "record_count": "{{count}} catatan",
         "copied": "Disalin",
         "print_copy_link": "Salin tautan",
-        "print_launcher_hint": "Dialog cetak tidak muncul? Jendela aplikasi mungkin tidak mendukung pencetakan. Salin tautan halaman ini dan buka di browser untuk mencetak atau menyimpan sebagai PDF."
+        "print_launcher_hint": "Dialog cetak tidak muncul? Jendela aplikasi mungkin tidak mendukung pencetakan. Salin tautan halaman ini dan buka di browser untuk mencetak atau menyimpan sebagai PDF.",
+        "move": "Pindahkan"
     },
     "auth": {
         "login": {
@@ -490,7 +500,7 @@
             "contains_email": "Kata sandi tidak boleh berisi informasi email Anda"
         },
         "account_locked": "Terlalu banyak percobaan masuk yang gagal. Silakan coba lagi dalam {{minutes}} menit.",
-        "password_guidance_v270": "Kata sandi harus memiliki panjang minimal {{min}} karakter · 12+ ★"
+        "password_guidance_v270": "Minimal {{min}} karakter. Disarankan {{recommended}} atau lebih; spasi boleh dipakai."
     },
     "navigation": {
         "home": "Beranda",
@@ -560,7 +570,7 @@
             "title": "Beranda",
             "description_ready": "Cari inventaris Anda, tinjau penambahan terbaru, dan bergerak cepat ke tugas berikutnya.",
             "description_empty": "Mulailah membangun catatan rumah yang tenang dan dapat dicari dari satu titik awal yang jelas.",
-            "loading_description": "Mempersiapkan tampilan rumah Anda. Penambahan terbaru dan pencarian cepat akan muncul sebentar lagi."
+            "loading_description": "Menyiapkan tampilan rumah Anda."
         },
         "top_bar": {
             "beta": "Versi beta",
@@ -646,10 +656,10 @@
         "search_item": "Cari Item",
         "alerts": {
             "expired_title": "Item Telah Kedaluwarsa!",
-            "expired_desc": "Ada {{count}} item kadaluarsa di inventaris Anda. Harap periksa untuk keamanan Anda.",
+            "expired_desc": "Barang kedaluwarsa: {{count}}.",
             "view_items": "Lihat Item",
             "maintenance_title": "Tugas Pemeliharaan Terlambat!",
-            "maintenance_desc": "Ada {{count}} tugas pemeliharaan yang terlambat. Lakukan pemeliharaan untuk memperpanjang umur peralatan Anda.",
+            "maintenance_desc": "Tugas terlambat: {{count}}.",
             "go_to_maintenance": "Pergi ke Pemeliharaan",
             "low_stock_title": "Peringatan Stok Rendah",
             "low_stock_desc": "{{count}} item telah jatuh di bawah batas stok minimum Anda.",
@@ -871,7 +881,12 @@
             "skipped_boxes": "{{count}} kotak yang ada dilewati.",
             "preview_maintenance": "Tugas perawatan",
             "skipped_maintenance": "{{count}} tugas perawatan yang ada dilewati.",
-            "restored_maintenance": "{{count}} tugas perawatan dipulihkan."
+            "restored_maintenance": "{{count}} tugas perawatan dipulihkan.",
+            "restore_row": "Pulihkan dari cadangan",
+            "restore_row_detail": "Data yang ada disimpan, yang belum ada ditambahkan.",
+            "choose_file": "Pilih berkas",
+            "open_log": "Lihat",
+            "unlock_failed": "Frasa sandi salah, atau berkasnya rusak."
         },
         "about": {
             "title": "Tentang Aplikasi",
@@ -980,7 +995,8 @@
             "revoke_devices_desc": "Hapus semua perangkat yang diingat, memerlukan 2FA pada login berikutnya",
             "devices_revoked": "{{count}} perangkat tepercaya dihapus",
             "devices_error": "Gagal mencabut perangkat",
-            "preparing_setup": "Mempersiapkan penyiapan pengautentikasi Anda..."
+            "preparing_setup": "Mempersiapkan penyiapan pengautentikasi Anda...",
+            "confirm_saved_first": "Pastikan kode sudah disimpan sebelum menutup."
         },
         "danger_zone": {
             "title": "Akun",
@@ -1003,7 +1019,8 @@
             "security": "Keamanan",
             "data": "Data",
             "preferences": "Preferensi",
-            "about": "Tentang"
+            "about": "Tentang",
+            "borrow": "Permintaan pinjam"
         },
         "workspace_section": {
             "eyebrow": "Akun dan rumah",
@@ -1077,6 +1094,11 @@
             "description": "Tinjau sejarah terlindungi dari perubahan item, pembaruan stok, lampiran, dan aksi massal.",
             "encrypted_title": "Catatan aktivitas disimpan terlindungi",
             "encrypted_body": "Tindakan dan detail aktivitas baru disimpan terenkripsi di database dan hanya didekripsi untuk sesi aktif Anda."
+        },
+        "install": {
+            "title": "Pasang sebagai aplikasi",
+            "apple": "Di Safari, ketuk Bagikan, lalu Tambah ke Layar Utama.",
+            "action": "Pasang"
         }
     },
     "inventory": {
@@ -1241,7 +1263,8 @@
             "item_label": "Label Item"
         },
         "all_boxes": "Semua kotak",
-        "box_filter_label": "Saring berdasarkan kotak"
+        "box_filter_label": "Saring berdasarkan kotak",
+        "show_results": "Tampilkan {{count}} barang"
     },
     "categories": {
         "title": "Kategori",
@@ -1291,7 +1314,29 @@
         "update_error": "Kesalahan memperbarui kategori",
         "color_required": "Warna harus dalam format #RRGGBB",
         "empty_description": "Buat beberapa kategori sehingga item baru mengikuti struktur yang sama dan lebih mudah dipindai nanti.",
-        "empty_title": "Belum ada kategori"
+        "empty_title": "Belum ada kategori",
+        "icons": {
+            "general": "Umum",
+            "kitchen": "Dapur",
+            "electronics": "Elektronik",
+            "hobbies": "Hobi",
+            "furniture": "Perabot",
+            "clothing": "Pakaian",
+            "books": "Buku",
+            "tools": "Perkakas",
+            "sports": "Olahraga",
+            "games": "Permainan",
+            "music": "Musik",
+            "garden": "Kebun",
+            "lighting": "Penerangan",
+            "appliances": "Peralatan rumah",
+            "cleaning": "Kebersihan",
+            "repair": "Perbaikan",
+            "bags": "Tas",
+            "health": "Kesehatan",
+            "kids": "Anak",
+            "gifts": "Hadiah"
+        }
     },
     "rooms": {
         "title": "Ruangan",
@@ -1533,7 +1578,11 @@
             "format_hint": "HTML didukung. Misalnya: <b>tebal</b>, <i>miring</i>, <a href=\"...\">tautan</a>",
             "from_label": "Pengirim",
             "load_failed_title": "Alat email tidak dapat dimuat",
-            "success_title": "Email terkirim"
+            "success_title": "Email terkirim",
+            "limit_label": "Batas",
+            "recipient": "Penerima",
+            "message_label": "Pesan",
+            "limit_reached": "Batas pengiriman tercapai. Coba lagi dalam satu menit."
         },
         "overview": {
             "email_warning_title": "Pengiriman email belum dikonfigurasi",
@@ -1592,6 +1641,24 @@
                 "system": "Kesehatan sistem",
                 "system_body": "{{count}} jam waktu aktif",
                 "storage_chip": "{{count}} MB unggahan"
+            },
+            "tab": "Ringkasan",
+            "facts": {
+                "new_today": "Baru hari ini",
+                "new_week": "Baru dalam 7 hari terakhir",
+                "locked": "Masuk dikunci",
+                "memberships": "Keanggotaan",
+                "join_requests": "Permintaan bergabung tertunda",
+                "shared": "Dibagikan",
+                "private": "Pribadi",
+                "lent": "Dipinjamkan",
+                "server": "Server",
+                "memory": "Pemakaian memori",
+                "uptime": "Waktu aktif",
+                "hours": "{{value}} jam",
+                "uploads": "Unggahan",
+                "email_ready": "Siap",
+                "email_missing": "Belum diatur"
             }
         },
         "meta": {
@@ -1625,6 +1692,51 @@
     "landing": {
         "nav": {
             "login": "Masuk"
+        },
+        "title": "Tahu di mana semua barang di rumah.",
+        "lead": "Ambil foto lalu pilih ruangan. Saat butuh bor, tinggal cari saja.",
+        "start": "Buat akun",
+        "search_label": "Cari di rumah contoh",
+        "search_placeholder": "Coba: barang atau ruangan",
+        "boxes": {
+            "title": "Lihat isi kotak tanpa membukanya.",
+            "text": "Tempel label di kotak lalu pindai dengan ponsel. Coba salah satu ini.",
+            "scan": "Pindai label"
+        },
+        "loans": {
+            "title": "Ingat siapa yang memegangnya.",
+            "text": "Catat siapa peminjamnya dan kapan harus kembali. Anda diingatkan jika lewat tanggalnya."
+        },
+        "vault": {
+            "title": "Hanya Anda yang bisa membaca brankas Anda.",
+            "text": "Isinya dienkripsi di perangkat Anda sendiri. Server hanya melihat huruf acak.",
+            "you": "Anda",
+            "server": "Server",
+            "passport": "Nomor paspor",
+            "door": "Kode pintu",
+            "wifi": "Kata sandi Wi-Fi"
+        },
+        "own": {
+            "title": "Berjalan di komputer Anda sendiri.",
+            "text": "Catatan tetap di tangan Anda. Gratis, sumber terbuka, tanpa langganan.",
+            "download": "Unduh aplikasi",
+            "server": "Server atau NAS",
+            "source": "Kode sumber"
+        },
+        "end": "Mulai dari satu ruangan.",
+        "demo": {
+            "drill": "Bor baterai",
+            "camera": "Kamera",
+            "plant": "Lidah mertua",
+            "headphones": "Headphone",
+            "kettle": "Ketel",
+            "guitar": "Gitar akustik",
+            "suitcase": "Koper",
+            "lamp": "Lampu meja",
+            "radio": "Radio",
+            "books": "Buku resep",
+            "mug": "Mug",
+            "bottle": "Minyak zaitun"
         }
     },
     "intro": {
@@ -1720,7 +1832,8 @@
         "local_not_found": "Tidak ada dalam inventaris Anda",
         "local_not_found_msg": "Anda dapat menggunakan barcode apa adanya atau memilih pencarian produk online.",
         "search_online": "Cari daring",
-        "online_search_privacy": "Pencarian online akan memeriksa database produk publik untuk barcode ini."
+        "online_search_privacy": "Pencarian online akan memeriksa database produk publik untuk barcode ini.",
+        "torch": "Senter"
     },
     "item_qr": {
         "hint_mobile": "📱 Pindai kode QR ini dengan ponsel Anda untuk mengakses item dengan cepat",
@@ -2268,7 +2381,8 @@
         "joined": "Anda bergabung dengan rumah",
         "invalid_key": "Kunci rumah tidak valid",
         "members_loaded": "Anggota rumah dimuat",
-        "key_copied": "Kunci rumah disalin"
+        "key_copied": "Kunci rumah disalin",
+        "unplaced": "Belum ada ruangan"
     },
     "errors": {
         "generic": "Terjadi kesalahan",
@@ -2448,7 +2562,8 @@
             "has_tasks": "{{count}} Tugas",
             "new_item_warning_title": "Item Belum Disimpan",
             "new_item_warning_desc": "Anda harus menyimpan item ini terlebih dahulu untuk menambahkan jadwal pemeliharaan.",
-            "manage_desc": "Kelola jadwal pemeliharaan untuk peralatan atau item ini."
+            "manage_desc": "Kelola jadwal pemeliharaan untuk peralatan atau item ini.",
+            "frequency_hint": "Kosongkan untuk tugas sekali saja"
         },
         "fields": {
             "task_name": "Nama Tugas",
@@ -2468,7 +2583,8 @@
         },
         "detail_card_desc": "Pelacakan pemeliharaan berkala atau satu kali dijadwalkan untuk item ini.",
         "no_tasks": "Tidak ada tugas pemeliharaan yang ditugaskan pada item ini.",
-        "confirm_delete": "Tugas ini akan dihapus. Apakah Anda yakin?"
+        "confirm_delete": "Tugas ini akan dihapus. Apakah Anda yakin?",
+        "group_planned": "Direncanakan"
     },
     "error_boundary": {
         "title": "Sesuatu perlu disegarkan",
@@ -2548,7 +2664,9 @@
             "borrow_close_title": "Pengembalian pinjaman akan segera jatuh tempo",
             "date_body": "{{item}}: {{date}}",
             "remaining_body": "{{item}}: {{count}} hari tersisa ({{date}})"
-        }
+        },
+        "group_urgent": "Mendesak",
+        "group_next": "Berikutnya"
     },
     "service": {
         "title": "Pusat Layanan dan Garansi",
@@ -2832,5 +2950,23 @@
             "unknown_origin": "Kunci sandi tidak tersedia di alamat ini.",
             "unsupported_browser": "Browser ini tidak mendukung kunci sandi."
         }
+    },
+    "home": {
+        "title": "Rumah saya",
+        "attention": "Perlu dicek",
+        "running_low": "Hampir habis"
+    },
+    "palette": {
+        "title": "Cari",
+        "placeholder": "Cari barang, ruangan, atau halaman",
+        "recent": "Baru ditambahkan",
+        "show_all": "Tampilkan semua hasil",
+        "actions": "Tindakan",
+        "add_named": "Tambah “{{name}}”",
+        "pages": "Halaman"
+    },
+    "offline": {
+        "title": "Tidak ada koneksi",
+        "body": "Server {{brandName}} Anda tidak bisa dijangkau. Halaman akan terbuka sendiri saat koneksi kembali."
     }
 }

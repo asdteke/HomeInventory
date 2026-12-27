@@ -83,7 +83,16 @@
             "box": "상자",
             "no_box": "상자 없음",
             "box_help": "이 항목을 하나의 상자에 배정하세요. 배정된 동안에는 상자에 저장된 위치를 따릅니다.",
-            "box_location_title": "상자 위치가 사용됩니다"
+            "box_location_title": "상자 위치가 사용됩니다",
+            "error_date": "날짜는 일.월.년 형식으로 입력하세요.",
+            "error_price": "가격은 소수점 둘째 자리까지의 숫자로 입력하세요.",
+            "error_currency": "통화 코드를 입력하세요.",
+            "error_warranty_start": "보증 시작일이나 송장 날짜를 입력하세요.",
+            "error_warranty_duration": "보증 기간을 입력하세요.",
+            "date_format": "일.월.년",
+            "pick_date": "달력에서 선택",
+            "invoice_warranty": "송장과 보증",
+            "file_limit": "PDF, 이미지, 텍스트 파일, 최대 10MB"
         },
         "messages": {
             "quick_add_success": "✓ \"{{barcode}}\" 빠른 추가 - 나중에 편집할 수 있습니다",
@@ -210,7 +219,8 @@
         "record_count": "{{count}} 기록",
         "copied": "복사됨",
         "print_copy_link": "링크 복사",
-        "print_launcher_hint": "인쇄 창이 열리지 않았나요? 앱 창이 인쇄를 지원하지 않을 수 있습니다. 이 페이지 링크를 복사해 브라우저에서 열어 인쇄하거나 PDF로 저장하세요."
+        "print_launcher_hint": "인쇄 창이 열리지 않았나요? 앱 창이 인쇄를 지원하지 않을 수 있습니다. 이 페이지 링크를 복사해 브라우저에서 열어 인쇄하거나 PDF로 저장하세요.",
+        "move": "이동"
     },
     "auth": {
         "login": {
@@ -490,7 +500,7 @@
             "contains_email": "비밀번호에는 이메일 정보가 포함되어 있어서는 안 됩니다"
         },
         "account_locked": "로그인 시도 실패가 너무 많습니다. {{minutes}}분 후에 다시 시도하세요.",
-        "password_guidance_v270": "비밀번호는 최소 {{min}} 자격이어야 합니다 · 12+ ★"
+        "password_guidance_v270": "최소 {{min}}자가 필요합니다. {{recommended}}자 이상을 권장하며 공백도 쓸 수 있습니다."
     },
     "navigation": {
         "home": "홈",
@@ -504,7 +514,7 @@
         "logout": "로그아웃",
         "menu": "메뉴",
         "personal_vault": "개인 금고",
-        "borrow_requests": "대출 요청",
+        "borrow_requests": "대여",
         "scan_item_qr": "아이템 QR",
         "logout_aria": "계정에서 로그아웃",
         "logout_title": "로그아웃하시겠습니까?",
@@ -871,7 +881,12 @@
             "skipped_boxes": "기존 {{count}}개 상자는 건너뛰었습니다.",
             "preview_maintenance": "정기 점검 작업",
             "skipped_maintenance": "기존 정기 점검 작업 {{count}}개를 건너뛰었습니다.",
-            "restored_maintenance": "정기 점검 작업 {{count}}개를 복원했습니다."
+            "restored_maintenance": "정기 점검 작업 {{count}}개를 복원했습니다.",
+            "restore_row": "백업에서 복원",
+            "restore_row_detail": "기존 기록은 유지하고 없는 기록만 추가합니다.",
+            "choose_file": "파일 선택",
+            "open_log": "보기",
+            "unlock_failed": "암호 문구가 틀렸거나 파일이 손상되었습니다."
         },
         "about": {
             "title": "애플리케이션 정보",
@@ -980,7 +995,8 @@
             "revoke_devices_desc": "기억하는 모든 기기, 다음 로그인 시 2단계 인증(2FA)",
             "devices_revoked": "{{count}} 신뢰 장치 제거",
             "devices_error": "장치 취소 실패",
-            "preparing_setup": "인증 장치 설정 준비 중..."
+            "preparing_setup": "인증 장치 설정 준비 중...",
+            "confirm_saved_first": "닫기 전에 코드를 저장했는지 확인하세요."
         },
         "danger_zone": {
             "title": "계정",
@@ -1003,7 +1019,8 @@
             "security": "보안",
             "data": "데이터",
             "preferences": "환경설정",
-            "about": "정보"
+            "about": "정보",
+            "borrow": "대여 요청"
         },
         "workspace_section": {
             "eyebrow": "계정 및 주택",
@@ -1077,6 +1094,11 @@
             "description": "항목 변경, 재고 업데이트, 첨부 파일 및 대량 작업의 보호된 기록을 검토합니다.",
             "encrypted_title": "활동 기록은 보호된 상태로 저장됩니다",
             "encrypted_body": "새 활동 동작 및 세부 정보는 데이터베이스에 암호화되어 저장되며, 활성 세션에서만 복호화됩니다."
+        },
+        "install": {
+            "title": "앱으로 설치",
+            "apple": "Safari에서 공유를 누른 다음 홈 화면에 추가를 누르세요.",
+            "action": "설치"
         }
     },
     "inventory": {
@@ -1241,7 +1263,8 @@
             "item_label": "아이템 라벨"
         },
         "all_boxes": "모든 상자",
-        "box_filter_label": "상자로 필터링"
+        "box_filter_label": "상자로 필터링",
+        "show_results": "아이템 {{count}}개 보기"
     },
     "categories": {
         "title": "카테고리",
@@ -1291,7 +1314,29 @@
         "update_error": "카테고리 업데이트 오류",
         "color_required": "색상은 #RRGGBB 형식이어야 합니다",
         "empty_description": "새 항목이 동일한 구조를 따르고 나중에 스캔하기 쉽도록 몇 가지 카테고리를 만드세요.",
-        "empty_title": "아직 카테고리가 없습니다"
+        "empty_title": "아직 카테고리가 없습니다",
+        "icons": {
+            "general": "일반",
+            "kitchen": "주방",
+            "electronics": "전자기기",
+            "hobbies": "취미",
+            "furniture": "가구",
+            "clothing": "의류",
+            "books": "도서",
+            "tools": "공구",
+            "sports": "스포츠",
+            "games": "게임",
+            "music": "음악",
+            "garden": "정원",
+            "lighting": "조명",
+            "appliances": "가전",
+            "cleaning": "청소",
+            "repair": "수리",
+            "bags": "가방",
+            "health": "건강",
+            "kids": "어린이",
+            "gifts": "선물"
+        }
     },
     "rooms": {
         "title": "방",
@@ -1533,7 +1578,11 @@
             "format_hint": "HTML이 지원됩니다. 예: <b>굵게</b>, <i>기울임</i>, <a href=\"...\">링크</a>",
             "from_label": "발신자",
             "load_failed_title": "이메일 도구를 불러올 수 없습니다",
-            "success_title": "이메일 전송 완료"
+            "success_title": "이메일 전송 완료",
+            "limit_label": "한도",
+            "recipient": "받는 사람",
+            "message_label": "메시지",
+            "limit_reached": "전송 한도에 도달했습니다. 1분 후 다시 시도하세요."
         },
         "overview": {
             "email_warning_title": "이메일 전송이 구성되지 않았습니다",
@@ -1592,6 +1641,24 @@
                 "system": "시스템 상태",
                 "system_body": "{{count}} 시간 가동",
                 "storage_chip": "{{count}} MB 업로드"
+            },
+            "tab": "개요",
+            "facts": {
+                "new_today": "오늘 신규",
+                "new_week": "최근 7일 신규",
+                "locked": "로그인 잠김",
+                "memberships": "멤버십",
+                "join_requests": "대기 중인 참여 요청",
+                "shared": "공유",
+                "private": "비공개",
+                "lent": "대여 중",
+                "server": "서버",
+                "memory": "메모리 사용량",
+                "uptime": "가동 시간",
+                "hours": "{{value}}시간",
+                "uploads": "업로드",
+                "email_ready": "준비됨",
+                "email_missing": "설정 안 됨"
             }
         },
         "meta": {
@@ -1625,6 +1692,51 @@
     "landing": {
         "nav": {
             "login": "로그인"
+        },
+        "title": "집 안 어디에 무엇이 있는지 알 수 있어요.",
+        "lead": "사진을 찍고 방을 고르세요. 드릴이 필요할 때 검색만 하면 됩니다.",
+        "start": "계정 만들기",
+        "search_label": "예시 집에서 검색",
+        "search_placeholder": "검색해 보세요: 아이템 또는 방",
+        "boxes": {
+            "title": "상자를 열지 않고 안을 확인하세요.",
+            "text": "라벨을 붙이고 휴대폰으로 스캔하세요. 아래에서 하나 골라 해 보세요.",
+            "scan": "라벨 스캔"
+        },
+        "loans": {
+            "title": "누가 가져갔는지 잊지 마세요.",
+            "text": "누가 빌렸고 언제 돌려줄지 적어 두세요. 날짜가 지나면 알려 드립니다."
+        },
+        "vault": {
+            "title": "금고는 나만 읽을 수 있습니다.",
+            "text": "내 기기에서 암호화됩니다. 서버에는 알 수 없는 문자만 보입니다.",
+            "you": "나",
+            "server": "서버",
+            "passport": "여권 번호",
+            "door": "현관 비밀번호",
+            "wifi": "Wi-Fi 비밀번호"
+        },
+        "own": {
+            "title": "내 컴퓨터에서 실행됩니다.",
+            "text": "기록은 내가 보관합니다. 무료, 오픈 소스, 구독 없음.",
+            "download": "앱 다운로드",
+            "server": "서버 또는 NAS",
+            "source": "소스 코드"
+        },
+        "end": "방 하나부터 시작하세요.",
+        "demo": {
+            "drill": "무선 드릴",
+            "camera": "카메라",
+            "plant": "산세베리아",
+            "headphones": "헤드폰",
+            "kettle": "주전자",
+            "guitar": "통기타",
+            "suitcase": "여행 가방",
+            "lamp": "책상 조명",
+            "radio": "라디오",
+            "books": "요리책",
+            "mug": "머그컵",
+            "bottle": "올리브유"
         }
     },
     "intro": {
@@ -1720,7 +1832,8 @@
         "local_not_found": "재고에 없음",
         "local_not_found_msg": "바코드를 그대로 사용하거나 온라인 제품 검색을 선택할 수 있습니다.",
         "search_online": "온라인으로 검색",
-        "online_search_privacy": "온라인 검색에서는 공개 제품 데이터베이스에서 이 바코드를 확인합니다."
+        "online_search_privacy": "온라인 검색에서는 공개 제품 데이터베이스에서 이 바코드를 확인합니다.",
+        "torch": "손전등"
     },
     "item_qr": {
         "hint_mobile": "📱 이 QR 코드를 휴대폰으로 스캔하여 아이템에 빠르게 접속하세요",
@@ -2268,7 +2381,8 @@
         "joined": "집에 참여했습니다",
         "invalid_key": "유효하지 않은 집 키",
         "members_loaded": "집 구성원이 로드되었습니다",
-        "key_copied": "집 키가 복사되었습니다"
+        "key_copied": "집 키가 복사되었습니다",
+        "unplaced": "방 미지정"
     },
     "errors": {
         "generic": "오류가 발생했습니다",
@@ -2448,7 +2562,8 @@
             "has_tasks": "{{count}} 작업",
             "new_item_warning_title": "항목 저장 보류",
             "new_item_warning_desc": "유지보수 일정을 추가하려면 먼저 이 항목을 저장해야 합니다.",
-            "manage_desc": "이 기기 또는 항목의 유지보수 일정을 관리합니다."
+            "manage_desc": "이 기기 또는 항목의 유지보수 일정을 관리합니다.",
+            "frequency_hint": "한 번만 할 일은 비워 두세요"
         },
         "fields": {
             "task_name": "작업 이름",
@@ -2468,7 +2583,8 @@
         },
         "detail_card_desc": "이 항목에 대해 정기적 또는 일회성 유지보수 추적이 예정되어 있습니다.",
         "no_tasks": "이 항목에 할당된 유지보수 작업이 없습니다.",
-        "confirm_delete": "이 작업은 삭제됩니다. 정말 괜찮습니까?"
+        "confirm_delete": "이 작업은 삭제됩니다. 정말 괜찮습니까?",
+        "group_planned": "예정"
     },
     "error_boundary": {
         "title": "뭔가 새롭게 할 필요가 있어",
@@ -2548,7 +2664,9 @@
             "borrow_close_title": "대출 반납 예정",
             "date_body": "{{item}}: {{date}}",
             "remaining_body": "{{item}}: {{count}}일 남음 ({{date}})"
-        }
+        },
+        "group_urgent": "긴급",
+        "group_next": "다음 차례"
     },
     "service": {
         "title": "서비스 및 보증 센터",
@@ -2832,5 +2950,23 @@
             "unknown_origin": "이 주소에서는 패스키를 사용할 수 없습니다.",
             "unsupported_browser": "이 브라우저는 패스키를 지원하지 않습니다."
         }
+    },
+    "home": {
+        "title": "우리 집",
+        "attention": "확인 필요",
+        "running_low": "거의 다 씀"
+    },
+    "palette": {
+        "title": "검색",
+        "placeholder": "아이템, 방, 페이지 검색",
+        "recent": "최근 추가",
+        "show_all": "모든 결과 보기",
+        "actions": "작업",
+        "add_named": "“{{name}}” 추가",
+        "pages": "페이지"
+    },
+    "offline": {
+        "title": "연결 없음",
+        "body": "{{brandName}} 서버에 연결할 수 없습니다. 연결이 돌아오면 자동으로 열립니다."
     }
 }

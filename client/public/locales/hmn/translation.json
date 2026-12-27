@@ -83,7 +83,16 @@
             "box": "Lub thawv",
             "no_box": "Tsis muaj lub thawv",
             "box_help": "Muab cov khoom no tso rau hauv ib lub thawv. Thaum muab, nws ua raws lub thawv qhov chaw khaws cia.",
-            "box_location_title": "Lub thawv qhov chaw yuav raug siv"
+            "box_location_title": "Lub thawv qhov chaw yuav raug siv",
+            "error_date": "Sau hnub tim ua hnub.hli.xyoo.",
+            "error_price": "Sau tus nqi ua tus lej uas muaj tsis pub ntau tshaj ob tus lej tom qab tus cim.",
+            "error_currency": "Sau tus lej cim nyiaj.",
+            "error_warranty_start": "Ntxiv hnub pib ntawm daim ntawv lees paub lossis hnub ntawm daim nqi.",
+            "error_warranty_duration": "Ntxiv lub sijhawm ntawm daim ntawv lees paub.",
+            "date_format": "HH.LL.XXXX",
+            "pick_date": "xaiv hauv daim calendar",
+            "invoice_warranty": "Daim nqi thiab ntawv lees paub",
+            "file_limit": "PDF, duab lossis ntawv, txog 10 MB"
         },
         "messages": {
             "quick_add_success": "✓ \"{{barcode}}\" ceev ntxiv - koj tuaj yeem hloov kho tom qab",
@@ -97,7 +106,7 @@
             "location_add_error": "Ua tsis tau tejyam ntxiv qhov chaw",
             "photo_too_large": "Cov duab tuaj yeem yog ntau tshaj {{maxSizeMb}} MB."
         },
-        "title": "Cov Khoom Muag",
+        "title": "Cov Khoom",
         "add": "Ntxiv Khoom",
         "edit": "Kho Khoom",
         "delete": "Tshem Tawm Yam Khoom",
@@ -210,7 +219,8 @@
         "record_count": "cov ntaub ntawv {{count}}",
         "copied": "Copied",
         "print_copy_link": "Copy link",
-        "print_launcher_hint": "No print dialog opened? The app window may not support printing. Copy this page link and open it in your browser to print or save as PDF."
+        "print_launcher_hint": "No print dialog opened? The app window may not support printing. Copy this page link and open it in your browser to print or save as PDF.",
+        "move": "Txav"
     },
     "auth": {
         "login": {
@@ -271,7 +281,7 @@
             "password_placeholder": "At least 6 characters",
             "password_confirm": "Lees paub tus phav xab vawj :",
             "password_confirm_placeholder": "Re-enter password",
-            "house_key": "Peb tsuas yog thov kom muaj kev lees paub sai sai yog li peb tuaj yeem tsim koj tus account.",
+            "house_key": "Tus yuam sij tsev",
             "house_key_placeholder": "Paste the 64-character house key",
             "submit_create": "Create New House",
             "submit_join": "Koom nrog Tsev",
@@ -490,21 +500,21 @@
             "contains_email": "Tus password yuav tsum tsis muaj koj cov ntaub ntawv email"
         },
         "account_locked": "Ntau dhau kev nkag mus tsis tau. Thov rov sim dua hauv{{minutes}}feeb.",
-        "password_guidance_v270": "Password yuav tsum muaj tsawg kawg yog {{min}} cim ntev · 12+ ★"
+        "password_guidance_v270": "Yam tsawg {{min}} tus cim. Pom zoo kom muaj {{recommended}} lossis ntau dua; siv tau qhov chaw khoob."
     },
     "navigation": {
         "home": "Tsev",
-        "inventory": "Cov Khoom Muag",
+        "inventory": "Cov Khoom",
         "rooms": "Chav",
         "categories": "Pawg",
-        "settings": "Chaw",
+        "settings": "Kev Teeb Tsa",
         "new_item": "Yam khoom tshiab",
         "share_house": "Tsev Sib Koom",
-        "admin_panel": "Pawg Neeg Saib Xyuas Kev Tswj Xyuas",
+        "admin_panel": "Chaw tswj",
         "logout": "Tawm Ntawm Lub Khoos Phis Tawm",
-        "menu": "Lus, ntsiab lus, thiab tshaj tawm cov ntsiab lus nyob hauv pawg no.",
+        "menu": "Menu",
         "personal_vault": "Lub Vault Ntiag Tug",
-        "borrow_requests": "Cov Kev Thov Qiv Nyiaj",
+        "borrow_requests": "Qiv Khoom",
         "scan_item_qr": "Yam khoom QR",
         "logout_aria": "Tawm ntawm koj tus account",
         "logout_title": "Log tawm?",
@@ -560,7 +570,7 @@
             "title": "Tsev",
             "description_ready": "Tshawb nrhiav koj cov khoom muag, tshuaj xyuas cov khoom ntxiv tsis ntev los no, thiab txav mus sai rau txoj haujlwm tom ntej.",
             "description_empty": "Pib tsim lub tsev nyob ntsiag to, tshawb nrhiav tau los ntawm ib qho chaw pib meej.",
-            "loading_description": "Npaj koj lub tsev saib. Cov ntxiv tshiab thiab kev tshawb nrhiav sai yuav tshwm sim sai sai no."
+            "loading_description": "Tab tom npaj qhov pom ntawm koj lub tsev."
         },
         "top_bar": {
             "beta": "Phiên bản Beta",
@@ -646,10 +656,10 @@
         "search_item": "Tshawb Nrhiav Khoom",
         "alerts": {
             "expired_title": "Cov Khoom Tau Tas Sij Hawm Lawm!",
-            "expired_desc": "Muaj cov khoom uas tas sij hawm {{count}} hauv koj cov khoom muag. Thov kuaj xyuas lawv kom koj muaj kev nyab xeeb.",
+            "expired_desc": "Khoom tas sijhawm: {{count}}.",
             "view_items": "Saib Cov Khoom",
             "maintenance_title": "Cov Haujlwm Txij Nkawm Uas Tau Ua Lawm!",
-            "maintenance_desc": "Muaj {{count}} txoj haujlwm txij nkawm uas dhau sijhawm lawm. Ua kev txij nkawm kom ntev lub neej ntawm koj cov khoom siv.",
+            "maintenance_desc": "Haujlwm lig: {{count}}.",
             "go_to_maintenance": "Mus rau Kev Txij Nkawm",
             "low_stock_title": "Ceeb Toom Txog Khoom Tsawg",
             "low_stock_desc": "{{count}} cov khoom tau poob qis dua koj qhov tsawg kawg nkaus.",
@@ -871,7 +881,12 @@
             "skipped_boxes": "{{count}}lub thawv uas twb muaj lawm hla.",
             "preview_maintenance": "Cov haujlwm txij nkawm",
             "skipped_maintenance": "Hla {{count}} cov haujlwm txij nkawm uas twb muaj lawm.",
-            "restored_maintenance": "Rov qab tau {{count}} cov haujlwm txij nkawm."
+            "restored_maintenance": "Rov qab tau {{count}} cov haujlwm txij nkawm.",
+            "restore_row": "Rov qab los ntawm ntaub ntawv theej cia",
+            "restore_row_detail": "Cov ntaub ntawv uas muaj lawm yuav khaws cia, cov uas ploj yuav raug ntxiv.",
+            "choose_file": "Xaiv cov ntaub ntawv",
+            "open_log": "Saib",
+            "unlock_failed": "Kab lus zais tsis yog, lossis cov ntaub ntawv puas lawm."
         },
         "about": {
             "title": "Txog Daim Ntawv Thov",
@@ -980,7 +995,8 @@
             "revoke_devices_desc": "Tshem tawm tag nrho cov khoom siv uas koj nco qab, xav tau 2FA thaum koj nkag mus rau hauv koj tus account tom ntej",
             "devices_revoked": "Cov khoom siv uas ntseeg siab tau raug tshem tawm {{count}}",
             "devices_error": "Ua tsis tau rho tawm cov khoom siv",
-            "preparing_setup": "Npaj koj qhov kev teeb tsa authenticator..."
+            "preparing_setup": "Npaj koj qhov kev teeb tsa authenticator...",
+            "confirm_saved_first": "Lees tias koj twb khaws cov lej cia ua ntej kaw."
         },
         "danger_zone": {
             "title": "Tài khoản",
@@ -1003,7 +1019,8 @@
             "security": "Kev ruaj ntseg",
             "data": "Cov Ntaub Ntawv",
             "preferences": "Kev nyiam",
-            "about": "Hais Txog"
+            "about": "Hais Txog",
+            "borrow": "Kev thov qiv"
         },
         "workspace_section": {
             "eyebrow": "Tus account thiab cov tsev",
@@ -1077,6 +1094,11 @@
             "description": "Tshuaj xyuas keeb kwm tiv thaiv ntawm kev hloov pauv khoom, kev hloov kho tshiab ntawm cov khoom lag luam, cov ntaub ntawv txuas, thiab kev ua ntau yam.",
             "encrypted_title": "Cov ntaub ntawv ua ub no raug khaws cia kom muaj kev tiv thaiv",
             "encrypted_body": "Cov kev ua ub ua no tshiab thiab cov ntsiab lus tau khaws cia encrypted hauv lub database thiab tsuas yog decrypted rau koj qhov kev sib tham nquag."
+        },
+        "install": {
+            "title": "Nruab ua app",
+            "apple": "Hauv Safari, nias Share, tom qab ntawd Add to Home Screen.",
+            "action": "Nruab"
         }
     },
     "inventory": {
@@ -1241,7 +1263,8 @@
             "item_label": "Daim Ntawv Qhia Khoom"
         },
         "all_boxes": "Txhua lub thawv",
-        "box_filter_label": "Lim los ntawm lub thawv"
+        "box_filter_label": "Lim los ntawm lub thawv",
+        "show_results": "Qhia {{count}} yam khoom"
     },
     "categories": {
         "title": "Danh Mục",
@@ -1291,7 +1314,29 @@
         "update_error": "Hloov pab pawg tsis raug",
         "color_required": "Xim yuav tsum yog hom #RRGGBB",
         "empty_description": "Tsim ob peb pawg kom cov khoom tshiab ua raws li cov qauv qub thiab yooj yim dua rau kev luam theej duab tom qab.",
-        "empty_title": "Tsis tau muaj pawg"
+        "empty_title": "Tsis tau muaj pawg",
+        "icons": {
+            "general": "Dav dav",
+            "kitchen": "Chav ua noj",
+            "electronics": "Khoom siv hluav taws xob",
+            "hobbies": "Kev nyiam ua si",
+            "furniture": "Rooj tog",
+            "clothing": "Khaub ncaws",
+            "books": "Phau ntawv",
+            "tools": "Cuab yeej",
+            "sports": "Kev ua kis las",
+            "games": "Kev ua si",
+            "music": "Suab paj nruag",
+            "garden": "Vaj",
+            "lighting": "Teeb",
+            "appliances": "Tshuab siv hauv tsev",
+            "cleaning": "Kev ntxuav",
+            "repair": "Kev kho",
+            "bags": "Hnab",
+            "health": "Kev noj qab haus huv",
+            "kids": "Menyuam",
+            "gifts": "Khoom plig"
+        }
     },
     "rooms": {
         "title": "Phòng",
@@ -1533,7 +1578,11 @@
             "format_hint": "Txhawb nqa HTML. Piv txwv li: <b>bold</b> , <i>italic</i> , <a href=\"...\">link</a>",
             "from_label": "Tus xa ntawv",
             "load_failed_title": "Cov cuab yeej email tsis tuaj yeem thauj khoom",
-            "success_title": "Xa Email Mus Lawm!"
+            "success_title": "Xa Email Mus Lawm!",
+            "limit_label": "Qhov txwv",
+            "recipient": "Tus txais",
+            "message_label": "Lus",
+            "limit_reached": "Mus txog qhov txwv xa lawm. Sim dua hauv ib feeb."
         },
         "overview": {
             "email_warning_title": "Giao email chưa được cấu hình",
@@ -1592,6 +1641,24 @@
                 "system": "Tình trạng hệ thống",
                 "system_body": "{{count}} giờ hoạt động",
                 "storage_chip": "{{count}} MB tải lên"
+            },
+            "tab": "Txheej txheem",
+            "facts": {
+                "new_today": "Tshiab hnub no",
+                "new_week": "Tshiab hauv 7 hnub dhau los",
+                "locked": "Kev nkag raug kaw",
+                "memberships": "Kev ua tswv cuab",
+                "join_requests": "Cov lus thov koom uas tseem tos",
+                "shared": "Sib qhia",
+                "private": "Ntiag tug",
+                "lent": "Qiv tawm lawm",
+                "server": "Server",
+                "memory": "Kev siv lub cim xeeb",
+                "uptime": "Lub sijhawm ua haujlwm",
+                "hours": "{{value}} teev",
+                "uploads": "Cov ntaub ntawv tau muab tso",
+                "email_ready": "Npaj txhij",
+                "email_missing": "Tsis tau teeb"
             }
         },
         "meta": {
@@ -1608,7 +1675,7 @@
         "reset_attempts": "Rov Pib Dua Sim",
         "total_users": "Tag Nrho Cov Neeg Siv",
         "total_items": "Tag Nrho Cov Khoom",
-        "server_uptime": "Lub Sijhawm Ua Haujlwm ntawm Tus Neeg rau zaub mov",
+        "server_uptime": "Sijhawm server ua haujlwm",
         "memory_usage": "Kev Siv Nco",
         "users_loaded": "Muab cov neeg siv nkag tiav lawm",
         "user_banned": "Tus neeg siv raug txwv lawm",
@@ -1625,6 +1692,51 @@
     "landing": {
         "nav": {
             "login": "Đăng nhập"
+        },
+        "title": "Paub tias txhua yam hauv koj tsev nyob qhov twg.",
+        "lead": "Thaij duab thiab xaiv ib chav. Thaum koj xav tau lub laum, tsuas nrhiav xwb.",
+        "start": "Tsim ib tus account",
+        "search_label": "Nrhiav hauv lub tsev qauv",
+        "search_placeholder": "Sim: khoom lossis chav",
+        "boxes": {
+            "title": "Pom sab hauv lub thawv yam tsis tas qhib.",
+            "text": "Lo daim ntawv cim rau thiab siv koj lub xov tooj luam. Sim ib qho ntawm cov no.",
+            "scan": "Luam daim ntawv cim"
+        },
+        "loans": {
+            "title": "Nco ntsoov leej twg muaj nws.",
+            "text": "Sau tseg leej twg qiv thiab thaum twg yuav rov qab. Koj yuav tau txais kev ceeb toom thaum dhau hnub."
+        },
+        "vault": {
+            "title": "Tsuas yog koj nyeem tau koj lub vault.",
+            "text": "Nws raug zais ua lej ntawm koj lub cuab yeej. Server pom tsuas yog cov cim tsis muaj ntsiab lus xwb.",
+            "you": "Koj",
+            "server": "Lub server",
+            "passport": "Tus lej passport",
+            "door": "Tus lej qhib qhov rooj",
+            "wifi": "Tus password Wi-Fi"
+        },
+        "own": {
+            "title": "Nws khiav hauv koj lub computer.",
+            "text": "Koj cov ntaub ntawv nyob nrog koj. Pub dawb, qhib cov lej, tsis tas them txhua hli.",
+            "download": "Rub tawm lub app",
+            "server": "Server lossis NAS",
+            "source": "Cov lej qhovntsej"
+        },
+        "end": "Pib nrog ib chav.",
+        "demo": {
+            "drill": "Lub laum tsis muaj hlua",
+            "camera": "Koob yees duab",
+            "plant": "Tsob ntoo sansevieria",
+            "headphones": "Lub mloog pob ntseg",
+            "kettle": "Lub kais rhaub dej",
+            "guitar": "Guitar acoustic",
+            "suitcase": "Lub hnab ev khoom mus kev",
+            "lamp": "Teeb rooj",
+            "radio": "Xov tooj cua",
+            "books": "Phau ntawv qhia ua noj",
+            "mug": "Khob",
+            "bottle": "Roj txiv ntseej"
         }
     },
     "intro": {
@@ -1648,7 +1760,7 @@
             "skip": "Bỏ qua",
             "open": "Mở"
         },
-        "inventory_title": "Cov Khoom Muag",
+        "inventory_title": "Cov Khoom",
         "inventory_desc": "Ntxiv thiab teev koj cov khoom ntawm no. Taug qab tag nrho koj cov khoom hauv tsev rau hauv ib qho chaw!",
         "house_key_title": "Tus yuam sij tsev",
         "house_key_desc": "Nov yog koj tus yuam sij hauv tsev, siv nws los caw lwm tus. Ntxiv cov tswv cuab hauv tsev neeg rau hauv koj lub tsev!",
@@ -1720,7 +1832,8 @@
         "local_not_found": "Tsis nyob hauv koj cov khoom muag",
         "local_not_found_msg": "Koj tuaj yeem siv tus barcode li qub lossis xaiv tshawb nrhiav cov khoom hauv online.",
         "search_online": "Nrhiav hauv online",
-        "online_search_privacy": "Kev tshawb nrhiav hauv online yuav tshawb xyuas cov khoom siv pej xeem cov ntaub ntawv rau qhov barcode no."
+        "online_search_privacy": "Kev tshawb nrhiav hauv online yuav tshawb xyuas cov khoom siv pej xeem cov ntaub ntawv rau qhov barcode no.",
+        "torch": "Teeb tes"
     },
     "item_qr": {
         "hint_mobile": "📱 Quét mã QR này bằng điện thoại của bạn để truy cập mục nhanh chóng",
@@ -1955,7 +2068,7 @@
         "delete_description": "Kev rho tawm cov ntaub ntawv khaws cia tus kheej yuav tshem tawm nws cov ntsiab lus encrypted mus tas li.",
         "delete_warning": "Qhov kev ua no tsis tuaj yeem rov ua dua. Tshem tawm cov ntaub ntawv tsuas yog tias koj tsis xav tau nws hauv koj lub tsev khaws khoom ntiag tug lawm.",
         "photo": {
-            "attach_action": "Ib qho duab xaiv tau ua tiav hauv koj tus browser, tshem tawm cov metadata, thiab encrypted ua ntej upload.",
+            "attach_action": "Ntxiv duab",
             "replace_action": "Hloov Duab",
             "empty_state": "Txhua daim duab uas koj xaiv lawm yuav raug ua tiav hauv koj lub browser, tshem tawm cov metadata, thiab encrypted ua ntej upload.",
             "hint": "Cov duab tau npaj hauv zos hauv koj tus browser, tshem tawm EXIF ​​​​metadata, thiab tsuas yog cov ntaub ntawv encrypted xa mus rau lub server.",
@@ -2009,7 +2122,7 @@
         "actions": {
             "send_request": "Thov Khoom",
             "send_offer": "Xa Kev Muab",
-            "accept": "<pc id=\"block_0\"><ph dataRef=\"generic_1\" id=\"generic_1\"/><pc dataRefStart=\"span_2\" id=\"span_2\">TXAIS YUAV</pc></pc>",
+            "accept": "Lees txais",
             "reject": "Tsis lees txais",
             "cancel": "Tshem tawm",
             "fulfill_request": "Ua tiav qhov kev thov",
@@ -2074,7 +2187,7 @@
         "messages": {
             "load_error": "Chaw qiv nyiaj tsis tuaj yeem thauj khoom tau",
             "action_error": "Qhov kev nqis tes ua tsis tau tiav",
-            "active_borrow_not_found": "Cov ntaub ntawv qiv nyiaj nquag no nrhiav tsis tau. Refresh lub Chaw qiv qiv thiab sim dua. Koj tuaj yeem xa ib qho kev thov sab nraud thawj zaug rau tib tus neeg hauv ib hnub. Yog tias lawv lees txais qhov kev thov, qhov kev txwv no tsis siv rau tus neeg ntawd lawm. Koj tuaj yeem xa mus txog 5 qhov kev thov sab nraud thawj zaug hauv ib hnub.",
+            "active_borrow_not_found": "Nrhiav tsis tau daim ntawv qiv no. Rov qhib Chaw Qiv Khoom dua thiab sim dua.",
             "errors": {
                 "external_target_daily_limit": "Koj tuaj yeem xa ib qho kev thov sab nraud thawj zaug rau tib tus neeg hauv ib hnub. Yog tias lawv lees txais qhov kev thov, qhov kev txwv no tsis siv rau tus neeg ntawd lawm.",
                 "external_total_daily_limit": "Koj tuaj yeem xa mus txog 5 qhov kev thov sab nraud thawj zaug hauv ib hnub.",
@@ -2138,7 +2251,7 @@
             "description": "** Peb ua dab tsi:** Peb ua tus account, kev pabcuam, kev ruaj ntseg, thiab cov ntaub ntawv xaiv tus kws kho mob uas xav tau los khiav koj tus account thiab daim ntawv thov.",
             "items": {
                 "what": "**Vim li cas:** Cov ntaub ntawv yog siv rau authentication, session security, inventory workflows, backups, and Personal Vault features.",
-                "why": "** Sib faib thiab khaws cia:** Peb tsis muag cov ntaub ntawv tus kheej. Nws yog khaws cia rau hauv cov txheej txheem xaiv rau qhov kev teeb tsa no; yog tias koj xaiv Google Sign-In lossis barcode lookup, cov ntaub ntawv txwv tsis pub muab faib rau cov neeg muab kev pabcuam xaiv kom ua tiav cov yam ntxwv ntawd, thiab tus neeg teb xov tooj yuav tsum tshaj tawm cov tebchaws thiab kev tiv thaiv thaum xav tau.",
+                "why": "**Vim li cas:** Cov ntaub ntawv siv rau kev lees paub tus neeg, kev ruaj ntseg ntawm kev nkag mus, kev tswj khoom, kev theej cia thiab Personal Vault.",
                 "sharing": "**Koj qhov kev tswj hwm:** Koj tuaj yeem thov kev nkag mus, kho, tshem tawm, txwv tsis pub, kev tawm tsam, kev txav mus los ntawm qhov muaj feem cuam tshuam, lossis yws rau lub peev xwm los ntawm kev hu rau qhov chaw nyob ntiag tug rau kev teeb tsa no.",
                 "control": "Peb ua dab tsi"
             },
@@ -2268,7 +2381,8 @@
         "joined": "Koj twb nkag mus rau hauv tsev lawm",
         "invalid_key": "House key tsis raug",
         "members_loaded": "Muab cov neeg hauv tsev nkag tiav lawm",
-        "key_copied": "Copy house key tiav lawm"
+        "key_copied": "Copy house key tiav lawm",
+        "unplaced": "Tseem tsis tau muaj chav"
     },
     "errors": {
         "generic": "Muaj qhov yuam kev tshwm sim",
@@ -2298,7 +2412,7 @@
         "page_title_legal_review": "Kev tshuaj xyuas raws li txoj cai",
         "page_title_new_item": "Khoom tshiab",
         "page_title_edit_item": "Kho kom raug yam khoom",
-        "page_title_items": "Cov Khoom Muag"
+        "page_title_items": "Cov Khoom"
     },
     "shopping": {
         "toast": {
@@ -2448,7 +2562,8 @@
             "has_tasks": "Cov Haujlwm {{count}}",
             "new_item_warning_title": "Khoom Txuag Tos",
             "new_item_warning_desc": "Koj yuav tsum khaws cov khoom no ua ntej kom ntxiv tau daim ntawv teem sijhawm txij nkawm.",
-            "manage_desc": "Tswj cov sijhawm txij nkawm rau cov khoom siv lossis yam khoom no."
+            "manage_desc": "Tswj cov sijhawm txij nkawm rau cov khoom siv lossis yam khoom no.",
+            "frequency_hint": "Cia khoob yog haujlwm ua ib zaug xwb"
         },
         "fields": {
             "task_name": "Lub Npe Haujlwm",
@@ -2468,7 +2583,8 @@
         },
         "detail_card_desc": "Kev saib xyuas txij nkawm ib zaug lossis ib zaug teem sijhawm rau cov khoom no.",
         "no_tasks": "Tsis muaj kev saib xyuas ua haujlwm rau yam khoom no.",
-        "confirm_delete": "Txoj haujlwm no yuav raug rho tawm. Koj puas paub tseeb?"
+        "confirm_delete": "Txoj haujlwm no yuav raug rho tawm. Koj puas paub tseeb?",
+        "group_planned": "Npaj tseg"
     },
     "error_boundary": {
         "title": "Ib yam dab tsi xav tau kev hloov tshiab",
@@ -2548,7 +2664,9 @@
             "borrow_close_title": "Yuav tsum tau qiv nyiaj rov qab sai sai no",
             "date_body": "{{item}}: {{date}}",
             "remaining_body": "{{item}}: {{count}} hnub tshuav ({{date}})"
-        }
+        },
+        "group_urgent": "Ceev",
+        "group_next": "Tom ntej no"
     },
     "service": {
         "title": "Chaw Pabcuam thiab Chaw Pov Hwm",
@@ -2832,5 +2950,23 @@
             "unknown_origin": "Passkey tsis muaj nyob ntawm qhov chaw nyob no.",
             "unsupported_browser": "Lub browser no tsis txhawb passkey."
         }
+    },
+    "home": {
+        "title": "Kuv tsev",
+        "attention": "Yuav tsum saib",
+        "running_low": "Yuav tas"
+    },
+    "palette": {
+        "title": "Nrhiav",
+        "placeholder": "Nrhiav khoom, chav lossis nplooj ntawv",
+        "recent": "Nyuam qhuav ntxiv",
+        "show_all": "Qhia tag nrho cov txiaj ntsig",
+        "actions": "Kev ua",
+        "add_named": "Ntxiv “{{name}}”",
+        "pages": "Nplooj ntawv"
+    },
+    "offline": {
+        "title": "Tsis muaj kev txuas",
+        "body": "Mus tsis cuag koj lub server {{brandName}}. Nws yuav qhib nws tus kheej thaum kev txuas rov qab los."
     }
 }

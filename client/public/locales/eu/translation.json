@@ -83,7 +83,16 @@
             "box": "Kutxa",
             "no_box": "Ez dago kaxarik",
             "box_help": "Elementu hau kutxa batean esleitu. Esleituta dagoenean, kutxaren gordetako tokia jarraitzen du.",
-            "box_location_title": "Kutxaren kokapena erabiliko da"
+            "box_location_title": "Kutxaren kokapena erabiliko da",
+            "error_date": "Idatzi data egun.hilabete.urte moduan.",
+            "error_price": "Idatzi prezioa zenbaki gisa, gehienez bi hamartarrekin.",
+            "error_currency": "Idatzi dibisaren kodea.",
+            "error_warranty_start": "Gehitu bermearen hasiera edo fakturaren data.",
+            "error_warranty_duration": "Gehitu bermearen iraupena.",
+            "date_format": "EE.HH.UUUU",
+            "pick_date": "aukeratu egutegian",
+            "invoice_warranty": "Faktura eta bermea",
+            "file_limit": "PDF, irudia edo testua, 10 MB arte"
         },
         "messages": {
             "quick_add_success": "✓ \"{{barcode}}\" azkar gehitu da - gero edita dezakezu",
@@ -210,7 +219,8 @@
         "record_count": "{{count}} erregistro",
         "copied": "Copied",
         "print_copy_link": "Copy link",
-        "print_launcher_hint": "No print dialog opened? The app window may not support printing. Copy this page link and open it in your browser to print or save as PDF."
+        "print_launcher_hint": "No print dialog opened? The app window may not support printing. Copy this page link and open it in your browser to print or save as PDF.",
+        "move": "Mugitu"
     },
     "auth": {
         "login": {
@@ -490,7 +500,7 @@
             "contains_email": "Pasahitzak ez du zure posta elektronikoa izan behar"
         },
         "account_locked": "Saio-hasierako saiakera gehiegi huts egin dute. Mesedez, saiatu berriro {{minutes}} minututan.",
-        "password_guidance_v270": "Pasahitzak gutxienez {{min}} karaktereak izan behar ditu · 12+ ★"
+        "password_guidance_v270": "Gutxienez {{min}} karaktere. {{recommended}} edo gehiago gomendatzen da; zuriuneak onartzen dira."
     },
     "navigation": {
         "home": "Hasiera",
@@ -503,7 +513,7 @@
         "admin_panel": "Administrazio Kontsola",
         "logout": "Saioa itxi",
         "menu": "Menua",
-        "personal_vault": "Vault Pertsonala",
+        "personal_vault": "Kutxa pertsonala",
         "borrow_requests": "Mailegu Zentroa",
         "scan_item_qr": "Elementuaren QR",
         "logout_aria": "Zure kontutik irten",
@@ -560,7 +570,7 @@
             "title": "Hasiera",
             "description_ready": "Bilatu zure stockean, berritasunak berrikusi eta azkar mugitu hurrengo lanera.",
             "description_empty": "Hasierako puntu argi batetik etxebizitza erregistro lasaia eta bilagarria eraikitzen hasi.",
-            "loading_description": "Zure etxebizitza ikuspena prestatzen. Berritasunak eta bilaketa azkarra momentu batean agertuko dira."
+            "loading_description": "Hasierako pantaila prestatzen."
         },
         "top_bar": {
             "beta": "Beta",
@@ -646,10 +656,10 @@
         "search_item": "Bilaketa-elementua",
         "alerts": {
             "expired_title": "Elementuak iraungi dira!",
-            "expired_desc": "Zure biltegian {{count}} elementu iraungi daude. Mesedez, begiratu segurtasunerako.",
+            "expired_desc": "Iraungitako gauzak: {{count}}.",
             "view_items": "Elementuak ikusi",
             "maintenance_title": "Mantentze-lanak atzeratuta!",
-            "maintenance_desc": "{{count}} mantentze-lan atzeratu daude. Egin mantentze-lanak zure aparatuen bizitza luzatzeko.",
+            "maintenance_desc": "Atzeratutako mantentze-lanak: {{count}}.",
             "go_to_maintenance": "Joan mantentzerako",
             "low_stock_title": "Stock Txikiaren Alertak",
             "low_stock_desc": "{{count}} artikulu zure stock minimoaren azpitik daude.",
@@ -871,7 +881,12 @@
             "skipped_boxes": "{{count}} dauden kaxa salto egin dira.",
             "preview_maintenance": "Mantentze-lanak",
             "skipped_maintenance": "Lehendik dauden {{count}} mantentze-lan saltatu dira.",
-            "restored_maintenance": "{{count}} mantentze-lan leheneratu dira."
+            "restored_maintenance": "{{count}} mantentze-lan leheneratu dira.",
+            "restore_row": "Leheneratu babeskopiatik",
+            "restore_row_detail": "Dauden erregistroak mantendu eta falta direnak gehitzen dira.",
+            "choose_file": "Aukeratu fitxategia",
+            "open_log": "Ikusi",
+            "unlock_failed": "Pasaesaldia okerra da edo fitxategia hondatuta dago."
         },
         "about": {
             "title": "Aplikazioari buruz",
@@ -980,7 +995,8 @@
             "revoke_devices_desc": "Gogoratutako gailu guztiak kendu, hurrengo saio-hasieran 2FA eskatuz",
             "devices_revoked": "{{count}} gailu fidagarri kendu dira",
             "devices_error": "Gailuak bertan behera uztea huts egin du",
-            "preparing_setup": "Autentifikatzailearen konfigurazioa prestatzen..."
+            "preparing_setup": "Autentifikatzailearen konfigurazioa prestatzen...",
+            "confirm_saved_first": "Itxi aurretik, berretsi kodeak gorde dituzula."
         },
         "danger_zone": {
             "title": "Kontua",
@@ -1003,7 +1019,8 @@
             "security": "Segurtasuna",
             "data": "Datuak",
             "preferences": "Hobespenak",
-            "about": "Buruz"
+            "about": "Buruz",
+            "borrow": "Mailegu-eskaerak"
         },
         "workspace_section": {
             "eyebrow": "Kontua eta etxeak",
@@ -1077,6 +1094,11 @@
             "description": "Begiratu elementuen aldaketen, stock eguneratzeen, atxikizunen eta ekintza masiboen historial babestua.",
             "encrypted_title": "Jarduera-erregistroak babestuta gordetzen dira",
             "encrypted_body": "Jarduera-ekintza eta xehetasun berriak datu-basean kriptatuta gordetzen dira eta soilik zure saio aktiborako deszifratu egiten dira."
+        },
+        "install": {
+            "title": "Instalatu aplikazio gisa",
+            "apple": "Safarin, sakatu Partekatu eta gero Gehitu hasierako pantailara.",
+            "action": "Instalatu"
         }
     },
     "inventory": {
@@ -1241,7 +1263,8 @@
             "item_label": "Elementu Etiketa"
         },
         "all_boxes": "Kutxa guztiak",
-        "box_filter_label": "Kutxaren arabera iragazi"
+        "box_filter_label": "Kutxaren arabera iragazi",
+        "show_results": "Erakutsi {{count}} gauza"
     },
     "categories": {
         "title": "Kategoria",
@@ -1291,7 +1314,29 @@
         "update_error": "Errorea kategoria eguneratzean",
         "color_required": "Koloreak #RRGGBB formatuan egon behar du",
         "empty_description": "Sortu kategoria batzuk, hala nola elementu berriek egitura bera jarraituko dute eta gero errazago irakur daitezke.",
-        "empty_title": "Oraindik ez dira kategoriaak"
+        "empty_title": "Oraindik ez dira kategoriaak",
+        "icons": {
+            "general": "Orokorra",
+            "kitchen": "Sukaldea",
+            "electronics": "Elektronika",
+            "hobbies": "Zaletasunak",
+            "furniture": "Altzariak",
+            "clothing": "Arropa",
+            "books": "Liburuak",
+            "tools": "Erremintak",
+            "sports": "Kirola",
+            "games": "Jolasak",
+            "music": "Musika",
+            "garden": "Lorategia",
+            "lighting": "Argiak",
+            "appliances": "Etxetresnak",
+            "cleaning": "Garbiketa",
+            "repair": "Konponketa",
+            "bags": "Poltsak",
+            "health": "Osasuna",
+            "kids": "Haurrak",
+            "gifts": "Opariak"
+        }
     },
     "rooms": {
         "title": "Gelaak",
@@ -1533,7 +1578,11 @@
             "format_hint": "HTMLa onartzen da. Adibidez: <b>lodiz</b>, <i>kurtsibaz</i>, <a href=\"...\">esteka</a>",
             "from_label": "Bidaltzailea",
             "load_failed_title": "Posta elektronikoko tresnak ezin izan dira kargatu",
-            "success_title": "Posta elektronikoa bidalia"
+            "success_title": "Posta elektronikoa bidalia",
+            "limit_label": "Muga",
+            "recipient": "Hartzailea",
+            "message_label": "Mezua",
+            "limit_reached": "Bidalketa-mugara iritsi zara. Saiatu berriro minutu bat barru."
         },
         "overview": {
             "email_warning_title": "Posta elektronikoaren bidalketa ez dago konfiguraturik",
@@ -1592,6 +1641,24 @@
                 "system": "Sistemaren osasuna",
                 "system_body": "{{count}} orduko martxan egonaldia",
                 "storage_chip": "{{count}} MB igoerak"
+            },
+            "tab": "Laburpena",
+            "facts": {
+                "new_today": "Gaur berriak",
+                "new_week": "Azken 7 egunetan berriak",
+                "locked": "Saio-hasiera blokeatuta",
+                "memberships": "Kidetzak",
+                "join_requests": "Onartzeke dauden sartzeko eskaerak",
+                "shared": "Partekatua",
+                "private": "Pribatua",
+                "lent": "Utzita",
+                "server": "Zerbitzaria",
+                "memory": "Memoria-erabilera",
+                "uptime": "Martxan daraman denbora",
+                "hours": "{{value}} h",
+                "uploads": "Igotako fitxategiak",
+                "email_ready": "Prest",
+                "email_missing": "Konfiguratu gabe"
             }
         },
         "meta": {
@@ -1625,6 +1692,51 @@
     "landing": {
         "nav": {
             "login": "Saioa hasi"
+        },
+        "title": "Jakin etxeko gauza bakoitza non dagoen.",
+        "lead": "Atera argazki bat eta aukeratu gela bat. Zulagailua behar duzunean, bilatu besterik ez.",
+        "start": "Sortu kontua",
+        "search_label": "Bilatu adibideko etxean",
+        "search_placeholder": "Probatu: gauza edo gela",
+        "boxes": {
+            "title": "Ikusi kaxa barrua ireki gabe.",
+            "text": "Itsatsi etiketa bat eta eskaneatu mugikorrarekin. Probatu hauetako batekin.",
+            "scan": "Eskaneatu etiketa"
+        },
+        "loans": {
+            "title": "Gogoratu nork duen.",
+            "text": "Idatzi nork hartu duen mailegutan eta noiz itzuli behar duen. Eguna pasatzen bada, abisua jasoko duzu."
+        },
+        "vault": {
+            "title": "Zuk bakarrik irakur dezakezu zure Vault-a.",
+            "text": "Zure gailuan bertan zifratzen da. Zerbitzariak zentzurik gabeko karaktereak baino ez ditu ikusten.",
+            "you": "Zu",
+            "server": "Zerbitzaria",
+            "passport": "Pasaporte-zenbakia",
+            "door": "Ateko kodea",
+            "wifi": "Wi-Fi pasahitza"
+        },
+        "own": {
+            "title": "Zure ordenagailuan bertan dabil.",
+            "text": "Zure erregistroak zurekin geratzen dira. Doakoa, kode irekikoa, harpidetzarik gabe.",
+            "download": "Deskargatu aplikazioa",
+            "server": "Zerbitzaria edo NAS",
+            "source": "Iturburu-kodea"
+        },
+        "end": "Hasi gela batetik.",
+        "demo": {
+            "drill": "Bateriadun zulagailua",
+            "camera": "Kamera",
+            "plant": "Sanseviera",
+            "headphones": "Entzungailuak",
+            "kettle": "Ur-berogailua",
+            "guitar": "Gitarra akustikoa",
+            "suitcase": "Maleta",
+            "lamp": "Mahaiko lanpara",
+            "radio": "Irratia",
+            "books": "Sukaldaritza-liburuak",
+            "mug": "Katilua",
+            "bottle": "Oliba-olioa"
         }
     },
     "intro": {
@@ -1720,7 +1832,8 @@
         "local_not_found": "Ez dago zure inbentarioan",
         "local_not_found_msg": "Bar-kodea bere osotasunean erabili dezakezu edo lineako produktu bilaketa bat hauta dezakezu.",
         "search_online": "Bilatu sarean",
-        "online_search_privacy": "Lineako bilaketak barra-kode honen produktuen datu-base publikoak egiaztatuko ditu."
+        "online_search_privacy": "Lineako bilaketak barra-kode honen produktuen datu-base publikoak egiaztatuko ditu.",
+        "torch": "Linterna"
     },
     "item_qr": {
         "hint_mobile": "📱 Eskaneatu QR kode hau zure telefonoarekin elementura azkar sartzeko",
@@ -1883,7 +1996,7 @@
         }
     },
     "vault": {
-        "title": "Aldagai pertsonala",
+        "title": "Kutxa pertsonala",
         "subtitle": "Arlo pertsonala da, arakatzailean bakarrik deskodetua eta zerbitzariak ez du testu argi gisa irakurtzen.",
         "status_unlocked": "Aldagaiaren blokeoa kenduta",
         "status_locked": "Aldagaiaren blokeoa aktibatuta",
@@ -2268,7 +2381,8 @@
         "joined": "Etxean sartu zara",
         "invalid_key": "Etxeko gako baliogabea",
         "members_loaded": "Etxeko kideak kargatuta",
-        "key_copied": "Etxeko gakoa kopiatuta"
+        "key_copied": "Etxeko gakoa kopiatuta",
+        "unplaced": "Gelarik ez oraindik"
     },
     "errors": {
         "generic": "Errorea gertatu da",
@@ -2448,7 +2562,8 @@
             "has_tasks": "{{count}} Zereginek",
             "new_item_warning_title": "Elementua Gorde Itxaron",
             "new_item_warning_desc": "Mantentze-lanak gehitu aurretik elementu hau gorde behar duzu.",
-            "manage_desc": "Kudeatu mantentze-lanak aparatu edo elementu honetarako."
+            "manage_desc": "Kudeatu mantentze-lanak aparatu edo elementu honetarako.",
+            "frequency_hint": "Utzi hutsik behin bakarrik egiteko lanetan"
         },
         "fields": {
             "task_name": "Lanaren Izena",
@@ -2468,7 +2583,8 @@
         },
         "detail_card_desc": "Elementu honen mantentze aldizkako edo behin-behineko jarraipena antolatu da.",
         "no_tasks": "Ez dago mantentze-lanak item honi esleituak.",
-        "confirm_delete": "Lan hau ezabatu egingo da. Ziur zaude?"
+        "confirm_delete": "Lan hau ezabatu egingo da. Ziur zaude?",
+        "group_planned": "Aurreikusitakoak"
     },
     "error_boundary": {
         "title": "Zerbait berritu behar da",
@@ -2548,7 +2664,9 @@
             "borrow_close_title": "Mailegu itzultzea laster",
             "date_body": "{{item}}: {{date}}",
             "remaining_body": "{{item}}: {{count}} egun gelditzen dira ({{date}})"
-        }
+        },
+        "group_urgent": "Premiazkoa",
+        "group_next": "Hurrengoa"
     },
     "service": {
         "title": "Zerbitzu eta Berme Zentroa",
@@ -2832,5 +2950,23 @@
             "unknown_origin": "Sarbide-gakoak ez daude erabilgarri helbide honetan.",
             "unsupported_browser": "Arakatzaile honek ez ditu sarbide-gakoak onartzen."
         }
+    },
+    "home": {
+        "title": "Nire etxea",
+        "attention": "Begiratu beharrekoak",
+        "running_low": "Agortzen ari direnak"
+    },
+    "palette": {
+        "title": "Bilatu",
+        "placeholder": "Bilatu gauzak, gelak edo orriak",
+        "recent": "Berriki gehitutakoak",
+        "show_all": "Erakutsi emaitza guztiak",
+        "actions": "Ekintzak",
+        "add_named": "Gehitu “{{name}}”",
+        "pages": "Orriak"
+    },
+    "offline": {
+        "title": "Konexiorik ez",
+        "body": "Ezin da zure {{brandName}} zerbitzarira iritsi. Konexioa itzultzean berez irekiko da."
     }
 }

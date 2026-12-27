@@ -83,7 +83,16 @@
             "box": "Dėžutė",
             "no_box": "Nėra dėžutės",
             "box_help": "Priskirkite šį daiktą vienai dėžutei. Būdamas priskirtas, jis seka dėžutės įrašytą vietą.",
-            "box_location_title": "Bus naudojama dėžutės vieta"
+            "box_location_title": "Bus naudojama dėžutės vieta",
+            "error_date": "Datą rašykite kaip diena.mėnuo.metai.",
+            "error_price": "Kainą rašykite skaičiumi, ne daugiau kaip du skaitmenys po kablelio.",
+            "error_currency": "Įrašykite valiutos kodą.",
+            "error_warranty_start": "Nurodykite garantijos pradžios arba sąskaitos datą.",
+            "error_warranty_duration": "Nurodykite garantijos trukmę.",
+            "date_format": "DD.MM.MMMM",
+            "pick_date": "pasirinkti kalendoriuje",
+            "invoice_warranty": "Sąskaita ir garantija",
+            "file_limit": "PDF, vaizdas ar tekstas, iki 10 MB"
         },
         "messages": {
             "quick_add_success": "✓ „{{barcode}}“ greitai pridėta - vėliau galite redaguoti",
@@ -210,7 +219,8 @@
         "record_count": "{{count}} įrašai",
         "copied": "Copied",
         "print_copy_link": "Copy link",
-        "print_launcher_hint": "No print dialog opened? The app window may not support printing. Copy this page link and open it in your browser to print or save as PDF."
+        "print_launcher_hint": "No print dialog opened? The app window may not support printing. Copy this page link and open it in your browser to print or save as PDF.",
+        "move": "Perkelti"
     },
     "auth": {
         "login": {
@@ -490,7 +500,7 @@
             "contains_email": "Slaptažodyje neturi būti jūsų el. pašto informacijos"
         },
         "account_locked": "Pernelyg daug nesėkmingų prisijungimo bandymų. Bandykite dar kartą po {{minutes}} minučių.",
-        "password_guidance_v270": "Slaptažodis turi būti ne trumpesnis kaip {{min}} simbolių · 12+ ★"
+        "password_guidance_v270": "Bent {{min}} simbolių. Rekomenduojama {{recommended}} ar daugiau; tarpai leidžiami."
     },
     "navigation": {
         "home": "Namai",
@@ -560,7 +570,7 @@
             "title": "Pagrindinis",
             "description_ready": "Ieškokite savo inventoriaus, peržiūrėkite naujausius papildymus ir greitai pereikite prie kito uždavinio.",
             "description_empty": "Pradėkite kurti ramų, ieškomą namų įrašą nuo aiškios pradžios taško.",
-            "loading_description": "Ruošiame jūsų namų peržiūrą. Neseniai pridėti ir greita paieška pasirodys netrukus."
+            "loading_description": "Ruošiamas namų vaizdas."
         },
         "top_bar": {
             "beta": "Beta versija",
@@ -646,10 +656,10 @@
         "search_item": "Ieškoti elemento",
         "alerts": {
             "expired_title": "Prekės pasibaigė!",
-            "expired_desc": "Jūsų inventoriuje yra {{count}} pasibaigusių prekių. Prašome jas patikrinti dėl jūsų saugumo.",
+            "expired_desc": "Pasibaigusio galiojimo daiktai: {{count}}.",
             "view_items": "Peržiūrėti prekes",
             "maintenance_title": "Praėjusios priežiūros užduotys!",
-            "maintenance_desc": "Yra {{count}} vėluojančių priežiūros užduočių. Atlikite priežiūrą, kad pailgintumėte savo įrenginių tarnavimo laiką.",
+            "maintenance_desc": "Pavėluoti priežiūros darbai: {{count}}.",
             "go_to_maintenance": "Eiti į Priežiūrą",
             "low_stock_title": "Mažo atsargų įspėjimas",
             "low_stock_desc": "{{count}} prekių kiekis nukrito žemiau jūsų minimalaus atsargų limito.",
@@ -871,7 +881,12 @@
             "skipped_boxes": "{{count}} esamų dėžučių praleista.",
             "preview_maintenance": "Priežiūros užduotys",
             "skipped_maintenance": "Praleista {{count}} esamų priežiūros užduočių.",
-            "restored_maintenance": "Atkurta {{count}} priežiūros užduočių."
+            "restored_maintenance": "Atkurta {{count}} priežiūros užduočių.",
+            "restore_row": "Atkurti iš atsarginės kopijos",
+            "restore_row_detail": "Esami įrašai išlieka, trūkstami pridedami.",
+            "choose_file": "Pasirinkti failą",
+            "open_log": "Rodyti",
+            "unlock_failed": "Neteisinga slaptafrazė arba failas sugadintas."
         },
         "about": {
             "title": "Apie programą",
@@ -980,7 +995,8 @@
             "revoke_devices_desc": "Pašalinti visi įsimenami įrenginiai, kuriems reikia 2FA kitą kartą prisijungiant",
             "devices_revoked": "{{count}} patikimas (-i) įrenginys (-ai) pašalintas",
             "devices_error": "Nepavyko atšaukti įrenginių",
-            "preparing_setup": "Ruošiama autentifikavimo priemonės sąranka..."
+            "preparing_setup": "Ruošiama autentifikavimo priemonės sąranka...",
+            "confirm_saved_first": "Prieš uždarydami patvirtinkite, kad išsaugojote kodus."
         },
         "danger_zone": {
             "title": "Paskyra",
@@ -1003,7 +1019,8 @@
             "security": "Saugumas",
             "data": "Duomenys",
             "preferences": "Nustatymai",
-            "about": "Apie"
+            "about": "Apie",
+            "borrow": "Skolinimosi užklausos"
         },
         "workspace_section": {
             "eyebrow": "Paskyra ir namai",
@@ -1077,6 +1094,11 @@
             "description": "Peržiūrėkite apsaugotą prekių pakeitimų, atsargų atnaujinimų, prisegtukų ir masinių veiksmų istoriją.",
             "encrypted_title": "Veiklos įrašai saugomi apsaugoti",
             "encrypted_body": "Naujos veiklos veiksmai ir detalės yra saugomos šifruotai duomenų bazėje ir atšifruojamos tik jūsų aktyvios sesijos metu."
+        },
+        "install": {
+            "title": "Įdiegti kaip programėlę",
+            "apple": "„Safari“ palieskite Bendrinti, tada Įtraukti į pradžios ekraną.",
+            "action": "Įdiegti"
         }
     },
     "inventory": {
@@ -1241,7 +1263,8 @@
             "item_label": "Prekės etikėtė"
         },
         "all_boxes": "Visos dėžutės",
-        "box_filter_label": "Filtruoti pagal dėžutę"
+        "box_filter_label": "Filtruoti pagal dėžutę",
+        "show_results": "Rodyti daiktus ({{count}})"
     },
     "categories": {
         "title": "Kategorijos",
@@ -1286,12 +1309,34 @@
         "deleted": "Kategorija ištrinta",
         "not_found": "Kategorija nerasta",
         "name_required": "Name required",
-        "load_error": "Error loading",
+        "load_error": "Nepavyko įkelti",
         "add_error": "Error adding",
         "update_error": "Error updating",
         "color_required": "Spalva turi būti #RRGGBB formato",
         "empty_description": "Sukurkite kelias kategorijas, kad nauji elementai turėtų tą pačią struktūrą ir vėliau juos būtų lengviau peržiūrėti.",
-        "empty_title": "Dar nėra kategorijų"
+        "empty_title": "Dar nėra kategorijų",
+        "icons": {
+            "general": "Bendra",
+            "kitchen": "Virtuvė",
+            "electronics": "Elektronika",
+            "hobbies": "Pomėgiai",
+            "furniture": "Baldai",
+            "clothing": "Drabužiai",
+            "books": "Knygos",
+            "tools": "Įrankiai",
+            "sports": "Sportas",
+            "games": "Žaidimai",
+            "music": "Muzika",
+            "garden": "Sodas",
+            "lighting": "Apšvietimas",
+            "appliances": "Buitinė technika",
+            "cleaning": "Valymas",
+            "repair": "Remontas",
+            "bags": "Krepšiai",
+            "health": "Sveikata",
+            "kids": "Vaikams",
+            "gifts": "Dovanos"
+        }
     },
     "rooms": {
         "title": "Kambariai",
@@ -1363,7 +1408,7 @@
         "deleted": "Kambarys panaikintas",
         "not_found": "Kambarys nerastas",
         "name_required": "Name required",
-        "load_error": "Error loading",
+        "load_error": "Nepavyko įkelti",
         "add_error": "Error adding",
         "update_error": "Error updating",
         "empty_description": "Sukurkite kambarius, tokius kaip virtuvė, sandėlis ar garažas, kad daiktų vietos būtų nuoseklios ir juos būtų lengviau rasti.",
@@ -1533,7 +1578,11 @@
             "format_hint": "Palaikomas HTML. Pavyzdžiui: <b>paryškintas</b>, <i>kursyvas</i>, <a href=\"...\">nuoroda</a>",
             "from_label": "Siuntėjas",
             "load_failed_title": "El. pašto įrankių nepavyko įkelti",
-            "success_title": "El. paštas išsiųstas"
+            "success_title": "El. paštas išsiųstas",
+            "limit_label": "Riba",
+            "recipient": "Gavėjas",
+            "message_label": "Pranešimas",
+            "limit_reached": "Pasiekta siuntimo riba. Bandykite dar kartą po minutės."
         },
         "overview": {
             "email_warning_title": "El. pašto pristatymas nėra sukonfigūruotas",
@@ -1592,6 +1641,24 @@
                 "system": "Sistemos sveikata",
                 "system_body": "{{count}} valandų veikimo laikas",
                 "storage_chip": "{{count}} MB įkėlimų"
+            },
+            "tab": "Apžvalga",
+            "facts": {
+                "new_today": "Nauji šiandien",
+                "new_week": "Nauji per 7 dienas",
+                "locked": "Prisijungimas užrakintas",
+                "memberships": "Narystės",
+                "join_requests": "Laukiantys prašymai prisijungti",
+                "shared": "Bendri",
+                "private": "Privatūs",
+                "lent": "Paskolinta",
+                "server": "Serveris",
+                "memory": "Atminties naudojimas",
+                "uptime": "Veikimo laikas",
+                "hours": "{{value}} val.",
+                "uploads": "Įkelti failai",
+                "email_ready": "Paruošta",
+                "email_missing": "Nenustatyta"
             }
         },
         "meta": {
@@ -1617,7 +1684,7 @@
         "attempts_reset": "Attempts reset",
         "stats_loaded": "Stats loaded",
         "logs_loaded": "Pakrauti rąstai",
-        "load_error": "Error loading",
+        "load_error": "Nepavyko įkelti",
         "action_error": "Action error",
         "load_failed_body": "Administratoriaus maršrutas atidarytas, tačiau apžvalgos duomenys nepasiekė. Galite pabandyti dar kartą neišeidami iš puslapio.",
         "load_failed_title": "Nepavyko įkelti administratoriaus apžvalgos"
@@ -1625,6 +1692,51 @@
     "landing": {
         "nav": {
             "login": "Prisijungti"
+        },
+        "title": "Žinokite, kur namuose kas yra.",
+        "lead": "Nufotografuokite ir pasirinkite kambarį. Kai reikės gręžtuvo, tiesiog suraskite jį per paiešką.",
+        "start": "Sukurti paskyrą",
+        "search_label": "Ieškoti pavyzdiniuose namuose",
+        "search_placeholder": "Išbandykite: daiktas ar kambarys",
+        "boxes": {
+            "title": "Matykite, kas dėžutėje, jos neatidarę.",
+            "text": "Užklijuokite etiketę ir nuskaitykite ją telefonu. Išbandykite vieną iš šių.",
+            "scan": "Nuskaityti etiketę"
+        },
+        "loans": {
+            "title": "Prisiminkite, kas jį turi.",
+            "text": "Užsirašykite, kas pasiskolino ir kada turi grąžinti. Praėjus tai dienai gausite priminimą."
+        },
+        "vault": {
+            "title": "Jūsų seifą galite perskaityti tik jūs.",
+            "text": "Jis užšifruojamas jūsų įrenginyje. Serveris mato tik beprasmį kratinį.",
+            "you": "Jūs",
+            "server": "Serveris",
+            "passport": "Paso numeris",
+            "door": "Durų kodas",
+            "wifi": "„Wi-Fi“ slaptažodis"
+        },
+        "own": {
+            "title": "Veikia jūsų kompiuteryje.",
+            "text": "Jūsų įrašai lieka pas jus. Nemokama, atvirojo kodo, be prenumeratos.",
+            "download": "Atsisiųsti programėlę",
+            "server": "Serveris ar NAS",
+            "source": "Pirminis kodas"
+        },
+        "end": "Pradėkite nuo vieno kambario.",
+        "demo": {
+            "drill": "Akumuliatorinis gręžtuvas",
+            "camera": "Fotoaparatas",
+            "plant": "Sansevjera",
+            "headphones": "Ausinės",
+            "kettle": "Virdulys",
+            "guitar": "Akustinė gitara",
+            "suitcase": "Lagaminas",
+            "lamp": "Stalinė lempa",
+            "radio": "Radijas",
+            "books": "Receptų knygos",
+            "mug": "Puodelis",
+            "bottle": "Alyvuogių aliejus"
         }
     },
     "intro": {
@@ -1720,7 +1832,8 @@
         "local_not_found": "Nėra jūsų inventoriuje",
         "local_not_found_msg": "Galite naudoti brūkšninį kodą tokį, koks jis yra, arba pasirinkti internetinę produktų paiešką.",
         "search_online": "Ieškokite internete",
-        "online_search_privacy": "Internetinė paieška patikrins šio brūkšninio kodo viešąsias produktų duomenų bazes."
+        "online_search_privacy": "Internetinė paieška patikrins šio brūkšninio kodo viešąsias produktų duomenų bazes.",
+        "torch": "Žibintuvėlis"
     },
     "item_qr": {
         "hint_mobile": "📱 Nuskaitykite šį QR kodą su savo telefonu, kad greitai pasiektumėte prekę",
@@ -2237,7 +2350,7 @@
         "not_found": "Vieta nerasta",
         "name_required": "Name required",
         "room_required": "Room required",
-        "load_error": "Error loading",
+        "load_error": "Nepavyko įkelti",
         "add_error": "Error adding",
         "update_error": "Error updating",
         "delete_error": "Error deleting"
@@ -2268,7 +2381,8 @@
         "joined": "Joined house",
         "invalid_key": "Invalid key",
         "members_loaded": "Members loaded",
-        "key_copied": "Key copied"
+        "key_copied": "Key copied",
+        "unplaced": "Kambarys nepriskirtas"
     },
     "errors": {
         "generic": "Įvyko klaida",
@@ -2448,7 +2562,8 @@
             "has_tasks": "{{count}} Užduotys",
             "new_item_warning_title": "Prekė laukia išsaugojimo",
             "new_item_warning_desc": "Pirmiausia turite išsaugoti šią prekę, kad galėtumėte pridėti priežiūros tvarkaraštį.",
-            "manage_desc": "Tvarkykite šio prietaiso ar daikto priežiūros tvarkaraščius."
+            "manage_desc": "Tvarkykite šio prietaiso ar daikto priežiūros tvarkaraščius.",
+            "frequency_hint": "Vienkartiniam darbui palikite tuščią"
         },
         "fields": {
             "task_name": "Užduoties pavadinimas",
@@ -2468,7 +2583,8 @@
         },
         "detail_card_desc": "Periodinė arba vienkartinė priežiūros stebėsena planuota šiam elementui.",
         "no_tasks": "Šiam elementui nėra priskirtų priežiūros užduočių.",
-        "confirm_delete": "Ši užduotis bus ištrinta. Ar esate tikri?"
+        "confirm_delete": "Ši užduotis bus ištrinta. Ar esate tikri?",
+        "group_planned": "Suplanuota"
     },
     "error_boundary": {
         "title": "Kažką reikia atnaujinti",
@@ -2548,7 +2664,9 @@
             "borrow_close_title": "Greitai reikės grąžinti paskolą",
             "date_body": "{{item}}: {{date}}",
             "remaining_body": "{{item}}: liko {{count}} dienos ({{date}})"
-        }
+        },
+        "group_urgent": "Skubu",
+        "group_next": "Toliau"
     },
     "service": {
         "title": "Aptarnavimo ir garantijų centras",
@@ -2832,5 +2950,23 @@
             "unknown_origin": "Šiuo adresu prieigos raktai nepasiekiami.",
             "unsupported_browser": "Ši naršyklė nepalaiko prieigos raktų."
         }
+    },
+    "home": {
+        "title": "Mano namai",
+        "attention": "Reikia peržiūrėti",
+        "running_low": "Baigiasi"
+    },
+    "palette": {
+        "title": "Paieška",
+        "placeholder": "Ieškoti daiktų, kambarių ar puslapių",
+        "recent": "Neseniai pridėta",
+        "show_all": "Rodyti visus rezultatus",
+        "actions": "Veiksmai",
+        "add_named": "Pridėti „{{name}}“",
+        "pages": "Puslapiai"
+    },
+    "offline": {
+        "title": "Nėra ryšio",
+        "body": "Nepavyksta pasiekti jūsų {{brandName}} serverio. Atsidarys savaime, kai ryšys atsinaujins."
     }
 }

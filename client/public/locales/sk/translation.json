@@ -83,7 +83,16 @@
             "box": "Krabica",
             "no_box": "Žiadna krabica",
             "box_help": "Priraďte tento predmet do jednej krabice. Po priradení nasleduje uloženú lokalitu krabice.",
-            "box_location_title": "Bude použitá lokalita krabice"
+            "box_location_title": "Bude použitá lokalita krabice",
+            "error_date": "Zadajte dátum ako deň.mesiac.rok.",
+            "error_price": "Zadajte cenu ako číslo s najviac dvomi desatinnými miestami.",
+            "error_currency": "Zadajte kód meny.",
+            "error_warranty_start": "Doplňte začiatok záruky alebo dátum faktúry.",
+            "error_warranty_duration": "Doplňte dĺžku záruky.",
+            "date_format": "DD.MM.RRRR",
+            "pick_date": "vybrať z kalendára",
+            "invoice_warranty": "Faktúra a záruka",
+            "file_limit": "PDF, obrázok alebo text, do 10 MB"
         },
         "messages": {
             "quick_add_success": "✓ „{{barcode}}“ rýchlo pridané - môžete neskôr upraviť",
@@ -210,7 +219,8 @@
         "record_count": "{{count}} záznamy",
         "copied": "Copied",
         "print_copy_link": "Copy link",
-        "print_launcher_hint": "No print dialog opened? The app window may not support printing. Copy this page link and open it in your browser to print or save as PDF."
+        "print_launcher_hint": "No print dialog opened? The app window may not support printing. Copy this page link and open it in your browser to print or save as PDF.",
+        "move": "Presunúť"
     },
     "auth": {
         "login": {
@@ -490,7 +500,7 @@
             "contains_email": "Heslo nesmie obsahovať vaše e-mailové údaje"
         },
         "account_locked": "Príliš veľa neúspešných pokusov o prihlásenie. Skúste to znova o {{minutes}} minút.",
-        "password_guidance_v270": "Heslo musí mať aspoň {{min}} znakov · 12+ ★"
+        "password_guidance_v270": "Najmenej {{min}} znakov. Odporúča sa {{recommended}} alebo viac; medzery sú povolené."
     },
     "navigation": {
         "home": "Domov",
@@ -560,7 +570,7 @@
             "title": "Domov",
             "description_ready": "Prehľadávajte svoj inventár, prezrite si nedávne prírastky a rýchlo prejdite k ďalšej úlohe.",
             "description_empty": "Začnite budovať pokojný, vyhľadávateľný zoznam domácnosti z jedného jasného východiskového bodu.",
-            "loading_description": "Pripravuje sa váš pohľad na domácnosť. Nedávne prírastky a rýchle vyhľadávanie sa čoskoro zobrazia."
+            "loading_description": "Pripravujeme úvodný prehľad."
         },
         "top_bar": {
             "beta": "Beta",
@@ -646,10 +656,10 @@
         "search_item": "Vyhľadať položku",
         "alerts": {
             "expired_title": "Položky vypršali!",
-            "expired_desc": "Vo vašom inventári je {{count}} vypršaných položiek. Prosím, skontrolujte ich pre vašu bezpečnosť.",
+            "expired_desc": "Položky po dátume: {{count}}.",
             "view_items": "Zobraziť položky",
             "maintenance_title": "Nedokončené úlohy údržby!",
-            "maintenance_desc": "Existuje {{count}} oneskorených úloh údržby. Vykonajte údržbu na predĺženie životnosti vašich spotrebičov.",
+            "maintenance_desc": "Úlohy po termíne: {{count}}.",
             "go_to_maintenance": "Prejdite na údržbu",
             "low_stock_title": "Upozornenie na nízky stav zásob",
             "low_stock_desc": "{{count}} položiek kleslo pod vašu minimálnu hranicu zásob.",
@@ -871,7 +881,12 @@
             "skipped_boxes": "{{count}} existujúcich krabíc preskočených.",
             "preview_maintenance": "Úlohy údržby",
             "skipped_maintenance": "Preskočených {{count}} existujúcich úloh údržby.",
-            "restored_maintenance": "Obnovených {{count}} úloh údržby."
+            "restored_maintenance": "Obnovených {{count}} úloh údržby.",
+            "restore_row": "Obnoviť zo zálohy",
+            "restore_row_detail": "Existujúce záznamy zostanú, chýbajúce sa pridajú.",
+            "choose_file": "Vybrať súbor",
+            "open_log": "Otvoriť",
+            "unlock_failed": "Nesprávna prístupová fráza alebo je súbor poškodený."
         },
         "about": {
             "title": "O aplikácii",
@@ -980,7 +995,8 @@
             "revoke_devices_desc": "Odstrániť všetky zapamätané zariadenia, vyžadovať 2FA pri ďalšom prihlásení",
             "devices_revoked": "{{count}} dôveryhodné zariadenie(a) odstránené",
             "devices_error": "Nepodarilo sa odvolať zariadenia",
-            "preparing_setup": "Pripravujem tvoje nastavenie autentifikatora..."
+            "preparing_setup": "Pripravujem tvoje nastavenie autentifikatora...",
+            "confirm_saved_first": "Pred zatvorením potvrďte, že ste si kódy uložili."
         },
         "danger_zone": {
             "title": "Konto",
@@ -1003,7 +1019,8 @@
             "security": "Bezpečnosť",
             "data": "Dáta",
             "preferences": "Nastavenia",
-            "about": "O nás"
+            "about": "O nás",
+            "borrow": "Žiadosti o požičanie"
         },
         "workspace_section": {
             "eyebrow": "Účet a domy",
@@ -1077,6 +1094,11 @@
             "description": "Prezrite si chránenú históriu zmien položiek, aktualizácií zásob, príloh a hromadných akcií.",
             "encrypted_title": "Záznamy aktivít sú uložené chránené",
             "encrypted_body": "Nové akcie a detaily aktivít sú uložené šifrované v databáze a sú dešifrované iba pre vašu aktívnu reláciu."
+        },
+        "install": {
+            "title": "Nainštalovať ako aplikáciu",
+            "apple": "V Safari ťuknite na Zdieľať a potom na Pridať na plochu.",
+            "action": "Inštalovať"
         }
     },
     "inventory": {
@@ -1241,7 +1263,8 @@
             "item_label": "Štítok položky"
         },
         "all_boxes": "Všetky krabice",
-        "box_filter_label": "Filtrovať podľa krabice"
+        "box_filter_label": "Filtrovať podľa krabice",
+        "show_results": "Zobraziť položky: {{count}}"
     },
     "categories": {
         "title": "Kategórie",
@@ -1286,12 +1309,34 @@
         "deleted": "Kategória vymazaná",
         "not_found": "Kategória nenájdená",
         "name_required": "Name required",
-        "load_error": "Error loading",
+        "load_error": "Nepodarilo sa načítať",
         "add_error": "Error adding",
         "update_error": "Error updating",
         "color_required": "Farba musí byť vo formáte #RRGGBB",
         "empty_description": "Vytvorte niekoľko kategórií, aby nové položky dodržiavali rovnakú štruktúru a boli neskôr ľahšie prehľadateľné.",
-        "empty_title": "Zatiaľ žiadne kategórie"
+        "empty_title": "Zatiaľ žiadne kategórie",
+        "icons": {
+            "general": "Všeobecné",
+            "kitchen": "Kuchyňa",
+            "electronics": "Elektronika",
+            "hobbies": "Záľuby",
+            "furniture": "Nábytok",
+            "clothing": "Oblečenie",
+            "books": "Knihy",
+            "tools": "Náradie",
+            "sports": "Šport",
+            "games": "Hry",
+            "music": "Hudba",
+            "garden": "Záhrada",
+            "lighting": "Osvetlenie",
+            "appliances": "Spotrebiče",
+            "cleaning": "Upratovanie",
+            "repair": "Opravy",
+            "bags": "Tašky",
+            "health": "Zdravie",
+            "kids": "Deti",
+            "gifts": "Darčeky"
+        }
     },
     "rooms": {
         "title": "Izby",
@@ -1363,7 +1408,7 @@
         "deleted": "Izba vymazaná",
         "not_found": "Izba nenájdená",
         "name_required": "Name required",
-        "load_error": "Error loading",
+        "load_error": "Nepodarilo sa načítať",
         "add_error": "Error adding",
         "update_error": "Error updating",
         "empty_description": "Vytvorte miestnosti ako kuchyňa, sklad alebo garáž, aby miesta položiek zostali konzistentné a ľahšie vyhľadateľné.",
@@ -1533,7 +1578,11 @@
             "format_hint": "HTML je podporované. Napríklad: <b>tučné</b>, <i>kurzíva</i>, <a href=\"...\">odkaz</a>",
             "from_label": "Odosielateľ",
             "load_failed_title": "Nástroje e-mailu sa nepodarilo načítať",
-            "success_title": "E-mail odoslaný"
+            "success_title": "E-mail odoslaný",
+            "limit_label": "Limit",
+            "recipient": "Príjemca",
+            "message_label": "Správa",
+            "limit_reached": "Dosiahol sa limit odosielania. Skúste to znova o minútu."
         },
         "overview": {
             "email_warning_title": "Doručovanie e-mailov nie je nastavené",
@@ -1592,6 +1641,24 @@
                 "system": "Zdravie systému",
                 "system_body": "{{count}} hodín prevádzky",
                 "storage_chip": "{{count}} MB nahratého"
+            },
+            "tab": "Prehľad",
+            "facts": {
+                "new_today": "Noví dnes",
+                "new_week": "Noví za 7 dní",
+                "locked": "Zamknuté prihlásenie",
+                "memberships": "Členstvá",
+                "join_requests": "Čakajúce žiadosti o pripojenie",
+                "shared": "Zdieľané",
+                "private": "Súkromné",
+                "lent": "Požičané",
+                "server": "Server",
+                "memory": "Využitie pamäte",
+                "uptime": "Čas prevádzky",
+                "hours": "{{value}} h",
+                "uploads": "Nahrané súbory",
+                "email_ready": "Pripravené",
+                "email_missing": "Nenastavené"
             }
         },
         "meta": {
@@ -1617,7 +1684,7 @@
         "attempts_reset": "Attempts reset",
         "stats_loaded": "Stats loaded",
         "logs_loaded": "Záznamy načítané",
-        "load_error": "Error loading",
+        "load_error": "Nepodarilo sa načítať",
         "action_error": "Action error",
         "load_failed_body": "Administrátorská cesta je otvorená, ale prehľadové údaje nedorazili. Môžete to skúsiť znova bez opustenia stránky.",
         "load_failed_title": "Administrátorský prehľad sa nepodarilo načítať"
@@ -1625,6 +1692,51 @@
     "landing": {
         "nav": {
             "login": "Prihlásiť sa"
+        },
+        "title": "Majte prehľad, kde čo doma je.",
+        "lead": "Vec odfoťte a vyberte izbu. Keď budete potrebovať vŕtačku, stačí ju vyhľadať.",
+        "start": "Vytvoriť účet",
+        "search_label": "Hľadať v ukážkovej domácnosti",
+        "search_placeholder": "Skúste: vec alebo izba",
+        "boxes": {
+            "title": "Nazrite do krabice bez otvárania.",
+            "text": "Nalepte štítok a naskenujte ho telefónom. Vyskúšajte niektorý z týchto.",
+            "scan": "Naskenovať štítok"
+        },
+        "loans": {
+            "title": "Pamätajte si, kto to má.",
+            "text": "Zapíšte si, kto si vec požičal a kedy ju má vrátiť. Keď termín uplynie, dostanete upozornenie."
+        },
+        "vault": {
+            "title": "Váš trezor prečítate len vy.",
+            "text": "Šifruje sa priamo vo vašom zariadení. Server vidí len nezmyselné znaky.",
+            "you": "Vy",
+            "server": "Server",
+            "passport": "Číslo pasu",
+            "door": "Kód od dverí",
+            "wifi": "Heslo na Wi-Fi"
+        },
+        "own": {
+            "title": "Beží na vašom počítači.",
+            "text": "Záznamy zostávajú u vás. Zadarmo, otvorený kód, bez predplatného.",
+            "download": "Stiahnuť aplikáciu",
+            "server": "Server alebo NAS",
+            "source": "Zdrojový kód"
+        },
+        "end": "Začnite jednou izbou.",
+        "demo": {
+            "drill": "Aku vŕtačka",
+            "camera": "Fotoaparát",
+            "plant": "Svokrin jazyk",
+            "headphones": "Slúchadlá",
+            "kettle": "Kanvica",
+            "guitar": "Akustická gitara",
+            "suitcase": "Kufor",
+            "lamp": "Stolná lampa",
+            "radio": "Rádio",
+            "books": "Kuchárske knihy",
+            "mug": "Hrnček",
+            "bottle": "Olivový olej"
         }
     },
     "intro": {
@@ -1720,7 +1832,8 @@
         "local_not_found": "Nie je vo vašom inventári",
         "local_not_found_msg": "Môžete použiť čiarový kód tak, ako je, alebo zvoliť online vyhľadávanie produktov.",
         "search_online": "Hľadajte online",
-        "online_search_privacy": "Online vyhľadávanie skontroluje tento čiarový kód vo verejných databázach produktov."
+        "online_search_privacy": "Online vyhľadávanie skontroluje tento čiarový kód vo verejných databázach produktov.",
+        "torch": "Baterka"
     },
     "item_qr": {
         "hint_mobile": "📱 Naskenujte tento QR kód svojim telefónom, aby ste sa k položke dostali rýchlo",
@@ -2237,7 +2350,7 @@
         "not_found": "Miesto nenájdené",
         "name_required": "Name required",
         "room_required": "Room required",
-        "load_error": "Error loading",
+        "load_error": "Nepodarilo sa načítať",
         "add_error": "Error adding",
         "update_error": "Error updating",
         "delete_error": "Error deleting"
@@ -2268,7 +2381,8 @@
         "joined": "Joined house",
         "invalid_key": "Invalid key",
         "members_loaded": "Members loaded",
-        "key_copied": "Key copied"
+        "key_copied": "Key copied",
+        "unplaced": "Zatiaľ bez izby"
     },
     "errors": {
         "generic": "Vyskytla sa chyba",
@@ -2448,7 +2562,8 @@
             "has_tasks": "{{count}} úloh",
             "new_item_warning_title": "Položka uložená čaká",
             "new_item_warning_desc": "Najprv musíte túto položku uložiť, aby ste mohli pridať plán údržby.",
-            "manage_desc": "Spravujte plány údržby pre tento spotrebič alebo položku."
+            "manage_desc": "Spravujte plány údržby pre tento spotrebič alebo položku.",
+            "frequency_hint": "Pri jednorazovej úlohe nechajte prázdne"
         },
         "fields": {
             "task_name": "Názov úlohy",
@@ -2468,7 +2583,8 @@
         },
         "detail_card_desc": "Plánovanie periodickej alebo jednorazovej údržby pre túto položku.",
         "no_tasks": "Pre túto položku nie sú priradené žiadne úlohy údržby.",
-        "confirm_delete": "Táto úloha bude vymazaná. Ste si istý?"
+        "confirm_delete": "Táto úloha bude vymazaná. Ste si istý?",
+        "group_planned": "Naplánované"
     },
     "error_boundary": {
         "title": "Niečo potrebuje osvieženie",
@@ -2548,7 +2664,9 @@
             "borrow_close_title": "Vrátka výpožičky sa blíži",
             "date_body": "{{item}}: {{date}}",
             "remaining_body": "{{item}}: zostáva {{count}} dní ({{date}})"
-        }
+        },
+        "group_urgent": "Naliehavé",
+        "group_next": "Na rade"
     },
     "service": {
         "title": "Servisné a záručné centrum",
@@ -2832,5 +2950,23 @@
             "unknown_origin": "Prístupové kľúče nie sú na tejto adrese dostupné.",
             "unsupported_browser": "Tento prehliadač nepodporuje prístupové kľúče."
         }
+    },
+    "home": {
+        "title": "Môj domov",
+        "attention": "Na kontrolu",
+        "running_low": "Dochádza"
+    },
+    "palette": {
+        "title": "Hľadať",
+        "placeholder": "Hľadajte veci, izby alebo stránky",
+        "recent": "Nedávno pridané",
+        "show_all": "Zobraziť všetky výsledky",
+        "actions": "Akcie",
+        "add_named": "Pridať „{{name}}“",
+        "pages": "Stránky"
+    },
+    "offline": {
+        "title": "Bez pripojenia",
+        "body": "Server {{brandName}} nie je dostupný. Po obnovení pripojenia sa otvorí sám."
     }
 }

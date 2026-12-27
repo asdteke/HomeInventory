@@ -58,7 +58,8 @@
         "record_count": "{{count}} 件の記録",
         "copied": "コピーしました",
         "print_copy_link": "リンクをコピー",
-        "print_launcher_hint": "印刷ダイアログが開きませんか？アプリのウィンドウは印刷に対応していない場合があります。このページのリンクをコピーし、ブラウザで開いて印刷または PDF として保存してください。"
+        "print_launcher_hint": "印刷ダイアログが開きませんか？アプリのウィンドウは印刷に対応していない場合があります。このページのリンクをコピーし、ブラウザで開いて印刷または PDF として保存してください。",
+        "move": "移動"
     },
     "auth": {
         "login": {
@@ -338,7 +339,7 @@
             "contains_email": "パスワードにはあなたのメールアドレスが含まれてはなりません"
         },
         "account_locked": "ログインの失敗回数が多すぎます。{{minutes}}分後に再試行してください。",
-        "password_guidance_v270": "パスワードは少なくとも{{min}}文字でなければなりません · 12+ ★"
+        "password_guidance_v270": "{{min}}文字以上必要です。{{recommended}}文字以上を推奨します。スペースも使えます。"
     },
     "navigation": {
         "home": "ホーム",
@@ -351,7 +352,7 @@
         "admin_panel": "管理パネル",
         "logout": "ログアウト",
         "menu": "メニュー",
-        "personal_vault": "個人ボルト",
+        "personal_vault": "個人金庫",
         "borrow_requests": "貸出センター",
         "scan_item_qr": "アイテムQR",
         "logout_aria": "アカウントからログアウト",
@@ -599,7 +600,16 @@
             "box": "ボックス",
             "no_box": "箱はありません",
             "box_help": "このアイテムを1つのボックスに割り当てます。割り当て中は、ボックスの保存された場所に従います。",
-            "box_location_title": "ボックスの場所が使用されます"
+            "box_location_title": "ボックスの場所が使用されます",
+            "error_date": "日付は「日.月.年」の形式で入力してください。",
+            "error_price": "価格は数字で、小数点以下2桁まで入力してください。",
+            "error_currency": "通貨コードを入力してください。",
+            "error_warranty_start": "保証開始日か請求書の日付を入力してください。",
+            "error_warranty_duration": "保証期間を入力してください。",
+            "date_format": "日.月.年",
+            "pick_date": "カレンダーから選択",
+            "invoice_warranty": "請求書と保証",
+            "file_limit": "PDF・画像・テキスト、10 MBまで"
         },
         "qrcode": {
             "title": "QRコード",
@@ -871,7 +881,12 @@
             "skipped_boxes": "{{count}} 既存の箱はスキップされました。",
             "preview_maintenance": "メンテナンス作業",
             "skipped_maintenance": "既存のメンテナンス作業 {{count}} 件をスキップしました。",
-            "restored_maintenance": "メンテナンス作業 {{count}} 件を復元しました。"
+            "restored_maintenance": "メンテナンス作業 {{count}} 件を復元しました。",
+            "restore_row": "バックアップから復元",
+            "restore_row_detail": "既存の記録は残し、足りないものを追加します。",
+            "choose_file": "ファイルを選択",
+            "open_log": "表示",
+            "unlock_failed": "パスフレーズが違うか、ファイルが壊れています。"
         },
         "about": {
             "title": "アプリケーションについて",
@@ -980,7 +995,8 @@
             "revoke_devices_desc": "削除すべての記憶されたデバイス、次回ログイン時に2段階認証が必要",
             "devices_revoked": "{{count}} 信頼されたデバイスが削除された",
             "devices_error": "デバイスの取り消しに失敗",
-            "preparing_setup": "認証装置の設定準備中..."
+            "preparing_setup": "認証装置の設定準備中...",
+            "confirm_saved_first": "閉じる前に、コードを保存したことを確認してください。"
         },
         "danger_zone": {
             "title": "アカウント",
@@ -1003,7 +1019,8 @@
             "security": "セキュリティ",
             "data": "データ",
             "preferences": "設定",
-            "about": "アバウト"
+            "about": "アバウト",
+            "borrow": "借用リクエスト"
         },
         "workspace_section": {
             "eyebrow": "アカウントとハウス",
@@ -1077,6 +1094,11 @@
             "description": "アイテムの変更、在庫更新、添付ファイル、および一括操作の保護された履歴を確認します。",
             "encrypted_title": "活動記録は保護された状態で保存されます",
             "encrypted_body": "新しいアクティビティのアクションと詳細はデータベースに暗号化されて保存され、アクティブなセッションでのみ復号されます。"
+        },
+        "install": {
+            "title": "アプリとしてインストール",
+            "apple": "Safariで「共有」、次に「ホーム画面に追加」をタップします。",
+            "action": "インストール"
         }
     },
     "inventory": {
@@ -1241,7 +1263,8 @@
             "item_label": "商品ラベル"
         },
         "all_boxes": "すべてのボックス",
-        "box_filter_label": "ボックスでフィルター"
+        "box_filter_label": "ボックスでフィルター",
+        "show_results": "{{count}}件のアイテムを表示"
     },
     "categories": {
         "title": "カテゴリー",
@@ -1291,7 +1314,29 @@
         "update_error": "カテゴリの更新エラー",
         "color_required": "色は #RRGGBB 形式である必要があります",
         "empty_description": "いくつかのカテゴリを作成して、新しいアイテムが同じ構造に従い、後でスキャンしやすくします。",
-        "empty_title": "まだカテゴリはありません"
+        "empty_title": "まだカテゴリはありません",
+        "icons": {
+            "general": "一般",
+            "kitchen": "キッチン",
+            "electronics": "電子機器",
+            "hobbies": "趣味",
+            "furniture": "家具",
+            "clothing": "衣類",
+            "books": "本",
+            "tools": "工具",
+            "sports": "スポーツ",
+            "games": "ゲーム",
+            "music": "音楽",
+            "garden": "庭",
+            "lighting": "照明",
+            "appliances": "家電",
+            "cleaning": "掃除",
+            "repair": "修理",
+            "bags": "バッグ",
+            "health": "健康",
+            "kids": "子ども",
+            "gifts": "ギフト"
+        }
     },
     "rooms": {
         "title": "部屋",
@@ -1535,7 +1580,11 @@
             "format_hint": "HTMLがサポートされています。例えば: <b>太字</b>, <i>斜体</i>, <a href=\"...\">リンク</a>",
             "from_label": "送信者",
             "load_failed_title": "メールツールを読み込めませんでした",
-            "success_title": "メールが送信されました"
+            "success_title": "メールが送信されました",
+            "limit_label": "上限",
+            "recipient": "宛先",
+            "message_label": "メッセージ",
+            "limit_reached": "送信上限に達しました。1分後にもう一度お試しください。"
         },
         "overview": {
             "email_warning_title": "メール配信は設定されていません",
@@ -1594,6 +1643,24 @@
                 "system": "システムの状態",
                 "system_body": "{{count}} 時間稼働",
                 "storage_chip": "{{count}} MB アップロード"
+            },
+            "tab": "概要",
+            "facts": {
+                "new_today": "今日の新規",
+                "new_week": "過去7日間の新規",
+                "locked": "ログインロック中",
+                "memberships": "メンバー登録",
+                "join_requests": "参加リクエスト待ち",
+                "shared": "共有",
+                "private": "非公開",
+                "lent": "貸出中",
+                "server": "サーバー",
+                "memory": "メモリ使用量",
+                "uptime": "稼働時間",
+                "hours": "{{value}}時間",
+                "uploads": "アップロード",
+                "email_ready": "準備完了",
+                "email_missing": "未設定"
             }
         },
         "meta": {
@@ -1625,6 +1692,51 @@
     "landing": {
         "nav": {
             "login": "ログイン"
+        },
+        "title": "家のどこに何があるか、すぐわかる。",
+        "lead": "写真を撮って、部屋を選ぶだけ。ドリルが必要になったら、検索すれば見つかります。",
+        "start": "アカウントを作成",
+        "search_label": "サンプルの家を検索",
+        "search_placeholder": "お試し：アイテムか部屋",
+        "boxes": {
+            "title": "箱を開けずに中身がわかる。",
+            "text": "ラベルを貼って、スマホで読み取ります。下の箱で試してみてください。",
+            "scan": "ラベルを読み取る"
+        },
+        "loans": {
+            "title": "誰に貸したか、忘れない。",
+            "text": "誰がいつまで借りるかを記録。期限を過ぎるとお知らせします。"
+        },
+        "vault": {
+            "title": "ボルトを読めるのはあなただけ。",
+            "text": "あなたの端末で暗号化されます。サーバーに見えるのは意味のない文字列だけです。",
+            "you": "あなた",
+            "server": "サーバー",
+            "passport": "パスポート番号",
+            "door": "ドアの暗証番号",
+            "wifi": "Wi-Fiパスワード"
+        },
+        "own": {
+            "title": "自分のコンピューターで動きます。",
+            "text": "記録は手元に残ります。無料、オープンソース、月額料金なし。",
+            "download": "アプリをダウンロード",
+            "server": "サーバーまたはNAS",
+            "source": "ソースコード"
+        },
+        "end": "まずは一部屋から。",
+        "demo": {
+            "drill": "充電式ドリル",
+            "camera": "カメラ",
+            "plant": "サンスベリア",
+            "headphones": "ヘッドホン",
+            "kettle": "やかん",
+            "guitar": "アコースティックギター",
+            "suitcase": "スーツケース",
+            "lamp": "デスクライト",
+            "radio": "ラジオ",
+            "books": "料理本",
+            "mug": "マグカップ",
+            "bottle": "オリーブオイル"
         }
     },
     "intro": {
@@ -1720,7 +1832,8 @@
         "local_not_found": "在庫にありません",
         "local_not_found_msg": "バーコードをそのまま使用することも、オンライン製品検索を選択することもできます。",
         "search_online": "オンラインで検索",
-        "online_search_privacy": "オンライン検索では、このバーコードの公開製品データベースがチェックされます。"
+        "online_search_privacy": "オンライン検索では、このバーコードの公開製品データベースがチェックされます。",
+        "torch": "ライト"
     },
     "item_qr": {
         "hint_mobile": "📱 このQRコードをスマホでスキャンして、アイテムに素早くアクセス",
@@ -1883,7 +1996,7 @@
         }
     },
     "vault": {
-        "title": "パーソナルボールト",
+        "title": "個人金庫",
         "subtitle": "ブラウザでのみ復号され、サーバーでは平文として読めない個人用エリアです。",
         "status_unlocked": "ボールトがロック解除されました",
         "status_locked": "ボールトがロックされました",
@@ -2268,7 +2381,8 @@
         "joined": "家に参加しました",
         "invalid_key": "無効な家キー",
         "members_loaded": "家のメンバーが読み込まれました",
-        "key_copied": "家キーがコピーされました"
+        "key_copied": "家キーがコピーされました",
+        "unplaced": "部屋未設定"
     },
     "errors": {
         "generic": "エラーが発生しました",
@@ -2448,7 +2562,8 @@
             "has_tasks": "{{count}} 件のタスク",
             "new_item_warning_title": "アイテムの保存が保留中です",
             "new_item_warning_desc": "メンテナンススケジュールを追加するには、まずこのアイテムを保存する必要があります。",
-            "manage_desc": "この家電またはアイテムのメンテナンススケジュールを管理します。"
+            "manage_desc": "この家電またはアイテムのメンテナンススケジュールを管理します。",
+            "frequency_hint": "一回だけの作業は空欄に"
         },
         "fields": {
             "task_name": "タスク名",
@@ -2468,7 +2583,8 @@
         },
         "detail_card_desc": "この項目の定期的または一回限りのメンテナンスの追跡",
         "no_tasks": "この項目には割り当てられたメンテナンス作業はありません",
-        "confirm_delete": "この作業は削除されます。本当によろしいですか？"
+        "confirm_delete": "この作業は削除されます。本当によろしいですか？",
+        "group_planned": "予定"
     },
     "error_boundary": {
         "title": "何かをリフレッシュする必要がある",
@@ -2548,7 +2664,9 @@
             "borrow_close_title": "借用返却がまもなく期限",
             "date_body": "{{item}}: {{date}}",
             "remaining_body": "{{item}}: 残り {{count}} 日 ({{date}})"
-        }
+        },
+        "group_urgent": "緊急",
+        "group_next": "次の予定"
     },
     "service": {
         "title": "サービスおよび保証センター",
@@ -2832,5 +2950,23 @@
             "unknown_origin": "このアドレスではパスキーを利用できません。",
             "unsupported_browser": "このブラウザはパスキーに対応していません。"
         }
+    },
+    "home": {
+        "title": "わが家",
+        "attention": "要確認",
+        "running_low": "残りわずか"
+    },
+    "palette": {
+        "title": "検索",
+        "placeholder": "アイテム、部屋、ページを検索",
+        "recent": "最近追加",
+        "show_all": "すべての結果を表示",
+        "actions": "操作",
+        "add_named": "「{{name}}」を追加",
+        "pages": "ページ"
+    },
+    "offline": {
+        "title": "接続なし",
+        "body": "{{brandName}}サーバーに接続できません。接続が戻ると自動的に開きます。"
     }
 }

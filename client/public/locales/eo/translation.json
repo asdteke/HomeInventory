@@ -5,7 +5,7 @@
         "loading": "Ŝarĝante...",
         "error": "Okazis eraro",
         "success": "Operacio sukcesis",
-        "search": "Forigi",
+        "search": "Serĉi...",
         "edit": "Redaktu",
         "delete": "Forigi",
         "add": "Aldonu",
@@ -58,7 +58,8 @@
         "record_count": "{{count}} rekordojn",
         "copied": "Copied",
         "print_copy_link": "Copy link",
-        "print_launcher_hint": "No print dialog opened? The app window may not support printing. Copy this page link and open it in your browser to print or save as PDF."
+        "print_launcher_hint": "No print dialog opened? The app window may not support printing. Copy this page link and open it in your browser to print or save as PDF.",
+        "move": "Movi"
     },
     "auth": {
         "login": {
@@ -134,7 +135,7 @@
             "modals": {
                 "key_created": {
                     "title": "Konservu la ŝlosilon sube en sekura loko",
-                    "subtitle": "Grava: Ĉi tiu ŝlosilo estos montrata nur unufoje. Kunhavigu ĝin kun familianoj por ke ili povu aliri la saman inventaron.",
+                    "subtitle": "Konservu la suban ŝlosilon en sekura loko",
                     "warning": "Kopiu",
                     "copy": "Kopii",
                     "copied": "Kopiita",
@@ -338,7 +339,7 @@
             "contains_email": "Pasvorto ne devas enhavi viajn retpoŝtajn informojn"
         },
         "account_locked": "Tro da malsukcesaj ensalutprovoj. Bonvolu reprovi post{{minutes}}minutoj.",
-        "password_guidance_v270": "Pasvorto devas havi almenaŭ {{min}} signojn longa · 12+ ★"
+        "password_guidance_v270": "Minimume {{min}} signoj. Rekomendindas {{recommended}} aŭ pli; spacetoj estas permesataj."
     },
     "navigation": {
         "home": "Hejmo",
@@ -408,7 +409,7 @@
             "title": "Hejmo",
             "description_ready": "Serĉu vian inventaron, reviziu lastatempajn aldonojn kaj moviĝu rapide al la sekva tasko.",
             "description_empty": "Komencu konstrui trankvilan, serĉeblan hejman rekordon de unu klara deirpunkto.",
-            "loading_description": "Preparante vian hejman vidon. Lastatempaj aldonoj kaj rapida serĉo aperos post momento."
+            "loading_description": "Preparante vian hejman vidon."
         },
         "top_bar": {
             "beta": "Beta +Beta minus ray emission",
@@ -494,10 +495,10 @@
         "search_item": "Rechercher un article",
         "alerts": {
             "expired_title": "Eroj Eksvalidiĝis!",
-            "expired_desc": "Estas {{count}} eksvalidiĝintaj eroj en via inventaro. Bonvolu kontroli ilin por via sekureco.",
+            "expired_desc": "Eksvalidiĝintaj objektoj: {{count}}.",
             "view_items": "Rigardu Erojn",
             "maintenance_title": "Malfruajn Prizorgajn Taskojn!",
-            "maintenance_desc": "Estas {{count}} prokrastitaj prizorgaj taskoj. Faru prizorgadon por plilongigi la vivdaŭron de viaj aparatoj.",
+            "maintenance_desc": "Malfruaj taskoj: {{count}}.",
             "go_to_maintenance": "Iru al Prizorgado",
             "low_stock_title": "Averto de Malalta Stoko",
             "low_stock_desc": "{{count}} eroj falis sub via minimuma stokolimo.",
@@ -599,7 +600,16 @@
             "box": "Skatolo",
             "no_box": "Neniu skatolo",
             "box_help": "Asignu ĉi tiun eron al unu skatolo. Dum ĝi estas asignita, ĝi sekvas la konservitan lokon de la skatolo.",
-            "box_location_title": "Kestoloko estos uzata"
+            "box_location_title": "Kestoloko estos uzata",
+            "error_date": "Skribu la daton kiel tago.monato.jaro.",
+            "error_price": "Skribu la prezon kiel nombron kun maksimume du decimaloj.",
+            "error_currency": "Skribu la valutan kodon.",
+            "error_warranty_start": "Aldonu la komencon de la garantio aŭ la daton de la fakturo.",
+            "error_warranty_duration": "Aldonu la daŭron de la garantio.",
+            "date_format": "TT.MM.JJJJ",
+            "pick_date": "elekti el kalendaro",
+            "invoice_warranty": "Fakturo kaj garantio",
+            "file_limit": "PDF, bildo aŭ teksto, ĝis 10 MB"
         },
         "qrcode": {
             "title": "QR-kodo",
@@ -735,7 +745,7 @@
             "member_count": "{{count}} eroj",
             "item_count": "{{count}} eroj",
             "switch": "Forlasu Domon",
-            "leave": "ŝanĝas inter ili kaj estas membro de ili. Ĉiu domo konservas apartan stokregistron.",
+            "leave": "Forlasi la domon",
             "info": "Aktiva Domo Ŝlosilo",
             "accordion_description": "Ŝanĝu inter domanaroj, kreu novan, aŭ aliĝu al ekzistanta kun fidinda ŝlosilo.",
             "empty_description": "Krei novan hejmon komenci dividanta, aŭ aliĝi unu kun fidinda hejmo ŝlosilo.",
@@ -811,7 +821,7 @@
             "title": "Ŝanĝi Pasvorton",
             "change_password": "Ĝisdatigu vian kontan pasvorton",
             "change_password_desc": "Reakira Ŝlosilo",
-            "recovery_key_title": "Vi povas generi novan ŝlosilon por loka pasvorta reakiro.",
+            "recovery_key_title": "Restariga ŝlosilo",
             "recovery_key_desc": "Vi povas generi novan ŝlosilon por loka pasvorta reakiro.",
             "recovery_key_missing": "Ankoraŭ neniu reakira ŝlosilo estas videbla por ĉi tiu konto.",
             "current_key_label": "Konservita Reakira Ŝlosilo",
@@ -871,7 +881,12 @@
             "skipped_boxes": "{{count}}ekzistantaj skatoloj preterlasitaj.",
             "preview_maintenance": "Prizorgaj taskoj",
             "skipped_maintenance": "{{count}} ekzistantaj prizorgaj taskoj preterlasitaj.",
-            "restored_maintenance": "{{count}} prizorgaj taskoj restaŭritaj."
+            "restored_maintenance": "{{count}} prizorgaj taskoj restaŭritaj.",
+            "restore_row": "Restarigi el savkopio",
+            "restore_row_detail": "Ekzistantaj registroj restas, mankantaj aldoniĝas.",
+            "choose_file": "Elekti dosieron",
+            "open_log": "Vidi",
+            "unlock_failed": "Malĝusta pasfrazo, aŭ la dosiero estas difektita."
         },
         "about": {
             "title": "Pri Apliko",
@@ -980,7 +995,8 @@
             "revoke_devices_desc": "Forigi ĉiujn memoritajn aparatojn, postulante 2FA sur sekva ensaluto",
             "devices_revoked": "{{count}} fidinda aparato(j) forigita",
             "devices_error": "@ info: whatsthis",
-            "preparing_setup": "Preparante vian aŭtentikigan agordon..."
+            "preparing_setup": "Preparante vian aŭtentikigan agordon...",
+            "confirm_saved_first": "Antaŭ ol fermi, konfirmu ke vi konservis la kodojn."
         },
         "danger_zone": {
             "title": "Konto",
@@ -1003,7 +1019,8 @@
             "security": "Sekureco",
             "data": "Datumoj",
             "preferences": "Agordoj",
-            "about": "Alproksimigas"
+            "about": "Alproksimigas",
+            "borrow": "Pruntpetoj"
         },
         "workspace_section": {
             "eyebrow": "Konto kaj domoj",
@@ -1077,6 +1094,11 @@
             "description": "Revizu la protektitan historion de objektoŝanĝoj, akciaj ĝisdatigoj, aldonaĵoj kaj amasaj agoj.",
             "encrypted_title": "Agadrekordoj estas konservitaj protektite",
             "encrypted_body": "Novaj agadoj kaj detaloj estas konservitaj ĉifrite en la datumbazo kaj estas nur deĉifritaj por via aktiva sesio."
+        },
+        "install": {
+            "title": "Instali kiel aplikaĵon",
+            "apple": "En Safari, tuŝetu Kunhavigi, poste Aldoni al la hejma ekrano.",
+            "action": "Instali"
         }
     },
     "inventory": {
@@ -1241,7 +1263,8 @@
             "item_label": "Etikedo"
         },
         "all_boxes": "Ĉiuj skatoloj",
-        "box_filter_label": "Filtru per skatolo"
+        "box_filter_label": "Filtru per skatolo",
+        "show_results": "Montri objektojn ({{count}})"
     },
     "categories": {
         "title": "Kategorioj",
@@ -1291,7 +1314,29 @@
         "update_error": "Eraro dum ĝisdatigo de kategorio",
         "color_required": "La koloro devas esti en la formato #RRGGBB",
         "empty_description": "Kreu kelkajn kategoriojn por ke novaj eroj sekvu la saman strukturon kaj pli facile skani poste.",
-        "empty_title": "Ankoraŭ neniu kategorio"
+        "empty_title": "Ankoraŭ neniu kategorio",
+        "icons": {
+            "general": "Ĝeneralaj",
+            "kitchen": "Kuirejo",
+            "electronics": "Elektroniko",
+            "hobbies": "Ŝatokupoj",
+            "furniture": "Mebloj",
+            "clothing": "Vestoj",
+            "books": "Libroj",
+            "tools": "Iloj",
+            "sports": "Sporto",
+            "games": "Ludoj",
+            "music": "Muziko",
+            "garden": "Ĝardeno",
+            "lighting": "Lumigado",
+            "appliances": "Domaj aparatoj",
+            "cleaning": "Purigado",
+            "repair": "Riparado",
+            "bags": "Sakoj",
+            "health": "Sano",
+            "kids": "Infanoj",
+            "gifts": "Donacoj"
+        }
     },
     "rooms": {
         "title": "Ĉambroj",
@@ -1397,7 +1442,7 @@
             "banned": "Malpermesita",
             "active": "Aktiva",
             "unban": "Malbanigi",
-            "ban": "Forigi",
+            "ban": "Bloki",
             "delete": "Forigi la konton",
             "confirm_ban": "Ĉu vi certas, ke vi volas {{status}} ĉi tiun uzanton?",
             "ban_lift": "malbanigi",
@@ -1533,7 +1578,11 @@
             "format_hint": "HTML estas subtenata. Ekzemple: <b>grasa</b>, <i>kursiva</i>, <a href=\"...\">ligilo</a>",
             "from_label": "Sendanto",
             "load_failed_title": "Retpoŝtaj iloj ne povis ŝargi",
-            "success_title": "Retpoŝto sendita"
+            "success_title": "Retpoŝto sendita",
+            "limit_label": "Limo",
+            "recipient": "Ricevanto",
+            "message_label": "Mesaĝo",
+            "limit_reached": "La sendolimo estas atingita. Reprovu post minuto."
         },
         "overview": {
             "email_warning_title": "Retpoŝta livero ne estas agordita",
@@ -1543,7 +1592,7 @@
                 "governance_eyebrow": "Aliro",
                 "governance_body": "Stokregistro",
                 "footprint_eyebrow": "Stoksigna spuro",
-                "footprint_title": "Tutmonda vido de kiom multe da strukturo kaj enhavo nuntempe ekzistas tra la produkto.",
+                "footprint_title": "Amplekso de la inventaro",
                 "footprint_body": "Tutmonda vido de kiom multe da strukturo kaj enhavo nuntempe ekzistas tra la produkto.",
                 "activity_eyebrow": "Revizio",
                 "activity_body": "La plej novaj moderaj kaj funkciaj agoj registritaj de la platformo.",
@@ -1592,6 +1641,24 @@
                 "system": "Sistemo-sano",
                 "system_body": "{{count}} horoj da funkciado",
                 "storage_chip": "{{count}} MB-alŝutoj"
+            },
+            "tab": "Superrigardo",
+            "facts": {
+                "new_today": "Novaj hodiaŭ",
+                "new_week": "Novaj dum la lastaj 7 tagoj",
+                "locked": "Ensaluto ŝlosita",
+                "memberships": "Membrecoj",
+                "join_requests": "Atendantaj aliĝpetoj",
+                "shared": "Kunhavataj",
+                "private": "Privataj",
+                "lent": "Pruntedonitaj",
+                "server": "Servilo",
+                "memory": "Uzo de memoro",
+                "uptime": "Funkcidaŭro",
+                "hours": "{{value}} h",
+                "uploads": "Alŝutaĵoj",
+                "email_ready": "Preta",
+                "email_missing": "Ne agordita"
             }
         },
         "meta": {
@@ -1625,6 +1692,51 @@
     "landing": {
         "nav": {
             "login": "Ensalutu"
+        },
+        "title": "Sciu, kie troviĝas ĉio en via hejmo.",
+        "lead": "Fotu kaj elektu ĉambron. Kiam vi bezonos la borilon, simple serĉu ĝin.",
+        "start": "Krei konton",
+        "search_label": "Serĉi en la ekzempla hejmo",
+        "search_placeholder": "Provu: objekto aŭ ĉambro",
+        "boxes": {
+            "title": "Vidu en la skatolon sen malfermi ĝin.",
+            "text": "Gluu etikedon sur ĝin kaj skanu ĝin per via telefono. Provu unu el ĉi tiuj.",
+            "scan": "Skani la etikedon"
+        },
+        "loans": {
+            "title": "Memoru, kiu havas ĝin.",
+            "text": "Notu, kiu pruntis ĝin kaj kiam ĝi estu redonita. Kiam la tago pasos, vi ricevos memorigon."
+        },
+        "vault": {
+            "title": "Nur vi povas legi vian trezorejon.",
+            "text": "Ĝi estas ĉifrata sur via propra aparato. La servilo vidas nur sensencan bruon.",
+            "you": "Vi",
+            "server": "La servilo",
+            "passport": "Pasporta numero",
+            "door": "Porda kodo",
+            "wifi": "Pasvorto de Wi-Fi"
+        },
+        "own": {
+            "title": "Ĝi funkcias sur via propra komputilo.",
+            "text": "Viaj registroj restas ĉe vi. Senpaga, malfermitkoda, sen abono.",
+            "download": "Elŝuti la aplikaĵon",
+            "server": "Servilo aŭ NAS",
+            "source": "Fontkodo"
+        },
+        "end": "Komencu per unu ĉambro.",
+        "demo": {
+            "drill": "Senkabla borilo",
+            "camera": "Fotilo",
+            "plant": "Sansevierio",
+            "headphones": "Kapaŭdilo",
+            "kettle": "Bolkruĉo",
+            "guitar": "Akustika gitaro",
+            "suitcase": "Valizo",
+            "lamp": "Skribotabla lampo",
+            "radio": "Radio",
+            "books": "Kuirlibroj",
+            "mug": "Taso",
+            "bottle": "Olivoleo"
         }
     },
     "intro": {
@@ -1720,7 +1832,8 @@
         "local_not_found": "Ne en via inventaro",
         "local_not_found_msg": "Vi povas uzi la strekkodon tia aŭ elekti interretan produktan serĉon.",
         "search_online": "Serĉu interrete",
-        "online_search_privacy": "Interreta serĉo kontrolos publikajn produktajn datumbazojn por ĉi tiu strekkodo."
+        "online_search_privacy": "Interreta serĉo kontrolos publikajn produktajn datumbazojn por ĉi tiu strekkodo.",
+        "torch": "Poŝlampo"
     },
     "item_qr": {
         "hint_mobile": "Reto IP",
@@ -1956,7 +2069,7 @@
         "delete_warning": "Ĉi tiu ago ne povas esti nuligita. Forigu la rekordon nur se vi ne plu bezonas ĝin en via privata trezorejo.",
         "photo": {
             "attach_action": "Aldoni Foton",
-            "replace_action": "Ĉiu elektita foto estas prilaborita en via retumilo, senigita de metadatenoj, kaj ĉifrita antaŭ alŝuto.",
+            "replace_action": "Anstataŭigi foton",
             "empty_state": "Fotoj estas preparitaj loke en via retumilo, senigitaj de EXIF-metadatenoj, kaj nur ĉifritaj datumoj estas senditaj al la servilo.",
             "hint": "Fotoj estas preparitaj loke en via retumilo, senigitaj de EXIF-metadatenoj, kaj nur ĉifritaj datumoj estas senditaj al la servilo.",
             "privacy_note": "Strekkoda serĉo kaj eksteraj datumoj restas malŝaltitaj por privateco.",
@@ -2035,7 +2148,7 @@
             "item_label": "Elemento",
             "item_placeholder": "Uzantnomo aŭ retpoŝto",
             "target_label": "ekz. alex aŭ alex@example.com",
-            "target_placeholder": "La sistemo ne malkaŝas ĉu ĉi tiu konto ekzistas. Se ĝi kongruas, la peto aperas en la enirkesto de la ricevanto.",
+            "target_placeholder": "ekz. alex aŭ alex@example.com",
             "target_help": "Kreu ĝeneralan peton sen foliumi la inventaron de la alia persono",
             "offer_note_placeholder": "ekz. Vi povas konservi ĝin ĝis la semajnfino, se vi volas",
             "offer_submitting": "Sendante...",
@@ -2268,7 +2381,8 @@
         "joined": "Vi aliĝis al la domo",
         "invalid_key": "Nevalida domo-ŝlosilo",
         "members_loaded": "Domanoj ŝargitaj",
-        "key_copied": "Domo-ŝlosilo kopiita"
+        "key_copied": "Domo-ŝlosilo kopiita",
+        "unplaced": "Ankoraŭ sen ĉambro"
     },
     "errors": {
         "generic": "Une erreur s'est produite",
@@ -2448,7 +2562,8 @@
             "has_tasks": "{{count}} Taskoj",
             "new_item_warning_title": "Konservado Atendata",
             "new_item_warning_desc": "Vi devas unue konservi ĉi tiun eron por aldoni prizorgan horaron.",
-            "manage_desc": "Administri prizorgajn horarojn por ĉi tiu aparato aŭ objekto."
+            "manage_desc": "Administri prizorgajn horarojn por ĉi tiu aparato aŭ objekto.",
+            "frequency_hint": "Lasu malplena por unufoja tasko"
         },
         "fields": {
             "task_name": "Taskonomo",
@@ -2468,7 +2583,8 @@
         },
         "detail_card_desc": "Perioda aŭ unufoja prizorga spurado planita por ĉi tiu objekto.",
         "no_tasks": "Neniuj prizorgaj taskoj asignitaj al ĉi tiu ero.",
-        "confirm_delete": "Ĉi tiu tasko estos forigita. Ĉu vi certas?"
+        "confirm_delete": "Ĉi tiu tasko estos forigita. Ĉu vi certas?",
+        "group_planned": "Planitaj"
     },
     "error_boundary": {
         "title": "Io bezonas refreŝigon",
@@ -2548,7 +2664,9 @@
             "borrow_close_title": "Pruntoj Revenas Baldaŭ",
             "date_body": "{{item}}: {{date}}",
             "remaining_body": "{{item}}: {{count}} tagoj restis ({{date}})"
-        }
+        },
+        "group_urgent": "Urĝaj",
+        "group_next": "Sekvaj"
     },
     "service": {
         "title": "Servo kaj Garantia Centro",
@@ -2832,5 +2950,23 @@
             "unknown_origin": "Pasŝlosiloj ne disponeblas ĉe ĉi tiu adreso.",
             "unsupported_browser": "Ĉi tiu retumilo ne subtenas pasŝlosilojn."
         }
+    },
+    "home": {
+        "title": "Mia hejmo",
+        "attention": "Kontrolindaj",
+        "running_low": "Elĉerpiĝantaj"
+    },
+    "palette": {
+        "title": "Serĉi",
+        "placeholder": "Serĉi objektojn, ĉambrojn aŭ paĝojn",
+        "recent": "Laste aldonitaj",
+        "show_all": "Montri ĉiujn rezultojn",
+        "actions": "Agoj",
+        "add_named": "Aldoni “{{name}}”",
+        "pages": "Paĝoj"
+    },
+    "offline": {
+        "title": "Neniu konekto",
+        "body": "Via servilo {{brandName}} ne estas atingebla. Ĝi malfermiĝos per si mem, kiam la konekto revenos."
     }
 }

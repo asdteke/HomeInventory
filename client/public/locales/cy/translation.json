@@ -83,7 +83,16 @@
             "box": "Blwch",
             "no_box": "Dim bocs",
             "box_help": "Neilltuo'r eitem hon i un blwch. Tra bo'n neilltuedig, mae'n dilyn lleoliad cadw'r blwch.",
-            "box_location_title": "Bydd lleoliad y blwch yn cael ei ddefnyddio"
+            "box_location_title": "Bydd lleoliad y blwch yn cael ei ddefnyddio",
+            "error_date": "Ysgrifennwch y dyddiad fel diwrnod.mis.blwyddyn.",
+            "error_price": "Ysgrifennwch y pris fel rhif gyda dau le degol ar y mwyaf.",
+            "error_currency": "Ysgrifennwch god yr arian.",
+            "error_warranty_start": "Ychwanegwch ddyddiad dechrau'r warant neu ddyddiad yr anfoneb.",
+            "error_warranty_duration": "Ychwanegwch hyd y warant.",
+            "date_format": "DD.MM.BBBB",
+            "pick_date": "dewis o'r calendr",
+            "invoice_warranty": "Anfoneb a gwarant",
+            "file_limit": "PDF, llun neu destun, hyd at 10 MB"
         },
         "messages": {
             "quick_add_success": "✓ '{{barcode}}' wedi'i ychwanegu'n gyflym - gallwch olygu'n ddiweddarach",
@@ -210,7 +219,8 @@
         "record_count": "{{count}} cofnod",
         "copied": "Copied",
         "print_copy_link": "Copy link",
-        "print_launcher_hint": "No print dialog opened? The app window may not support printing. Copy this page link and open it in your browser to print or save as PDF."
+        "print_launcher_hint": "No print dialog opened? The app window may not support printing. Copy this page link and open it in your browser to print or save as PDF.",
+        "move": "Symud"
     },
     "auth": {
         "login": {
@@ -490,7 +500,7 @@
             "contains_email": "Ni ddylai'r cyfrinair gynnwys gwybodaeth eich e-bost"
         },
         "account_locked": "Gormod o ymgais mewngofnodi wedi methu. Ceisiwch eto ym {{minutes}} munud.",
-        "password_guidance_v270": "Rhaid i'r cyfrinair fod o leiaf {{min}} nod o hyd · 12+ ★"
+        "password_guidance_v270": "O leiaf {{min}} nod. Argymhellir {{recommended}} neu fwy; caniateir bylchau."
     },
     "navigation": {
         "home": "Hafan",
@@ -503,7 +513,7 @@
         "admin_panel": "Panel Gweinyddu",
         "logout": "Allgofnodi",
         "menu": "Dewislen",
-        "personal_vault": "Cwrt Personol",
+        "personal_vault": "Claddgell Bersonol",
         "borrow_requests": "Canolfan Benthyg",
         "scan_item_qr": "Cwrcod QR Eitem",
         "logout_aria": "Allgofnodi o'ch cyfrif",
@@ -560,7 +570,7 @@
             "title": "Hafan",
             "description_ready": "Chwilio eich rhestr eiddo, adolygu ychwanegiadau diweddar, a symud yn gyflym i'r dasg nesaf.",
             "description_empty": "Dechrau adeiladu cofnod cartref tawel ac y gellir ei chwilio o un pwynt cychwyn clir.",
-            "loading_description": "Paratoi eich golwg cartref. Bydd ychwanegiadau diweddar a chwilio cyflym yn ymddangos mewn funud."
+            "loading_description": "Yn paratoi golwg eich cartref."
         },
         "top_bar": {
             "beta": "Swyddi",
@@ -646,10 +656,10 @@
         "search_item": "Chwilio am Eitem",
         "alerts": {
             "expired_title": "Mae Eitemau Wedi Dod i Ben!",
-            "expired_desc": "Mae {{count}} o eitemau wedi dod i ben yn eich stoc. Gwiriwch nhw er eich diogelwch.",
+            "expired_desc": "Eitemau wedi dod i ben: {{count}}.",
             "view_items": "Gweld Eitemau",
             "maintenance_title": "Tasgau Cynnal a Chadw Dros Ben!",
-            "maintenance_desc": "Mae {{count}} o dasgau cynnal a chadw dros ben. Perfformiwch gynnal a chadw i ymestyn oes eich offer.",
+            "maintenance_desc": "Tasgau hwyr: {{count}}.",
             "go_to_maintenance": "Ewch i Gynnal a Chadw",
             "low_stock_title": "Rhybudd Stoc Isel",
             "low_stock_desc": "{{count}} o eitemau wedi disgyn y tu hwnt i'ch terfyn stoc lleiaf.",
@@ -871,7 +881,12 @@
             "skipped_boxes": "Wedi hepgor {{count}} boxys sydd eisoes yn bodoli.",
             "preview_maintenance": "Tasgau cynnal a chadw",
             "skipped_maintenance": "Wedi hepgor {{count}} tasg cynnal a chadw sydd eisoes yn bodoli.",
-            "restored_maintenance": "Wedi adfer {{count}} tasg cynnal a chadw."
+            "restored_maintenance": "Wedi adfer {{count}} tasg cynnal a chadw.",
+            "restore_row": "Adfer o gopi wrth gefn",
+            "restore_row_detail": "Cedwir y cofnodion presennol ac ychwanegir y rhai coll.",
+            "choose_file": "Dewis ffeil",
+            "open_log": "Gweld",
+            "unlock_failed": "Cyfrinair anghywir, neu mae'r ffeil wedi'i difrodi."
         },
         "about": {
             "title": "Ynghylch yr Ap",
@@ -980,7 +995,8 @@
             "revoke_devices_desc": "Dileu pob dyfais a gofir, gan ofyn am 2FA ar y mewngofnodi nesaf",
             "devices_revoked": "{{count}} dyfais/au dibynadwy wedi'u tynnu",
             "devices_error": "Methodd ymchwilio dyfeisiau",
-            "preparing_setup": "Wrthi'n paratoi eich gosodiad dilysydd..."
+            "preparing_setup": "Wrthi'n paratoi eich gosodiad dilysydd...",
+            "confirm_saved_first": "Cyn cau, cadarnhewch eich bod wedi cadw'r codau."
         },
         "danger_zone": {
             "title": "Cyfrif",
@@ -1003,7 +1019,8 @@
             "security": "Diogelwch",
             "data": "Data",
             "preferences": "Dewisiadau",
-            "about": "Ynglŷn â"
+            "about": "Ynglŷn â",
+            "borrow": "Ceisiadau benthyg"
         },
         "workspace_section": {
             "eyebrow": "Cyfrif a thai",
@@ -1077,6 +1094,11 @@
             "description": "Adolygwch hanes amddiffynnol newidiadau eitemau, diweddariadau stoc, atodiadau, a gweithredoedd màs.",
             "encrypted_title": "Mae cofnodion gweithgaredd yn cael eu storio wedi’u hamddiffyn",
             "encrypted_body": "Mae gweithredoedd ac manylion gweithgaredd newydd yn cael eu storio wedi’u hamgryptio yn y gronfa ddata ac fe’u datgryptir yn unig ar gyfer eich sesiwn weithredol."
+        },
+        "install": {
+            "title": "Gosod fel ap",
+            "apple": "Yn Safari, tapiwch Rhannu, yna Ychwanegu at y Sgrin Gartref.",
+            "action": "Gosod"
         }
     },
     "inventory": {
@@ -1241,7 +1263,8 @@
             "item_label": "Label Eitem"
         },
         "all_boxes": "Pob blwch",
-        "box_filter_label": "Hidlo yn ôl blwch"
+        "box_filter_label": "Hidlo yn ôl blwch",
+        "show_results": "Dangos eitemau ({{count}})"
     },
     "categories": {
         "title": "Categori",
@@ -1286,12 +1309,34 @@
         "deleted": "Categori wedi'i ddileu",
         "not_found": "Categori heb ei ganfod",
         "name_required": "Name required",
-        "load_error": "Error loading",
+        "load_error": "Methwyd llwytho",
         "add_error": "Error adding",
         "update_error": "Error updating",
         "color_required": "Rhaid i'r lliw fod yn y fformat #RRGGBB",
         "empty_description": "Creu ychydig o gategorïau fel bod eitemau newydd yn dilyn yr un strwythur ac yn haws eu sganio yn ddiweddarach.",
-        "empty_title": "Dim categorïau eto"
+        "empty_title": "Dim categorïau eto",
+        "icons": {
+            "general": "Cyffredinol",
+            "kitchen": "Cegin",
+            "electronics": "Electroneg",
+            "hobbies": "Hobïau",
+            "furniture": "Dodrefn",
+            "clothing": "Dillad",
+            "books": "Llyfrau",
+            "tools": "Offer",
+            "sports": "Chwaraeon",
+            "games": "Gemau",
+            "music": "Cerddoriaeth",
+            "garden": "Gardd",
+            "lighting": "Goleuo",
+            "appliances": "Peiriannau'r tŷ",
+            "cleaning": "Glanhau",
+            "repair": "Trwsio",
+            "bags": "Bagiau",
+            "health": "Iechyd",
+            "kids": "Plant",
+            "gifts": "Anrhegion"
+        }
     },
     "rooms": {
         "title": "Ystafelloedd",
@@ -1363,7 +1408,7 @@
         "deleted": "Ystafelloedd wedi dileu",
         "not_found": "Ni chanfuwyd yr ystafell",
         "name_required": "Name required",
-        "load_error": "Error loading",
+        "load_error": "Methwyd llwytho",
         "add_error": "Error adding",
         "update_error": "Error updating",
         "empty_description": "Creu ystafelloedd fel cegin, stôr, neu garej fel bod lleoliadau eitemau yn aros yn gyson ac yn haws eu chwilio.",
@@ -1533,7 +1578,11 @@
             "format_hint": "Mae HTML yn cael ei gefnogi. Er enghraifft: <b>bold</b>, <i>italic</i>, <a href=\"...\">dolen</a>",
             "from_label": "Anfonwr",
             "load_failed_title": "Ni all offer e-bost lwytho",
-            "success_title": "E-bost wedi'i anfon"
+            "success_title": "E-bost wedi'i anfon",
+            "limit_label": "Terfyn",
+            "recipient": "Derbynnydd",
+            "message_label": "Neges",
+            "limit_reached": "Cyrhaeddwyd y terfyn anfon. Rhowch gynnig arall arni mewn munud."
         },
         "overview": {
             "email_warning_title": "Nid yw dosbarthu e-bost wedi’i ffurfweddu",
@@ -1592,6 +1641,24 @@
                 "system": "Iechyd y system",
                 "system_body": "{{count}} awr o weithrediad",
                 "storage_chip": "{{count}} MB o lwythi i fyny"
+            },
+            "tab": "Trosolwg",
+            "facts": {
+                "new_today": "Newydd heddiw",
+                "new_week": "Newydd yn y 7 diwrnod diwethaf",
+                "locked": "Mewngofnodi wedi'i gloi",
+                "memberships": "Aelodaethau",
+                "join_requests": "Ceisiadau ymuno yn aros",
+                "shared": "Wedi'u rhannu",
+                "private": "Preifat",
+                "lent": "Ar fenthyg",
+                "server": "Gweinydd",
+                "memory": "Defnydd cof",
+                "uptime": "Amser rhedeg",
+                "hours": "{{value}} awr",
+                "uploads": "Ffeiliau a lanlwythwyd",
+                "email_ready": "Yn barod",
+                "email_missing": "Heb ei osod"
             }
         },
         "meta": {
@@ -1617,7 +1684,7 @@
         "attempts_reset": "Attempts reset",
         "stats_loaded": "Stats loaded",
         "logs_loaded": "Cofnodion wedi'u llwytho",
-        "load_error": "Error loading",
+        "load_error": "Methwyd llwytho",
         "action_error": "Action error",
         "load_failed_body": "Mae'r llwybr gweinyddwr ar agor, ond ni gyrhaeddodd y data trosolwg. Gallwch geisio eto heb adael y dudalen.",
         "load_failed_title": "Ni allai trosolwg gweinyddwr lwytho"
@@ -1625,6 +1692,51 @@
     "landing": {
         "nav": {
             "login": "Mewngofnodi"
+        },
+        "title": "Gwybod ble mae popeth yn eich cartref.",
+        "lead": "Tynnwch lun a dewiswch ystafell. Pan fydd angen y dril, chwiliwch amdano.",
+        "start": "Creu cyfrif",
+        "search_label": "Chwilio'r cartref enghreifftiol",
+        "search_placeholder": "Rhowch gynnig: eitem neu ystafell",
+        "boxes": {
+            "title": "Gweld y tu mewn i'r blwch heb ei agor.",
+            "text": "Glynwch label arno a'i sganio â'ch ffôn. Rhowch gynnig ar un o'r rhain.",
+            "scan": "Sganio'r label"
+        },
+        "loans": {
+            "title": "Cofiwch pwy sydd â hi.",
+            "text": "Nodwch pwy a'i benthycodd a phryd mae i fod yn ôl. Cewch nodyn atgoffa pan fydd y diwrnod wedi mynd heibio."
+        },
+        "vault": {
+            "title": "Dim ond chi all ddarllen eich cromgell.",
+            "text": "Caiff ei hamgryptio ar eich dyfais eich hun. Y cyfan mae'r gweinydd yn ei weld yw sŵn diystyr.",
+            "you": "Chi",
+            "server": "Y gweinydd",
+            "passport": "Rhif pasbort",
+            "door": "Cod y drws",
+            "wifi": "Cyfrinair Wi-Fi"
+        },
+        "own": {
+            "title": "Mae'n rhedeg ar eich cyfrifiadur eich hun.",
+            "text": "Mae eich cofnodion yn aros gyda chi. Am ddim, cod agored, dim tanysgrifiad.",
+            "download": "Lawrlwytho'r ap",
+            "server": "Gweinydd neu NAS",
+            "source": "Cod ffynhonnell"
+        },
+        "end": "Dechreuwch gydag un ystafell.",
+        "demo": {
+            "drill": "Dril diwifr",
+            "camera": "Camera",
+            "plant": "Planhigyn neidr",
+            "headphones": "Clustffonau",
+            "kettle": "Tegell",
+            "guitar": "Gitâr acwstig",
+            "suitcase": "Cês",
+            "lamp": "Lamp ddesg",
+            "radio": "Radio",
+            "books": "Llyfrau coginio",
+            "mug": "Mwg",
+            "bottle": "Olew olewydd"
         }
     },
     "intro": {
@@ -1720,7 +1832,8 @@
         "local_not_found": "Nid yw ar eich rhestr stoc",
         "local_not_found_msg": "Gallwch ddefnyddio'r cod bar fel y mae neu ddewis chwiliad cynnyrch ar-lein.",
         "search_online": "Chwilio ar-lein",
-        "online_search_privacy": "Bydd chwiliad ar-lein yn gwirio cronfeydd data cynnyrch cyhoeddus ar gyfer y cod bar hwn."
+        "online_search_privacy": "Bydd chwiliad ar-lein yn gwirio cronfeydd data cynnyrch cyhoeddus ar gyfer y cod bar hwn.",
+        "torch": "Tortsh"
     },
     "item_qr": {
         "hint_mobile": "📱 Sganiwch y côd QR hwn gyda'ch ffôn i gyrchu'r eitem yn gyflym",
@@ -1883,7 +1996,7 @@
         }
     },
     "vault": {
-        "title": "Cwpwrdd Personol",
+        "title": "Claddgell Bersonol",
         "subtitle": "Ardal bersonol a ddatgodedir dim ond yn y porwr ac nad yw'n ddarllenadwy gan y gweinydd fel testun plaen.",
         "status_unlocked": "Cwpwrdd wedi'i ddatgloi",
         "status_locked": "Cwpwrdd wedi'i gloi",
@@ -2150,7 +2263,7 @@
             },
             "section_titles": {
                 "what": "Pa ddata rydyn ni'n ei gasglu a'i brosesu",
-                "why": "Ar gyfer cwestiynau am y telerau sy'n berthnasol i'r gosodiad hwn:",
+                "why": "Pam rydym yn ei brosesu",
                 "sharing": "Beth mae hyn yn ei olygu yn ymarferol",
                 "rights": "Eich hawliau"
             }
@@ -2237,7 +2350,7 @@
         "not_found": "Ni chanfuwyd lleoliad",
         "name_required": "Name required",
         "room_required": "Room required",
-        "load_error": "Error loading",
+        "load_error": "Methwyd llwytho",
         "add_error": "Error adding",
         "update_error": "Error updating",
         "delete_error": "Error deleting"
@@ -2268,7 +2381,8 @@
         "joined": "Joined house",
         "invalid_key": "Invalid key",
         "members_loaded": "Members loaded",
-        "key_copied": "Key copied"
+        "key_copied": "Key copied",
+        "unplaced": "Dim ystafell eto"
     },
     "errors": {
         "generic": "Digwyddodd gwall",
@@ -2448,7 +2562,8 @@
             "has_tasks": "{{count}} Tasgau",
             "new_item_warning_title": "Eitem Cadw Mewn Aros",
             "new_item_warning_desc": "Rhaid i chi gadw'r eitem hon yn gyntaf i ychwanegu amserlen cynnal a chadw.",
-            "manage_desc": "Rheoli amserlenni cynnal a Chadw ar gyfer y peiriant neu'r eitem hon."
+            "manage_desc": "Rheoli amserlenni cynnal a Chadw ar gyfer y peiriant neu'r eitem hon.",
+            "frequency_hint": "Gadewch yn wag ar gyfer tasg untro"
         },
         "fields": {
             "task_name": "Enw'r Tasg",
@@ -2468,7 +2583,8 @@
         },
         "detail_card_desc": "Olrhain cynnal a chadw cyfnodol neu un-amser wedi'i drefnu ar gyfer y eitem hon.",
         "no_tasks": "Dim tasgau cynnal a chadw wedi'u neilltuo i'r eitem hon.",
-        "confirm_delete": "Bydd y dasg hon yn cael ei dileu. Ydych chi'n siŵr?"
+        "confirm_delete": "Bydd y dasg hon yn cael ei dileu. Ydych chi'n siŵr?",
+        "group_planned": "Wedi'u cynllunio"
     },
     "error_boundary": {
         "title": "Mae angen adnewyddu rhywbeth",
@@ -2548,7 +2664,9 @@
             "borrow_close_title": "Dychweliad benthyciad ar fin digwydd",
             "date_body": "{{item}}: {{date}}",
             "remaining_body": "{{item}}: {{count}} diwrnodau yn weddill ({{date}})"
-        }
+        },
+        "group_urgent": "Brys",
+        "group_next": "Nesaf"
     },
     "service": {
         "title": "Canolfan Gwasanaeth a Gwarant",
@@ -2832,5 +2950,23 @@
             "unknown_origin": "Dydy allweddi mynediad ddim ar gael yn y cyfeiriad hwn.",
             "unsupported_browser": "Dydy'r porwr hwn ddim yn cefnogi allweddi mynediad."
         }
+    },
+    "home": {
+        "title": "Fy nghartref",
+        "attention": "Angen golwg",
+        "running_low": "Yn prinhau"
+    },
+    "palette": {
+        "title": "Chwilio",
+        "placeholder": "Chwilio eitemau, ystafelloedd neu dudalennau",
+        "recent": "Ychwanegwyd yn ddiweddar",
+        "show_all": "Dangos pob canlyniad",
+        "actions": "Gweithredoedd",
+        "add_named": "Ychwanegu “{{name}}”",
+        "pages": "Tudalennau"
+    },
+    "offline": {
+        "title": "Dim cysylltiad",
+        "body": "Does dim modd cyrraedd eich gweinydd {{brandName}}. Bydd yn agor ohono'i hun pan ddaw'r cysylltiad yn ôl."
     }
 }

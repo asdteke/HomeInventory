@@ -39,7 +39,7 @@
         "created_at": "Creado el",
         "updated_at": "Actualizado el",
         "none": "Ninguno",
-        "total": "Total •••••••• Programa de mantenimiento Lista de compras",
+        "total": "Total",
         "not_found": "No encontrado",
         "unauthorized": "Acceso no autorizado",
         "forbidden": "No tiene permiso para esta acción",
@@ -58,7 +58,8 @@
         "record_count": "{{count}} registros",
         "copied": "Copiado",
         "print_copy_link": "Copiar enlace",
-        "print_launcher_hint": "¿No se abrió el cuadro de impresión? Es posible que la ventana de la aplicación no admita la impresión. Copia el enlace de esta página y ábrelo en tu navegador para imprimir o guardar como PDF."
+        "print_launcher_hint": "¿No se abrió el cuadro de impresión? Es posible que la ventana de la aplicación no admita la impresión. Copia el enlace de esta página y ábrelo en tu navegador para imprimir o guardar como PDF.",
+        "move": "Mover"
     },
     "auth": {
         "login": {
@@ -408,7 +409,7 @@
             "title": "Inicio",
             "description_ready": "Busca en tu inventario, revisa las adiciones recientes y pasa rápidamente a la siguiente tarea.",
             "description_empty": "Comienza a construir un registro del hogar tranquilo y buscable desde un punto de partida claro.",
-            "loading_description": "Preparando la vista de tu hogar. Las adiciones recientes y la búsqueda rápida aparecerán en un momento."
+            "loading_description": "Preparando tu vista de inicio."
         },
         "top_bar": {
             "beta": "Beta",
@@ -494,10 +495,10 @@
         "search_item": "Buscar artículo",
         "alerts": {
             "expired_title": "¡Los artículos han caducado!",
-            "expired_desc": "Hay {{count}} artículos caducados en tu inventario. Por favor, revísalos por tu seguridad.",
+            "expired_desc": "Objetos caducados: {{count}}.",
             "view_items": "Ver artículos",
             "maintenance_title": "¡Tareas de mantenimiento vencidas!",
-            "maintenance_desc": "Hay {{count}} tareas de mantenimiento atrasadas. Realice el mantenimiento para extender la vida útil de sus electrodomésticos.",
+            "maintenance_desc": "Mantenimientos atrasados: {{count}}.",
             "go_to_maintenance": "Ir a Mantenimiento",
             "low_stock_title": "Alerta de Bajo Stock",
             "low_stock_desc": "{{count}} artículos han caído por debajo de su límite mínimo de stock.",
@@ -599,7 +600,16 @@
             "box": "Caja",
             "no_box": "Sin caja",
             "box_help": "Asigna este elemento a una caja. Mientras esté asignado, sigue la ubicación guardada de la caja.",
-            "box_location_title": "Se usará la ubicación de la caja"
+            "box_location_title": "Se usará la ubicación de la caja",
+            "error_date": "Escribe la fecha como día.mes.año.",
+            "error_price": "Escribe el precio como número con dos decimales como máximo.",
+            "error_currency": "Escribe el código de la moneda.",
+            "error_warranty_start": "Añade el inicio de la garantía o la fecha de la factura.",
+            "error_warranty_duration": "Añade la duración de la garantía.",
+            "date_format": "DD.MM.AAAA",
+            "pick_date": "elegir en el calendario",
+            "invoice_warranty": "Factura y garantía",
+            "file_limit": "PDF, imagen o texto, hasta 10 MB"
         },
         "qrcode": {
             "title": "Código QR",
@@ -871,7 +881,12 @@
             "skipped_boxes": "Se omitieron {{count}} cajas existentes.",
             "preview_maintenance": "Tareas de mantenimiento",
             "skipped_maintenance": "Se omitieron {{count}} tareas de mantenimiento existentes.",
-            "restored_maintenance": "Se restauraron {{count}} tareas de mantenimiento."
+            "restored_maintenance": "Se restauraron {{count}} tareas de mantenimiento.",
+            "restore_row": "Restaurar desde una copia",
+            "restore_row_detail": "Se conservan los registros actuales y se añaden los que faltan.",
+            "choose_file": "Elegir archivo",
+            "open_log": "Ver",
+            "unlock_failed": "Frase de contraseña incorrecta o archivo dañado."
         },
         "about": {
             "title": "Acerca de la aplicación",
@@ -980,7 +995,8 @@
             "revoke_devices_desc": "Eliminar todos los dispositivos recordados, requiriendo 2FA en el próximo inicio de sesión",
             "devices_revoked": "{{count}} dispositivo(s) confiable(s) eliminado(s)",
             "devices_error": "Error al revocar dispositivos",
-            "preparing_setup": "Preparando tu configuración de autenticador..."
+            "preparing_setup": "Preparando tu configuración de autenticador...",
+            "confirm_saved_first": "Confirma que guardaste los códigos antes de cerrar."
         },
         "danger_zone": {
             "title": "Cuenta",
@@ -1003,7 +1019,8 @@
             "security": "Seguridad",
             "data": "Datos",
             "preferences": "Preferencias",
-            "about": "Acerca de"
+            "about": "Acerca de",
+            "borrow": "Solicitudes de préstamo"
         },
         "workspace_section": {
             "eyebrow": "Cuenta y casas",
@@ -1077,6 +1094,11 @@
             "description": "Revisar el historial protegido de cambios de artículos, actualizaciones de stock, archivos adjuntos y acciones masivas.",
             "encrypted_title": "Los registros de actividad se almacenan protegidos",
             "encrypted_body": "Las nuevas acciones y detalles de actividad se almacenan en la base de datos cifrados y solo se descifran para tu sesión activa."
+        },
+        "install": {
+            "title": "Instalar como aplicación",
+            "apple": "En Safari, toca Compartir y luego Añadir a pantalla de inicio.",
+            "action": "Instalar"
         }
     },
     "inventory": {
@@ -1241,7 +1263,8 @@
             "item_label": "Etiqueta de artículo"
         },
         "all_boxes": "Todas las cajas",
-        "box_filter_label": "Filtrar por caja"
+        "box_filter_label": "Filtrar por caja",
+        "show_results": "Mostrar {{count}} objetos"
     },
     "categories": {
         "title": "Categorías",
@@ -1291,7 +1314,29 @@
         "update_error": "Error al actualizar categoría",
         "color_required": "El color debe estar en formato #RRGGBB",
         "empty_description": "Crea algunas categorías para que los nuevos artículos sigan la misma estructura y sean más fáciles de escanear después.",
-        "empty_title": "Aún no hay categorías"
+        "empty_title": "Aún no hay categorías",
+        "icons": {
+            "general": "General",
+            "kitchen": "Cocina",
+            "electronics": "Electrónica",
+            "hobbies": "Aficiones",
+            "furniture": "Muebles",
+            "clothing": "Ropa",
+            "books": "Libros",
+            "tools": "Herramientas",
+            "sports": "Deporte",
+            "games": "Juegos",
+            "music": "Música",
+            "garden": "Jardín",
+            "lighting": "Iluminación",
+            "appliances": "Electrodomésticos",
+            "cleaning": "Limpieza",
+            "repair": "Reparación",
+            "bags": "Bolsos",
+            "health": "Salud",
+            "kids": "Niños",
+            "gifts": "Regalos"
+        }
     },
     "rooms": {
         "title": "Habitaciones",
@@ -1533,7 +1578,11 @@
             "format_hint": "Se admite HTML. Por ejemplo: <b>negrita</b>, <i>cursiva</i>, <a href=\"...\">enlace</a>",
             "from_label": "Remitente",
             "load_failed_title": "No se pudieron cargar las herramientas de correo electrónico",
-            "success_title": "Correo electrónico enviado"
+            "success_title": "Correo electrónico enviado",
+            "limit_label": "Límite",
+            "recipient": "Destinatario",
+            "message_label": "Mensaje",
+            "limit_reached": "Límite de envío alcanzado. Vuelve a intentarlo en un minuto."
         },
         "overview": {
             "email_warning_title": "El envío de correos no está configurado",
@@ -1592,6 +1641,24 @@
                 "system": "Salud del sistema",
                 "system_body": "{{count}} horas de actividad",
                 "storage_chip": "{{count}} MB de cargas"
+            },
+            "tab": "Resumen",
+            "facts": {
+                "new_today": "Nuevos hoy",
+                "new_week": "Nuevos en los últimos 7 días",
+                "locked": "Acceso bloqueado",
+                "memberships": "Membresías",
+                "join_requests": "Solicitudes de ingreso pendientes",
+                "shared": "Compartido",
+                "private": "Privado",
+                "lent": "Prestado",
+                "server": "Servidor",
+                "memory": "Uso de memoria",
+                "uptime": "Tiempo en marcha",
+                "hours": "{{value}} h",
+                "uploads": "Archivos subidos",
+                "email_ready": "Listo",
+                "email_missing": "Sin configurar"
             }
         },
         "meta": {
@@ -1625,6 +1692,51 @@
     "landing": {
         "nav": {
             "login": "Iniciar sesión"
+        },
+        "title": "Sabe dónde está cada cosa de tu casa.",
+        "lead": "Haz una foto y elige una habitación. Cuando necesites el taladro, solo búscalo.",
+        "start": "Crear una cuenta",
+        "search_label": "Buscar en la casa de ejemplo",
+        "search_placeholder": "Prueba: objeto o habitación",
+        "boxes": {
+            "title": "Mira dentro de la caja sin abrirla.",
+            "text": "Pégale una etiqueta y escanéala con el móvil. Prueba con una de estas.",
+            "scan": "Escanear la etiqueta"
+        },
+        "loans": {
+            "title": "Recuerda quién lo tiene.",
+            "text": "Anota quién se lo llevó y cuándo debe volver. Si pasa la fecha, recibes un aviso."
+        },
+        "vault": {
+            "title": "Solo tú puedes leer tu bóveda.",
+            "text": "Se cifra en tu propio dispositivo. El servidor solo ve caracteres sin sentido.",
+            "you": "Tú",
+            "server": "El servidor",
+            "passport": "Número de pasaporte",
+            "door": "Código de la puerta",
+            "wifi": "Contraseña del Wi-Fi"
+        },
+        "own": {
+            "title": "Funciona en tu propio ordenador.",
+            "text": "Tus registros se quedan contigo. Gratis, de código abierto y sin suscripción.",
+            "download": "Descargar la aplicación",
+            "server": "Servidor o NAS",
+            "source": "Código fuente"
+        },
+        "end": "Empieza por una habitación.",
+        "demo": {
+            "drill": "Taladro inalámbrico",
+            "camera": "Cámara",
+            "plant": "Lengua de suegra",
+            "headphones": "Auriculares",
+            "kettle": "Hervidor",
+            "guitar": "Guitarra acústica",
+            "suitcase": "Maleta",
+            "lamp": "Lámpara de escritorio",
+            "radio": "Radio",
+            "books": "Libros de cocina",
+            "mug": "Taza",
+            "bottle": "Aceite de oliva"
         }
     },
     "intro": {
@@ -1720,7 +1832,8 @@
         "local_not_found": "No está en tu inventario",
         "local_not_found_msg": "Puedes usar el código de barras tal cual o elegir una búsqueda de producto en línea.",
         "search_online": "Buscar en línea",
-        "online_search_privacy": "La búsqueda en línea buscará este código de barras en las bases de datos públicas de productos."
+        "online_search_privacy": "La búsqueda en línea buscará este código de barras en las bases de datos públicas de productos.",
+        "torch": "Linterna"
     },
     "item_qr": {
         "hint_mobile": "📱 Escanea este código QR con tu teléfono para acceder al artículo rápidamente",
@@ -2268,7 +2381,8 @@
         "joined": "Te has unido a la casa",
         "invalid_key": "Clave de casa inválida",
         "members_loaded": "Miembros de la casa cargados",
-        "key_copied": "Clave de casa copiada"
+        "key_copied": "Clave de casa copiada",
+        "unplaced": "Aún sin habitación"
     },
     "errors": {
         "generic": "Ocurrió un error",
@@ -2448,7 +2562,8 @@
             "has_tasks": "{{count}} Tareas",
             "new_item_warning_title": "Guardado de elemento pendiente",
             "new_item_warning_desc": "Debes guardar este artículo primero para agregar un programa de mantenimiento.",
-            "manage_desc": "Gestiona los programas de mantenimiento de este electrodoméstico o artículo."
+            "manage_desc": "Gestiona los programas de mantenimiento de este electrodoméstico o artículo.",
+            "frequency_hint": "Déjalo vacío para una tarea única"
         },
         "fields": {
             "task_name": "Nombre de la tarea",
@@ -2468,7 +2583,8 @@
         },
         "detail_card_desc": "Seguimiento de mantenimiento periódico o único programado para este elemento.",
         "no_tasks": "No hay tareas de mantenimiento asignadas a este elemento.",
-        "confirm_delete": "Esta tarea será eliminada. ¿Estás seguro?"
+        "confirm_delete": "Esta tarea será eliminada. ¿Estás seguro?",
+        "group_planned": "Planificadas"
     },
     "error_boundary": {
         "title": "Algo necesita un refresco",
@@ -2548,7 +2664,9 @@
             "borrow_close_title": "Devolución de préstamo por vencer",
             "date_body": "{{item}}: {{date}}",
             "remaining_body": "{{item}}: {{count}} días restantes ({{date}})"
-        }
+        },
+        "group_urgent": "Urgente",
+        "group_next": "A continuación"
     },
     "service": {
         "title": "Centro de Servicio y Garantía",
@@ -2832,5 +2950,23 @@
             "unknown_origin": "Las llaves de acceso no están disponibles en esta dirección.",
             "unsupported_browser": "Este navegador no admite llaves de acceso."
         }
+    },
+    "home": {
+        "title": "Mi casa",
+        "attention": "Para revisar",
+        "running_low": "Se están acabando"
+    },
+    "palette": {
+        "title": "Buscar",
+        "placeholder": "Busca objetos, habitaciones o páginas",
+        "recent": "Añadidos recientemente",
+        "show_all": "Ver todos los resultados",
+        "actions": "Acciones",
+        "add_named": "Añadir «{{name}}»",
+        "pages": "Páginas"
+    },
+    "offline": {
+        "title": "Sin conexión",
+        "body": "No se puede acceder a tu servidor de {{brandName}}. Se abrirá solo cuando vuelva la conexión."
     }
 }

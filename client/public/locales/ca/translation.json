@@ -83,7 +83,16 @@
             "box": "Caixa",
             "no_box": "Cap caixa",
             "box_help": "Assigna aquest element a una caixa. Mentre està assignat, segueix la ubicació guardada de la caixa.",
-            "box_location_title": "S'utilitzarà la ubicació de la caixa"
+            "box_location_title": "S'utilitzarà la ubicació de la caixa",
+            "error_date": "Escriu la data com a dia.mes.any.",
+            "error_price": "Escriu el preu com a número amb dos decimals com a màxim.",
+            "error_currency": "Escriu el codi de la moneda.",
+            "error_warranty_start": "Afegeix l’inici de la garantia o la data de la factura.",
+            "error_warranty_duration": "Afegeix la durada de la garantia.",
+            "date_format": "DD.MM.AAAA",
+            "pick_date": "tria al calendari",
+            "invoice_warranty": "Factura i garantia",
+            "file_limit": "PDF, imatge o text, fins a 10 MB"
         },
         "messages": {
             "quick_add_success": "✓ \"{{barcode}}\" afegit ràpidament - pots editar-lo més tard",
@@ -210,7 +219,8 @@
         "record_count": "{{count}} registres",
         "copied": "Copied",
         "print_copy_link": "Copy link",
-        "print_launcher_hint": "No print dialog opened? The app window may not support printing. Copy this page link and open it in your browser to print or save as PDF."
+        "print_launcher_hint": "No print dialog opened? The app window may not support printing. Copy this page link and open it in your browser to print or save as PDF.",
+        "move": "Mou"
     },
     "auth": {
         "login": {
@@ -490,7 +500,7 @@
             "contains_email": "La contrasenya no ha de contenir la informació del teu correu electrònic"
         },
         "account_locked": "Massa intents d'inici de sessió fallits. Torna-ho a provar en {{minutes}} minuts.",
-        "password_guidance_v270": "La contrasenya ha de tenir almenys {{min}} caràcters · 12+ ★"
+        "password_guidance_v270": "Com a mínim {{min}} caràcters. Se’n recomanen {{recommended}} o més; s’admeten espais."
     },
     "navigation": {
         "home": "Inici",
@@ -560,7 +570,7 @@
             "title": "Inici",
             "description_ready": "Cerqueu al vostre inventari, reviseu les darreres incorporacions i passeu ràpidament a la següent tasca.",
             "description_empty": "Comenceu a crear un registre de la llar tranquil i fàcil de cercar des d'un punt d'inici clar.",
-            "loading_description": "Preparant la vista de la llar. Les darreres incorporacions i la cerca ràpida apareixeran en un moment."
+            "loading_description": "S’està preparant la pantalla d’inici."
         },
         "top_bar": {
             "beta": "Beta",
@@ -646,10 +656,10 @@
         "search_item": "Cerca d'element",
         "alerts": {
             "expired_title": "Els articles han caducat!",
-            "expired_desc": "Hi ha {{count}} articles caducats al teu inventari. Si us plau, comprova'ls per a la teva seguretat.",
+            "expired_desc": "Objectes caducats: {{count}}.",
             "view_items": "Veure articles",
             "maintenance_title": "Tasques de manteniment endarrerides!",
-            "maintenance_desc": "Hi ha {{count}} tasques de manteniment endarrerides. Realitzeu el manteniment per allargar la vida útil dels vostres aparells.",
+            "maintenance_desc": "Manteniments endarrerits: {{count}}.",
             "go_to_maintenance": "Anar a Manteniment",
             "low_stock_title": "Alerta de baix estoc",
             "low_stock_desc": "{{count}} articles han caigut per sota del vostre límit mínim d'estoc.",
@@ -871,7 +881,12 @@
             "skipped_boxes": "{{count}} caixes existents omeses.",
             "preview_maintenance": "Tasques de manteniment",
             "skipped_maintenance": "S'han omès {{count}} tasques de manteniment existents.",
-            "restored_maintenance": "S'han restaurat {{count}} tasques de manteniment."
+            "restored_maintenance": "S'han restaurat {{count}} tasques de manteniment.",
+            "restore_row": "Restaura d’una còpia",
+            "restore_row_detail": "Els registres actuals es conserven i s’afegeixen els que falten.",
+            "choose_file": "Tria un fitxer",
+            "open_log": "Mostra",
+            "unlock_failed": "La frase de pas és incorrecta o el fitxer està malmès."
         },
         "about": {
             "title": "Sobre l'aplicació",
@@ -980,7 +995,8 @@
             "revoke_devices_desc": "Elimina tots els dispositius recordats, requerint 2FA al proper inici de sessió",
             "devices_revoked": "{{count}} dispositiu(s) de confiança eliminat(s)",
             "devices_error": "Error en revocar els dispositius",
-            "preparing_setup": "Preparant la configuració de l'autenticador..."
+            "preparing_setup": "Preparant la configuració de l'autenticador...",
+            "confirm_saved_first": "Confirma que has desat els codis abans de tancar."
         },
         "danger_zone": {
             "title": "Compte",
@@ -1003,7 +1019,8 @@
             "security": "Seguretat",
             "data": "Dades",
             "preferences": "Preferències",
-            "about": "Quant a"
+            "about": "Quant a",
+            "borrow": "Sol·licituds de préstec"
         },
         "workspace_section": {
             "eyebrow": "Compte i cases",
@@ -1077,6 +1094,11 @@
             "description": "Revisa l'historial protegit de canvis d'articles, actualitzacions d'estoc, fitxers adjunts i accions massives.",
             "encrypted_title": "Els registres d'activitat es guarden protegits",
             "encrypted_body": "Les noves accions i detalls d'activitat es guarden xifrats a la base de dades i només es desxifren per a la teva sessió activa."
+        },
+        "install": {
+            "title": "Instal·la com a aplicació",
+            "apple": "Al Safari, toca Comparteix i després Afegeix a la pantalla d’inici.",
+            "action": "Instal·la"
         }
     },
     "inventory": {
@@ -1241,7 +1263,8 @@
             "item_label": "Etiqueta d'article"
         },
         "all_boxes": "Totes les caixes",
-        "box_filter_label": "Filtra per caixa"
+        "box_filter_label": "Filtra per caixa",
+        "show_results": "Mostra {{count}} objectes"
     },
     "categories": {
         "title": "Categories",
@@ -1291,7 +1314,29 @@
         "update_error": "Categoria d'actualització d'errors",
         "color_required": "El color ha de tenir el format #RRGGBB",
         "empty_description": "Crea algunes categories perquè els nous elements segueixin la mateixa estructura i siguin més fàcils de consultar més endavant.",
-        "empty_title": "Encara no hi ha categories"
+        "empty_title": "Encara no hi ha categories",
+        "icons": {
+            "general": "General",
+            "kitchen": "Cuina",
+            "electronics": "Electrònica",
+            "hobbies": "Aficions",
+            "furniture": "Mobles",
+            "clothing": "Roba",
+            "books": "Llibres",
+            "tools": "Eines",
+            "sports": "Esport",
+            "games": "Jocs",
+            "music": "Música",
+            "garden": "Jardí",
+            "lighting": "Il·luminació",
+            "appliances": "Electrodomèstics",
+            "cleaning": "Neteja",
+            "repair": "Reparació",
+            "bags": "Bosses",
+            "health": "Salut",
+            "kids": "Infants",
+            "gifts": "Regals"
+        }
     },
     "rooms": {
         "title": "Habitacions",
@@ -1533,7 +1578,11 @@
             "format_hint": "Es compatible amb HTML. Per exemple: <b>negreta</b>, <i>cursiva</i>, <a href=\"...\">enllaç</a>",
             "from_label": "Remitent",
             "load_failed_title": "No s'han pogut carregar les eines de correu electrònic",
-            "success_title": "Correu electrònic enviat"
+            "success_title": "Correu electrònic enviat",
+            "limit_label": "Límit",
+            "recipient": "Destinatari",
+            "message_label": "Missatge",
+            "limit_reached": "S’ha arribat al límit d’enviament. Torna-ho a provar d’aquí a un minut."
         },
         "overview": {
             "email_warning_title": "L'enviament de correu electrònic no està configurat",
@@ -1592,6 +1641,24 @@
                 "system": "Salut del sistema",
                 "system_body": "{{count}} hores d'activitat",
                 "storage_chip": "{{count}} MB pujades"
+            },
+            "tab": "Resum",
+            "facts": {
+                "new_today": "Nous avui",
+                "new_week": "Nous els darrers 7 dies",
+                "locked": "Inici de sessió blocat",
+                "memberships": "Pertinences",
+                "join_requests": "Sol·licituds d’adhesió pendents",
+                "shared": "Compartit",
+                "private": "Privat",
+                "lent": "Prestat",
+                "server": "Servidor",
+                "memory": "Ús de memòria",
+                "uptime": "Temps en marxa",
+                "hours": "{{value}} h",
+                "uploads": "Fitxers pujats",
+                "email_ready": "A punt",
+                "email_missing": "Sense configurar"
             }
         },
         "meta": {
@@ -1625,6 +1692,51 @@
     "landing": {
         "nav": {
             "login": "Inicia sessió"
+        },
+        "title": "Sàpigues on és cada cosa de casa teva.",
+        "lead": "Fes una foto i tria una habitació. Quan necessitis el trepant, només cal que el cerquis.",
+        "start": "Crea un compte",
+        "search_label": "Cerca a la casa d’exemple",
+        "search_placeholder": "Prova-ho: objecte o habitació",
+        "boxes": {
+            "title": "Mira dins la caixa sense obrir-la.",
+            "text": "Enganxa-hi una etiqueta i escaneja-la amb el mòbil. Prova-ho amb una d’aquestes.",
+            "scan": "Escaneja l’etiqueta"
+        },
+        "loans": {
+            "title": "Recorda qui ho té.",
+            "text": "Anota qui s’ho ha endut i quan ho ha de tornar. Si passa el dia, rebràs un avís."
+        },
+        "vault": {
+            "title": "Només tu pots llegir la teva caixa.",
+            "text": "Es xifra al teu propi dispositiu. El servidor només veu caràcters sense sentit.",
+            "you": "Tu",
+            "server": "El servidor",
+            "passport": "Número de passaport",
+            "door": "Codi de la porta",
+            "wifi": "Contrasenya del Wi-Fi"
+        },
+        "own": {
+            "title": "Funciona al teu propi ordinador.",
+            "text": "Les teves dades es queden amb tu. Gratuït, de codi obert i sense subscripció.",
+            "download": "Baixa l’aplicació",
+            "server": "Servidor o NAS",
+            "source": "Codi font"
+        },
+        "end": "Comença per una habitació.",
+        "demo": {
+            "drill": "Trepant sense fil",
+            "camera": "Càmera",
+            "plant": "Llengua de sogra",
+            "headphones": "Auriculars",
+            "kettle": "Bullidor",
+            "guitar": "Guitarra acústica",
+            "suitcase": "Maleta",
+            "lamp": "Llum d’escriptori",
+            "radio": "Ràdio",
+            "books": "Llibres de cuina",
+            "mug": "Tassa",
+            "bottle": "Oli d’oliva"
         }
     },
     "intro": {
@@ -1720,7 +1832,8 @@
         "local_not_found": "No està al teu inventari",
         "local_not_found_msg": "Pots utilitzar el codi de barres tal com està o triar una cerca de producte en línia.",
         "search_online": "Cerca en línia",
-        "online_search_privacy": "La cerca en línia comprovarà aquest codi de barres a les bases de dades públiques de productes."
+        "online_search_privacy": "La cerca en línia comprovarà aquest codi de barres a les bases de dades públiques de productes.",
+        "torch": "Llanterna"
     },
     "item_qr": {
         "hint_mobile": "📱 Escaneja aquest codi QR amb el teu telèfon per accedir a l'article ràpidament",
@@ -2268,7 +2381,8 @@
         "joined": "Has entrat a la casa",
         "invalid_key": "Clau de la casa invàlida",
         "members_loaded": "Membres de la Cambra carregats",
-        "key_copied": "Clau de casa copiada"
+        "key_copied": "Clau de casa copiada",
+        "unplaced": "Encara sense habitació"
     },
     "errors": {
         "generic": "S'ha produït un error",
@@ -2448,7 +2562,8 @@
             "has_tasks": "{{count}} Tasques",
             "new_item_warning_title": "Element Desar pendent",
             "new_item_warning_desc": "Primer heu de desar aquest element per afegir un calendari de manteniment.",
-            "manage_desc": "Gestiona els calendaris de manteniment d'aquest aparell o element."
+            "manage_desc": "Gestiona els calendaris de manteniment d'aquest aparell o element.",
+            "frequency_hint": "Deixa-ho buit per a una tasca d’un sol cop"
         },
         "fields": {
             "task_name": "Nom de la tasca",
@@ -2468,7 +2583,8 @@
         },
         "detail_card_desc": "Seguiment de manteniment periòdic o puntual programat per a aquest element.",
         "no_tasks": "Cap tasca de manteniment assignada a aquest element.",
-        "confirm_delete": "Aquesta tasca serà eliminada. Esteu segur?"
+        "confirm_delete": "Aquesta tasca serà eliminada. Esteu segur?",
+        "group_planned": "Planificades"
     },
     "error_boundary": {
         "title": "Alguna cosa necessita un refresc",
@@ -2548,7 +2664,9 @@
             "borrow_close_title": "Retorn de préstec proper",
             "date_body": "{{item}}: {{date}}",
             "remaining_body": "{{item}}: queden {{count}} dies ({{date}})"
-        }
+        },
+        "group_urgent": "Urgent",
+        "group_next": "A continuació"
     },
     "service": {
         "title": "Centre de Servei i Garantia",
@@ -2832,5 +2950,23 @@
             "unknown_origin": "Les claus d'accés no estan disponibles en aquesta adreça.",
             "unsupported_browser": "Aquest navegador no admet claus d'accés."
         }
+    },
+    "home": {
+        "title": "Casa meva",
+        "attention": "Cal revisar",
+        "running_low": "S’estan acabant"
+    },
+    "palette": {
+        "title": "Cerca",
+        "placeholder": "Cerca objectes, habitacions o pàgines",
+        "recent": "Afegits fa poc",
+        "show_all": "Mostra tots els resultats",
+        "actions": "Accions",
+        "add_named": "Afegeix «{{name}}»",
+        "pages": "Pàgines"
+    },
+    "offline": {
+        "title": "Sense connexió",
+        "body": "No es pot arribar al teu servidor de {{brandName}}. S’obrirà sol quan torni la connexió."
     }
 }

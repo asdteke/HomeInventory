@@ -83,7 +83,16 @@
             "box": "Pahu",
             "no_box": "ʻAʻohe pahu",
             "box_help": "E hāʻawi i kēia mea i hoʻokahi pahu. ʻOiai i hāʻawi ʻia, hahai ia i ka wahi i mālama ʻia o ka pahu.",
-            "box_location_title": "E hoʻohana ʻia ka wahi pahu"
+            "box_location_title": "E hoʻohana ʻia ka wahi pahu",
+            "error_date": "E kākau i ka lā penei: lā.mahina.makahiki.",
+            "error_price": "E kākau i ke kumukūʻai me ʻelua wale nō kekimala ma ka hapanui.",
+            "error_currency": "E kākau i ke code kālā.",
+            "error_warranty_start": "E hoʻohui i ka lā hoʻomaka o ka palapala hōʻoia a i ʻole ka lā o ka bila.",
+            "error_warranty_duration": "E hoʻohui i ka lōʻihi o ka palapala hōʻoia.",
+            "date_format": "LL.MM.MMMM",
+            "pick_date": "koho mai ka ʻalemanaka",
+            "invoice_warranty": "Bila a me ka palapala hōʻoia",
+            "file_limit": "PDF, kiʻi a i ʻole kikokikona, a hiki i 10 MB"
         },
         "messages": {
             "quick_add_success": "✓ \"{{barcode}}\" hoʻohui wikiwiki - hiki iā ʻoe ke hoʻoponopono ma hope",
@@ -210,7 +219,8 @@
         "record_count": "Nā moʻolelo {{count}}",
         "copied": "Copied",
         "print_copy_link": "Copy link",
-        "print_launcher_hint": "No print dialog opened? The app window may not support printing. Copy this page link and open it in your browser to print or save as PDF."
+        "print_launcher_hint": "No print dialog opened? The app window may not support printing. Copy this page link and open it in your browser to print or save as PDF.",
+        "move": "Hoʻoneʻe"
     },
     "auth": {
         "login": {
@@ -380,7 +390,7 @@
             "google_title": "mālama i kāu kī hoʻihoʻi",
             "setup_title": "mālama i kāu kī hoʻihoʻi",
             "reset_title": "E mālama i kāu kī hoʻōla hou",
-            "settings_title": "Inā nalowale kēia kī iā ʻoe ke pio ka leka uila, ʻaʻole hiki iā ʻoe ke hoʻihoʻi i kāu ʻōlelo huna. E kope a mālama pono.",
+            "settings_title": "E mālama i kāu kī hoʻihoʻi hou",
             "subtitle": "Ua mālama au i ke kī",
             "warning": "Home",
             "confirm": "Inventory",
@@ -390,7 +400,7 @@
             "storage_hint": "E mālama i kēia i loko o kāu luna hoʻokele ʻōlelo huna a i ʻole kahi wahi pūnaewele palekana ʻē aʻe.",
             "copied": "Kope ʻia"
         },
-        "password_requirements": "E hoʻohana ma ka liʻiliʻi he {{min}} mau huapalapala me nā hua nui, nā hua liʻiliʻi, nā helu, a me ka hōʻailona.",
+        "password_requirements": "E hoʻohana i {{min}} hua palapala ma ka liʻiliʻi loa.",
         "logout": "Takiputa",
         "logging_in": "Kei te takiuru...",
         "welcome": "Nau mai ki {{brandName}}",
@@ -490,10 +500,10 @@
             "contains_email": "ʻAʻole pono e loaʻa i ka ʻōlelo huna kāu ʻike leka uila"
         },
         "account_locked": "Nui loa nā hoʻāʻo ʻeʻe ʻana. E ʻoluʻolu e hoʻāʻo hou i{{minutes}}mau minuke.",
-        "password_guidance_v270": "ʻO ka ʻōlelo huna he {{min}} mau huapalapala ka lōʻihi · 12+ ★"
+        "password_guidance_v270": "He {{min}} hua palapala ma ka liʻiliʻi loa. ʻOi aku ka maikaʻi o {{recommended}} a ʻoi; ʻae ʻia nā hakahaka."
     },
     "navigation": {
-        "home": "wahi ʻoliʻoli",
+        "home": "Ka Home",
         "inventory": "Waihona Waiwai",
         "rooms": "Nā lumi",
         "categories": "Māhele",
@@ -556,11 +566,11 @@
             "settings": "Nā hoʻonohonoho"
         },
         "page": {
-            "kicker": "wahi ʻoliʻoli",
-            "title": "wahi ʻoliʻoli",
+            "kicker": "Ka Home",
+            "title": "Ka Home",
             "description_ready": "E huli i kāu waihona, e nānā i nā mea i hoʻohui hou ʻia, a e neʻe koke i ka hana aʻe.",
             "description_empty": "E hoʻomaka e kūkulu i kahi moʻolelo home mālie a hiki ke huli ʻia mai kahi hoʻomaka hoʻokahi.",
-            "loading_description": "Ke hoʻomākaukau nei i kou nānā home. E ʻike ʻia nā mea hou a me ka huli wikiwiki i loko o kahi manawa pōkole."
+            "loading_description": "Ke hoʻomākaukau nei i ka nānā ʻana o kou home."
         },
         "top_bar": {
             "beta": "Pāmu",
@@ -646,10 +656,10 @@
         "search_item": "Rapu Tūemi",
         "alerts": {
             "expired_title": "Ua pau ka manawa o nā mea!",
-            "expired_desc": "Aia he {{count}} mau mea i pau i ka lā i loko o kāu waihona. E ʻoluʻolu e nānā iā lākou no kou palekana.",
+            "expired_desc": "Nā mea i pau ka manawa: {{count}}.",
             "view_items": "Nānā i nā Mea",
             "maintenance_title": "Nā Hana Mālama i hala i ka manawa kūpono!",
-            "maintenance_desc": "Aia he {{count}} mau hana mālama i hala. E hana i ka mālama ʻana e hoʻolōʻihi i ke ola o kāu mau mīkini.",
+            "maintenance_desc": "Nā hana i hala ka lā: {{count}}.",
             "go_to_maintenance": "E hele i ka mālama ʻana",
             "low_stock_title": "Hoʻolaha Waihona Haʻahaʻa",
             "low_stock_desc": "Ua hāʻule nā ​​mea {{count}} ma lalo o kāu palena palena iki no ka waihona.",
@@ -871,7 +881,12 @@
             "skipped_boxes": "{{count}}nā pahu i hala.",
             "preview_maintenance": "Nā hana mālama",
             "skipped_maintenance": "Ua lele ʻia nā hana mālama {{count}} e kū nei.",
-            "restored_maintenance": "Ua hoʻihoʻi ʻia nā hana mālama {{count}}."
+            "restored_maintenance": "Ua hoʻihoʻi ʻia nā hana mālama {{count}}.",
+            "restore_row": "Hoʻihoʻi mai kahi kope mālama",
+            "restore_row_detail": "Mālama ʻia nā moʻolelo e noho nei, hoʻohui ʻia nā mea i nele.",
+            "choose_file": "Koho faila",
+            "open_log": "Nānā",
+            "unlock_failed": "Ua hewa ka ʻōlelo huna, a i ʻole ua pōʻino ka faila."
         },
         "about": {
             "title": "E pili ana i ka palapala noi",
@@ -980,7 +995,8 @@
             "revoke_devices_desc": "Wehe i nā polokalamu i hoʻomanaʻo ʻia a pau, e koi ana i ka 2FA i ka wā e komo hou ai",
             "devices_revoked": "Ua wehe ʻia aku nā hāmeʻa hilinaʻi {{count}}",
             "devices_error": "ʻAʻole i hiki ke hoʻihoʻi i nā polokalamu",
-            "preparing_setup": "Ke hoʻomākaukau nei i kāu hoʻonohonoho hōʻoia..."
+            "preparing_setup": "Ke hoʻomākaukau nei i kāu hoʻonohonoho hōʻoia...",
+            "confirm_saved_first": "E hōʻoia ua mālama ʻoe i nā code ma mua o ka pani ʻana."
         },
         "danger_zone": {
             "title": "Moʻokāki",
@@ -1003,7 +1019,8 @@
             "security": "Palekana",
             "data": "ʻIkepili",
             "preferences": "Nā Koho",
-            "about": "Ho‘ākāka"
+            "about": "Ho‘ākāka",
+            "borrow": "Nā noi hōʻaiʻē"
         },
         "workspace_section": {
             "eyebrow": "Moʻokāki a me nā hale",
@@ -1077,6 +1094,11 @@
             "description": "E nānā hou i ka mōʻaukala i pale ʻia o nā loli o nā mea, nā mea hou i loko o ka waihona, nā mea hoʻopili, a me nā hana nui.",
             "encrypted_title": "Mālama ʻia nā moʻolelo hana",
             "encrypted_body": "Hoʻopāʻālua ʻia nā hana a me nā kikoʻī hana hou i loko o ka waihona ʻikepili a wehe wale ʻia no kāu kau hana."
+        },
+        "install": {
+            "title": "E hoʻouka ma ke ʻano he polokalamu",
+            "apple": "Ma Safari, kaomi iā Share, a laila Add to Home Screen.",
+            "action": "Hoʻouka"
         }
     },
     "inventory": {
@@ -1241,7 +1263,8 @@
             "item_label": "Lepili Mea"
         },
         "all_boxes": "Nā pahu a pau",
-        "box_filter_label": "Kānana ma ka pahu"
+        "box_filter_label": "Kānana ma ka pahu",
+        "show_results": "Hōʻike i {{count}} mea"
     },
     "categories": {
         "title": "Māhele",
@@ -1256,7 +1279,7 @@
         "delete_error": "Delete error",
         "edit_action": "Hoʻoponopono i ka waeʻano",
         "delete_action": "Holoi i ka mahele",
-        "delete_title": "Hiki ke hoʻopili ʻia ka holoi ʻana i ka waeʻano i ka hui ʻana o nā mea a loaʻa ma hope.",
+        "delete_title": "Holoi i kēia māhele?",
         "delete_description": "Hiki i ka holoi ʻana i kahi mahele ke hoʻopilikia i ke ʻano o ka hoʻohui ʻia ʻana o nā mea a me ka loaʻa ʻana ma hope.",
         "delete_warning": "Pono paha e ho'iho'i hou 'ia nā 'ikamu e ho'ohana nei i kēia māhele no ka mālama 'ana i nā kānana a me nā helu.",
         "delete_success_title": "Holoi ʻia ka waeʻano",
@@ -1291,7 +1314,29 @@
         "update_error": "Hewa i ka hōʻano hou ʻana i ka mahele",
         "color_required": "Pono ke kala ma ke ʻano #RRGGBB",
         "empty_description": "E hana i kekahi mau māhele i hiki i nā mea hou ke hahai i ke ʻano like a maʻalahi hoʻi ke scan ma hope.",
-        "empty_title": "ʻAʻohe māhele i kēia manawa"
+        "empty_title": "ʻAʻohe māhele i kēia manawa",
+        "icons": {
+            "general": "Laulā",
+            "kitchen": "Lumi kuke",
+            "electronics": "Nā mea uila",
+            "hobbies": "Nā hana hoʻonanea",
+            "furniture": "Lako hale",
+            "clothing": "ʻAʻahu",
+            "books": "Nā puke",
+            "tools": "Nā mea hana",
+            "sports": "Haʻuki",
+            "games": "Nā pāʻani",
+            "music": "Mele",
+            "garden": "Māla",
+            "lighting": "Kukui",
+            "appliances": "Nā mīkini hale",
+            "cleaning": "Hoʻomaʻemaʻe",
+            "repair": "Hoʻoponopono",
+            "bags": "Nā ʻeke",
+            "health": "Olakino",
+            "kids": "Nā keiki",
+            "gifts": "Nā makana"
+        }
     },
     "rooms": {
         "title": "Nā lumi",
@@ -1533,7 +1578,11 @@
             "format_hint": "Kākoʻo ʻia ʻo HTML. Eia kekahi laʻana: <b>wiwo ʻole</b> , <i>italic</i> , <a href=\"...\">loulou</a>",
             "from_label": "Mea hoʻouna",
             "load_failed_title": "ʻAʻole hiki ke hoʻouka i nā mea hana leka uila",
-            "success_title": "Ua hoʻouna ʻia ka leka uila"
+            "success_title": "Ua hoʻouna ʻia ka leka uila",
+            "limit_label": "Palena",
+            "recipient": "Mea loaʻa",
+            "message_label": "Leka",
+            "limit_reached": "Ua hiki i ka palena hoʻouna. E hoʻāʻo hou ma hope o hoʻokahi minuke."
         },
         "overview": {
             "email_warning_title": "Pono nā moʻokāki i laka ʻia",
@@ -1592,13 +1641,31 @@
                 "system": "Ola kino o ka ʻōnaehana",
                 "system_body": "{{count}} hola manawa hana",
                 "storage_chip": "{{count}} MB hoʻouka ʻana"
+            },
+            "tab": "ʻIke laulā",
+            "facts": {
+                "new_today": "Hou i kēia lā",
+                "new_week": "Hou i nā lā 7 i hala",
+                "locked": "Ua paʻa ka ʻeʻe ʻana",
+                "memberships": "Nā lālā",
+                "join_requests": "Nā noi komo e kali ana",
+                "shared": "Kaʻana ʻia",
+                "private": "Pilikino",
+                "lent": "Ma ka hōʻaiʻē",
+                "server": "Kikowaena",
+                "memory": "Hoʻohana hoʻomanaʻo",
+                "uptime": "Manawa holo",
+                "hours": "{{value}} hola",
+                "uploads": "Nā faila i hoʻouka ʻia",
+                "email_ready": "Mākaukau",
+                "email_missing": "ʻAʻole i hoʻonohonoho ʻia"
             }
         },
         "meta": {
             "users_total": "{{count}} moʻokāki",
             "households_total": "{{count}} hale",
             "pending_requests": "{{count}} e kali ana i nā ʻāpono",
-            "pending_requests_clear": "Hiki i nā luna ke nānā i ke kahua, akā ʻaʻole loaʻa nā hana leka i waho a hiki i ka hoʻonohonoho ʻana i ka Hoʻouna hou."
+            "pending_requests_clear": "ʻAʻohe ʻaponoʻana e kali ana"
         },
         "refresh_complete_title": "Hōʻano hou ʻia ka ʻikepili admin",
         "refresh_complete_body": "Aia ka ʻikepili admin hou loa ma ka pale.",
@@ -1625,6 +1692,51 @@
     "landing": {
         "nav": {
             "login": "E komo"
+        },
+        "title": "E ʻike i kahi o nā mea a pau ma kou hale.",
+        "lead": "E paʻi i ke kiʻi a koho i lumi. Ke pono ʻoe i ka wili, e ʻimi wale nō.",
+        "start": "Hana i moʻokāki",
+        "search_label": "ʻImi i ka home laʻana",
+        "search_placeholder": "E hoʻāʻo: mea a i ʻole lumi",
+        "boxes": {
+            "title": "E ʻike i loko o ka pahu me ka wehe ʻole.",
+            "text": "E pipili i lepili ma luna a e nānā me kāu kelepona. E hoʻāʻo i kekahi o kēia.",
+            "scan": "Nānā i ka lepili"
+        },
+        "loans": {
+            "title": "E hoʻomanaʻo i ka mea nāna ia e paʻa nei.",
+            "text": "E kākau i ka mea i hōʻaiʻē a me ka lā e hoʻihoʻi ai. E loaʻa iā ʻoe he hoʻomanaʻo ke hala ka lā."
+        },
+        "vault": {
+            "title": "ʻO ʻoe wale nō ke hiki ke heluhelu i kāu waihona pilikino.",
+            "text": "Ua hoʻopili ʻia ma kāu hāmeʻa ponoʻī. ʻIke wale ke kikowaena i nā hua manaʻo ʻole.",
+            "you": "ʻO ʻoe",
+            "server": "Ke kikowaena",
+            "passport": "Helu palapala holo",
+            "door": "Code puka",
+            "wifi": "ʻŌlelo huna Wi-Fi"
+        },
+        "own": {
+            "title": "Holo ia ma kāu lolouila ponoʻī.",
+            "text": "Noho kāu mau moʻolelo me ʻoe. Manuahi, kumu wehe, ʻaʻohe uku mau.",
+            "download": "Hoʻoiho i ka polokalamu",
+            "server": "Kikowaena a i ʻole NAS",
+            "source": "Code kumu"
+        },
+        "end": "E hoʻomaka me hoʻokahi lumi.",
+        "demo": {
+            "drill": "Wili uwea ʻole",
+            "camera": "Pahupaʻikiʻi",
+            "plant": "Lāʻau sansevieria",
+            "headphones": "Pepeiao hoʻolohe",
+            "kettle": "Ipu hoʻolapalapa wai",
+            "guitar": "Kīkā akustika",
+            "suitcase": "Pahu huakaʻi",
+            "lamp": "Kukui pākaukau",
+            "radio": "Lēkiō",
+            "books": "Nā puke kuke",
+            "mug": "Kīʻaha",
+            "bottle": "ʻAila ʻoliva"
         }
     },
     "intro": {
@@ -1720,7 +1832,8 @@
         "local_not_found": "ʻAʻole i kāu waihona waiwai",
         "local_not_found_msg": "Hiki iā ʻoe ke hoʻohana i ka barcode as-is a i ʻole koho i kahi huli huahana pūnaewele.",
         "search_online": "Huli ma ka pūnaewele",
-        "online_search_privacy": "E nānā ka huli pūnaewele i nā ʻikepili huahana lehulehu no kēia barcode."
+        "online_search_privacy": "E nānā ka huli pūnaewele i nā ʻikepili huahana lehulehu no kēia barcode.",
+        "torch": "Kukui lima"
     },
     "item_qr": {
         "hint_mobile": "📱 E scan i kēia code QR me kāu kelepona e komo koke i ka mea",
@@ -2268,7 +2381,8 @@
         "joined": "Ua komo ʻoe i ka hale",
         "invalid_key": "Ki hale kūpono ʻole",
         "members_loaded": "Ua hoʻouka ʻia nā lālā o ka hale",
-        "key_copied": "Ua kope ʻia ke ki hale"
+        "key_copied": "Ua kope ʻia ke ki hale",
+        "unplaced": "ʻAʻohe lumi i kēia manawa"
     },
     "errors": {
         "generic": "Kua raru te kāmera",
@@ -2448,7 +2562,8 @@
             "has_tasks": "Nā Hana {{count}}",
             "new_item_warning_title": "Mālama Mea e kali ana",
             "new_item_warning_desc": "Pono ʻoe e mālama mua i kēia mea e hoʻohui i kahi papa hana mālama.",
-            "manage_desc": "E hoʻokele i nā papa hana mālama no kēia mīkini a mea paha."
+            "manage_desc": "E hoʻokele i nā papa hana mālama no kēia mīkini a mea paha.",
+            "frequency_hint": "E waiho hakahaka no ka hana hoʻokahi wale nō"
         },
         "fields": {
             "task_name": "Inoa Hana",
@@ -2468,13 +2583,14 @@
         },
         "detail_card_desc": "Hoʻonohonoho ʻia ka mālama ʻana i kēlā me kēia manawa a i ʻole hoʻokahi manawa no kēia mea.",
         "no_tasks": "ʻAʻohe hana mālama i hāʻawi ʻia i kēia mea.",
-        "confirm_delete": "E holoi ʻia kēia hana. Ua maopopo anei iā ʻoe?"
+        "confirm_delete": "E holoi ʻia kēia hana. Ua maopopo anei iā ʻoe?",
+        "group_planned": "Hoʻolālā ʻia"
     },
     "error_boundary": {
         "title": "Pono kekahi mea e hoʻomaha hou",
         "description": "Ua loaʻa i ka ʻaoʻao kahi pilikia hōʻike i manaʻo ʻole ʻia. ʻAʻole i hoʻololi ʻia kāu ʻikepili waihona i mālama ʻia e kēia pale.",
         "refresh_btn": "Hoʻohou hou",
-        "home_btn": "wahi ʻoliʻoli"
+        "home_btn": "Ka Home"
     },
     "activity": {
         "title": "Moʻolelo Hana",
@@ -2548,7 +2664,9 @@
             "borrow_close_title": "E hiki koke mai ana ka hoʻihoʻi ʻana o ka hōʻaiʻē",
             "date_body": "{{item}}: {{date}}",
             "remaining_body": "{{item}}: {{count}} lā i koe ({{date}})"
-        }
+        },
+        "group_urgent": "Koʻikoʻi",
+        "group_next": "Ka mea aʻe"
     },
     "service": {
         "title": "Kikowaena Lawelawe a me ka Palapala Hoʻokō",
@@ -2832,5 +2950,23 @@
             "unknown_origin": "ʻAʻole loaʻa nā passkey ma kēia helu wahi.",
             "unsupported_browser": "ʻAʻole kākoʻo kēia polokalamu kele pūnaewele i nā passkey."
         }
+    },
+    "home": {
+        "title": "Koʻu home",
+        "attention": "Pono e nānā",
+        "running_low": "Kokoke pau"
+    },
+    "palette": {
+        "title": "ʻImi",
+        "placeholder": "ʻImi i nā mea, lumi a i ʻole ʻaoʻao",
+        "recent": "Hoʻohui ʻia i kēia manawa iho nei",
+        "show_all": "Hōʻike i nā hualoaʻa a pau",
+        "actions": "Nā hana",
+        "add_named": "Hoʻohui iā “{{name}}”",
+        "pages": "Nā ʻaoʻao"
+    },
+    "offline": {
+        "title": "ʻAʻohe pilina",
+        "body": "ʻAʻole hiki ke kiʻi i kāu kikowaena {{brandName}}. E wehe ʻo ia iā ia iho ke hoʻi mai ka pilina."
     }
 }

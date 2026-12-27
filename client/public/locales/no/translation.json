@@ -83,7 +83,16 @@
             "box": "Boks",
             "no_box": "Ingen boks",
             "box_help": "Tildel dette elementet til én boks. Mens det er tildelt, følger det boksens lagrede plassering.",
-            "box_location_title": "Bokslokasjon vil bli brukt"
+            "box_location_title": "Bokslokasjon vil bli brukt",
+            "error_date": "Skriv datoen som dag.måned.år.",
+            "error_price": "Skriv prisen som et tall med høyst to desimaler.",
+            "error_currency": "Skriv valutakoden.",
+            "error_warranty_start": "Legg til garantiens start eller fakturadatoen.",
+            "error_warranty_duration": "Legg til garantiens varighet.",
+            "date_format": "DD.MM.ÅÅÅÅ",
+            "pick_date": "velg i kalender",
+            "invoice_warranty": "Faktura og garanti",
+            "file_limit": "PDF, bilde eller tekst, opptil 10 MB"
         },
         "messages": {
             "quick_add_success": "✓ \"{{barcode}}\" raskt lagt til - du kan redigere senere",
@@ -210,7 +219,8 @@
         "record_count": "{{count}} poster",
         "copied": "Copied",
         "print_copy_link": "Copy link",
-        "print_launcher_hint": "No print dialog opened? The app window may not support printing. Copy this page link and open it in your browser to print or save as PDF."
+        "print_launcher_hint": "No print dialog opened? The app window may not support printing. Copy this page link and open it in your browser to print or save as PDF.",
+        "move": "Flytt"
     },
     "auth": {
         "login": {
@@ -490,7 +500,7 @@
             "contains_email": "Passordet må ikke inneholde e-postinformasjonen din"
         },
         "account_locked": "For mange mislykkede påloggingsforsøk. Vennligst prøv igjen om {{minutes}} minutter.",
-        "password_guidance_v270": "Passordet må være minst {{min}} tegn langt · 12+ ★"
+        "password_guidance_v270": "Minst {{min}} tegn. {{recommended}} eller flere anbefales; mellomrom er tillatt."
     },
     "navigation": {
         "home": "Hjem",
@@ -560,7 +570,7 @@
             "title": "Hjem",
             "description_ready": "Søk i lagerbeholdningen din, se over nylige tillegg, og gå raskt videre til neste oppgave.",
             "description_empty": "Begynn å bygge en rolig, søkbar hjemmeregister fra ett klart utgangspunkt.",
-            "loading_description": "Forbereder hjemvisningen din. Nyeste tillegg og hurtigsøk vil vises om et øyeblikk."
+            "loading_description": "Startsiden din gjøres klar."
         },
         "top_bar": {
             "beta": "Beta",
@@ -646,10 +656,10 @@
         "search_item": "Søk etter gjenstand",
         "alerts": {
             "expired_title": "Varer har utløpt!",
-            "expired_desc": "Det er {{count}} utløpte varer i lageret ditt. Vennligst sjekk dem for din sikkerhet.",
+            "expired_desc": "Utløpte gjenstander: {{count}}.",
             "view_items": "Se varer",
             "maintenance_title": "Forfalte vedlikeholdsoppgaver!",
-            "maintenance_desc": "Det er {{count}} forfalte vedlikeholdsoppgaver. Utfør vedlikehold for å forlenge levetiden til apparatene dine.",
+            "maintenance_desc": "Forsinket vedlikehold: {{count}}.",
             "go_to_maintenance": "Gå til Vedlikehold",
             "low_stock_title": "Lavt lagerbeholdningsvarsel",
             "low_stock_desc": "{{count}} varer har falt under din minimale lagergrense.",
@@ -871,7 +881,12 @@
             "skipped_boxes": "{{count}} eksisterende bokser ble hoppet over.",
             "preview_maintenance": "Vedlikeholdsoppgaver",
             "skipped_maintenance": "{{count}} eksisterende vedlikeholdsoppgaver ble hoppet over.",
-            "restored_maintenance": "{{count}} vedlikeholdsoppgaver ble gjenopprettet."
+            "restored_maintenance": "{{count}} vedlikeholdsoppgaver ble gjenopprettet.",
+            "restore_row": "Gjenopprett fra sikkerhetskopi",
+            "restore_row_detail": "Eksisterende oppføringer beholdes, manglende legges til.",
+            "choose_file": "Velg fil",
+            "open_log": "Vis",
+            "unlock_failed": "Feil passordfrase, eller filen er skadet."
         },
         "about": {
             "title": "Om applikasjonen",
@@ -980,7 +995,8 @@
             "revoke_devices_desc": "Fjern alle lagrede enheter, krever 2FA ved neste pålogging",
             "devices_revoked": "{{count}} pålitelig(e) enhet(er) fjernet",
             "devices_error": "Kunne ikke tilbakekalle enheter",
-            "preparing_setup": "Forbereder autentiseringsoppsettet ditt..."
+            "preparing_setup": "Forbereder autentiseringsoppsettet ditt...",
+            "confirm_saved_first": "Bekreft at du har lagret kodene før du lukker."
         },
         "danger_zone": {
             "title": "Konto",
@@ -1003,7 +1019,8 @@
             "security": "Sikkerhet",
             "data": "Data",
             "preferences": "Innstillinger",
-            "about": "Om"
+            "about": "Om",
+            "borrow": "Låneforespørsler"
         },
         "workspace_section": {
             "eyebrow": "Konto og hus",
@@ -1077,6 +1094,11 @@
             "description": "Se gjennom den beskyttede historikken over vareendringer, lageroppdateringer, vedlegg og massehandlinger.",
             "encrypted_title": "Aktivitetsregistre lagres beskyttet",
             "encrypted_body": "Nye aktivitetshandlinger og detaljer lagres kryptert i databasen og dekrypteres kun for din aktive økt."
+        },
+        "install": {
+            "title": "Installer som app",
+            "apple": "Trykk på Del i Safari, og velg deretter Legg til på Hjem-skjerm.",
+            "action": "Installer"
         }
     },
     "inventory": {
@@ -1241,7 +1263,8 @@
             "item_label": "Vareetikett"
         },
         "all_boxes": "Alle bokser",
-        "box_filter_label": "Filtrer etter boks"
+        "box_filter_label": "Filtrer etter boks",
+        "show_results": "Vis {{count}} gjenstander"
     },
     "categories": {
         "title": "Kategorier",
@@ -1286,12 +1309,34 @@
         "deleted": "Kategori slettet",
         "not_found": "Kategori ikke funnet",
         "name_required": "Name required",
-        "load_error": "Error loading",
+        "load_error": "Kunne ikke lastes inn",
         "add_error": "Error adding",
         "update_error": "Error updating",
         "color_required": "Fargen må være i formatet #RRGGBB",
         "empty_description": "Lag noen kategorier slik at nye elementer følger samme struktur og blir lettere å skanne senere.",
-        "empty_title": "Ingen kategorier ennå"
+        "empty_title": "Ingen kategorier ennå",
+        "icons": {
+            "general": "Generelt",
+            "kitchen": "Kjøkken",
+            "electronics": "Elektronikk",
+            "hobbies": "Hobby",
+            "furniture": "Møbler",
+            "clothing": "Klær",
+            "books": "Bøker",
+            "tools": "Verktøy",
+            "sports": "Sport",
+            "games": "Spill",
+            "music": "Musikk",
+            "garden": "Hage",
+            "lighting": "Belysning",
+            "appliances": "Apparater",
+            "cleaning": "Rengjøring",
+            "repair": "Reparasjon",
+            "bags": "Vesker",
+            "health": "Helse",
+            "kids": "Barn",
+            "gifts": "Gaver"
+        }
     },
     "rooms": {
         "title": "Rom",
@@ -1363,7 +1408,7 @@
         "deleted": "Rom slettet",
         "not_found": "Rom ikke funnet",
         "name_required": "Name required",
-        "load_error": "Error loading",
+        "load_error": "Kunne ikke lastes inn",
         "add_error": "Error adding",
         "update_error": "Error updating",
         "empty_description": "Lag rom som kjøkken, lagring eller garasje slik at vareplasseringer forblir konsistente og lettere å søke.",
@@ -1533,7 +1578,11 @@
             "format_hint": "HTML støttes. For eksempel: <b>fet</b>, <i>kursiv</i>, <a href=\"...\">lenke</a>",
             "from_label": "Avsender",
             "load_failed_title": "E-postverktøy kunne ikke lastes",
-            "success_title": "E-post sendt"
+            "success_title": "E-post sendt",
+            "limit_label": "Grense",
+            "recipient": "Mottaker",
+            "message_label": "Melding",
+            "limit_reached": "Sendegrensen er nådd. Prøv igjen om et minutt."
         },
         "overview": {
             "email_warning_title": "E-postlevering er ikke konfigurert",
@@ -1592,6 +1641,24 @@
                 "system": "Systemhelse",
                 "system_body": "{{count}} timer oppetid",
                 "storage_chip": "{{count}} MB opplastinger"
+            },
+            "tab": "Oversikt",
+            "facts": {
+                "new_today": "Nye i dag",
+                "new_week": "Nye de siste 7 dagene",
+                "locked": "Innlogging sperret",
+                "memberships": "Medlemskap",
+                "join_requests": "Ventende forespørsler om å bli med",
+                "shared": "Delt",
+                "private": "Privat",
+                "lent": "Utlånt",
+                "server": "Server",
+                "memory": "Minnebruk",
+                "uptime": "Oppetid",
+                "hours": "{{value}} t",
+                "uploads": "Opplastede filer",
+                "email_ready": "Klar",
+                "email_missing": "Ikke satt opp"
             }
         },
         "meta": {
@@ -1617,7 +1684,7 @@
         "attempts_reset": "Attempts reset",
         "stats_loaded": "Stats loaded",
         "logs_loaded": "Logger lastet inn",
-        "load_error": "Error loading",
+        "load_error": "Kunne ikke lastes inn",
         "action_error": "Action error",
         "load_failed_body": "Admin-ruten er åpen, men oversiktsdataene kom ikke frem. Du kan prøve igjen uten å forlate siden.",
         "load_failed_title": "Adminoversikt kunne ikke lastes"
@@ -1625,6 +1692,51 @@
     "landing": {
         "nav": {
             "login": "Logg inn"
+        },
+        "title": "Vit hvor alt i hjemmet ditt er.",
+        "lead": "Ta et bilde og velg et rom. Når du trenger drillen, er det bare å søke etter den.",
+        "start": "Opprett konto",
+        "search_label": "Søk i eksempelhjemmet",
+        "search_placeholder": "Prøv: gjenstand eller rom",
+        "boxes": {
+            "title": "Se inn i boksen uten å åpne den.",
+            "text": "Fest en etikett og skann den med telefonen. Prøv en av disse.",
+            "scan": "Skann etiketten"
+        },
+        "loans": {
+            "title": "Husk hvem som har den.",
+            "text": "Noter hvem som har lånt den og når den skal tilbake. Du får en påminnelse når dagen er passert."
+        },
+        "vault": {
+            "title": "Bare du kan lese hvelvet ditt.",
+            "text": "Det krypteres på din egen enhet. Serveren ser bare uleselige tegn.",
+            "you": "Du",
+            "server": "Serveren",
+            "passport": "Passnummer",
+            "door": "Dørkode",
+            "wifi": "Wi-Fi-passord"
+        },
+        "own": {
+            "title": "Kjører på din egen datamaskin.",
+            "text": "Oppføringene dine blir hos deg. Gratis, åpen kildekode, uten abonnement.",
+            "download": "Last ned appen",
+            "server": "Server eller NAS",
+            "source": "Kildekode"
+        },
+        "end": "Begynn med ett rom.",
+        "demo": {
+            "drill": "Batteridrill",
+            "camera": "Kamera",
+            "plant": "Bajonettplante",
+            "headphones": "Hodetelefoner",
+            "kettle": "Vannkoker",
+            "guitar": "Kassegitar",
+            "suitcase": "Koffert",
+            "lamp": "Skrivebordslampe",
+            "radio": "Radio",
+            "books": "Kokebøker",
+            "mug": "Krus",
+            "bottle": "Olivenolje"
         }
     },
     "intro": {
@@ -1720,7 +1832,8 @@
         "local_not_found": "Ikke på lageret ditt",
         "local_not_found_msg": "Du kan bruke strekkoden som den er eller velge et produktsøk på nettet.",
         "search_online": "Søk på nettet",
-        "online_search_privacy": "Online søk vil sjekke offentlige produktdatabaser for denne strekkoden."
+        "online_search_privacy": "Online søk vil sjekke offentlige produktdatabaser for denne strekkoden.",
+        "torch": "Lommelykt"
     },
     "item_qr": {
         "hint_mobile": "📱 Skann denne QR-koden med telefonen din for rask tilgang til varen",
@@ -2237,7 +2350,7 @@
         "not_found": "Sted ikke funnet",
         "name_required": "Name required",
         "room_required": "Room required",
-        "load_error": "Error loading",
+        "load_error": "Kunne ikke lastes inn",
         "add_error": "Error adding",
         "update_error": "Error updating",
         "delete_error": "Error deleting"
@@ -2268,7 +2381,8 @@
         "joined": "Joined house",
         "invalid_key": "Invalid key",
         "members_loaded": "Members loaded",
-        "key_copied": "Key copied"
+        "key_copied": "Key copied",
+        "unplaced": "Ikke noe rom ennå"
     },
     "errors": {
         "generic": "En feil oppstod",
@@ -2448,7 +2562,8 @@
             "has_tasks": "{{count}} oppgaver",
             "new_item_warning_title": "Element lagring pågår",
             "new_item_warning_desc": "Du må lagre dette elementet først for å legge til en vedlikeholdsplan.",
-            "manage_desc": "Administrer vedlikeholdsplaner for dette apparatet eller elementet."
+            "manage_desc": "Administrer vedlikeholdsplaner for dette apparatet eller elementet.",
+            "frequency_hint": "La stå tomt for en engangsoppgave"
         },
         "fields": {
             "task_name": "Oppgavenavn",
@@ -2468,7 +2583,8 @@
         },
         "detail_card_desc": "Periodisk eller engangs vedlikeholdsoppfølging planlagt for denne varen.",
         "no_tasks": "Ingen vedlikeholdsoppgaver er tildelt denne varen.",
-        "confirm_delete": "Denne oppgaven vil bli slettet. Er du sikker?"
+        "confirm_delete": "Denne oppgaven vil bli slettet. Er du sikker?",
+        "group_planned": "Planlagte"
     },
     "error_boundary": {
         "title": "Noe trenger en oppfriskning",
@@ -2548,7 +2664,9 @@
             "borrow_close_title": "Lån tilbake forfaller snart",
             "date_body": "{{item}}: {{date}}",
             "remaining_body": "{{item}}: {{count}} dager igjen ({{date}})"
-        }
+        },
+        "group_urgent": "Haster",
+        "group_next": "Neste"
     },
     "service": {
         "title": "Service- og garantisenter",
@@ -2832,5 +2950,23 @@
             "unknown_origin": "Tilgangsnøkler er ikke tilgjengelige på denne adressen.",
             "unsupported_browser": "Denne nettleseren støtter ikke tilgangsnøkler."
         }
+    },
+    "home": {
+        "title": "Hjemmet mitt",
+        "attention": "Bør sjekkes",
+        "running_low": "Snart tomt"
+    },
+    "palette": {
+        "title": "Søk",
+        "placeholder": "Søk etter gjenstander, rom eller sider",
+        "recent": "Nylig lagt til",
+        "show_all": "Vis alle resultater",
+        "actions": "Handlinger",
+        "add_named": "Legg til «{{name}}»",
+        "pages": "Sider"
+    },
+    "offline": {
+        "title": "Ingen tilkobling",
+        "body": "{{brandName}}-serveren din kan ikke nås. Den åpnes av seg selv når tilkoblingen er tilbake."
     }
 }

@@ -83,7 +83,16 @@
             "box": "Cutie",
             "no_box": "Nicio cutie",
             "box_help": "Atribuie acest obiect unei singure cutii. În timp ce este atribuită, urmează locația salvată a cutiei.",
-            "box_location_title": "Locația cutiei va fi utilizată"
+            "box_location_title": "Locația cutiei va fi utilizată",
+            "error_date": "Scrieți data ca zi.lună.an.",
+            "error_price": "Scrieți prețul ca număr cu cel mult două zecimale.",
+            "error_currency": "Scrieți codul monedei.",
+            "error_warranty_start": "Adăugați începutul garanției sau data facturii.",
+            "error_warranty_duration": "Adăugați durata garanției.",
+            "date_format": "ZZ.LL.AAAA",
+            "pick_date": "alege din calendar",
+            "invoice_warranty": "Factură și garanție",
+            "file_limit": "PDF, imagine sau text, maximum 10 MB"
         },
         "messages": {
             "quick_add_success": "✓ \"{{barcode}}\" adăugat rapid - poți edita mai târziu",
@@ -210,7 +219,8 @@
         "record_count": "{{count}} înregistrări",
         "copied": "Copied",
         "print_copy_link": "Copy link",
-        "print_launcher_hint": "No print dialog opened? The app window may not support printing. Copy this page link and open it in your browser to print or save as PDF."
+        "print_launcher_hint": "No print dialog opened? The app window may not support printing. Copy this page link and open it in your browser to print or save as PDF.",
+        "move": "Mută"
     },
     "auth": {
         "login": {
@@ -490,7 +500,7 @@
             "contains_email": "Parola nu trebuie să conțină informațiile tale de email"
         },
         "account_locked": "Prea multe încercări eșuate de autentificare. Vă rugăm să încercați din nou peste {{minutes}} minute.",
-        "password_guidance_v270": "Parola trebuie să aibă cel puțin {{min}} caractere · 12+ ★"
+        "password_guidance_v270": "Minimum {{min}} caractere. Se recomandă {{recommended}} sau mai multe; spațiile sunt permise."
     },
     "navigation": {
         "home": "Acasă",
@@ -560,7 +570,7 @@
             "title": "Acasă",
             "description_ready": "Căutați în inventarul dvs., revizuiți adăugările recente și treceți rapid la următoarea sarcină.",
             "description_empty": "Începeți să construiți un istoric liniștit și căutabil al casei dvs. dintr-un punct de start clar.",
-            "loading_description": "Pregătirea vizualizării casei dvs. Adăugările recente și căutarea rapidă vor apărea în câteva momente."
+            "loading_description": "Se pregătește pagina casei."
         },
         "top_bar": {
             "beta": "Beta",
@@ -646,10 +656,10 @@
         "search_item": "Caută articol",
         "alerts": {
             "expired_title": "Produsele au expirat!",
-            "expired_desc": "Există {{count}} produse expirate în inventarul tău. Te rugăm să le verifici pentru siguranța ta.",
+            "expired_desc": "Articole expirate: {{count}}.",
             "view_items": "Vezi produsele",
             "maintenance_title": "Sarcini de întreținere restante!",
-            "maintenance_desc": "Există {{count}} sarcini de întreținere restante. Efectuați întreținerea pentru a prelungi durata de viață a aparatelor dvs.",
+            "maintenance_desc": "Sarcini întârziate: {{count}}.",
             "go_to_maintenance": "Mergi la Întreținere",
             "low_stock_title": "Alertă de stoc scăzut",
             "low_stock_desc": "{{count}} articole au scăzut sub limita minimă de stoc.",
@@ -871,7 +881,12 @@
             "skipped_boxes": "{{count}} cutii existente omise.",
             "preview_maintenance": "Sarcini de întreținere",
             "skipped_maintenance": "{{count}} sarcini de întreținere existente omise.",
-            "restored_maintenance": "{{count}} sarcini de întreținere restaurate."
+            "restored_maintenance": "{{count}} sarcini de întreținere restaurate.",
+            "restore_row": "Restaurare din copie",
+            "restore_row_detail": "Înregistrările existente rămân, cele lipsă se adaugă.",
+            "choose_file": "Alege fișier",
+            "open_log": "Deschide",
+            "unlock_failed": "Fraza de acces este greșită sau fișierul este deteriorat."
         },
         "about": {
             "title": "Despre aplicație",
@@ -980,7 +995,8 @@
             "revoke_devices_desc": "Elimină toate dispozitivele memorate, necesitând 2FA la următoarea autentificare",
             "devices_revoked": "{{count}} dispozitiv(e) de încredere eliminate",
             "devices_error": "Eșec la anularea dispozitivelor",
-            "preparing_setup": "Pregătirea configurației autentificatorului..."
+            "preparing_setup": "Pregătirea configurației autentificatorului...",
+            "confirm_saved_first": "Înainte de închidere, confirmați că ați salvat codurile."
         },
         "danger_zone": {
             "title": "Cont",
@@ -1003,7 +1019,8 @@
             "security": "Securitate",
             "data": "Date",
             "preferences": "Preferințe",
-            "about": "Despre"
+            "about": "Despre",
+            "borrow": "Cereri de împrumut"
         },
         "workspace_section": {
             "eyebrow": "Cont și case",
@@ -1077,6 +1094,11 @@
             "description": "Revizuiți istoricul protejat al modificărilor articolelor, actualizărilor stocului, atașamentelor și acțiunilor în bloc.",
             "encrypted_title": "Înregistrările de activitate sunt stocate protejat",
             "encrypted_body": "Acțiunile și detaliile noi de activitate sunt stocate criptat în baza de date și sunt decriptate doar pentru sesiunea dvs. activă."
+        },
+        "install": {
+            "title": "Instalează ca aplicație",
+            "apple": "În Safari, atingeți Partajare, apoi Adăugați pe ecranul principal.",
+            "action": "Instalează"
         }
     },
     "inventory": {
@@ -1241,7 +1263,8 @@
             "item_label": "Etichetă pentru articol"
         },
         "all_boxes": "Toate cutiile",
-        "box_filter_label": "Filtrează după cutie"
+        "box_filter_label": "Filtrează după cutie",
+        "show_results": "Arată articolele: {{count}}"
     },
     "categories": {
         "title": "Categorii",
@@ -1286,12 +1309,34 @@
         "deleted": "Categorie ștearsă",
         "not_found": "Categorie negăsită",
         "name_required": "Name required",
-        "load_error": "Error loading",
+        "load_error": "Încărcarea a eșuat",
         "add_error": "Error adding",
         "update_error": "Error updating",
         "color_required": "Culoarea trebuie să fie în formatul #RRGGBB",
         "empty_description": "Creează câteva categorii pentru ca noile articole să urmeze aceeași structură și să fie mai ușor de scanat mai târziu.",
-        "empty_title": "Nicio categorie încă"
+        "empty_title": "Nicio categorie încă",
+        "icons": {
+            "general": "General",
+            "kitchen": "Bucătărie",
+            "electronics": "Electronice",
+            "hobbies": "Hobby-uri",
+            "furniture": "Mobilier",
+            "clothing": "Îmbrăcăminte",
+            "books": "Cărți",
+            "tools": "Unelte",
+            "sports": "Sport",
+            "games": "Jocuri",
+            "music": "Muzică",
+            "garden": "Grădină",
+            "lighting": "Iluminat",
+            "appliances": "Electrocasnice",
+            "cleaning": "Curățenie",
+            "repair": "Reparații",
+            "bags": "Genți",
+            "health": "Sănătate",
+            "kids": "Copii",
+            "gifts": "Cadouri"
+        }
     },
     "rooms": {
         "title": "Camere",
@@ -1363,7 +1408,7 @@
         "deleted": "Camera a fost ștearsă",
         "not_found": "Cameră negăsită",
         "name_required": "Name required",
-        "load_error": "Error loading",
+        "load_error": "Încărcarea a eșuat",
         "add_error": "Error adding",
         "update_error": "Error updating",
         "empty_description": "Creează camere precum bucătărie, depozit sau garaj pentru ca locațiile articolelor să rămână consistente și mai ușor de căutat.",
@@ -1533,7 +1578,11 @@
             "format_hint": "HTML este acceptat. De exemplu: <b>bold</b>, <i>italic</i>, <a href=\"...\">link</a>",
             "from_label": "Expeditor",
             "load_failed_title": "Uneltele de e-mail nu au putut fi încărcate",
-            "success_title": "E-mail trimis"
+            "success_title": "E-mail trimis",
+            "limit_label": "Limită",
+            "recipient": "Destinatar",
+            "message_label": "Mesaj",
+            "limit_reached": "Limita de trimitere a fost atinsă. Încercați din nou peste un minut."
         },
         "overview": {
             "email_warning_title": "Livrarea e-mailurilor nu este configurată",
@@ -1592,6 +1641,24 @@
                 "system": "Sănătatea sistemului",
                 "system_body": "{{count}} ore de funcționare",
                 "storage_chip": "{{count}} MB încărcări"
+            },
+            "tab": "Prezentare",
+            "facts": {
+                "new_today": "Noi astăzi",
+                "new_week": "Noi în ultimele 7 zile",
+                "locked": "Autentificare blocată",
+                "memberships": "Apartenențe",
+                "join_requests": "Cereri de alăturare în așteptare",
+                "shared": "Partajate",
+                "private": "Private",
+                "lent": "Împrumutate",
+                "server": "Server",
+                "memory": "Memorie folosită",
+                "uptime": "Timp de funcționare",
+                "hours": "{{value}} h",
+                "uploads": "Fișiere încărcate",
+                "email_ready": "Gata",
+                "email_missing": "Neconfigurat"
             }
         },
         "meta": {
@@ -1617,7 +1684,7 @@
         "attempts_reset": "Attempts reset",
         "stats_loaded": "Stats loaded",
         "logs_loaded": "Bușteni încărcați",
-        "load_error": "Error loading",
+        "load_error": "Încărcarea a eșuat",
         "action_error": "Action error",
         "load_failed_body": "Ruta de administrator este deschisă, dar datele de sumară nu au sosit. Puteți încerca din nou fără a părăsi pagina.",
         "load_failed_title": "Previzualizarea administratorului nu a putut fi încărcată"
@@ -1625,6 +1692,51 @@
     "landing": {
         "nav": {
             "login": "Conectare"
+        },
+        "title": "Să știți unde e fiecare lucru din casă.",
+        "lead": "Faceți o poză și alegeți camera. Când vă trebuie bormașina, doar o căutați.",
+        "start": "Creează cont",
+        "search_label": "Caută în casa exemplu",
+        "search_placeholder": "Încercați: obiect sau cameră",
+        "boxes": {
+            "title": "Vedeți în cutie fără să o deschideți.",
+            "text": "Lipiți o etichetă și scanați-o cu telefonul. Încercați cu una dintre acestea.",
+            "scan": "Scanează eticheta"
+        },
+        "loans": {
+            "title": "Țineți minte la cine e.",
+            "text": "Notați cine a împrumutat lucrul și când trebuie returnat. După termen primiți un memento."
+        },
+        "vault": {
+            "title": "Numai dumneavoastră vă puteți citi seiful.",
+            "text": "Se criptează pe dispozitivul dumneavoastră. Serverul vede doar caractere fără sens.",
+            "you": "Dumneavoastră",
+            "server": "Serverul",
+            "passport": "Număr de pașaport",
+            "door": "Cod de la ușă",
+            "wifi": "Parolă Wi-Fi"
+        },
+        "own": {
+            "title": "Rulează pe propriul computer.",
+            "text": "Înregistrările rămân la dumneavoastră. Gratuit, cu sursă deschisă, fără abonament.",
+            "download": "Descarcă aplicația",
+            "server": "Server sau NAS",
+            "source": "Cod sursă"
+        },
+        "end": "Începeți cu o cameră.",
+        "demo": {
+            "drill": "Bormașină cu acumulator",
+            "camera": "Aparat foto",
+            "plant": "Limba soacrei",
+            "headphones": "Căști",
+            "kettle": "Fierbător",
+            "guitar": "Chitară acustică",
+            "suitcase": "Valiză",
+            "lamp": "Lampă de birou",
+            "radio": "Radio",
+            "books": "Cărți de bucate",
+            "mug": "Cană",
+            "bottle": "Ulei de măsline"
         }
     },
     "intro": {
@@ -1720,7 +1832,8 @@
         "local_not_found": "Nu se află în inventarul tău",
         "local_not_found_msg": "Poți folosi codul de bare așa cum este sau poți alege o căutare online a produsului.",
         "search_online": "Căutați online",
-        "online_search_privacy": "Căutarea online va verifica bazele de date publice de produse pentru acest cod de bare."
+        "online_search_privacy": "Căutarea online va verifica bazele de date publice de produse pentru acest cod de bare.",
+        "torch": "Lanternă"
     },
     "item_qr": {
         "hint_mobile": "📱 Scanează acest cod QR cu telefonul pentru a accesa rapid obiectul",
@@ -2237,7 +2350,7 @@
         "not_found": "Locație negăsită",
         "name_required": "Name required",
         "room_required": "Room required",
-        "load_error": "Error loading",
+        "load_error": "Încărcarea a eșuat",
         "add_error": "Error adding",
         "update_error": "Error updating",
         "delete_error": "Error deleting"
@@ -2268,7 +2381,8 @@
         "joined": "Joined house",
         "invalid_key": "Invalid key",
         "members_loaded": "Members loaded",
-        "key_copied": "Key copied"
+        "key_copied": "Key copied",
+        "unplaced": "Încă fără cameră"
     },
     "errors": {
         "generic": "A apărut o eroare",
@@ -2448,7 +2562,8 @@
             "has_tasks": "{{count}} Sarcini",
             "new_item_warning_title": "Element Salvare În așteptare",
             "new_item_warning_desc": "Trebuie să salvați mai întâi acest element pentru a adăuga un program de întreținere.",
-            "manage_desc": "Gestionați programele de întreținere pentru acest aparat sau element."
+            "manage_desc": "Gestionați programele de întreținere pentru acest aparat sau element.",
+            "frequency_hint": "Lăsați gol pentru o sarcină unică"
         },
         "fields": {
             "task_name": "Nume sarcină",
@@ -2468,7 +2583,8 @@
         },
         "detail_card_desc": "Urmărirea întreținerii periodice sau unice programate pentru acest articol.",
         "no_tasks": "Nu există sarcini de întreținere atribuite acestui articol.",
-        "confirm_delete": "Această sarcină va fi ștearsă. Ești sigur?"
+        "confirm_delete": "Această sarcină va fi ștearsă. Ești sigur?",
+        "group_planned": "Planificate"
     },
     "error_boundary": {
         "title": "Ceva are nevoie de o reîmprospătare",
@@ -2548,7 +2664,9 @@
             "borrow_close_title": "Returnarea împrumutului programată în curând",
             "date_body": "{{item}}: {{date}}",
             "remaining_body": "{{item}}: {{count}} zile rămase ({{date}})"
-        }
+        },
+        "group_urgent": "Urgente",
+        "group_next": "Urmează"
     },
     "service": {
         "title": "Centru de Servicii și Garanție",
@@ -2832,5 +2950,23 @@
             "unknown_origin": "Cheile de acces nu sunt disponibile la această adresă.",
             "unsupported_browser": "Acest browser nu acceptă chei de acces."
         }
+    },
+    "home": {
+        "title": "Casa mea",
+        "attention": "De verificat",
+        "running_low": "Pe terminate"
+    },
+    "palette": {
+        "title": "Căutare",
+        "placeholder": "Căutați articole, camere sau pagini",
+        "recent": "Adăugate recent",
+        "show_all": "Arată toate rezultatele",
+        "actions": "Acțiuni",
+        "add_named": "Adaugă „{{name}}”",
+        "pages": "Pagini"
+    },
+    "offline": {
+        "title": "Fără conexiune",
+        "body": "Serverul {{brandName}} nu poate fi accesat. Se va deschide singur când revine conexiunea."
     }
 }

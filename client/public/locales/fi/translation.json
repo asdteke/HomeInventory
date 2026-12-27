@@ -83,7 +83,16 @@
             "box": "Laatikko",
             "no_box": "Ei laatikkoa",
             "box_help": "Kohde voidaan liittää yhteen laatikkoon. Kun se on liitetty, se seuraa laatikon tallennettua sijaintia.",
-            "box_location_title": "Laatikon sijaintia käytetään"
+            "box_location_title": "Laatikon sijaintia käytetään",
+            "error_date": "Kirjoita päivämäärä muodossa päivä.kuukausi.vuosi.",
+            "error_price": "Kirjoita hinta lukuna, enintään kaksi desimaalia.",
+            "error_currency": "Kirjoita valuuttakoodi.",
+            "error_warranty_start": "Lisää takuun alkupäivä tai laskun päivä.",
+            "error_warranty_duration": "Lisää takuun pituus.",
+            "date_format": "PP.KK.VVVV",
+            "pick_date": "valitse kalenterista",
+            "invoice_warranty": "Lasku ja takuu",
+            "file_limit": "PDF, kuva tai teksti, enintään 10 Mt"
         },
         "messages": {
             "quick_add_success": "✓ \"{{barcode}}\" nopea lisäys - voit muokata myöhemmin",
@@ -210,7 +219,8 @@
         "record_count": "{{count}} tietuetta",
         "copied": "Copied",
         "print_copy_link": "Copy link",
-        "print_launcher_hint": "No print dialog opened? The app window may not support printing. Copy this page link and open it in your browser to print or save as PDF."
+        "print_launcher_hint": "No print dialog opened? The app window may not support printing. Copy this page link and open it in your browser to print or save as PDF.",
+        "move": "Siirrä"
     },
     "auth": {
         "login": {
@@ -490,7 +500,7 @@
             "contains_email": "Salasana ei saa sisältää sähköpostiosoitettasi tietoja"
         },
         "account_locked": "Liian monta epäonnistunutta kirjautumisyritystä. Yritä uudelleen {{minutes}} minuutin kuluttua.",
-        "password_guidance_v270": "Salasanan tulee olla vähintään {{min}} merkkiä pitkä · 12+ ★"
+        "password_guidance_v270": "Vähintään {{min}} merkkiä. Suositus on {{recommended}} tai enemmän; välilyönnit sallitaan."
     },
     "navigation": {
         "home": "Koti",
@@ -560,7 +570,7 @@
             "title": "Koti",
             "description_ready": "Hae varastostasi, tarkastele viimeisimpiä lisäyksiä ja siirry nopeasti seuraavaan tehtävään.",
             "description_empty": "Aloita rauhallisen, haettavan kotitietueen rakentaminen yhdestä selkeästä lähtökohdasta.",
-            "loading_description": "Valmistellaan kotinäkymääsi. Viimeisimmät lisäykset ja pikahaku näkyvät hetken kuluttua."
+            "loading_description": "Kotinäkymää valmistellaan."
         },
         "top_bar": {
             "beta": "Beeta",
@@ -646,10 +656,10 @@
         "search_item": "Etsi kohde",
         "alerts": {
             "expired_title": "Tavarat ovat vanhentuneet!",
-            "expired_desc": "Varastossasi on {{count}} vanhentunutta tavaraa. Tarkista ne turvallisuutesi vuoksi.",
+            "expired_desc": "Vanhentuneet tavarat: {{count}}.",
             "view_items": "Näytä kohteet",
             "maintenance_title": "Myöhässä olevat huoltotehtävät!",
-            "maintenance_desc": "On olemassa {{count}} myöhässä olevaa huoltotehtävää. Suorita huolto pidentääksesi laitteidesi käyttöikää.",
+            "maintenance_desc": "Myöhässä olevat huollot: {{count}}.",
             "go_to_maintenance": "Siirry huoltoon",
             "low_stock_title": "Vähissä oleva varasto -hälytys",
             "low_stock_desc": "{{count}} tuotetta on pudonnut vähimmäisvarastorajan alapuolelle.",
@@ -871,7 +881,12 @@
             "skipped_boxes": "{{count}} olemassa olevaa laatikkoa ohitettu.",
             "preview_maintenance": "Huoltotehtävät",
             "skipped_maintenance": "{{count}} olemassa olevaa huoltotehtävää ohitettu.",
-            "restored_maintenance": "{{count}} huoltotehtävää palautettu."
+            "restored_maintenance": "{{count}} huoltotehtävää palautettu.",
+            "restore_row": "Palauta varmuuskopiosta",
+            "restore_row_detail": "Nykyiset tiedot säilyvät, puuttuvat lisätään.",
+            "choose_file": "Valitse tiedosto",
+            "open_log": "Näytä",
+            "unlock_failed": "Väärä salalause tai tiedosto on vioittunut."
         },
         "about": {
             "title": "Tietoja sovelluksesta",
@@ -980,7 +995,8 @@
             "revoke_devices_desc": "Poista kaikki muistissa olevat laitteet, edellyttäen kaksivaiheista tunnistautumista seuraavalla sisäänkirjautumisella",
             "devices_revoked": "{{count}} luotettua laitetta poistettiin",
             "devices_error": "Laitteiden peruuttaminen epäonnistui",
-            "preparing_setup": "Valmisteletko autentikointilaitetta..."
+            "preparing_setup": "Valmisteletko autentikointilaitetta...",
+            "confirm_saved_first": "Vahvista ennen sulkemista, että tallensit koodit."
         },
         "danger_zone": {
             "title": "Tili",
@@ -1003,7 +1019,8 @@
             "security": "Turvallisuus",
             "data": "Tiedot",
             "preferences": "Asetukset",
-            "about": "Tietoja"
+            "about": "Tietoja",
+            "borrow": "Lainapyynnöt"
         },
         "workspace_section": {
             "eyebrow": "Tili ja talot",
@@ -1077,6 +1094,11 @@
             "description": "Tarkista kohteen muutosten, varastopäivitysten, liitteiden ja massatoimintojen suojattu historia.",
             "encrypted_title": "Toimintatiedot tallennetaan suojattuna",
             "encrypted_body": "Uudet toimintatoimet ja yksityiskohdat tallennetaan salattuna tietokantaan ja ne puretaan vain aktiivisen istuntosi ajaksi."
+        },
+        "install": {
+            "title": "Asenna sovellukseksi",
+            "apple": "Napauta Safarissa Jaa ja sitten Lisää Koti-valikkoon.",
+            "action": "Asenna"
         }
     },
     "inventory": {
@@ -1241,7 +1263,8 @@
             "item_label": "Tuotteen nimike"
         },
         "all_boxes": "Kaikki laatikot",
-        "box_filter_label": "Suodata laatikon mukaan"
+        "box_filter_label": "Suodata laatikon mukaan",
+        "show_results": "Näytä tavarat ({{count}})"
     },
     "categories": {
         "title": "Kategoriat",
@@ -1286,12 +1309,34 @@
         "deleted": "Kategoria poistettu",
         "not_found": "Kategoriaa ei löydy",
         "name_required": "Name required",
-        "load_error": "Error loading",
+        "load_error": "Lataus epäonnistui",
         "add_error": "Error adding",
         "update_error": "Error updating",
         "color_required": "Värin on oltava muodossa #RRGGBB",
         "empty_description": "Luo muutama kategoria, jotta uudet kohteet noudattavat samaa rakennetta ja niitä on helpompi tarkastella myöhemmin.",
-        "empty_title": "Ei vielä kategorioita"
+        "empty_title": "Ei vielä kategorioita",
+        "icons": {
+            "general": "Yleiset",
+            "kitchen": "Keittiö",
+            "electronics": "Elektroniikka",
+            "hobbies": "Harrastukset",
+            "furniture": "Huonekalut",
+            "clothing": "Vaatteet",
+            "books": "Kirjat",
+            "tools": "Työkalut",
+            "sports": "Urheilu",
+            "games": "Pelit",
+            "music": "Musiikki",
+            "garden": "Puutarha",
+            "lighting": "Valaistus",
+            "appliances": "Kodinkoneet",
+            "cleaning": "Siivous",
+            "repair": "Korjaus",
+            "bags": "Laukut",
+            "health": "Terveys",
+            "kids": "Lapset",
+            "gifts": "Lahjat"
+        }
     },
     "rooms": {
         "title": "Huoneet",
@@ -1363,7 +1408,7 @@
         "deleted": "Huone poistettu",
         "not_found": "Huonetta ei löydetty",
         "name_required": "Name required",
-        "load_error": "Error loading",
+        "load_error": "Lataus epäonnistui",
         "add_error": "Error adding",
         "update_error": "Error updating",
         "empty_description": "Luo huoneita, kuten keittiö, varasto tai autotalli, jotta kohteiden sijainnit pysyvät yhdenmukaisina ja niitä on helpompi etsiä.",
@@ -1533,7 +1578,11 @@
             "format_hint": "HTML tuetaan. Esimerkiksi: <b>lihavoitu</b>, <i>kursivoitu</i>, <a href=\"...\">linkki</a>",
             "from_label": "Lähettäjä",
             "load_failed_title": "Sähköpostityökaluja ei voitu ladata",
-            "success_title": "Sähköposti lähetetty"
+            "success_title": "Sähköposti lähetetty",
+            "limit_label": "Raja",
+            "recipient": "Vastaanottaja",
+            "message_label": "Viesti",
+            "limit_reached": "Lähetysraja täynnä. Yritä uudelleen minuutin kuluttua."
         },
         "overview": {
             "email_warning_title": "Sähköpostin lähetys ei ole määritetty",
@@ -1592,6 +1641,24 @@
                 "system": "Järjestelmän tila",
                 "system_body": "{{count}} tuntia käyttöaikaa",
                 "storage_chip": "{{count}} Mt latauksia"
+            },
+            "tab": "Yleiskuva",
+            "facts": {
+                "new_today": "Uudet tänään",
+                "new_week": "Uudet 7 päivän aikana",
+                "locked": "Kirjautuminen lukittu",
+                "memberships": "Jäsenyydet",
+                "join_requests": "Odottavat liittymispyynnöt",
+                "shared": "Jaetut",
+                "private": "Yksityiset",
+                "lent": "Lainassa",
+                "server": "Palvelin",
+                "memory": "Muistin käyttö",
+                "uptime": "Käyntiaika",
+                "hours": "{{value}} t",
+                "uploads": "Ladatut tiedostot",
+                "email_ready": "Valmis",
+                "email_missing": "Ei määritetty"
             }
         },
         "meta": {
@@ -1617,7 +1684,7 @@
         "attempts_reset": "Attempts reset",
         "stats_loaded": "Stats loaded",
         "logs_loaded": "Lokit ladattu",
-        "load_error": "Error loading",
+        "load_error": "Lataus epäonnistui",
         "action_error": "Action error",
         "load_failed_body": "Ylläpitäjän reitti on avoinna, mutta yleiskatsausdataa ei saapunut. Voit yrittää uudelleen poistumatta sivulta.",
         "load_failed_title": "Ylläpitäjän yleiskatsausta ei voitu ladata"
@@ -1625,6 +1692,51 @@
     "landing": {
         "nav": {
             "login": "Kirjaudu"
+        },
+        "title": "Tiedä, missä kaikki kotonasi on.",
+        "lead": "Ota kuva ja valitse huone. Kun tarvitset porakonetta, etsi se haulla.",
+        "start": "Luo tili",
+        "search_label": "Hae esimerkkikodista",
+        "search_placeholder": "Kokeile: tavara tai huone",
+        "boxes": {
+            "title": "Näe laatikon sisään avaamatta sitä.",
+            "text": "Liimaa siihen tarra ja skannaa se puhelimella. Kokeile jotakin näistä.",
+            "scan": "Skannaa tarra"
+        },
+        "loans": {
+            "title": "Muista, kenellä se on.",
+            "text": "Merkitse, kuka lainasi sen ja milloin se pitää palauttaa. Saat muistutuksen, kun päivä on ohi."
+        },
+        "vault": {
+            "title": "Vain sinä voit lukea holvisi.",
+            "text": "Se salataan omalla laitteellasi. Palvelin näkee vain lukukelvotonta sotkua.",
+            "you": "Sinä",
+            "server": "Palvelin",
+            "passport": "Passin numero",
+            "door": "Ovikoodi",
+            "wifi": "Wi-Fi-salasana"
+        },
+        "own": {
+            "title": "Toimii omalla tietokoneellasi.",
+            "text": "Tietosi pysyvät sinulla. Ilmainen, avoin lähdekoodi, ei tilausta.",
+            "download": "Lataa sovellus",
+            "server": "Palvelin tai NAS",
+            "source": "Lähdekoodi"
+        },
+        "end": "Aloita yhdestä huoneesta.",
+        "demo": {
+            "drill": "Akkuporakone",
+            "camera": "Kamera",
+            "plant": "Anopinkieli",
+            "headphones": "Kuulokkeet",
+            "kettle": "Vedenkeitin",
+            "guitar": "Akustinen kitara",
+            "suitcase": "Matkalaukku",
+            "lamp": "Pöytälamppu",
+            "radio": "Radio",
+            "books": "Keittokirjat",
+            "mug": "Muki",
+            "bottle": "Oliiviöljy"
         }
     },
     "intro": {
@@ -1720,7 +1832,8 @@
         "local_not_found": "Ei varastossasi",
         "local_not_found_msg": "Voit käyttää viivakoodia sellaisenaan tai valita verkkotuotehaun.",
         "search_online": "Etsi verkossa",
-        "online_search_privacy": "Online-haku tarkistaa tämän viivakoodin julkisista tuotetietokannoista."
+        "online_search_privacy": "Online-haku tarkistaa tämän viivakoodin julkisista tuotetietokannoista.",
+        "torch": "Taskulamppu"
     },
     "item_qr": {
         "hint_mobile": "📱 Skannaa tämä QR-koodi puhelimellasi päästäksesi tuotteeseen nopeasti",
@@ -2237,7 +2350,7 @@
         "not_found": "Sijaintia ei löydetty",
         "name_required": "Name required",
         "room_required": "Room required",
-        "load_error": "Error loading",
+        "load_error": "Lataus epäonnistui",
         "add_error": "Error adding",
         "update_error": "Error updating",
         "delete_error": "Error deleting"
@@ -2268,7 +2381,8 @@
         "joined": "Joined house",
         "invalid_key": "Invalid key",
         "members_loaded": "Members loaded",
-        "key_copied": "Key copied"
+        "key_copied": "Key copied",
+        "unplaced": "Ei vielä huonetta"
     },
     "errors": {
         "generic": "Tapahtui virhe",
@@ -2448,7 +2562,8 @@
             "has_tasks": "{{count}} Tehtävää",
             "new_item_warning_title": "Kohteen tallennus vireillä",
             "new_item_warning_desc": "Sinun on ensin tallennettava tämä kohde lisätäksesi huoltoaikataulun.",
-            "manage_desc": "Hallinnoi tämän laitteen tai esineen huoltoaikatauluja."
+            "manage_desc": "Hallinnoi tämän laitteen tai esineen huoltoaikatauluja.",
+            "frequency_hint": "Jätä tyhjäksi, jos tehtävä on kertaluonteinen"
         },
         "fields": {
             "task_name": "Tehtävän nimi",
@@ -2468,7 +2583,8 @@
         },
         "detail_card_desc": "Tämän kohteen säännöllinen tai yksittäinen huollon seuranta on ajoitettu.",
         "no_tasks": "Tälle kohteelle ei ole määritetty huoltotehtäviä.",
-        "confirm_delete": "Tämä tehtävä poistetaan. Oletko varma?"
+        "confirm_delete": "Tämä tehtävä poistetaan. Oletko varma?",
+        "group_planned": "Suunnitellut"
     },
     "error_boundary": {
         "title": "Jokin kaipaa päivitystä",
@@ -2548,7 +2664,9 @@
             "borrow_close_title": "Lainan palautus pian erääntymässä",
             "date_body": "{{item}}: {{date}}",
             "remaining_body": "{{item}}: {{count}} päivää jäljellä ({{date}})"
-        }
+        },
+        "group_urgent": "Kiireelliset",
+        "group_next": "Seuraavaksi"
     },
     "service": {
         "title": "Huolto- ja takuuasema",
@@ -2832,5 +2950,23 @@
             "unknown_origin": "Pääsyavaimet eivät ole käytettävissä tässä osoitteessa.",
             "unsupported_browser": "Tämä selain ei tue pääsyavaimia."
         }
+    },
+    "home": {
+        "title": "Kotini",
+        "attention": "Tarkistettavat",
+        "running_low": "Loppumassa"
+    },
+    "palette": {
+        "title": "Haku",
+        "placeholder": "Hae tavaroita, huoneita tai sivuja",
+        "recent": "Viimeksi lisätyt",
+        "show_all": "Näytä kaikki tulokset",
+        "actions": "Toiminnot",
+        "add_named": "Lisää ”{{name}}”",
+        "pages": "Sivut"
+    },
+    "offline": {
+        "title": "Ei yhteyttä",
+        "body": "{{brandName}}-palvelimeen ei saada yhteyttä. Se avautuu itsestään, kun yhteys palaa."
     }
 }

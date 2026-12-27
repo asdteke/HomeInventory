@@ -83,7 +83,16 @@
             "box": "Kassi",
             "no_box": "Engin kassi",
             "box_help": "Úthlutaðu þessu atriði í einn kassa. Á meðan það er úthlutað, fylgir það vistaðri staðsetningu kassa.",
-            "box_location_title": "Staðsetning kassa verður notuð"
+            "box_location_title": "Staðsetning kassa verður notuð",
+            "error_date": "Skrifaðu dagsetninguna sem dagur.mánuður.ár.",
+            "error_price": "Skrifaðu verðið sem tölu með í mesta lagi tveimur aukastöfum.",
+            "error_currency": "Skrifaðu gjaldmiðilskóðann.",
+            "error_warranty_start": "Bættu við upphafi ábyrgðar eða dagsetningu reiknings.",
+            "error_warranty_duration": "Bættu við lengd ábyrgðar.",
+            "date_format": "DD.MM.ÁÁÁÁ",
+            "pick_date": "velja í dagatali",
+            "invoice_warranty": "Reikningur og ábyrgð",
+            "file_limit": "PDF, mynd eða texti, allt að 10 MB"
         },
         "messages": {
             "quick_add_success": "✓ „{{barcode}}“ fljótt bætt við - þú getur breytt síðar",
@@ -210,7 +219,8 @@
         "record_count": "{{count}} færslur",
         "copied": "Copied",
         "print_copy_link": "Copy link",
-        "print_launcher_hint": "No print dialog opened? The app window may not support printing. Copy this page link and open it in your browser to print or save as PDF."
+        "print_launcher_hint": "No print dialog opened? The app window may not support printing. Copy this page link and open it in your browser to print or save as PDF.",
+        "move": "Færa"
     },
     "auth": {
         "login": {
@@ -490,7 +500,7 @@
             "contains_email": "Lykilorðið má ekki innihalda netfangið þitt"
         },
         "account_locked": "Of margar misheppnaðar innskráningar. Vinsamlegast reyndu aftur eftir {{minutes}} mínútur.",
-        "password_guidance_v270": "Lykilorðið verður að vera að minnsta kosti {{min}} stafir langt · 12+ ★"
+        "password_guidance_v270": "Að minnsta kosti {{min}} stafir. Mælt er með {{recommended}} eða fleiri; bil eru leyfð."
     },
     "navigation": {
         "home": "Heim",
@@ -503,7 +513,7 @@
         "admin_panel": "Stjórnborð",
         "logout": "Útskrá",
         "menu": "Valmynd",
-        "personal_vault": "Persónuleg Öryggishólf",
+        "personal_vault": "Persónulegt öryggishólf",
         "borrow_requests": "Lánamiðstöð",
         "scan_item_qr": "QR-kóði Atriðis",
         "logout_aria": "Skráðu þig út af reikningnum þínum",
@@ -515,7 +525,7 @@
         "activity": "Starfsemi",
         "notifications": "Tilkynningar",
         "service": "Þjónusta",
-        "boxes": "Kassarnir",
+        "boxes": "Kassar",
         "organization": "Skipulag birgða"
     },
     "dashboard": {
@@ -560,7 +570,7 @@
             "title": "Heim",
             "description_ready": "Leitaðu í birgðakorti þínu, skoðaðu nýlegar viðbætur og farðu hratt í næsta verkefni.",
             "description_empty": "Byrjaðu að byggja upp rólegt, leitarhæft heimilisrit frá einum skýrum upphafspunkti.",
-            "loading_description": "Undirbúningur fyrir heimilissýn. Nýlegar viðbætur og hraðaleit birtast eftir augnablik."
+            "loading_description": "Verið er að undirbúa heimaskjáinn."
         },
         "top_bar": {
             "beta": "Beta",
@@ -646,10 +656,10 @@
         "search_item": "Leita að hlut",
         "alerts": {
             "expired_title": "Vörur eru útrunnar!",
-            "expired_desc": "Það eru {{count}} útrunnar vörur í birgðunum þínum. Vinsamlegast athugaðu þær til öryggis.",
+            "expired_desc": "Útrunnir hlutir: {{count}}.",
             "view_items": "Skoða vörur",
             "maintenance_title": "Áskotnar viðhaldsskyldur!",
-            "maintenance_desc": "Það eru {{count}} töf á viðhaldsverkefnum. Framkvæmdu viðhald til að lengja endingartíma heimilistækjanna þinna.",
+            "maintenance_desc": "Viðhald sem er komið fram yfir: {{count}}.",
             "go_to_maintenance": "Farðu í viðhald",
             "low_stock_title": "Viðvörun um lítinn birgðastöðu",
             "low_stock_desc": "{{count}} hlutir hafa fallið undir lágmarkslager þinn.",
@@ -867,11 +877,16 @@
             "include_media_title": "Meðtaka myndir og kvittunarform",
             "include_media_body": "Fullt afrit gæti verið stærra, en myndir af vörum og kvittanir geta einnig verið endurheimtar.",
             "skipped_attachments": "{{count}} viðhengi voru sleppt.",
-            "preview_boxes": "Kassarnir",
+            "preview_boxes": "Kassar",
             "skipped_boxes": "{{count}} núverandi kassar sleppt.",
             "preview_maintenance": "Viðhaldsverkefni",
             "skipped_maintenance": "{{count}} núverandi viðhaldsverkefnum sleppt.",
-            "restored_maintenance": "{{count}} viðhaldsverkefni endurheimt."
+            "restored_maintenance": "{{count}} viðhaldsverkefni endurheimt.",
+            "restore_row": "Endurheimta úr afriti",
+            "restore_row_detail": "Gögnum sem fyrir eru er haldið og þeim sem vantar bætt við.",
+            "choose_file": "Velja skrá",
+            "open_log": "Skoða",
+            "unlock_failed": "Rangur lykilfrasi eða skráin er skemmd."
         },
         "about": {
             "title": "Um forritið",
@@ -980,7 +995,8 @@
             "revoke_devices_desc": "Fjarlægja öll vistuð tæki, krefjandi 2FA við næsta innskráningu",
             "devices_revoked": "{{count}} treyst tæk(ni) fjarlægð",
             "devices_error": "Tókst ekki að afturkalla tæki",
-            "preparing_setup": "Að undirbúa auðkenningaruppsetninguna þína..."
+            "preparing_setup": "Að undirbúa auðkenningaruppsetninguna þína...",
+            "confirm_saved_first": "Staðfestu að þú hafir vistað kóðana áður en þú lokar."
         },
         "danger_zone": {
             "title": "Reikningur",
@@ -1003,7 +1019,8 @@
             "security": "Öryggi",
             "data": "Gögn",
             "preferences": "Stillingar",
-            "about": "Um"
+            "about": "Um",
+            "borrow": "Lánsbeiðnir"
         },
         "workspace_section": {
             "eyebrow": "Aðgangur og heimili",
@@ -1060,7 +1077,7 @@
             "title": "Lánbeiðnistillingar",
             "description": "Stjórnaðu reglum um að taka á móti lánsbeiðnum frá öðrum reikningum og skráðu lokaða notendur.",
             "policy_title": "Nýjar lánsbeiðnir",
-            "policy_description": "Stjórnaðu hver getur sent þér lántafyrirspurnir. Birgðir þínar eru aldrei sýndar sem almennt skráning.\n\nAllir skráðir notendur\n\nAðeins staðfestir meðlimir í virkum húsum þínum geta beðið um hluti sem eru þegar sýnilegir innan þess deilda húss.\n\nAðrir notendur geta ekki skoðað eða séð hlutina þína. Þeir geta aðeins sent fyrirspurn með því að slá inn notandanafn eða netfang þitt beint.\n\nÞú getur aðeins sent eina fyrstu-hafta utanaðkomandi fyrirspurn til sama einstaklings á dag. Ef þeir samþykkja fyrirspurnina á ekki þessi takmörkun við lengur um þann einstakling.\n\nÞú getur sent allt að 5 fyrstu-hafta utanaðkomandi fyrirspurnir á dag.\n\nStaðfestu netfangið þitt áður en þú sendir utanaðkomandi lántafyrirspurnir.\n\nÞú getur aðeins boðið hlut til húsmeðlima eða skráðra notenda sem hægt er að bera kennsl á beint.",
+            "policy_description": "Stjórnaðu hverjir geta sent þér lánsbeiðnir. Birgðaskráin þín er aldrei sýnd sem opinber listi.",
             "policy_none": "Ekki taka á móti frá neinum (Sjálfgefið)",
             "policy_house_only": "Aðeins heimilismeðlimir",
             "policy_everyone": "Þú getur ekki sent beiðni til notanda sem þú hefur lokað á.",
@@ -1077,6 +1094,11 @@
             "description": "Skoðaðu verndaða sögu um breytingar á vörum, uppfærslur á lager, viðhengi og fjöldaaðgerðir.",
             "encrypted_title": "Virkniupplýsingar eru geymdar verndaðar",
             "encrypted_body": "Nýjar virkniaðgerðir og upplýsingar eru geymdar dulkóðaðar í gagnagrunninum og eru aðeins afkóðaðar fyrir virka fund þinn."
+        },
+        "install": {
+            "title": "Setja upp sem forrit",
+            "apple": "Í Safari skaltu ýta á Deila og síðan Bæta á heimaskjá.",
+            "action": "Setja upp"
         }
     },
     "inventory": {
@@ -1241,7 +1263,8 @@
             "item_label": "Vara merking"
         },
         "all_boxes": "Allir kassarnir",
-        "box_filter_label": "Sía eftir kassa"
+        "box_filter_label": "Sía eftir kassa",
+        "show_results": "Sýna {{count}} hluti"
     },
     "categories": {
         "title": "Flokkar",
@@ -1286,12 +1309,34 @@
         "deleted": "Flokkur fjarlægður",
         "not_found": "Flokkur sem fannst ekki",
         "name_required": "Name required",
-        "load_error": "Error loading",
+        "load_error": "Ekki tókst að hlaða",
         "add_error": "Error adding",
         "update_error": "Error updating",
         "color_required": "Liturinn verður að vera á sniðinu #RRGGBB",
         "empty_description": "Búðu til nokkrar flokka svo nýir hlutir fylgi sömu uppbyggingu og séu auðveldari að skoða síðar.",
-        "empty_title": "Engir flokkar enn"
+        "empty_title": "Engir flokkar enn",
+        "icons": {
+            "general": "Almennt",
+            "kitchen": "Eldhús",
+            "electronics": "Raftæki",
+            "hobbies": "Áhugamál",
+            "furniture": "Húsgögn",
+            "clothing": "Fatnaður",
+            "books": "Bækur",
+            "tools": "Verkfæri",
+            "sports": "Íþróttir",
+            "games": "Leikir",
+            "music": "Tónlist",
+            "garden": "Garður",
+            "lighting": "Lýsing",
+            "appliances": "Heimilistæki",
+            "cleaning": "Þrif",
+            "repair": "Viðgerðir",
+            "bags": "Töskur",
+            "health": "Heilsa",
+            "kids": "Börn",
+            "gifts": "Gjafir"
+        }
     },
     "rooms": {
         "title": "Herbergi",
@@ -1363,7 +1408,7 @@
         "deleted": "Herbergi eytt",
         "not_found": "Herbergið fannst ekki",
         "name_required": "Name required",
-        "load_error": "Error loading",
+        "load_error": "Ekki tókst að hlaða",
         "add_error": "Error adding",
         "update_error": "Error updating",
         "empty_description": "Búðu til herbergi eins og eldhús, geymslu eða bílskúr svo staðsetning hluta verði samkvæm og auðveldari að leita.",
@@ -1533,7 +1578,11 @@
             "format_hint": "HTML er stutt. Til dæmis: <b>feitletrað</b>, <i>skáletrað</i>, <a href=\"...\">tengill</a>",
             "from_label": "Sendandi",
             "load_failed_title": "Póstverkfæri gátu ekki hlaðist",
-            "success_title": "Póstur sendur"
+            "success_title": "Póstur sendur",
+            "limit_label": "Hámark",
+            "recipient": "Viðtakandi",
+            "message_label": "Skilaboð",
+            "limit_reached": "Sendingarhámarki er náð. Reyndu aftur eftir mínútu."
         },
         "overview": {
             "email_warning_title": "Póstsending er ekki stillt",
@@ -1592,6 +1641,24 @@
                 "system": "Kerfisheilsu",
                 "system_body": "{{count}} klukkustundir uppstillingartíma",
                 "storage_chip": "{{count}} MB upphleðslur"
+            },
+            "tab": "Yfirlit",
+            "facts": {
+                "new_today": "Nýir í dag",
+                "new_week": "Nýir síðustu 7 daga",
+                "locked": "Innskráning læst",
+                "memberships": "Aðildir",
+                "join_requests": "Óafgreiddar beiðnir um aðild",
+                "shared": "Deilt",
+                "private": "Einka",
+                "lent": "Í láni",
+                "server": "Netþjónn",
+                "memory": "Minnisnotkun",
+                "uptime": "Uppitími",
+                "hours": "{{value}} klst.",
+                "uploads": "Upphlaðnar skrár",
+                "email_ready": "Tilbúið",
+                "email_missing": "Ekki sett upp"
             }
         },
         "meta": {
@@ -1617,7 +1684,7 @@
         "attempts_reset": "Attempts reset",
         "stats_loaded": "Stats loaded",
         "logs_loaded": "Loggar hlaðnir",
-        "load_error": "Error loading",
+        "load_error": "Ekki tókst að hlaða",
         "action_error": "Action error",
         "load_failed_body": "Stjórnandi leiðin er opin, en yfirferðargögnin komu ekki. Þú getur reynt aftur án þess að yfirgefa síðuna.",
         "load_failed_title": "Yfirlit stjórnanda gat ekki hlaðist"
@@ -1625,6 +1692,51 @@
     "landing": {
         "nav": {
             "login": "Skrá inn"
+        },
+        "title": "Vittu hvar allt á heimilinu er.",
+        "lead": "Taktu mynd og veldu herbergi. Þegar þig vantar borvélina leitarðu bara að henni.",
+        "start": "Stofna aðgang",
+        "search_label": "Leita á sýnisheimilinu",
+        "search_placeholder": "Prófaðu: hlutur eða herbergi",
+        "boxes": {
+            "title": "Sjáðu ofan í kassann án þess að opna hann.",
+            "text": "Límdu merkimiða á hann og skannaðu með símanum. Prófaðu einn af þessum.",
+            "scan": "Skanna miðann"
+        },
+        "loans": {
+            "title": "Mundu hver er með það.",
+            "text": "Skráðu hver fékk það lánað og hvenær á að skila því. Þú færð áminningu þegar dagurinn er liðinn."
+        },
+        "vault": {
+            "title": "Aðeins þú getur lesið öryggishólfið þitt.",
+            "text": "Það er dulkóðað á þínu eigin tæki. Netþjónninn sér bara ólæsilegt rugl.",
+            "you": "Þú",
+            "server": "Netþjónninn",
+            "passport": "Vegabréfsnúmer",
+            "door": "Dyrakóði",
+            "wifi": "Wi-Fi lykilorð"
+        },
+        "own": {
+            "title": "Keyrir á þinni eigin tölvu.",
+            "text": "Skrárnar þínar verða hjá þér. Ókeypis, opinn hugbúnaður, engin áskrift.",
+            "download": "Sækja forritið",
+            "server": "Netþjónn eða NAS",
+            "source": "Frumkóði"
+        },
+        "end": "Byrjaðu á einu herbergi.",
+        "demo": {
+            "drill": "Hleðsluborvél",
+            "camera": "Myndavél",
+            "plant": "Indíánafjöður",
+            "headphones": "Heyrnartól",
+            "kettle": "Ketill",
+            "guitar": "Kassagítar",
+            "suitcase": "Ferðataska",
+            "lamp": "Borðlampi",
+            "radio": "Útvarp",
+            "books": "Matreiðslubækur",
+            "mug": "Bolli",
+            "bottle": "Ólífuolía"
         }
     },
     "intro": {
@@ -1720,7 +1832,8 @@
         "local_not_found": "Ekki í birgðum þínum",
         "local_not_found_msg": "Þú getur notað strikamerkið eins og það er eða valið leit á neti eftir vöru.",
         "search_online": "Leitaðu á netinu",
-        "online_search_privacy": "Leit á netinu mun athuga opinbera vörugagnagrunna fyrir þetta strikamerki."
+        "online_search_privacy": "Leit á netinu mun athuga opinbera vörugagnagrunna fyrir þetta strikamerki.",
+        "torch": "Vasaljós"
     },
     "item_qr": {
         "hint_mobile": "📱 Skannaðu þennan QR kóða með símanum þínum til að fá fljótt aðgang að hlutnum",
@@ -1883,7 +1996,7 @@
         }
     },
     "vault": {
-        "title": "Persónulegur skúffu",
+        "title": "Persónulegt öryggishólf",
         "subtitle": "Persónulegt svæði sem er afkóðað aðeins í vafranum og er ekki hægt að lesa af netþjóninum í hreinu texti.",
         "status_unlocked": "Skúffa opnuð",
         "status_locked": "Skúffa læst",
@@ -2237,7 +2350,7 @@
         "not_found": "Staðsetning ekki fundin",
         "name_required": "Name required",
         "room_required": "Room required",
-        "load_error": "Error loading",
+        "load_error": "Ekki tókst að hlaða",
         "add_error": "Error adding",
         "update_error": "Error updating",
         "delete_error": "Error deleting"
@@ -2268,7 +2381,8 @@
         "joined": "Joined house",
         "invalid_key": "Invalid key",
         "members_loaded": "Members loaded",
-        "key_copied": "Key copied"
+        "key_copied": "Key copied",
+        "unplaced": "Ekkert herbergi enn"
     },
     "errors": {
         "generic": "Villa kom upp",
@@ -2448,7 +2562,8 @@
             "has_tasks": "{{count}} Verkefni",
             "new_item_warning_title": "Varan er óvistuð",
             "new_item_warning_desc": "Þú verður að vista þessa vöru fyrst til að bæta við viðhaldsskjali.",
-            "manage_desc": "Stjórnaðu viðhaldsskráningum fyrir þennan búnað eða hlut."
+            "manage_desc": "Stjórnaðu viðhaldsskráningum fyrir þennan búnað eða hlut.",
+            "frequency_hint": "Hafðu autt ef verkið er bara einu sinni"
         },
         "fields": {
             "task_name": "Verkefnisnafn",
@@ -2468,7 +2583,8 @@
         },
         "detail_card_desc": "Tímabundin eða einbúin viðhaldsskráning áætluð fyrir þennan hlut.",
         "no_tasks": "Engar viðhaldsskyldur hafa verið úthlutaðar fyrir þennan hlut.",
-        "confirm_delete": "Þessi verkefni verður eytt. Ertu viss?"
+        "confirm_delete": "Þessi verkefni verður eytt. Ertu viss?",
+        "group_planned": "Á áætlun"
     },
     "error_boundary": {
         "title": "Eitthvað þarf endurnýjun",
@@ -2548,7 +2664,9 @@
             "borrow_close_title": "Lán til baka bráðlega",
             "date_body": "{{item}}: {{date}}",
             "remaining_body": "{{item}}: {{count}} dagar eftir ({{date}})"
-        }
+        },
+        "group_urgent": "Áríðandi",
+        "group_next": "Næst á dagskrá"
     },
     "service": {
         "title": "Þjónustu- og ábyrgðarmiðstöð",
@@ -2832,5 +2950,23 @@
             "unknown_origin": "Aðgangslyklar eru ekki í boði á þessu vistfangi.",
             "unsupported_browser": "Þessi vafri styður ekki aðgangslykla."
         }
+    },
+    "home": {
+        "title": "Heimilið mitt",
+        "attention": "Þarf að skoða",
+        "running_low": "Að klárast"
+    },
+    "palette": {
+        "title": "Leita",
+        "placeholder": "Leitaðu að hlutum, herbergjum eða síðum",
+        "recent": "Nýlega bætt við",
+        "show_all": "Sýna allar niðurstöður",
+        "actions": "Aðgerðir",
+        "add_named": "Bæta við „{{name}}“",
+        "pages": "Síður"
+    },
+    "offline": {
+        "title": "Engin tenging",
+        "body": "Ekki næst í {{brandName}}-netþjóninn þinn. Þetta opnast af sjálfu sér þegar tengingin kemst á aftur."
     }
 }

@@ -83,7 +83,16 @@
             "box": "Låda",
             "no_box": "Ingen låda",
             "box_help": "Tilldela detta objekt till en låda. När det är tilldelat följer det lådans sparade plats.",
-            "box_location_title": "Lådans plats kommer att användas"
+            "box_location_title": "Lådans plats kommer att användas",
+            "error_date": "Skriv datumet som dag.månad.år.",
+            "error_price": "Skriv priset som ett tal med högst två decimaler.",
+            "error_currency": "Skriv valutakoden.",
+            "error_warranty_start": "Ange garantins startdatum eller fakturadatum.",
+            "error_warranty_duration": "Ange garantins längd.",
+            "date_format": "DD.MM.ÅÅÅÅ",
+            "pick_date": "välj i kalendern",
+            "invoice_warranty": "Faktura och garanti",
+            "file_limit": "PDF, bild eller text, högst 10 MB"
         },
         "messages": {
             "quick_add_success": "✓ \"{{barcode}}\" snabb tillagd - du kan ändra senare",
@@ -210,7 +219,8 @@
         "record_count": "{{count}} poster",
         "copied": "Kopierat",
         "print_copy_link": "Kopiera länk",
-        "print_launcher_hint": "Öppnades ingen utskriftsruta? Appfönstret kanske inte stöder utskrift. Kopiera sidans länk och öppna den i webbläsaren för att skriva ut eller spara som PDF."
+        "print_launcher_hint": "Öppnades ingen utskriftsruta? Appfönstret kanske inte stöder utskrift. Kopiera sidans länk och öppna den i webbläsaren för att skriva ut eller spara som PDF.",
+        "move": "Flytta"
     },
     "auth": {
         "login": {
@@ -490,11 +500,11 @@
             "contains_email": "Lösenordet får inte innehålla din e-postadress"
         },
         "account_locked": "För många misslyckade inloggningsförsök. Försök igen om {{minutes}} minuter.",
-        "password_guidance_v270": "Lösenordet måste vara minst {{min}} tecken långt · 12+ ★"
+        "password_guidance_v270": "Minst {{min}} tecken. {{recommended}} eller fler rekommenderas; mellanslag är tillåtna."
     },
     "navigation": {
         "home": "Hem",
-        "inventory": "Inventering",
+        "inventory": "Inventarier",
         "rooms": "Rum",
         "categories": "Kategorier",
         "settings": "Inställningar",
@@ -560,7 +570,7 @@
             "title": "Hem",
             "description_ready": "Sök i ditt förråd, granska senaste tillskotten och gå snabbt vidare till nästa uppgift.",
             "description_empty": "Börja bygga en lugn, sökbar hemregister från en tydlig startpunkt.",
-            "loading_description": "Förbereder din hemvy. Senaste tillskotten och snabb sökning visas om ett ögonblick."
+            "loading_description": "Förbereder din hemvy."
         },
         "top_bar": {
             "beta": "Beta",
@@ -646,10 +656,10 @@
         "search_item": "Sök objekt",
         "alerts": {
             "expired_title": "Artiklar har gått ut!",
-            "expired_desc": "Det finns {{count}} utgångna artiklar i ditt lager. Vänligen kontrollera dem för din säkerhet.",
+            "expired_desc": "Utgångna föremål: {{count}}.",
             "view_items": "Visa artiklar",
             "maintenance_title": "Efterlämnade underhållsuppgifter!",
-            "maintenance_desc": "Det finns {{count}} efterlämnade underhållsuppgifter. Utför underhåll för att förlänga livslängden på dina apparater.",
+            "maintenance_desc": "Försenat underhåll: {{count}}.",
             "go_to_maintenance": "Gå till underhåll",
             "low_stock_title": "Låg lagernivå-varning",
             "low_stock_desc": "{{count}} artiklar har fallit under din miniminivå.",
@@ -871,7 +881,12 @@
             "skipped_boxes": "{{count}} befintliga lådor hoppade över.",
             "preview_maintenance": "Underhållsuppgifter",
             "skipped_maintenance": "{{count}} befintliga underhållsuppgifter hoppades över.",
-            "restored_maintenance": "{{count}} underhållsuppgifter återställdes."
+            "restored_maintenance": "{{count}} underhållsuppgifter återställdes.",
+            "restore_row": "Återställ från säkerhetskopia",
+            "restore_row_detail": "Befintliga poster behålls, saknade läggs till.",
+            "choose_file": "Välj fil",
+            "open_log": "Visa",
+            "unlock_failed": "Fel lösenfras, eller så är filen skadad."
         },
         "about": {
             "title": "Om applikationen",
@@ -980,7 +995,8 @@
             "revoke_devices_desc": "Ta bort alla sparade enheter, vilket kräver 2FA vid nästa inloggning",
             "devices_revoked": "{{count}} betrodda enhet(er) borttagna",
             "devices_error": "Misslyckades med att återkalla enheter",
-            "preparing_setup": "Förbereder din autentiseringsuppsättning..."
+            "preparing_setup": "Förbereder din autentiseringsuppsättning...",
+            "confirm_saved_first": "Bekräfta att du har sparat koderna innan du stänger."
         },
         "danger_zone": {
             "title": "Konto",
@@ -1003,7 +1019,8 @@
             "security": "Säkerhet",
             "data": "Data",
             "preferences": "Inställningar",
-            "about": "Om"
+            "about": "Om",
+            "borrow": "Låneförfrågningar"
         },
         "workspace_section": {
             "eyebrow": "Konto och hus",
@@ -1077,6 +1094,11 @@
             "description": "Granska den skyddade historiken över ändringar av objekt, lageruppdateringar, bilagor och massåtgärder.",
             "encrypted_title": "Aktivitetsregister lagras skyddade",
             "encrypted_body": "Nya aktivitetsåtgärder och detaljer lagras krypterade i databasen och dekrypteras endast för din aktiva session."
+        },
+        "install": {
+            "title": "Installera som app",
+            "apple": "I Safari trycker du på Dela och sedan Lägg till på hemskärmen.",
+            "action": "Installera"
         }
     },
     "inventory": {
@@ -1241,7 +1263,8 @@
             "item_label": "Artikeln Ätikkett"
         },
         "all_boxes": "Alla lådor",
-        "box_filter_label": "Filtrera efter låda"
+        "box_filter_label": "Filtrera efter låda",
+        "show_results": "Visa {{count}} föremål"
     },
     "categories": {
         "title": "Kategorier",
@@ -1291,7 +1314,29 @@
         "update_error": "Fel vid uppdatering av kategori",
         "color_required": "Färgen måste vara i formatet #RRGGBB",
         "empty_description": "Skapa några kategorier så att nya objekt följer samma struktur och blir lättare att skanna senare.",
-        "empty_title": "Inga kategorier än"
+        "empty_title": "Inga kategorier än",
+        "icons": {
+            "general": "Allmänt",
+            "kitchen": "Kök",
+            "electronics": "Elektronik",
+            "hobbies": "Hobby",
+            "furniture": "Möbler",
+            "clothing": "Kläder",
+            "books": "Böcker",
+            "tools": "Verktyg",
+            "sports": "Sport",
+            "games": "Spel",
+            "music": "Musik",
+            "garden": "Trädgård",
+            "lighting": "Belysning",
+            "appliances": "Vitvaror",
+            "cleaning": "Städning",
+            "repair": "Reparation",
+            "bags": "Väskor",
+            "health": "Hälsa",
+            "kids": "Barn",
+            "gifts": "Presenter"
+        }
     },
     "rooms": {
         "title": "Rum",
@@ -1533,7 +1578,11 @@
             "format_hint": "HTML stöds. Till exempel: <b>fet</b>, <i>kursiv</i>, <a href=\"...\">länk</a>",
             "from_label": "Avsändare",
             "load_failed_title": "E-postverktyg kunde inte laddas",
-            "success_title": "E-post skickad"
+            "success_title": "E-post skickad",
+            "limit_label": "Gräns",
+            "recipient": "Mottagare",
+            "message_label": "Meddelande",
+            "limit_reached": "Sändningsgränsen är nådd. Försök igen om en minut."
         },
         "overview": {
             "email_warning_title": "E-postleverans är inte konfigurerad",
@@ -1542,7 +1591,7 @@
                 "activity_title": "Senaste administratörsaktiviteten",
                 "governance_eyebrow": "Åtkomst",
                 "governance_body": "Fokusera på modereringspress, skyddade administratörsplatser och hushållstillgångsförfrågningar utan att lämna sidan.",
-                "footprint_eyebrow": "Inventering",
+                "footprint_eyebrow": "Inventarier",
                 "footprint_title": "Inventeringsavtryck",
                 "footprint_body": "En global översikt över hur mycket struktur och innehåll som för närvarande finns i produkten.",
                 "activity_eyebrow": "Revision",
@@ -1592,6 +1641,24 @@
                 "system": "Systemhälsa",
                 "system_body": "{{count}} timmar driftstid",
                 "storage_chip": "{{count}} MB uppladdningar"
+            },
+            "tab": "Översikt",
+            "facts": {
+                "new_today": "Nya i dag",
+                "new_week": "Nya senaste 7 dagarna",
+                "locked": "Inloggning låst",
+                "memberships": "Medlemskap",
+                "join_requests": "Väntande förfrågningar att gå med",
+                "shared": "Delat",
+                "private": "Privat",
+                "lent": "Utlånat",
+                "server": "Server",
+                "memory": "Minnesanvändning",
+                "uptime": "Drifttid",
+                "hours": "{{value}} tim",
+                "uploads": "Uppladdningar",
+                "email_ready": "Klar",
+                "email_missing": "Inte inställd"
             }
         },
         "meta": {
@@ -1625,11 +1692,56 @@
     "landing": {
         "nav": {
             "login": "Logga in"
+        },
+        "title": "Vet var allt finns hemma.",
+        "lead": "Ta ett foto och välj rum. När du behöver borrmaskinen söker du bara efter den.",
+        "start": "Skapa konto",
+        "search_label": "Sök i exempelhemmet",
+        "search_placeholder": "Prova: sak eller rum",
+        "boxes": {
+            "title": "Se vad som finns i lådan utan att öppna den.",
+            "text": "Sätt en etikett på den och skanna med telefonen. Prova någon av dessa.",
+            "scan": "Skanna etiketten"
+        },
+        "loans": {
+            "title": "Kom ihåg vem som har den.",
+            "text": "Skriv vem som lånade den och när den ska tillbaka. Du får en påminnelse när dagen har passerat."
+        },
+        "vault": {
+            "title": "Bara du kan läsa ditt valv.",
+            "text": "Det krypteras på din egen enhet. Servern ser bara oläsligt brus.",
+            "you": "Du",
+            "server": "Servern",
+            "passport": "Passnummer",
+            "door": "Dörrkod",
+            "wifi": "Wi-Fi-lösenord"
+        },
+        "own": {
+            "title": "Körs på din egen dator.",
+            "text": "Dina uppgifter stannar hos dig. Gratis, öppen källkod, ingen prenumeration.",
+            "download": "Ladda ner appen",
+            "server": "Server eller NAS",
+            "source": "Källkod"
+        },
+        "end": "Börja med ett rum.",
+        "demo": {
+            "drill": "Sladdlös borrmaskin",
+            "camera": "Kamera",
+            "plant": "Svärmorstunga",
+            "headphones": "Hörlurar",
+            "kettle": "Vattenkokare",
+            "guitar": "Akustisk gitarr",
+            "suitcase": "Resväska",
+            "lamp": "Skrivbordslampa",
+            "radio": "Radio",
+            "books": "Kokböcker",
+            "mug": "Mugg",
+            "bottle": "Olivolja"
         }
     },
     "intro": {
         "inventory": {
-            "title": "Inventering",
+            "title": "Inventarier",
             "content": "Här kan du lägga till och lista dina saker. Håll koll på alla hemartiklar på ett ställe!"
         },
         "house_key": {
@@ -1720,7 +1832,8 @@
         "local_not_found": "Finns inte i ditt lager",
         "local_not_found_msg": "Du kan använda streckkoden som den är eller välja en online produktsökning.",
         "search_online": "Sök på nätet",
-        "online_search_privacy": "Onlinesökning kommer att kontrollera offentliga produktdatabaser för denna streckkod."
+        "online_search_privacy": "Onlinesökning kommer att kontrollera offentliga produktdatabaser för denna streckkod.",
+        "torch": "Ficklampa"
     },
     "item_qr": {
         "hint_mobile": "📱 Skanna denna QR-kod med din telefon för att snabbt komma åt föremålet",
@@ -2268,7 +2381,8 @@
         "joined": "Du har gått med i huset",
         "invalid_key": "Ogiltig husnyckel",
         "members_loaded": "Husmedlemmar laddade",
-        "key_copied": "Husnyckel kopierad"
+        "key_copied": "Husnyckel kopierad",
+        "unplaced": "Inget rum än"
     },
     "errors": {
         "generic": "Ett fel uppstod",
@@ -2298,7 +2412,7 @@
         "page_title_legal_review": "Juridisk granskning",
         "page_title_new_item": "Ny artikel",
         "page_title_edit_item": "Redigera artikel",
-        "page_title_items": "Inventering"
+        "page_title_items": "Inventarier"
     },
     "shopping": {
         "toast": {
@@ -2448,7 +2562,8 @@
             "has_tasks": "{{count}} Uppgifter",
             "new_item_warning_title": "Objekt Sparas Väntande",
             "new_item_warning_desc": "Du måste spara detta objekt först för att lägga till ett underhållsschema.",
-            "manage_desc": "Hantera underhållsscheman för denna apparat eller objekt."
+            "manage_desc": "Hantera underhållsscheman för denna apparat eller objekt.",
+            "frequency_hint": "Lämna tomt för en engångsuppgift"
         },
         "fields": {
             "task_name": "Uppgiftsnamn",
@@ -2468,7 +2583,8 @@
         },
         "detail_card_desc": "Periodisk eller engångsunderhållsspårning planerad för denna post.",
         "no_tasks": "Inga underhållsuppgifter tilldelade denna post.",
-        "confirm_delete": "Denna uppgift kommer att tas bort. Är du säker?"
+        "confirm_delete": "Denna uppgift kommer att tas bort. Är du säker?",
+        "group_planned": "Planerat"
     },
     "error_boundary": {
         "title": "Något behöver fräschas upp",
@@ -2548,7 +2664,9 @@
             "borrow_close_title": "Låneåterlämning snart förfallotid",
             "date_body": "{{item}}: {{date}}",
             "remaining_body": "{{item}}: {{count}} dagar kvar ({{date}})"
-        }
+        },
+        "group_urgent": "Brådskande",
+        "group_next": "Härnäst"
     },
     "service": {
         "title": "Service- och garanticenter",
@@ -2832,5 +2950,23 @@
             "unknown_origin": "Lösennycklar är inte tillgängliga på den här adressen.",
             "unsupported_browser": "Den här webbläsaren har inte stöd för lösennycklar."
         }
+    },
+    "home": {
+        "title": "Mitt hem",
+        "attention": "Behöver ses över",
+        "running_low": "Börjar ta slut"
+    },
+    "palette": {
+        "title": "Sök",
+        "placeholder": "Sök saker, rum eller sidor",
+        "recent": "Senast tillagda",
+        "show_all": "Visa alla resultat",
+        "actions": "Åtgärder",
+        "add_named": "Lägg till ”{{name}}”",
+        "pages": "Sidor"
+    },
+    "offline": {
+        "title": "Ingen anslutning",
+        "body": "Det går inte att nå din {{brandName}}-server. Den öppnas av sig själv när anslutningen är tillbaka."
     }
 }

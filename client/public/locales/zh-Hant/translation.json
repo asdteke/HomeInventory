@@ -83,7 +83,16 @@
             "box": "箱子",
             "no_box": "沒有箱子",
             "box_help": "將此物品分配到一個箱子。分配後，它會遵循箱子已保存的位置。",
-            "box_location_title": "將使用箱子位置"
+            "box_location_title": "將使用箱子位置",
+            "error_date": "請依「日.月.年」格式填寫日期。",
+            "error_price": "請用數字填寫價格，最多兩位小數。",
+            "error_currency": "請填寫貨幣代碼。",
+            "error_warranty_start": "請填寫保固開始日期或發票日期。",
+            "error_warranty_duration": "請填寫保固期限。",
+            "date_format": "日.月.年",
+            "pick_date": "從日曆選擇",
+            "invoice_warranty": "發票與保固",
+            "file_limit": "PDF、圖片或文字檔，最大 10 MB"
         },
         "messages": {
             "quick_add_success": "✓ “{{barcode}}” 已快速新增 - 你可以稍後編輯",
@@ -210,7 +219,8 @@
         "record_count": "{{count}} 紀錄",
         "copied": "Copied",
         "print_copy_link": "Copy link",
-        "print_launcher_hint": "No print dialog opened? The app window may not support printing. Copy this page link and open it in your browser to print or save as PDF."
+        "print_launcher_hint": "No print dialog opened? The app window may not support printing. Copy this page link and open it in your browser to print or save as PDF.",
+        "move": "移動"
     },
     "auth": {
         "login": {
@@ -490,7 +500,7 @@
             "contains_email": "密碼不得包含您的電子郵件資訊"
         },
         "account_locked": "登入失敗次數過多。請於 {{minutes}} 分鐘後再試。",
-        "password_guidance_v270": "密碼必須至少為 {{min}} 字元 · 12+ ★"
+        "password_guidance_v270": "至少 {{min}} 個字元，建議 {{recommended}} 個以上，可以使用空格。"
     },
     "navigation": {
         "home": "首頁",
@@ -504,7 +514,7 @@
         "logout": "登出",
         "menu": "選單",
         "personal_vault": "個人保險庫",
-        "borrow_requests": "借閱請求",
+        "borrow_requests": "借用管理",
         "scan_item_qr": "項目 QR",
         "logout_aria": "登出您的帳戶",
         "logout_title": "登出？",
@@ -871,7 +881,12 @@
             "skipped_boxes": "已跳過 {{count}} 個現有箱子。",
             "preview_maintenance": "維護任務",
             "skipped_maintenance": "已跳過 {{count}} 個現有維護任務。",
-            "restored_maintenance": "已還原 {{count}} 個維護任務。"
+            "restored_maintenance": "已還原 {{count}} 個維護任務。",
+            "restore_row": "從備份還原",
+            "restore_row_detail": "保留現有紀錄，補上缺少的紀錄。",
+            "choose_file": "選擇檔案",
+            "open_log": "檢視",
+            "unlock_failed": "通關密語錯誤，或檔案已損毀。"
         },
         "about": {
             "title": "關於應用程式",
@@ -980,7 +995,8 @@
             "revoke_devices_desc": "移除所有已記住的裝置，下一次登入將需要雙因素驗證",
             "devices_revoked": "已移除 {{count}} 個受信任裝置",
             "devices_error": "無法撤銷裝置",
-            "preparing_setup": "正在準備你的認證器設定......"
+            "preparing_setup": "正在準備你的認證器設定......",
+            "confirm_saved_first": "關閉前請確認已儲存驗證碼。"
         },
         "danger_zone": {
             "title": "帳號",
@@ -1003,7 +1019,8 @@
             "security": "安全",
             "data": "資料",
             "preferences": "偏好設定",
-            "about": "關於"
+            "about": "關於",
+            "borrow": "借用請求"
         },
         "workspace_section": {
             "eyebrow": "帳戶和房屋",
@@ -1077,6 +1094,11 @@
             "description": "檢視受保護的商品變更歷史、庫存更新、附件及批量行動。",
             "encrypted_title": "活動紀錄會被保護保存",
             "encrypted_body": "新的活動動作和細節會加密儲存在資料庫中，只有在你的活躍會話中才會被解密。"
+        },
+        "install": {
+            "title": "安裝為應用程式",
+            "apple": "在 Safari 中點一下「分享」，再點「加入主畫面」。",
+            "action": "安裝"
         }
     },
     "inventory": {
@@ -1241,7 +1263,8 @@
             "item_label": "物品標籤"
         },
         "all_boxes": "所有箱子",
-        "box_filter_label": "按箱子篩選"
+        "box_filter_label": "按箱子篩選",
+        "show_results": "顯示 {{count}} 件物品"
     },
     "categories": {
         "title": "類別",
@@ -1291,7 +1314,29 @@
         "update_error": "錯誤更新類別",
         "color_required": "顏色必須採用 #RRGGBB 格式",
         "empty_description": "建立一些類別，讓新項目遵循相同的結構，之後也更容易瀏覽。",
-        "empty_title": "尚無任何類別"
+        "empty_title": "尚無任何類別",
+        "icons": {
+            "general": "一般",
+            "kitchen": "廚房",
+            "electronics": "電子產品",
+            "hobbies": "嗜好",
+            "furniture": "家具",
+            "clothing": "衣物",
+            "books": "書籍",
+            "tools": "工具",
+            "sports": "運動",
+            "games": "遊戲",
+            "music": "音樂",
+            "garden": "花園",
+            "lighting": "照明",
+            "appliances": "家電",
+            "cleaning": "清潔",
+            "repair": "維修",
+            "bags": "包袋",
+            "health": "健康",
+            "kids": "兒童",
+            "gifts": "禮物"
+        }
     },
     "rooms": {
         "title": "房間",
@@ -1535,7 +1580,11 @@
             "format_hint": "支援 HTML。例如：<b>粗體</b>、<i>斜體</i>、<a href=\"...\">連結</a>",
             "from_label": "寄件人",
             "load_failed_title": "電子郵件工具無法加載",
-            "success_title": "電子郵件已發送"
+            "success_title": "電子郵件已發送",
+            "limit_label": "上限",
+            "recipient": "收件人",
+            "message_label": "訊息",
+            "limit_reached": "已達傳送上限，請一分鐘後再試。"
         },
         "overview": {
             "email_warning_title": "電子郵件傳送尚未設定",
@@ -1594,6 +1643,24 @@
                 "system": "系統健康狀態",
                 "system_body": "{{count}} 小時運行時間",
                 "storage_chip": "{{count}} MB 上傳量"
+            },
+            "tab": "總覽",
+            "facts": {
+                "new_today": "今日新增",
+                "new_week": "近 7 天新增",
+                "locked": "登入已鎖定",
+                "memberships": "成員資格",
+                "join_requests": "待處理的加入請求",
+                "shared": "共享",
+                "private": "私人",
+                "lent": "借出中",
+                "server": "伺服器",
+                "memory": "記憶體用量",
+                "uptime": "運作時間",
+                "hours": "{{value}} 小時",
+                "uploads": "上傳檔案",
+                "email_ready": "已就緒",
+                "email_missing": "未設定"
             }
         },
         "meta": {
@@ -1625,6 +1692,51 @@
     "landing": {
         "nav": {
             "login": "登入"
+        },
+        "title": "家裡什麼東西在哪裡，一清二楚。",
+        "lead": "拍張照，選個房間。要用電鑽時，搜尋一下就找到了。",
+        "start": "建立帳戶",
+        "search_label": "在範例家中搜尋",
+        "search_placeholder": "試試看：物品或房間",
+        "boxes": {
+            "title": "不用打開箱子，也能看到裡面。",
+            "text": "貼上標籤，用手機掃描。試試下面這幾個。",
+            "scan": "掃描標籤"
+        },
+        "loans": {
+            "title": "東西在誰那裡，不會忘。",
+            "text": "記下借給誰、何時歸還。過期了會提醒你。"
+        },
+        "vault": {
+            "title": "你的保險庫只有你能讀。",
+            "text": "內容在你自己的裝置上加密。伺服器看到的只是一堆亂碼。",
+            "you": "你",
+            "server": "伺服器",
+            "passport": "護照號碼",
+            "door": "門鎖密碼",
+            "wifi": "Wi-Fi 密碼"
+        },
+        "own": {
+            "title": "在你自己的電腦上執行。",
+            "text": "紀錄由你自己保管。免費、開源、免訂閱。",
+            "download": "下載應用程式",
+            "server": "伺服器或 NAS",
+            "source": "原始碼"
+        },
+        "end": "從一個房間開始吧。",
+        "demo": {
+            "drill": "充電電鑽",
+            "camera": "相機",
+            "plant": "虎尾蘭",
+            "headphones": "耳機",
+            "kettle": "水壺",
+            "guitar": "木吉他",
+            "suitcase": "行李箱",
+            "lamp": "檯燈",
+            "radio": "收音機",
+            "books": "食譜書",
+            "mug": "馬克杯",
+            "bottle": "橄欖油"
         }
     },
     "intro": {
@@ -1720,7 +1832,8 @@
         "local_not_found": "不在您的庫存中",
         "local_not_found_msg": "您可以直接使用條碼，或選擇線上產品搜索。",
         "search_online": "網路搜尋",
-        "online_search_privacy": "線上搜尋將檢查公共產品資料庫中是否有此條碼。"
+        "online_search_privacy": "線上搜尋將檢查公共產品資料庫中是否有此條碼。",
+        "torch": "手電筒"
     },
     "item_qr": {
         "hint_mobile": "📱 使用你的手機掃描此 QR 碼即可快速存取該物品",
@@ -2268,7 +2381,8 @@
         "joined": "你已經加入這個家族了",
         "invalid_key": "無效的房屋鑰匙",
         "members_loaded": "眾議院議員已滿載",
-        "key_copied": "複製了學院鑰匙"
+        "key_copied": "複製了學院鑰匙",
+        "unplaced": "尚未指定房間"
     },
     "errors": {
         "generic": "發生錯誤",
@@ -2448,7 +2562,8 @@
             "has_tasks": "{{count}} 個任務",
             "new_item_warning_title": "項目保存中",
             "new_item_warning_desc": "您必須先保存此項目才能新增維護計劃。",
-            "manage_desc": "管理此設備或項目的維護計劃。"
+            "manage_desc": "管理此設備或項目的維護計劃。",
+            "frequency_hint": "一次性工作請留空"
         },
         "fields": {
             "task_name": "任務名稱",
@@ -2468,7 +2583,8 @@
         },
         "detail_card_desc": "此項目安排了定期或一次性的維護追蹤。",
         "no_tasks": "此項目未分配任何維護任務。",
-        "confirm_delete": "此任務將被刪除。您確定嗎？"
+        "confirm_delete": "此任務將被刪除。您確定嗎？",
+        "group_planned": "已排定"
     },
     "error_boundary": {
         "title": "有些東西需要重新整理",
@@ -2548,7 +2664,9 @@
             "borrow_close_title": "借款，快到期",
             "date_body": "{{item}}: {{date}}",
             "remaining_body": "{{item}}：{{count}}剩餘天數（{{date}}）"
-        }
+        },
+        "group_urgent": "緊急",
+        "group_next": "接下來"
     },
     "service": {
         "title": "服務與保固中心",
@@ -2832,5 +2950,23 @@
             "unknown_origin": "此位址無法使用通行密鑰。",
             "unsupported_browser": "此瀏覽器不支援通行密鑰。"
         }
+    },
+    "home": {
+        "title": "我的家",
+        "attention": "需要查看",
+        "running_low": "快用完了"
+    },
+    "palette": {
+        "title": "搜尋",
+        "placeholder": "搜尋物品、房間或頁面",
+        "recent": "最近新增",
+        "show_all": "顯示所有結果",
+        "actions": "動作",
+        "add_named": "新增「{{name}}」",
+        "pages": "頁面"
+    },
+    "offline": {
+        "title": "沒有網路連線",
+        "body": "無法連上你的 {{brandName}} 伺服器。連線恢復後會自動開啟。"
     }
 }

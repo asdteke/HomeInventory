@@ -83,7 +83,16 @@
             "box": "Karp",
             "no_box": "Ühtegi kasti",
             "box_help": "Määrake see ese ühte kasti. Määramise ajal järgib see kasti salvestatud asukohta.",
-            "box_location_title": "Kasti asukohta kasutatakse"
+            "box_location_title": "Kasti asukohta kasutatakse",
+            "error_date": "Kirjuta kuupäev kujul päev.kuu.aasta.",
+            "error_price": "Kirjuta hind arvuna, kuni kaks kohta pärast koma.",
+            "error_currency": "Kirjuta valuuta kood.",
+            "error_warranty_start": "Lisa garantii algus või arve kuupäev.",
+            "error_warranty_duration": "Lisa garantii kestus.",
+            "date_format": "PP.KK.AAAA",
+            "pick_date": "vali kalendrist",
+            "invoice_warranty": "Arve ja garantii",
+            "file_limit": "PDF, pilt või tekst, kuni 10 MB"
         },
         "messages": {
             "quick_add_success": "✓ \"{{barcode}}\" lisatud kiiresti - saad hiljem redigeerida",
@@ -210,7 +219,8 @@
         "record_count": "{{count}} kirjet",
         "copied": "Copied",
         "print_copy_link": "Copy link",
-        "print_launcher_hint": "No print dialog opened? The app window may not support printing. Copy this page link and open it in your browser to print or save as PDF."
+        "print_launcher_hint": "No print dialog opened? The app window may not support printing. Copy this page link and open it in your browser to print or save as PDF.",
+        "move": "Teisalda"
     },
     "auth": {
         "login": {
@@ -490,7 +500,7 @@
             "contains_email": "Parool ei tohi sisaldada sinu e-posti infot"
         },
         "account_locked": "Liiga palju ebaõnnestunud sisselogimiskatseid. Palun proovige uuesti {{minutes}} minuti pärast.",
-        "password_guidance_v270": "Parool peab olema vähemalt {{min}} tähemärki pikk · 12+ ★"
+        "password_guidance_v270": "Vähemalt {{min}} märki. Soovitatav on {{recommended}} või rohkem; tühikud on lubatud."
     },
     "navigation": {
         "home": "Kodu",
@@ -646,10 +656,10 @@
         "search_item": "Otsi eset",
         "alerts": {
             "expired_title": "Esemed on aegunud!",
-            "expired_desc": "Teie inventaris on {{count}} aegunud eset. Palun kontrollige neid oma ohutuse huvides.",
+            "expired_desc": "Aegunud esemeid: {{count}}.",
             "view_items": "Vaata esemeid",
             "maintenance_title": "Üle aja läinud hooldustööd!",
-            "maintenance_desc": "On {{count}} üle aja läinud hooldustööd. Tehke hooldust, et pikendada oma seadmete eluiga.",
+            "maintenance_desc": "Hilinenud ülesandeid: {{count}}.",
             "go_to_maintenance": "Lähte hooldusele",
             "low_stock_title": "Madal laoseis",
             "low_stock_desc": "{{count}} kirjet on langenud teie miinimallaoseisu alla.",
@@ -871,7 +881,12 @@
             "skipped_boxes": "{{count}} olemasolevat kasti vahele jäetud.",
             "preview_maintenance": "Hooldustööd",
             "skipped_maintenance": "{{count}} olemasolevat hooldustööd vahele jäetud.",
-            "restored_maintenance": "{{count}} hooldustööd taastatud."
+            "restored_maintenance": "{{count}} hooldustööd taastatud.",
+            "restore_row": "Taasta varukoopiast",
+            "restore_row_detail": "Olemasolevad kirjed jäävad alles, puuduvad lisatakse.",
+            "choose_file": "Vali fail",
+            "open_log": "Ava",
+            "unlock_failed": "Vale parool või fail on rikutud."
         },
         "about": {
             "title": "Rakenduse kohta",
@@ -980,7 +995,8 @@
             "revoke_devices_desc": "Eemalda kõik meelde jäänud seadmed, nõudes järgmisel sisselogimisel 2FA-d",
             "devices_revoked": "{{count}} usaldusväärset seadet eemaldatud",
             "devices_error": "Seadmete tühistamine ebaõnnestus",
-            "preparing_setup": "Valmistan autentimisseadet..."
+            "preparing_setup": "Valmistan autentimisseadet...",
+            "confirm_saved_first": "Enne sulgemist kinnita, et salvestasid koodid."
         },
         "danger_zone": {
             "title": "Konto",
@@ -1003,7 +1019,8 @@
             "security": "Turvalisus",
             "data": "Andmed",
             "preferences": "Eelistused",
-            "about": "Teave"
+            "about": "Teave",
+            "borrow": "Laenutaotlused"
         },
         "workspace_section": {
             "eyebrow": "Konto ja majad",
@@ -1077,6 +1094,11 @@
             "description": "Vaata läbi kaitstud ajalugu kauba muutuste, laoseisu uuenduste, manuste ja hulgitegevuste kohta.",
             "encrypted_title": "Tegevusandmed salvestatakse kaitstult",
             "encrypted_body": "Uued tegevusülesanded ja üksikasjad salvestatakse andmebaasis krüpteeritult ning dekrüpteeritakse ainult teie aktiivse seansi jaoks."
+        },
+        "install": {
+            "title": "Paigalda rakendusena",
+            "apple": "Safaris puuduta Jaga ja siis Lisa avakuvale.",
+            "action": "Paigalda"
         }
     },
     "inventory": {
@@ -1241,7 +1263,8 @@
             "item_label": "Tootesilt"
         },
         "all_boxes": "Kõik kastid",
-        "box_filter_label": "Filtreeri kasti järgi"
+        "box_filter_label": "Filtreeri kasti järgi",
+        "show_results": "Näita esemeid: {{count}}"
     },
     "categories": {
         "title": "Kategooriad",
@@ -1286,12 +1309,34 @@
         "deleted": "Kategooria kustutatud",
         "not_found": "Kategooriat ei leitud",
         "name_required": "Name required",
-        "load_error": "Error loading",
+        "load_error": "Laadimine ebaõnnestus",
         "add_error": "Error adding",
         "update_error": "Error updating",
         "color_required": "Värv peab olema vormingus #RRGGBB",
         "empty_description": "Loo mõned kategooriad, et uued esemed järgiksid sama struktuuri ja oleks neid hiljem lihtsam sirvida.",
-        "empty_title": "Kategooriaid pole veel"
+        "empty_title": "Kategooriaid pole veel",
+        "icons": {
+            "general": "Üldine",
+            "kitchen": "Köök",
+            "electronics": "Elektroonika",
+            "hobbies": "Hobid",
+            "furniture": "Mööbel",
+            "clothing": "Riided",
+            "books": "Raamatud",
+            "tools": "Tööriistad",
+            "sports": "Sport",
+            "games": "Mängud",
+            "music": "Muusika",
+            "garden": "Aed",
+            "lighting": "Valgustus",
+            "appliances": "Kodumasinad",
+            "cleaning": "Koristamine",
+            "repair": "Remont",
+            "bags": "Kotid",
+            "health": "Tervis",
+            "kids": "Lapsed",
+            "gifts": "Kingitused"
+        }
     },
     "rooms": {
         "title": "Ruumi",
@@ -1363,7 +1408,7 @@
         "deleted": "Tuba kustutatud",
         "not_found": "Tuba pole leitud",
         "name_required": "Name required",
-        "load_error": "Error loading",
+        "load_error": "Laadimine ebaõnnestus",
         "add_error": "Error adding",
         "update_error": "Error updating",
         "empty_description": "Loo ruume nagu köök, ladu või garaaž, et esemete asukohad oleksid järjepidevad ja neid oleks lihtsam otsida.",
@@ -1533,7 +1578,11 @@
             "format_hint": "HTML on toetatud. Näiteks: <b>paks</b>, <i>kursiiv</i>, <a href=\"...\">link</a>",
             "from_label": "Saatja",
             "load_failed_title": "E-posti tööriistad ei saanud laadida",
-            "success_title": "E-post saadetud"
+            "success_title": "E-post saadetud",
+            "limit_label": "Piirang",
+            "recipient": "Saaja",
+            "message_label": "Sõnum",
+            "limit_reached": "Saatmise piirang on täis. Proovi minuti pärast uuesti."
         },
         "overview": {
             "email_warning_title": "E-posti kohaletoomine ei ole seadistatud",
@@ -1592,6 +1641,24 @@
                 "system": "Süsteemi tervis",
                 "system_body": "{{count}} tundi tööaega",
                 "storage_chip": "{{count}} MB üleslaadimisi"
+            },
+            "tab": "Ülevaade",
+            "facts": {
+                "new_today": "Täna liitunud",
+                "new_week": "Viimase 7 päevaga liitunud",
+                "locked": "Sisselogimine lukus",
+                "memberships": "Liikmesused",
+                "join_requests": "Ootel liitumistaotlused",
+                "shared": "Jagatud",
+                "private": "Privaatsed",
+                "lent": "Välja laenatud",
+                "server": "Server",
+                "memory": "Mälukasutus",
+                "uptime": "Tööaeg",
+                "hours": "{{value}} t",
+                "uploads": "Üleslaaditud failid",
+                "email_ready": "Valmis",
+                "email_missing": "Seadistamata"
             }
         },
         "meta": {
@@ -1617,7 +1684,7 @@
         "attempts_reset": "Attempts reset",
         "stats_loaded": "Stats loaded",
         "logs_loaded": "Logid laaditud",
-        "load_error": "Error loading",
+        "load_error": "Laadimine ebaõnnestus",
         "action_error": "Action error",
         "load_failed_body": "Administraatori marsruut on avatud, kuid ülevaate andmed ei tulnud kohale. Saate uuesti proovida ilma lehelt lahkumata.",
         "load_failed_title": "Administraatori ülevaadet ei saanud laadida"
@@ -1625,6 +1692,51 @@
     "landing": {
         "nav": {
             "login": "Logi sisse"
+        },
+        "title": "Tea, kus su kodus kõik asub.",
+        "lead": "Tee pilt ja vali tuba. Kui vajad trelli, otsi see lihtsalt üles.",
+        "start": "Loo konto",
+        "search_label": "Otsi näidiskodust",
+        "search_placeholder": "Proovi: ese või tuba",
+        "boxes": {
+            "title": "Vaata kasti sisse seda avamata.",
+            "text": "Kleebi peale silt ja skanni see telefoniga. Proovi mõnda neist.",
+            "scan": "Skanni silt"
+        },
+        "loans": {
+            "title": "Pea meeles, kelle käes see on.",
+            "text": "Kirjuta üles, kes eseme laenas ja millal peab tagastama. Kui päev möödub, saad meeldetuletuse."
+        },
+        "vault": {
+            "title": "Oma seifi saad lugeda ainult sina.",
+            "text": "See krüptitakse sinu enda seadmes. Server näeb ainult mõttetuid märke.",
+            "you": "Sina",
+            "server": "Server",
+            "passport": "Passi number",
+            "door": "Uksekood",
+            "wifi": "Wi-Fi parool"
+        },
+        "own": {
+            "title": "Töötab sinu enda arvutis.",
+            "text": "Sinu kirjed jäävad sulle. Tasuta, avatud lähtekoodiga, ilma tellimuseta.",
+            "download": "Laadi rakendus alla",
+            "server": "Server või NAS",
+            "source": "Lähtekood"
+        },
+        "end": "Alusta ühest toast.",
+        "demo": {
+            "drill": "Akutrell",
+            "camera": "Fotoaparaat",
+            "plant": "Havisaba",
+            "headphones": "Kõrvaklapid",
+            "kettle": "Veekeetja",
+            "guitar": "Akustiline kitarr",
+            "suitcase": "Kohver",
+            "lamp": "Laualamp",
+            "radio": "Raadio",
+            "books": "Kokaraamatud",
+            "mug": "Kruus",
+            "bottle": "Oliiviõli"
         }
     },
     "intro": {
@@ -1720,7 +1832,8 @@
         "local_not_found": "Ei ole teie inventuuris",
         "local_not_found_msg": "Võite kasutada vöötkoodi nii nagu see on või valida veebipõhise tooteotsingu.",
         "search_online": "Otsige Internetist",
-        "online_search_privacy": "Veebiotsing kontrollib selle vöötkoodi avalikke tooteandmebaase."
+        "online_search_privacy": "Veebiotsing kontrollib selle vöötkoodi avalikke tooteandmebaase.",
+        "torch": "Taskulamp"
     },
     "item_qr": {
         "hint_mobile": "📱 Skaneeri see QR-kood oma telefoniga, et esemele kiiresti juurde pääseda",
@@ -2237,7 +2350,7 @@
         "not_found": "Asukoht ei leitud",
         "name_required": "Name required",
         "room_required": "Room required",
-        "load_error": "Error loading",
+        "load_error": "Laadimine ebaõnnestus",
         "add_error": "Error adding",
         "update_error": "Error updating",
         "delete_error": "Error deleting"
@@ -2268,7 +2381,8 @@
         "joined": "Joined house",
         "invalid_key": "Invalid key",
         "members_loaded": "Members loaded",
-        "key_copied": "Key copied"
+        "key_copied": "Key copied",
+        "unplaced": "Tuba määramata"
     },
     "errors": {
         "generic": "Ilmnes viga",
@@ -2448,7 +2562,8 @@
             "has_tasks": "{{count}} ülesannet",
             "new_item_warning_title": "Üksuse salvestamine on ootel",
             "new_item_warning_desc": "Selle hooldusgraafiku lisamiseks peate kõigepealt selle üksuse salvestama.",
-            "manage_desc": "Haldage selle seadme või eseme hooldusgraafikuid."
+            "manage_desc": "Haldage selle seadme või eseme hooldusgraafikuid.",
+            "frequency_hint": "Ühekordse ülesande puhul jäta tühjaks"
         },
         "fields": {
             "task_name": "Ülesande nimi",
@@ -2468,7 +2583,8 @@
         },
         "detail_card_desc": "Sellele üksusele on kavandatud perioodiline või ühekordne hoolduse jälgimine.",
         "no_tasks": "Sellele üksusele pole määratud hooldustöid.",
-        "confirm_delete": "See ülesanne kustutatakse. Kas olete kindel?"
+        "confirm_delete": "See ülesanne kustutatakse. Kas olete kindel?",
+        "group_planned": "Plaanis"
     },
     "error_boundary": {
         "title": "Midagi vajab värskendust",
@@ -2548,7 +2664,9 @@
             "borrow_close_title": "Laen tagastamine peagi aegumas",
             "date_body": "{{item}}: {{date}}",
             "remaining_body": "{{item}}: {{count}} päeva jäänud ({{date}})"
-        }
+        },
+        "group_urgent": "Kiire",
+        "group_next": "Järgmisena"
     },
     "service": {
         "title": "Teenindus- ja Garantii Keskus",
@@ -2832,5 +2950,23 @@
             "unknown_origin": "Pääsuvõtmed pole sellel aadressil saadaval.",
             "unsupported_browser": "See brauser ei toeta pääsuvõtmeid."
         }
+    },
+    "home": {
+        "title": "Minu kodu",
+        "attention": "Vajab ülevaatamist",
+        "running_low": "Lõppemas"
+    },
+    "palette": {
+        "title": "Otsing",
+        "placeholder": "Otsi esemeid, tube või lehti",
+        "recent": "Hiljuti lisatud",
+        "show_all": "Näita kõiki tulemusi",
+        "actions": "Toimingud",
+        "add_named": "Lisa „{{name}}“",
+        "pages": "Lehed"
+    },
+    "offline": {
+        "title": "Ühendus puudub",
+        "body": "Serveriga {{brandName}} ei saa ühendust. See avaneb ise, kui ühendus taastub."
     }
 }

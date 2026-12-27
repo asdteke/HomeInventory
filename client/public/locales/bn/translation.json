@@ -83,7 +83,16 @@
             "box": "বাক্স",
             "no_box": "কোনো বাক্স নেই",
             "box_help": "এই আইটেমটি এক বাক্সে বরাদ্দ করুন। বরাদ্দের সময়, এটি বাক্সের সংরক্ষিত অবস্থান অনুসরণ করে।",
-            "box_location_title": "বাক্সের অবস্থান ব্যবহৃত হবে"
+            "box_location_title": "বাক্সের অবস্থান ব্যবহৃত হবে",
+            "error_date": "তারিখ দিন.মাস.বছর আকারে লিখুন।",
+            "error_price": "দাম সংখ্যায় লিখুন, দশমিকের পরে সর্বোচ্চ দুই ঘর।",
+            "error_currency": "মুদ্রার কোড লিখুন।",
+            "error_warranty_start": "ওয়ারেন্টি শুরু বা চালানের তারিখ দিন।",
+            "error_warranty_duration": "ওয়ারেন্টির মেয়াদ দিন।",
+            "date_format": "দিন.মাস.বছর",
+            "pick_date": "ক্যালেন্ডার থেকে বাছুন",
+            "invoice_warranty": "চালান ও ওয়ারেন্টি",
+            "file_limit": "PDF, ছবি বা লেখা, সর্বোচ্চ 10 MB"
         },
         "messages": {
             "quick_add_success": "✓ \"{{barcode}}\" দ্রুত যোগ করা হয়েছে - আপনি পরে এটি সম্পাদনা করতে পারেন",
@@ -210,7 +219,8 @@
         "record_count": "{{count}} রেকর্ড",
         "copied": "Copied",
         "print_copy_link": "Copy link",
-        "print_launcher_hint": "No print dialog opened? The app window may not support printing. Copy this page link and open it in your browser to print or save as PDF."
+        "print_launcher_hint": "No print dialog opened? The app window may not support printing. Copy this page link and open it in your browser to print or save as PDF.",
+        "move": "সরান"
     },
     "auth": {
         "login": {
@@ -405,7 +415,7 @@
         "have_account": "ইতিমধ্যেই একটি অ্যাকাউন্ট আছে?",
         "or": "or",
         "google_login": "গুগল দিয়ে চালিয়ে যান",
-        "login_issues": "লগইন সমস্যা সমাধানের জন্য উদাহরণস্বরূপ: john ••••••••",
+        "login_issues": "লগইন সমস্যার জন্য",
         "placeholder_username": "যেমন: জন",
         "placeholder_password": "••••••••",
         "login_two_factor": {
@@ -490,7 +500,7 @@
             "contains_email": "পাসওয়ার্ডে আপনার ইমেইল তথ্য থাকা উচিত নয়"
         },
         "account_locked": "খুব বেশি ব্যর্থ লগইন প্রচেষ্টা। দয়া করে {{minutes}} মিনিট পর পুনরায় চেষ্টা করুন।",
-        "password_guidance_v270": "পাসওয়ার্ড অবশ্যই কমপক্ষে {{min}} অক্ষর দীর্ঘ হতে হবে · 12+ ★"
+        "password_guidance_v270": "অন্তত {{min}}টি অক্ষর। {{recommended}} বা তার বেশি ভালো; ফাঁকা জায়গা চলবে।"
     },
     "navigation": {
         "home": "হোম",
@@ -560,7 +570,7 @@
             "title": "হোম",
             "description_ready": "আপনার ইনভেন্টরি অনুসন্ধান করুন, সাম্প্রতিক সংযোজনগুলি পর্যালোচনা করুন এবং পরবর্তী কাজে দ্রুত যান।",
             "description_empty": "এক স্পষ্ট শুরুবিন্দু থেকে একটি শান্ত, অনুসন্ধানযোগ্য হোম রেকর্ড তৈরি করতে শুরু করুন।",
-            "loading_description": "আপনার হোম ভিউ প্রস্তুত হচ্ছে। সাম্প্রতিক সংযোজন এবং দ্রুত অনুসন্ধান মুহূর্তে প্রদর্শিত হবে।"
+            "loading_description": "আপনার বাড়ির দৃশ্য প্রস্তুত হচ্ছে।"
         },
         "top_bar": {
             "beta": "বিটা",
@@ -646,10 +656,10 @@
         "search_item": "আইটেম অনুসন্ধান",
         "alerts": {
             "expired_title": "আইটেমগুলির মেয়াদ শেষ হয়েছে!",
-            "expired_desc": "আপনার সংগ্রহস্থলে {{count}}টি মেয়াদ শেষ হওয়া আইটেম রয়েছে। দয়া করে আপনার সুরক্ষার জন্য এগুলো পরীক্ষা করুন।",
+            "expired_desc": "মেয়াদোত্তীর্ণ আইটেম: {{count}}।",
             "view_items": "আইটেম দেখুন",
             "maintenance_title": "মেয়াদোত্তীর্ণ রক্ষণাবেক্ষণ কাজ!",
-            "maintenance_desc": "{{count}}টি মেয়াদোত্তীর্ণ রক্ষণাবেক্ষণ কাজ আছে। আপনার যন্ত্রপাতির আয়ু বাড়াতে রক্ষণাবেক্ষণ সম্পাদন করুন।",
+            "maintenance_desc": "বকেয়া কাজ: {{count}}।",
             "go_to_maintenance": "রক্ষণাবেক্ষণে যান",
             "low_stock_title": "কম স্টক সতর্কতা",
             "low_stock_desc": "{{count}} টি আইটেম আপনার ন্যূনতম স্টক সীমার নিচে নেমে গেছে।",
@@ -871,7 +881,12 @@
             "skipped_boxes": "{{count}} বিদ্যমান বাক্স এড়ানো হয়েছে।",
             "preview_maintenance": "রক্ষণাবেক্ষণ কাজ",
             "skipped_maintenance": "{{count}}টি বিদ্যমান রক্ষণাবেক্ষণ কাজ এড়ানো হয়েছে।",
-            "restored_maintenance": "{{count}}টি রক্ষণাবেক্ষণ কাজ পুনরুদ্ধার করা হয়েছে।"
+            "restored_maintenance": "{{count}}টি রক্ষণাবেক্ষণ কাজ পুনরুদ্ধার করা হয়েছে।",
+            "restore_row": "ব্যাকআপ থেকে ফেরান",
+            "restore_row_detail": "আগের রেকর্ড থেকে যায়, না থাকা রেকর্ড যোগ হয়।",
+            "choose_file": "ফাইল বাছুন",
+            "open_log": "দেখুন",
+            "unlock_failed": "পাসফ্রেজ ভুল অথবা ফাইলটি নষ্ট।"
         },
         "about": {
             "title": "অ্যাপ্লিকেশন সম্পর্কে",
@@ -980,7 +995,8 @@
             "revoke_devices_desc": "সমস্ত মনে রাখা ডিভাইস মুছে ফেলুন, পরবর্তী লগইনে 2FA প্রয়োজন",
             "devices_revoked": "{{count}} বিশ্বাসযোগ্য ডিভাইস(m) মুছে ফেলা হয়েছে",
             "devices_error": "ডিভাইস বাতিল করতে ব্যর্থ",
-            "preparing_setup": "আপনার প্রমাণীকরণ সেটআপ প্রস্তুত করা হচ্ছে..."
+            "preparing_setup": "আপনার প্রমাণীকরণ সেটআপ প্রস্তুত করা হচ্ছে...",
+            "confirm_saved_first": "বন্ধ করার আগে নিশ্চিত করুন যে কোডগুলো সংরক্ষণ করেছেন।"
         },
         "danger_zone": {
             "title": "অ্যাকাউন্ট",
@@ -1003,7 +1019,8 @@
             "security": "নিরাপত্তা",
             "data": "তথ্য",
             "preferences": "পছন্দসমূহ",
-            "about": "অ্যাকাউন্ট এবং ঘর"
+            "about": "অ্যাকাউন্ট এবং ঘর",
+            "borrow": "ধারের অনুরোধ"
         },
         "workspace_section": {
             "eyebrow": "অ্যাকাউন্ট এবং গৃহস্থালীর অ্যাক্সেস",
@@ -1077,6 +1094,11 @@
             "description": "আইটেম পরিবর্তন, স্টক আপডেট, সংযুক্তি এবং বাল্ক ক্রিয়াকলাপগুলির সুরক্ষিত ইতিহাস পর্যালোচনা করুন।",
             "encrypted_title": "কার্যকলাপের রেকর্ডগুলি সুরক্ষিত সংরক্ষণ করা হয়",
             "encrypted_body": "নতুন কার্যকলাপের কাজ এবং বিবরণ ডাটাবেসে এঙ্ক্রিপ্ট করা অবস্থায় সংরক্ষিত হয় এবং শুধুমাত্র আপনার সক্রিয় সেশনের জন্য ডিক্রিপ্ট করা হয়।"
+        },
+        "install": {
+            "title": "অ্যাপ হিসেবে ইনস্টল করুন",
+            "apple": "Safari-তে “শেয়ার” চাপুন, তারপর “হোম স্ক্রিনে যোগ করুন”।",
+            "action": "ইনস্টল করুন"
         }
     },
     "inventory": {
@@ -1241,7 +1263,8 @@
             "item_label": "আইটেম লেবেল"
         },
         "all_boxes": "সমস্ত বাক্স",
-        "box_filter_label": "বাক্স অনুযায়ী ফিল্টার করুন"
+        "box_filter_label": "বাক্স অনুযায়ী ফিল্টার করুন",
+        "show_results": "{{count}}টি আইটেম দেখান"
     },
     "categories": {
         "title": "বিভাগসমূহ",
@@ -1286,12 +1309,34 @@
         "deleted": "বিষয়শ্রেণী মুছে ফেলা হয়েছে",
         "not_found": "বিভাগ খুঁজে পাওয়া যায়নি",
         "name_required": "Name required",
-        "load_error": "Error loading",
+        "load_error": "লোড করা যায়নি",
         "add_error": "Error adding",
         "update_error": "Error updating",
         "color_required": "রঙটি #RRGGBB ফরম্যাটে হতে হবে",
         "empty_description": "কিছু বিভাগ তৈরি করুন যাতে নতুন আইটেমগুলো একই কাঠামো অনুসরণ করে এবং পরে স্ক্যান করা সহজ হয়।",
-        "empty_title": "এখনও কোনো বিভাগ নেই"
+        "empty_title": "এখনও কোনো বিভাগ নেই",
+        "icons": {
+            "general": "সাধারণ",
+            "kitchen": "রান্নাঘর",
+            "electronics": "ইলেকট্রনিক্স",
+            "hobbies": "শখ",
+            "furniture": "আসবাবপত্র",
+            "clothing": "পোশাক",
+            "books": "বই",
+            "tools": "সরঞ্জাম",
+            "sports": "খেলাধুলা",
+            "games": "গেম",
+            "music": "সংগীত",
+            "garden": "বাগান",
+            "lighting": "আলো",
+            "appliances": "গৃহস্থালি যন্ত্র",
+            "cleaning": "পরিষ্কার",
+            "repair": "মেরামত",
+            "bags": "ব্যাগ",
+            "health": "স্বাস্থ্য",
+            "kids": "শিশু",
+            "gifts": "উপহার"
+        }
     },
     "rooms": {
         "title": "রুম",
@@ -1363,7 +1408,7 @@
         "deleted": "রুম মুছে ফেলা হয়েছে",
         "not_found": "রুম খুঁজে পাওয়া যায়নি",
         "name_required": "Name required",
-        "load_error": "Error loading",
+        "load_error": "লোড করা যায়নি",
         "add_error": "Error adding",
         "update_error": "Error updating",
         "empty_description": "রান্নাঘর, স্টোরেজ বা গ্যারেজের মতো কক্ষ তৈরি করুন যাতে আইটেমের অবস্থান নিয়মিত থাকে এবং খুঁজে পাওয়া সহজ হয়।",
@@ -1533,7 +1578,11 @@
             "format_hint": "HTML সমর্থিত। উদাহরণস্বরূপ: <b>বোল্ড</b>, <i>ইটালিক</i>, <a href=\"...\">লিঙ্ক</a>",
             "from_label": "প্রেরক",
             "load_failed_title": "ইমেল টুলস লোড করতে পারেনি",
-            "success_title": "ইমেল প্রেরণ করা হয়েছে"
+            "success_title": "ইমেল প্রেরণ করা হয়েছে",
+            "limit_label": "সীমা",
+            "recipient": "প্রাপক",
+            "message_label": "বার্তা",
+            "limit_reached": "পাঠানোর সীমা শেষ। এক মিনিট পরে আবার চেষ্টা করুন।"
         },
         "overview": {
             "email_warning_title": "ইমেইল ডেলিভারি কনফিগার করা হয়নি",
@@ -1592,6 +1641,24 @@
                 "system": "সিস্টেমের স্বাস্থ্য",
                 "system_body": "{{count}} ঘন্টা আপটাইম",
                 "storage_chip": "{{count}} MB আপলোড"
+            },
+            "tab": "সারসংক্ষেপ",
+            "facts": {
+                "new_today": "আজ নতুন",
+                "new_week": "গত ৭ দিনে নতুন",
+                "locked": "সাইন-ইন বন্ধ",
+                "memberships": "সদস্যপদ",
+                "join_requests": "যোগদানের অপেক্ষমাণ অনুরোধ",
+                "shared": "শেয়ার করা",
+                "private": "ব্যক্তিগত",
+                "lent": "ধার দেওয়া",
+                "server": "সার্ভার",
+                "memory": "মেমরি ব্যবহার",
+                "uptime": "চালু থাকার সময়",
+                "hours": "{{value}} ঘণ্টা",
+                "uploads": "আপলোড করা ফাইল",
+                "email_ready": "প্রস্তুত",
+                "email_missing": "সেট করা নেই"
             }
         },
         "meta": {
@@ -1617,7 +1684,7 @@
         "attempts_reset": "Attempts reset",
         "stats_loaded": "Stats loaded",
         "logs_loaded": "লগ লোড করা হয়েছে",
-        "load_error": "Error loading",
+        "load_error": "লোড করা যায়নি",
         "action_error": "Action error",
         "load_failed_body": "প্রশাসক রুট খোলা আছে, কিন্তু ওভারভিউ ডেটা আসেনি। আপনি পাতা ছাড়াই পুনরায় চেষ্টা করতে পারেন।",
         "load_failed_title": "প্রশাসক ওভারভিউ লোড করতে পারেনি"
@@ -1625,6 +1692,51 @@
     "landing": {
         "nav": {
             "login": "লগইন"
+        },
+        "title": "জানুন ঘরের কোন জিনিস কোথায়।",
+        "lead": "ছবি তুলুন আর রুম বাছুন। ড্রিল লাগলে শুধু খুঁজে নিন।",
+        "start": "অ্যাকাউন্ট খুলুন",
+        "search_label": "নমুনা বাড়িতে খুঁজুন",
+        "search_placeholder": "চেষ্টা করুন: আইটেম বা রুম",
+        "boxes": {
+            "title": "বাক্স না খুলেই ভেতরে দেখুন।",
+            "text": "লেবেল সেঁটে ফোনে স্ক্যান করুন। এগুলোর একটি চেষ্টা করুন।",
+            "scan": "লেবেল স্ক্যান করুন"
+        },
+        "loans": {
+            "title": "কার কাছে আছে মনে রাখুন।",
+            "text": "কে ধার নিল আর কবে ফেরত দেবে লিখে রাখুন। দিন পেরোলে মনে করিয়ে দেওয়া হয়।"
+        },
+        "vault": {
+            "title": "আপনার ভল্ট শুধু আপনিই পড়তে পারেন।",
+            "text": "এটি আপনার নিজের ডিভাইসে এনক্রিপ্ট হয়। সার্ভার শুধু অর্থহীন অক্ষর দেখে।",
+            "you": "আপনি",
+            "server": "সার্ভার",
+            "passport": "পাসপোর্ট নম্বর",
+            "door": "দরজার কোড",
+            "wifi": "Wi-Fi পাসওয়ার্ড"
+        },
+        "own": {
+            "title": "এটি আপনার নিজের কম্পিউটারে চলে।",
+            "text": "আপনার রেকর্ড আপনার কাছেই থাকে। বিনামূল্যে, ওপেন সোর্স, কোনো সাবস্ক্রিপশন নেই।",
+            "download": "অ্যাপ ডাউনলোড করুন",
+            "server": "সার্ভার বা NAS",
+            "source": "সোর্স কোড"
+        },
+        "end": "একটি রুম দিয়ে শুরু করুন।",
+        "demo": {
+            "drill": "তারহীন ড্রিল",
+            "camera": "ক্যামেরা",
+            "plant": "স্নেক প্ল্যান্ট",
+            "headphones": "হেডফোন",
+            "kettle": "কেটলি",
+            "guitar": "অ্যাকোস্টিক গিটার",
+            "suitcase": "স্যুটকেস",
+            "lamp": "টেবিল ল্যাম্প",
+            "radio": "রেডিও",
+            "books": "রান্নার বই",
+            "mug": "মগ",
+            "bottle": "জলপাই তেল"
         }
     },
     "intro": {
@@ -1720,7 +1832,8 @@
         "local_not_found": "আপনার ইনভেন্টরিতে নেই",
         "local_not_found_msg": "আপনি বারকোডটি আগের মতো ব্যবহার করতে পারেন বা অনলাইন পণ্য খোঁজ বেছে নিতে পারেন।",
         "search_online": "অনলাইনে অনুসন্ধান করুন",
-        "online_search_privacy": "অনলাইন অনুসন্ধান এই বারকোডের জন্য সর্বজনীন পণ্য ডাটাবেস পরীক্ষা করবে।"
+        "online_search_privacy": "অনলাইন অনুসন্ধান এই বারকোডের জন্য সর্বজনীন পণ্য ডাটাবেস পরীক্ষা করবে।",
+        "torch": "টর্চ"
     },
     "item_qr": {
         "hint_mobile": "📱 দ্রুত আইটেমে অ্যাক্সেস করতে আপনার ফোন দিয়ে এই QR কোডটি স্ক্যান করুন",
@@ -2237,7 +2350,7 @@
         "not_found": "অবস্থান খুঁজে পাওয়া যায়নি",
         "name_required": "Name required",
         "room_required": "Room required",
-        "load_error": "Error loading",
+        "load_error": "লোড করা যায়নি",
         "add_error": "Error adding",
         "update_error": "Error updating",
         "delete_error": "Error deleting"
@@ -2268,7 +2381,8 @@
         "joined": "Joined house",
         "invalid_key": "Invalid key",
         "members_loaded": "Members loaded",
-        "key_copied": "Key copied"
+        "key_copied": "Key copied",
+        "unplaced": "এখনো রুম নেই"
     },
     "errors": {
         "generic": "একটি ত্রুটি ঘটেছে",
@@ -2448,7 +2562,8 @@
             "has_tasks": "{{count}}টি কাজ",
             "new_item_warning_title": "আইটেম সংরক্ষণ মুলতুবি",
             "new_item_warning_desc": "আপনাকে প্রথমে এই আইটেমটি সংরক্ষণ করতে হবে একটি রক্ষণাবেক্ষণ সময়সূচি যোগ করার জন্য।",
-            "manage_desc": "এই যন্ত্রপাতি বা আইটেমের রক্ষণাবেক্ষণ সময়সূচি পরিচালনা করুন।"
+            "manage_desc": "এই যন্ত্রপাতি বা আইটেমের রক্ষণাবেক্ষণ সময়সূচি পরিচালনা করুন।",
+            "frequency_hint": "এককালীন কাজের জন্য খালি রাখুন"
         },
         "fields": {
             "task_name": "কাজের নাম",
@@ -2468,7 +2583,8 @@
         },
         "detail_card_desc": "এই আইটেমের জন্য নির্ধারিত পর্যায়ক্রমিক বা এক-মাত্রার রক্ষণাবেক্ষণ ট্র্যাকিং।",
         "no_tasks": "এই আইটেমের জন্য কোনো রক্ষণাবেক্ষণ কাজ ভাগ করা হয়নি।",
-        "confirm_delete": "এই কাজটি মুছে ফেলা হবে। আপনি কি নিশ্চিত?"
+        "confirm_delete": "এই কাজটি মুছে ফেলা হবে। আপনি কি নিশ্চিত?",
+        "group_planned": "পরিকল্পিত"
     },
     "error_boundary": {
         "title": "কিছু একটা রিফ্রেশ দরকার",
@@ -2548,7 +2664,9 @@
             "borrow_close_title": "ঋণ ফেরত শীঘ্রই প্রয়োজন",
             "date_body": "{{item}}: {{date}}",
             "remaining_body": "{{item}}: {{count}} দিন বাকি ({{date}})"
-        }
+        },
+        "group_urgent": "জরুরি",
+        "group_next": "এরপর"
     },
     "service": {
         "title": "সার্ভিস এবং ওয়ারেন্টি কেন্দ্র",
@@ -2832,5 +2950,23 @@
             "unknown_origin": "এই ঠিকানায় পাসকী উপলব্ধ নয়।",
             "unsupported_browser": "এই ব্রাউজার পাসকী সমর্থন করে না।"
         }
+    },
+    "home": {
+        "title": "আমার বাড়ি",
+        "attention": "নজর দরকার",
+        "running_low": "ফুরিয়ে আসছে"
+    },
+    "palette": {
+        "title": "খুঁজুন",
+        "placeholder": "আইটেম, রুম বা পাতা খুঁজুন",
+        "recent": "সম্প্রতি যোগ করা",
+        "show_all": "সব ফলাফল দেখান",
+        "actions": "কাজ",
+        "add_named": "“{{name}}” যোগ করুন",
+        "pages": "পাতা"
+    },
+    "offline": {
+        "title": "সংযোগ নেই",
+        "body": "আপনার {{brandName}} সার্ভারে পৌঁছানো যাচ্ছে না। সংযোগ ফিরলে নিজে থেকেই খুলবে।"
     }
 }
