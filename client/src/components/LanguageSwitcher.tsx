@@ -2,6 +2,7 @@ import { useState, useMemo, useEffect, useRef, useId } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Globe, Search, X, Check, ChevronDown } from 'lucide-react';
 import { createPortal } from 'react-dom';
+import SheetGrip from './SheetGrip';
 import Tooltip from './Tooltip';
 import { useDialogFocus } from '../hooks/useDialogFocus';
 import { PRODUCT_LANGUAGE_OPTIONS, resolveSupportedLanguageCode } from '../utils/languageSupport';
@@ -151,6 +152,7 @@ export default function LanguageSwitcher({
                     }}
                 >
                     <div ref={modalRef} role="dialog" aria-modal="true" aria-labelledby={titleId} tabIndex={-1} className="dialog language-dialog">
+                        <SheetGrip onClose={() => setIsOpen(false)} />
                         <header className="dialog-head">
                             <div><h2 id={titleId}>{t('settings.select_language')}</h2></div>
                             <button type="button" onClick={() => setIsOpen(false)} aria-label={t('common.close')} className="icon-btn">

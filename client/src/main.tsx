@@ -2,6 +2,7 @@ import ReactDOM from 'react-dom/client'
 import App from './App'
 import './styles/app.css'
 import './i18n';
+import './lib/install';
 
 function isPrivateLocalHost(hostname: string) {
     return (

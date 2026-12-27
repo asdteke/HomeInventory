@@ -4,6 +4,7 @@ import { createPortal } from 'react-dom';
 import { RotateCcw, X, ZoomIn, ZoomOut } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 import SecureImage from './SecureImage';
+import { useBackToClose } from '../hooks/useBackToClose';
 import { glass } from '../lib/glass';
 
 interface FullscreenImageProps {
@@ -34,6 +35,7 @@ export default function FullscreenImage({
         setOpen(false);
         setZoom(1);
     };
+    useBackToClose(close, open);
 
     useEffect(() => {
         if (!open) {

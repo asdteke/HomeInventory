@@ -361,6 +361,20 @@ export default function ItemForm() {
         updateImagePreview(file, setPhotoPreview);
     };
 
+    // Telefonun paylaş menüsünden gelen fotoğrafı servis çalışanı bırakır; form alır ve siler.
+    useEffect(() => {
+        if (!searchParams.has('shared') || !('caches' in window)) return;
+        void caches.open('shared-photo').then(async (cache) => {
+            const shared = await cache.match('/shared-photo');
+            if (!shared) return;
+            await cache.delete('/shared-photo');
+            const blob = await shared.blob();
+            handlePhotoChange(new File([blob], decodeURIComponent(shared.headers.get('X-File-Name') || '') || 'photo.jpg', { type: blob.type }));
+        }).catch(() => undefined);
+        // Yalnız form ilk açıldığında alınır.
+        // eslint-disable-next-line react-hooks/exhaustive-deps
+    }, []);
+
     const handleRemovePhoto = () => {
         if (photo) {
             setPhoto(null);

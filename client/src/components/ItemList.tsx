@@ -11,6 +11,7 @@ import PageLink from './PageLink';
 import { EmptyState, LoadingState } from './ProductUI';
 import SegmentedToggle from './SegmentedToggle';
 import { useAuth } from '../context/AuthContext';
+import { useMediaQuery } from '../hooks/useMediaQuery';
 import { glass } from '../lib/glass';
 import { fetchWithCache, getCachedData, hasCache, invalidateCache } from '../utils/apiCache';
 import { getCategoryPresentation } from '../utils/categoryDisplay';
@@ -66,6 +67,7 @@ export default function ItemList() {
 
     const [view, setView] = useState<'grid' | 'list'>(() => (window.localStorage.getItem(VIEW_KEY) === 'list' ? 'list' : 'grid'));
     const [filtersOpen, setFiltersOpen] = useState(false);
+    const isPhone = useMediaQuery('(max-width: 640px)');
     const [menuOpen, setMenuOpen] = useState(false);
     const menuRef = useRef<HTMLDivElement>(null);
     const [picking, setPicking] = useState(false);
@@ -286,6 +288,14 @@ export default function ItemList() {
     const isFiltered = activeFields.length > 0 || Boolean(filter('search') || filter('category_id'));
     const clearFilters = () => setFilters(Object.fromEntries(FILTER_KEYS.filter((key) => key !== 'sort').map((key) => [key, ''])));
 
+    const closeFilters = useCallback(() => setFiltersOpen(false), []);
+    const filterSelects = filterFields.map(({ key, label, any, options }) => (
+        <select key={key} className={`input-field ${filter(key) ? 'is-set' : ''}`} aria-label={label} value={filter(key)} onChange={(event) => setFilters(key === 'room_id' ? { room_id: event.target.value, location_id: '' } : { [key]: event.target.value })}>
+            <option value="">{any}</option>
+            {options.map(([value, name]) => <option key={value} value={value}>{name}</option>)}
+        </select>
+    ));
+
     if (loading) return <LoadingState title={t('common.loading')} />;
 
     const renderPick = (item: any) => canEdit(item) && (
@@ -356,16 +366,20 @@ export default function ItemList() {
                 </div>
             </div>
 
-            {filtersOpen && (
-                <div className="filter-panel">
-                    {filterFields.map(({ key, label, any, options }) => (
-                        <select key={key} className="input-field" aria-label={label} value={filter(key)} onChange={(event) => setFilters(key === 'room_id' ? { room_id: event.target.value, location_id: '' } : { [key]: event.target.value })}>
-                            <option value="">{any}</option>
-                            {options.map(([value, name]) => <option key={value} value={value}>{name}</option>)}
-                        </select>
-                    ))}
-                </div>
-            )}
+            {filtersOpen && !isPhone && <div className="filter-panel">{filterSelects}</div>}
+            <ModalDialog
+                isOpen={filtersOpen && isPhone}
+                title={t('common.filter')}
+                onClose={closeFilters}
+                footer={(
+                    <>
+                        {isFiltered && <button type="button" className="btn-secondary" onClick={clearFilters}>{t('common.clear')}</button>}
+                        <button type="button" className="btn-primary" onClick={closeFilters}>{t('inventory.show_results', { count: items.length, defaultValue: 'Show {{count}} items' })}</button>
+                    </>
+                )}
+            >
+                <div className="grid gap-2">{filterSelects}</div>
+            </ModalDialog>
 
             {(activeFields.length > 0 || filter('search')) && (
                 <div className="filter-tokens">

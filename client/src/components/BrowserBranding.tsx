@@ -39,10 +39,10 @@ const CUSTOM_FAVICON_PATHS = {
 const THEME_COLORS = {
     light: typeof __APP_THEME_COLOR_LIGHT__ === 'string' && __APP_THEME_COLOR_LIGHT__.trim()
         ? __APP_THEME_COLOR_LIGHT__.trim()
-        : '#f6f2e9',
+        : '#ffffff',
     dark: typeof __APP_THEME_COLOR_DARK__ === 'string' && __APP_THEME_COLOR_DARK__.trim()
         ? __APP_THEME_COLOR_DARK__.trim()
-        : '#1a1f1c'
+        : '#0a0a0b'
 };
 
 const MANIFEST_PATHS = {

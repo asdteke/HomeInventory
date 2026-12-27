@@ -4,6 +4,7 @@ import { useNavigate } from 'react-router';
 import { useTranslation } from 'react-i18next';
 import { Box, DoorOpen, Plus, ScanLine, Search } from 'lucide-react';
 import ItemThumb from './ItemThumb';
+import { useBackToClose } from '../hooks/useBackToClose';
 import { useItemIndex } from '../hooks/useItemIndex';
 import { useRooms } from '../hooks/useRooms';
 import { transitionPage } from '../lib/pageTransition';
@@ -45,6 +46,7 @@ export default function CommandPalette({ onClose, onScan, links }: CommandPalett
     const listRef = useRef<HTMLDivElement>(null);
     const items = useItemIndex();
     const rooms = useRooms();
+    useBackToClose(onClose);
 
     useEffect(() => {
         const previous = document.activeElement as HTMLElement | null;
@@ -153,7 +155,7 @@ export default function CommandPalette({ onClose, onScan, links }: CommandPalett
                         autoComplete="off"
                         spellCheck={false}
                     />
-                    <button type="button" className="palette-close" onClick={onClose} aria-label={t('common.close')}>esc</button>
+                    <button type="button" className="palette-close" onClick={onClose} aria-label={t('common.close')}><kbd>esc</kbd><span>{t('common.cancel')}</span></button>
                 </label>
                 <div className="palette-list" id="palette-list" role="listbox" ref={listRef}>
                     {entries.map((entry, index) => (

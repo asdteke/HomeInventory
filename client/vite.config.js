@@ -109,18 +109,17 @@ function createPwaManifest({
         background_color: backgroundColor,
         theme_color: themeColor,
         categories: ['productivity', 'utilities'],
-        icons: [
-            {
-                src: icon192Path,
-                sizes: '192x192',
-                type: 'image/png'
-            },
-            {
-                src: icon512Path,
-                sizes: '512x512',
-                type: 'image/png'
-            }
-        ]
+        icons: ['any', 'maskable'].flatMap((purpose) => [
+            { src: icon192Path, sizes: '192x192', type: 'image/png', purpose },
+            { src: icon512Path, sizes: '512x512', type: 'image/png', purpose }
+        ]),
+        // A photo shared from the phone's gallery opens as a new item.
+        share_target: {
+            action: '/share-target',
+            method: 'POST',
+            enctype: 'multipart/form-data',
+            params: { title: 'title', files: [{ name: 'photo', accept: ['image/*'] }] }
+        }
     }, null, 2);
 }
 
@@ -184,9 +183,35 @@ async function getCachedAppShell(cache) {
     );
 }
 
+// The shared photo waits here only until the item form picks it up.
+async function receiveSharedPhoto(request) {
+    const target = new URL('/items/new', self.location.origin);
+    try {
+        const form = await request.formData();
+        const photo = form.getAll('photo').find((file) => file && file.size);
+        const title = String(form.get('title') || '').trim().slice(0, 120);
+        if (title) target.searchParams.set('name', title);
+        if (photo) {
+            const cache = await caches.open('shared-photo');
+            await cache.put('/shared-photo', new Response(photo, {
+                headers: { 'Content-Type': photo.type, 'X-File-Name': encodeURIComponent(photo.name) }
+            }));
+            target.searchParams.set('shared', '1');
+        }
+    } catch (error) {
+        console.warn('Shared photo could not be read:', error);
+    }
+    return Response.redirect(target.href, 303);
+}
+
 self.addEventListener('fetch', (event) => {
     const { request } = event;
     const requestUrl = new URL(request.url);
+
+    if (request.method === 'POST' && requestUrl.origin === self.location.origin && requestUrl.pathname === '/share-target') {
+        event.respondWith(receiveSharedPhoto(request));
+        return;
+    }
 
     if (request.method !== 'GET') return;
     if (requestUrl.origin !== self.location.origin) return;
@@ -467,12 +492,12 @@ export default defineConfig(({ command, mode }) => {
     const faviconPath = faviconLightPath;
     const themeColors = {
         light: {
-            themeColor: String(env.APP_PWA_THEME_COLOR_LIGHT || '#f6f2e9').trim(),
-            backgroundColor: String(env.APP_PWA_BACKGROUND_COLOR_LIGHT || '#f6f2e9').trim()
+            themeColor: String(env.APP_PWA_THEME_COLOR_LIGHT || '#ffffff').trim(),
+            backgroundColor: String(env.APP_PWA_BACKGROUND_COLOR_LIGHT || '#ffffff').trim()
         },
         dark: {
-            themeColor: String(env.APP_PWA_THEME_COLOR_DARK || '#1a1f1c').trim(),
-            backgroundColor: String(env.APP_PWA_BACKGROUND_COLOR_DARK || '#1a1f1c').trim()
+            themeColor: String(env.APP_PWA_THEME_COLOR_DARK || '#0a0a0b').trim(),
+            backgroundColor: String(env.APP_PWA_BACKGROUND_COLOR_DARK || '#0a0a0b').trim()
         }
     };
     const appleTouchIconLightPath = withAssetVersion(env.APP_PWA_APPLE_TOUCH_ICON_LIGHT || '/pwa/apple-touch-icon-light.png', assetVersion);

@@ -1,6 +1,7 @@
 import React, { Suspense, lazy, useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import { Link, Outlet, useLocation, useNavigate, useNavigationType } from 'react-router';
 import { useTranslation } from 'react-i18next';
+import SheetGrip from './SheetGrip';
 import { useAuth } from '../context/AuthContext';
 import {
     ArrowRightLeft, Box, Home, KeyRound, LogOut, Menu, Moon, Package,
@@ -512,6 +513,7 @@ export default function Layout() {
                         tabIndex={-1}
                         className="drawer-panel"
                     >
+                        <SheetGrip onClose={closeMobileMenu} always />
                         <div className="drawer-head">
                             <span className="avatar">{userInitial}</span>
                             <Link to="/settings#settings-account" onClick={closeMobileMenu} className="min-w-0 flex-1 truncate font-semibold">{user?.username}</Link>

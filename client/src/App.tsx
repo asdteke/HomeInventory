@@ -1,4 +1,5 @@
 import { Suspense, lazy, useEffect, useState, type ComponentType } from 'react';
+import OfflineScreen from './components/OfflineScreen';
 import { BrowserRouter as Router, Routes, Route, Navigate, Outlet, useLocation, useParams } from 'react-router';
 import { AuthProvider, useAuth } from './context/AuthContext';
 import { ThemeProvider } from './context/ThemeContext';
@@ -209,13 +210,14 @@ function ItemLabelRoute() {
 }
 
 function AppRoutes() {
-    const { user } = useAuth();
+    const { user, unreachable } = useAuth();
     const signedIn = Boolean(user);
     useEffect(() => {
         if (!signedIn) return undefined;
         const timer = window.setTimeout(() => { void preloadPages(); }, 300);
         return () => window.clearTimeout(timer);
     }, [signedIn]);
+    if (unreachable) return <OfflineScreen />;
     return (
         <Suspense fallback={<FullscreenSpinner />}>
             <Routes>

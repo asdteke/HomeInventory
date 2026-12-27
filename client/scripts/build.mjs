@@ -16,10 +16,10 @@ const homeInventoryBuildEnv = {
     APP_BRAND_KEY: 'homeinventory',
     APP_BRAND_NAME: 'HomeInventory',
     APP_PWA_MANIFEST_ID: '/app/homeinventory/20260519-pwa-assets',
-    APP_PWA_THEME_COLOR_LIGHT: '#f6f2e9',
-    APP_PWA_BACKGROUND_COLOR_LIGHT: '#f6f2e9',
-    APP_PWA_THEME_COLOR_DARK: '#1a1f1c',
-    APP_PWA_BACKGROUND_COLOR_DARK: '#1a1f1c',
+    APP_PWA_THEME_COLOR_LIGHT: '#ffffff',
+    APP_PWA_BACKGROUND_COLOR_LIGHT: '#ffffff',
+    APP_PWA_THEME_COLOR_DARK: '#0a0a0b',
+    APP_PWA_BACKGROUND_COLOR_DARK: '#0a0a0b',
     APP_SITE_URL: 'http://localhost:3001',
     APP_VERSION: JSON.parse(readFileSync(new URL('../package.json', import.meta.url), 'utf8')).version,
     APP_MIN_PASSWORD_LENGTH: '8',
@@ -82,10 +82,10 @@ child.once('exit', (code, signal) => {
     const offlinePath = join(fileURLToPath(new URL(`../${outputDirectory}/`, import.meta.url)), 'offline.html');
     const offlineHtml = readFileSync(offlinePath, 'utf8')
         .replaceAll('__APP_BRAND_NAME__', effectiveBuildEnv.APP_BRAND_NAME || 'HomeInventory')
-        .replaceAll('__APP_THEME_COLOR_LIGHT__', effectiveBuildEnv.APP_PWA_THEME_COLOR_LIGHT || '#f6f2e9')
-        .replaceAll('__APP_BACKGROUND_COLOR_LIGHT__', effectiveBuildEnv.APP_PWA_BACKGROUND_COLOR_LIGHT || '#f6f2e9')
-        .replaceAll('__APP_THEME_COLOR_DARK__', effectiveBuildEnv.APP_PWA_THEME_COLOR_DARK || '#1a1f1c')
-        .replaceAll('__APP_BACKGROUND_COLOR_DARK__', effectiveBuildEnv.APP_PWA_BACKGROUND_COLOR_DARK || '#1a1f1c');
+        .replaceAll('__APP_THEME_COLOR_LIGHT__', effectiveBuildEnv.APP_PWA_THEME_COLOR_LIGHT || '#ffffff')
+        .replaceAll('__APP_BACKGROUND_COLOR_LIGHT__', effectiveBuildEnv.APP_PWA_BACKGROUND_COLOR_LIGHT || '#ffffff')
+        .replaceAll('__APP_THEME_COLOR_DARK__', effectiveBuildEnv.APP_PWA_THEME_COLOR_DARK || '#0a0a0b')
+        .replaceAll('__APP_BACKGROUND_COLOR_DARK__', effectiveBuildEnv.APP_PWA_BACKGROUND_COLOR_DARK || '#0a0a0b');
 
     if (/__APP_[A-Z0-9_]+__/.test(offlineHtml)) {
         console.error('Offline page still contains unresolved brand placeholders.');

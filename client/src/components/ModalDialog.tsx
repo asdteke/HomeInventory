@@ -3,6 +3,7 @@ import { useEffect, useId, useRef } from 'react';
 import { createPortal } from 'react-dom';
 import { useTranslation } from 'react-i18next';
 import { X } from 'lucide-react';
+import SheetGrip from './SheetGrip';
 
 let bodyScrollLockCount = 0;
 let bodyOverflowBeforeLock = '';
@@ -128,6 +129,7 @@ export default function ModalDialog({
                 className={`dialog ${widthClassName}`.trim()}
                 data-tone={tone}
             >
+                <SheetGrip onClose={onClose} />
                 <header className="dialog-head">
                     <div>
                         <h2 id={titleId} className="flex items-center gap-2.5">

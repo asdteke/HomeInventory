@@ -379,6 +379,10 @@ app.use(express.static(clientDist, {
     }
 }));
 
+// The service worker answers shares from an installed phone app; without one the
+// form still opens, just without the photo.
+app.post('/share-target', (_req, res) => res.redirect(303, '/items/new'));
+
 app.use('/api/backup/import', express.json({ limit: FULL_BACKUP_JSON_LIMIT }));
 app.use(express.json({ limit: '5mb' }));
 app.use(cookieParser());

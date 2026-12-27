@@ -126,6 +126,7 @@
   .palette-field svg { width: 20px; height: 20px; }
   .palette-field input { flex: 1; min-width: 0; height: 60px; font-size: 18px; background: none; outline: none; }
   .palette-close { padding: 5px 11px; border-radius: 14px; font-size: 13px; font-weight: 500; color: var(--hi-text-soft); background: var(--hi-select); }
+  .palette-close kbd { font: inherit; } .palette-close span { display: none; }
   .palette-list { overflow: auto; padding: 0 8px 10px; }
   .palette-group { padding: 12px 12px 5px; font-size: 13px; color: var(--hi-text-soft); }
   .palette-entry { display: flex; align-items: center; gap: 12px; min-height: 44px; padding: 6px 12px; border-radius: 16px; cursor: pointer; }
@@ -137,5 +138,5 @@
   .palette-copy :is(strong, small) { display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
   .palette-copy strong { font-weight: 600; } .palette-copy small { font-size: 13.5px; color: var(--hi-text-soft); }
   .palette-entry > .palette-meta { flex: none !important; font-size: 13.5px; color: var(--hi-text-soft); font-variant-numeric: tabular-nums; }
-  @media (max-width: 640px) { .palette-scrim { padding: 0; } .palette { max-width: none; max-height: none; height: 100dvh; border-radius: 0; padding-top: env(safe-area-inset-top); } }
+  @media (max-width: 640px) { .palette-scrim { padding: 0; } .palette-close { padding: 10px 4px; background: none; font-size: 16px; } .palette-close kbd { display: none; } .palette-close span { display: inline; } .palette { max-width: none; max-height: none; height: 100dvh; border-radius: 0; padding-top: env(safe-area-inset-top); } }
 }

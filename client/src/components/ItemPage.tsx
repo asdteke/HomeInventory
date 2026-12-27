@@ -12,6 +12,7 @@ import PageLink from './PageLink';
 import { EmptyState, LoadingState } from './ProductUI';
 import SecureImage from './SecureImage';
 import { useAuth } from '../context/AuthContext';
+import { useBackToClose } from '../hooks/useBackToClose';
 import { glass } from '../lib/glass';
 import { morph, transitionPage } from '../lib/pageTransition';
 import { fetchWithCache, getCachedData, invalidateCache } from '../utils/apiCache';
@@ -86,6 +87,7 @@ export default function ItemPage() {
     }, { heroId: id });
 
     const closeZoom = useCallback(() => morph(lightboxRef.current?.querySelector('img') || null, () => flushSync(() => setZoomed('')), () => zoomSourceRef.current), []);
+    useBackToClose(closeZoom, Boolean(zoomed));
     const openZoom = (src: string, source: HTMLElement | null) => {
         zoomSourceRef.current = source;
         morph(source, () => flushSync(() => setZoomed(src)), () => lightboxRef.current?.querySelector('img') || null);
