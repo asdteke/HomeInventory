@@ -373,6 +373,11 @@ pub(crate) async fn open_app_window(
         // window was showing.
         SIDEBAR_MODE.store(SidebarMode::Expanded.as_u8(), Ordering::SeqCst);
         let (sidebar, content) = sidebar_layout(1280.0, 820.0, sidebar_mode());
+        // Same surface as the sidebar's own CSS, so it does not flash on open.
+        let sidebar_background = match window.theme() {
+            Ok(tauri::Theme::Dark) => tauri::window::Color(25, 25, 27, 255),
+            _ => tauri::window::Color(243, 243, 245, 255),
+        };
         // The content goes in first so the sidebar, and its panel drawer,
         // stay above it.
         window
@@ -391,7 +396,7 @@ pub(crate) async fn open_app_window(
         window
             .add_child(
                 WebviewBuilder::new(SIDEBAR_WEBVIEW_LABEL, WebviewUrl::App("index.html".into()))
-                    .background_color(tauri::window::Color(24, 29, 26, 255)),
+                    .background_color(sidebar_background),
                 LogicalPosition::new(sidebar.x, 0.0),
                 LogicalSize::new(sidebar.width, sidebar.height),
             )
