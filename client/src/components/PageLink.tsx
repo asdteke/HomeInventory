@@ -1,6 +1,7 @@
-import type { MouseEvent, Ref } from 'react';
+import type { MouseEvent, PointerEvent, Ref } from 'react';
 import { Link, useNavigate, type LinkProps } from 'react-router';
 import { transitionPage } from '../lib/pageTransition';
+import { fetchWithCache, hasCache } from '../utils/apiCache';
 
 interface PageLinkProps extends LinkProps {
     ref?: Ref<HTMLAnchorElement>;
@@ -9,7 +10,7 @@ interface PageLinkProps extends LinkProps {
 }
 
 /** Sayfa geçişiyle açılan bağlantı. Yeni sekmede açma gibi tarayıcı davranışlarına dokunmaz. */
-export default function PageLink({ heroId, onClick, to, state, replace, ...rest }: PageLinkProps) {
+export default function PageLink({ heroId, onClick, onPointerDown, to, state, replace, ...rest }: PageLinkProps) {
     const navigate = useNavigate();
     const handleClick = (event: MouseEvent<HTMLAnchorElement>) => {
         onClick?.(event);
@@ -17,5 +18,11 @@ export default function PageLink({ heroId, onClick, to, state, replace, ...rest 
         event.preventDefault();
         transitionPage(() => navigate(to, { state, replace }), { heroId, from: event.currentTarget });
     };
-    return <Link {...rest} to={to} state={state} replace={replace} onClick={handleClick} />;
+    // Basılı tutma ile bırakma arasında eşya getirilir; sayfa dolu açılır, fotoğraf kesilmeden taşınır.
+    const handlePointerDown = (event: PointerEvent<HTMLAnchorElement>) => {
+        onPointerDown?.(event);
+        const url = `/api/items/${heroId}`;
+        if (to === `/items/${heroId}` && !hasCache(url)) fetchWithCache(url, () => undefined).catch(() => undefined);
+    };
+    return <Link {...rest} onPointerDown={handlePointerDown} to={to} state={state} replace={replace} onClick={handleClick} />;
 }

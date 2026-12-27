@@ -57,6 +57,11 @@ function ShellLink({ entry, compact = false, onClick }: { entry: NavEntry; compa
     return onClick ? link : <Tooltip label={entry.label} side="right" className="w-full" disabled={!compact}>{link}</Tooltip>;
 }
 
+const SIDEBAR_MIN = 216;
+const SIDEBAR_MAX = 288;
+/** Simge, boşluklar ve iç paylar: sayfa adının dışında kalan genişlik. */
+const SIDEBAR_CHROME = 76;
+
 /** Yazdıkça envanteri süzer; başka sayfadayken envantere götürür. */
 function TopSearch({ label }: { label: string }) {
     const { t } = useTranslation();
@@ -182,6 +187,8 @@ export default function Layout() {
     // Etkin sayfanın arkasındaki yüzey bir öğeden ötekine kayar.
     const navRef = useRef<HTMLElement>(null);
     const [pillTop, setPillTop] = useState<number | null>(null);
+    // Çubuk, seçili dilin en uzun sayfa adı kadar geniştir; son genişlik açılışta sıçramasın diye saklanır.
+    const [sidebarWidth, setSidebarWidth] = useState(() => Number(window.localStorage?.getItem('sidebar-width')) || SIDEBAR_MIN);
 
     const openLogoutConfirm = () => {
         closeMobileMenu();
@@ -353,6 +360,15 @@ export default function Layout() {
         setPillTop(active.getBoundingClientRect().top - navRef.current.getBoundingClientRect().top + navRef.current.scrollTop);
     }, [location.pathname, navItems, sidebarOpen]);
 
+    useLayoutEffect(() => {
+        const labels = Array.from(navRef.current?.querySelectorAll<HTMLElement>('.shell-link span') || []);
+        if (!labels.length) return;
+        const longest = Math.max(...labels.map((label) => label.scrollWidth));
+        const width = Math.min(SIDEBAR_MAX, Math.max(SIDEBAR_MIN, Math.ceil(longest * 1.04) + SIDEBAR_CHROME));
+        window.localStorage?.setItem('sidebar-width', String(width));
+        setSidebarWidth(width);
+    }, [navItems, launcherShell]);
+
     const accountLabel = t('layout.account_menu_aria', {
         name: user?.username || t('settings.account_overview.title', { defaultValue: 'Account overview' }),
         defaultValue: 'Open account menu for {{name}}'
@@ -414,7 +430,7 @@ export default function Layout() {
     const findLabel = t('palette.title', { defaultValue: 'Search' });
 
     return (
-        <div className={`shell ${launcherShell ? 'is-launcher' : ''} ${sidebarOpen ? '' : 'is-compact'}`}>
+        <div className={`shell ${launcherShell ? 'is-launcher' : ''} ${sidebarOpen ? '' : 'is-compact'}`} style={{ '--side': `${sidebarWidth}px` } as React.CSSProperties}>
             {shouldMountIntroTour && (
                 <Suspense fallback={null}>
                     <IntroTour />

@@ -55,7 +55,7 @@ export default function ItemPage() {
     const url = `/api/items/${id}`;
 
     // Karttan gelirken eldeki bilgiyle hemen açılır, eksiği arkadan tamamlanır.
-    const [item, setItem] = useState<any>(() => getCachedData(url)?.item || (String(location.state?.item?.id) === id ? location.state.item : null));
+    const [item, setItem] = useState<any>(() => getCachedData(url)?.item || (String(location.state?.item?.id) === id ? location.state.item : getCachedData('/api/items/options')?.items?.find((entry: any) => String(entry.id) === id) || null));
     const [failure, setFailure] = useState('');
     const [history, setHistory] = useState<any[]>(() => getCachedData(`${url}/borrow-history`)?.history || []);
     const [attachments, setAttachments] = useState<any[]>(() => getCachedData(`${url}/attachments`)?.attachments || []);
