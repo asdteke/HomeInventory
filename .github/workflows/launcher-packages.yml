@@ -506,9 +506,19 @@ jobs:
         shell: bash
         env:
           CERTIFICATE: ${{ secrets.APPLE_CERTIFICATE_P12_BASE64 || secrets.MACOS_CERT_P12_BASE64 }}
-          NOTARY: ${{ secrets.APPLE_NOTARY_KEY_P8 || secrets.NOTARY_PASSWORD }}
+          CERTIFICATE_PASSWORD: ${{ secrets.APPLE_CERTIFICATE_PASSWORD || secrets.MACOS_CERT_PASSWORD }}
+          APPLE_NOTARY_KEY_ID: ${{ secrets.APPLE_NOTARY_KEY_ID }}
+          APPLE_NOTARY_ISSUER_ID: ${{ secrets.APPLE_NOTARY_ISSUER_ID }}
+          APPLE_NOTARY_KEY_P8: ${{ secrets.APPLE_NOTARY_KEY_P8 }}
+          NOTARY_APPLE_ID: ${{ secrets.NOTARY_APPLE_ID }}
+          NOTARY_PASSWORD: ${{ secrets.NOTARY_PASSWORD }}
+          NOTARY_TEAM_ID: ${{ secrets.NOTARY_TEAM_ID }}
         run: |
-          if [[ -n "${CERTIFICATE}" && -n "${NOTARY}" ]]; then
+          # The same complete sets that "Resolve macOS signing mode" requires.
+          NOTARY=false
+          if [[ -n "${APPLE_NOTARY_KEY_ID}" && -n "${APPLE_NOTARY_ISSUER_ID}" && -n "${APPLE_NOTARY_KEY_P8}" ]]; then NOTARY=true; fi
+          if [[ -n "${NOTARY_APPLE_ID}" && -n "${NOTARY_PASSWORD}" && -n "${NOTARY_TEAM_ID}" ]]; then NOTARY=true; fi
+          if [[ -n "${CERTIFICATE}" && -n "${CERTIFICATE_PASSWORD}" && "${NOTARY}" == "true" ]]; then
             echo "draft=false" >> "${GITHUB_OUTPUT}"
           else
             echo "draft=true" >> "${GITHUB_OUTPUT}"

@@ -182,6 +182,22 @@ test('managed app archives only copy Git-visible release sources', () => {
 test('a release with ad-hoc macOS packages stays a draft until they are signed', () => {
   const packages = readFileSync(join(repoRoot, '.github/workflows/launcher-packages.yml'), 'utf8');
   assert.match(packages, /draft: \$\{\{ steps\.visibility\.outputs\.draft \}\}/);
+  // Half a set of Apple secrets must not open a release with unsigned packages.
+  const step = packages.slice(packages.indexOf('id: visibility'), packages.indexOf('- name: Replace existing release'));
+  const script = step.slice(step.indexOf('run: |') + 6).replace(/^ {10}/gm, '');
+  const draft = (env) => {
+    const output = join(mkdtempSync(join(tmpdir(), 'homeinventory-draft-')), 'output');
+    const result = spawnSync('bash', ['-c', script], { env: { PATH: process.env.PATH, GITHUB_OUTPUT: output, ...env } });
+    assert.equal(result.status, 0);
+    return readFileSync(output, 'utf8').trim();
+  };
+  const certificate = { CERTIFICATE: 'x', CERTIFICATE_PASSWORD: 'x' };
+  const notary = { NOTARY_APPLE_ID: 'x', NOTARY_PASSWORD: 'x', NOTARY_TEAM_ID: 'x' };
+  assert.equal(draft({}), 'draft=true');
+  assert.equal(draft({ ...certificate, ...notary, NOTARY_TEAM_ID: '' }), 'draft=true');
+  assert.equal(draft({ ...certificate, ...notary, CERTIFICATE_PASSWORD: '' }), 'draft=true');
+  assert.equal(draft({ ...certificate, ...notary }), 'draft=false');
+
   const publish = readFileSync(join(repoRoot, '.github/workflows/publish-signed-macos.yml'), 'utf8');
   const order = ['sha256sum --check --strict', 'signer sign', 'update-latest-signatures.mjs', '--public', '--draft=false']
     .map((step) => publish.indexOf(step));
