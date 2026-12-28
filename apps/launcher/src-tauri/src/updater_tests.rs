@@ -238,7 +238,8 @@ fn test_readiness_requires_the_app_shell() {
 
 #[test]
 fn test_older_portable_node_is_used_before_the_system_node() {
-    let bin = std::env::temp_dir().join(format!("hi-portable-node-test-{}", random_hex(8)));
+    let bin =
+        std::env::temp_dir().join(format!("hi-portable-node-test-{}", random_hex(8).unwrap()));
     let platform = portable_node_folder_name()
         .strip_prefix(&format!("node-v{PORTABLE_NODE_VERSION}"))
         .unwrap()
