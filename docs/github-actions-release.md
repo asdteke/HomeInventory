@@ -20,12 +20,10 @@ Required for every publishing run:
 
 Recommended for trusted macOS distribution:
 
-- `APPLE_CERTIFICATE_P12_BASE64`
-- `APPLE_CERTIFICATE_PASSWORD`
-- `APPLE_DEVELOPER_ID_APPLICATION`
-- `APPLE_NOTARY_KEY_ID`
-- `APPLE_NOTARY_ISSUER_ID`
-- `APPLE_NOTARY_KEY_P8`
+- `MACOS_CERT_P12_BASE64` and `MACOS_CERT_PASSWORD` (or `APPLE_CERTIFICATE_P12_BASE64` and `APPLE_CERTIFICATE_PASSWORD`): the Developer ID Application certificate. The signing identity is read from it.
+- For notarization, one of these sets:
+  - `NOTARY_APPLE_ID`, `NOTARY_PASSWORD` (an app-specific password) and `NOTARY_TEAM_ID`
+  - `APPLE_NOTARY_KEY_ID`, `APPLE_NOTARY_ISSUER_ID` and `APPLE_NOTARY_KEY_P8`
 
 Never commit any of these values. Key rotation requires updating the corresponding public key/configuration and its verification test in the same release.
 

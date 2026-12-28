@@ -24,6 +24,7 @@ The interface is new from the ground up, on the web, on phones and in the deskto
 
 - New launcher and app window. Translations load only when needed, which lowers memory use.
 - Downloads, printing and links that open in a new tab now work inside the app window. Before, they did nothing.
+- The macOS app now declares camera access, which barcode and QR scanning need in the app window.
 - The launcher no longer reports its own running server as a busy port.
 - The Dock icon follows the macOS icon shape. The logo is unchanged.
 
