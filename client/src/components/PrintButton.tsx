@@ -9,9 +9,8 @@ interface PrintButtonProps {
 }
 
 /**
- * The launcher app window's WebView may not open a system print dialog, and it
- * blocks new windows. Print once, then tell the user how to print from a browser
- * instead of failing silently.
+ * Older launcher app windows open no print dialog. There, tell the user how to
+ * print from a browser instead of failing silently.
  */
 export default function PrintButton({ className = 'btn-primary' }: PrintButtonProps) {
     const { t } = useTranslation();
@@ -24,7 +23,8 @@ export default function PrintButton({ className = 'btn-primary' }: PrintButtonPr
         } catch {
             // Fall through to the browser hint below.
         }
-        if (isLauncherShell()) {
+        // Since version 2 the launcher opens the system print dialog itself.
+        if (isLauncherShell() && (window.__HOMEINVENTORY_LAUNCHER_SHELL__?.version ?? 1) < 2) {
             setShowFallback(true);
         }
     };

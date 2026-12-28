@@ -2,12 +2,27 @@
 
 use std::{net::TcpListener, time::Duration};
 
+use tauri::State;
+
 use crate::config::ProfileConfig;
+use crate::process::reconcile_active;
+use crate::state::LauncherState;
 use crate::types::{CheckPortsRequest, PortCheckResult, SuggestedPorts};
 
 #[tauri::command]
-pub(crate) async fn check_ports(request: CheckPortsRequest) -> Result<PortCheckResult, String> {
-    check_ports_internal(request).await
+pub(crate) async fn check_ports(
+    state: State<'_, LauncherState>,
+    request: CheckPortsRequest,
+) -> Result<PortCheckResult, String> {
+    reconcile_active(&state);
+    let own_ports: Vec<u16> = state
+        .active
+        .lock()
+        .map_err(|_| "Process state is unavailable.".to_string())?
+        .as_ref()
+        .map(|process| vec![process.backend_port, process.frontend_port])
+        .unwrap_or_default();
+    check_ports_internal(request, &own_ports).await
 }
 
 #[tauri::command]
@@ -39,14 +54,18 @@ pub(crate) fn suggest_random_ports_internal() -> Result<SuggestedPorts, String> 
     })
 }
 
+/// `own_ports` are held by the server this launcher runs. Applying a change
+/// stops that server first, so they count as free, not as taken by someone else.
 pub(crate) async fn check_ports_internal(
     request: CheckPortsRequest,
+    own_ports: &[u16],
 ) -> Result<PortCheckResult, String> {
     validate_port(request.backend_port, "API")?;
+    let usable = |port: u16| own_ports.contains(&port) || is_port_available(port);
 
     if request.single_port {
         // Production installs serve the app and the API on one port.
-        let ok = is_port_available(request.backend_port);
+        let ok = usable(request.backend_port);
         let existing_frontend_url = if !ok {
             detect_existing_homeinventory(request.backend_port).await
         } else {
@@ -100,8 +119,8 @@ pub(crate) async fn check_ports_internal(
         });
     }
 
-    let backend_ok = is_port_available(request.backend_port);
-    let frontend_ok = is_port_available(request.frontend_port);
+    let backend_ok = usable(request.backend_port);
+    let frontend_ok = usable(request.frontend_port);
     let existing_frontend_url = if !backend_ok {
         detect_existing_homeinventory(request.backend_port).await
     } else {
@@ -250,4 +269,24 @@ pub(crate) fn next_free_port(start: u16) -> u16 {
     (first..=last)
         .find(|port| is_port_available(*port))
         .unwrap_or(start)
+}
+
+#[cfg(test)]
+mod own_port_tests {
+    use super::*;
+
+    #[test]
+    fn the_running_servers_own_port_is_not_reported_as_busy() {
+        let held = TcpListener::bind(("0.0.0.0", 0)).unwrap();
+        let ui = held.local_addr().unwrap().port();
+        let api = suggest_random_ports_internal().unwrap().backend_port;
+        let check = |own: &[u16]| {
+            let request = CheckPortsRequest { backend_port: api, frontend_port: ui, single_port: false };
+            tauri::async_runtime::block_on(check_ports_internal(request, own)).unwrap()
+        };
+        let changed_api_only = check(&[3001, ui]);
+        assert!(changed_api_only.ok && changed_api_only.frontend_ok);
+        assert_eq!(changed_api_only.suggested_frontend_port, ui);
+        assert!(!check(&[]).frontend_ok, "a port held by another program stays busy");
+    }
 }

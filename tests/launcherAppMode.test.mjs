@@ -25,8 +25,10 @@ test('only the sidebar webview gets IPC in the app window', () => {
 });
 
 test('the content webview is limited to the local app', () => {
-  assert.match(appWindowSource, /\.on_navigation\(content_navigation_allowed\)/);
-  assert.match(appWindowSource, /NewWindowResponse::Deny/);
+  // Every navigation ends in the allow rule; the print request only adds a dialog.
+  assert.match(appWindowSource, /\.on_navigation\(move \|url\| \{[\s\S]*?\n {24}content_navigation_allowed\(url\)\n {20}\}\)/);
+  assert.match(appWindowSource, /\.on_new_window\(\|url, _\| \{\s*if opens_in_browser\(&url\) \{[^}]*\}\s*NewWindowResponse::Deny\s*\}\)/);
+  assert.match(appWindowSource, /matches!\(url\.scheme\(\), "http" \| "https"\)/);
   assert.match(appWindowSource, /validate_local_app_url\(&url\)\?/);
 });
 

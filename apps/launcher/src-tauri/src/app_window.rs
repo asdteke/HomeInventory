@@ -10,11 +10,12 @@ use serde::{Deserialize, Serialize};
 use std::sync::atomic::{AtomicU64, AtomicU8, Ordering};
 use std::time::Duration;
 use tauri::{
-    webview::WebviewBuilder, Emitter, LogicalPosition, LogicalSize, Manager, WebviewUrl, Window,
+    webview::{DownloadEvent, NewWindowResponse, WebviewBuilder}, Emitter, LogicalPosition, LogicalSize, Manager, WebviewUrl, Window,
     WindowEvent,
 };
 
 use crate::commands::validate_local_app_url;
+use crate::platform::{open_path, open_url};
 use crate::types::CommandResult;
 
 pub(crate) const MAIN_WINDOW_LABEL: &str = "main";
@@ -148,8 +149,13 @@ pub(crate) fn shared_language(value: &str) -> Option<String> {
 /// marks the page as shown inside the launcher; the page gets no IPC.
 /// Also gives the page the usual history keys of a browser window:
 /// Cmd/Ctrl+[ and ], Cmd/Ctrl+Left and Right, and the mouse side buttons.
-const CONTENT_SHELL_SCRIPT: &str = r#"window.__HOMEINVENTORY_LAUNCHER_SHELL__ = Object.freeze({ version: 1 });
+const CONTENT_SHELL_SCRIPT: &str = r#"window.__HOMEINVENTORY_LAUNCHER_SHELL__ = Object.freeze({ version: 2 });
 (() => {
+  // The page cannot call the launcher, so it asks for the print dialog with a
+  // navigation that is answered and never followed (see `is_print_request`).
+  if (/Mac/.test(navigator.platform)) {
+    Object.defineProperty(window, 'print', { value: () => { window.location.href = 'homeinventory-shell:print'; }, configurable: false, writable: false });
+  }
   const editable = (target) => target instanceof Element && target.closest('input, textarea, select, [contenteditable="true"]');
   window.addEventListener('keydown', (event) => {
     if (!(event.metaKey || event.ctrlKey) || event.altKey || event.shiftKey) return;
@@ -183,6 +189,21 @@ pub(crate) const CONTENT_ROUTES: [&str; 9] = [
     "/settings",
     "/admin",
 ];
+
+/// `window.print()` does nothing in a macOS webview; the shell script turns it
+/// into this address and the launcher opens the system dialog.
+fn is_print_request(url: &tauri::Url) -> bool {
+    url.scheme() == "homeinventory-shell" && url.path() == "print"
+}
+
+/// Links that ask for a new tab open in the default browser: only web pages,
+/// so a page can never start another program through a custom scheme.
+pub(crate) fn opens_in_browser(url: &tauri::Url) -> bool {
+    matches!(url.scheme(), "http" | "https")
+        && url.host_str().is_some_and(|host| !host.is_empty())
+        && url.username().is_empty()
+        && url.password().is_none()
+}
 
 /// Navigation rule for the content webview: the local app plus in-page
 /// resources such as `blob:`/`data:` documents and `about:blank`.
@@ -378,16 +399,42 @@ pub(crate) async fn open_app_window(
             Ok(tauri::Theme::Dark) => tauri::window::Color(25, 25, 27, 255),
             _ => tauri::window::Color(243, 243, 245, 255),
         };
+        let print_app = app.clone();
         // The content goes in first so the sidebar, and its panel drawer,
         // stay above it.
         window
             .add_child(
                 WebviewBuilder::new(CONTENT_WEBVIEW_LABEL, WebviewUrl::External(parsed))
                     // The app window only shows the local HomeInventory app.
-                    // Other sites and pop-ups stay blocked; "Open in browser"
-                    // is the way out.
-                    .on_navigation(content_navigation_allowed)
-                    .on_new_window(|_, _| tauri::webview::NewWindowResponse::Deny)
+                    // Other sites never load here; links to a new tab go to the
+                    // default browser instead.
+                    .on_navigation(move |url| {
+                        if is_print_request(url) {
+                            let app = print_app.clone();
+                            tauri::async_runtime::spawn(async move {
+                                if let Some(webview) = app.get_webview(CONTENT_WEBVIEW_LABEL) {
+                                    let _ = webview.print();
+                                }
+                            });
+                        }
+                        content_navigation_allowed(url)
+                    })
+                    .on_new_window(|url, _| {
+                        if opens_in_browser(&url) {
+                            let _ = open_url(url.as_str());
+                        }
+                        NewWindowResponse::Deny
+                    })
+                    // Backups, recovery keys and CSV files go to Downloads under
+                    // a free name; the folder opens once the file is complete.
+                    .on_download(|webview, event| {
+                        if let DownloadEvent::Finished { success: true, .. } = event {
+                            if let Ok(folder) = webview.path().download_dir() {
+                                let _ = open_path(&folder);
+                            }
+                        }
+                        true
+                    })
                     .initialization_script(CONTENT_SHELL_SCRIPT),
                 LogicalPosition::new(content.x, 0.0),
                 LogicalSize::new(content.width, content.height),
@@ -748,7 +795,25 @@ mod tests {
 
 #[cfg(test)]
 mod navigation_tests {
-    use super::content_navigation_allowed;
+    use super::{content_navigation_allowed, is_print_request, opens_in_browser};
+
+    #[test]
+    fn new_tabs_only_open_web_pages() {
+        let opens = |value: &str| opens_in_browser(&value.parse().unwrap());
+        assert!(opens("https://github.com/asdteke/HomeInventory"));
+        assert!(opens("http://127.0.0.1:3001/terms-of-service"));
+        for blocked in ["file:///etc/passwd", "javascript:alert(1)", "mailto:a@example.com", "vscode://file/x", "https://user:pass@example.com/"] {
+            assert!(!opens(blocked), "{blocked}");
+        }
+    }
+
+    #[test]
+    fn print_request_is_answered_but_never_followed() {
+        let print: tauri::Url = "homeinventory-shell:print".parse().unwrap();
+        assert!(is_print_request(&print));
+        assert!(!content_navigation_allowed(&print));
+        assert!(!is_print_request(&"homeinventory-shell:other".parse().unwrap()));
+    }
 
     #[test]
     fn content_webview_stays_on_the_local_app() {
