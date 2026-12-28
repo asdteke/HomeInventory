@@ -2,8 +2,9 @@
 @layer components {
   .title-row { display: flex; align-items: center; gap: 16px; }
   .title-row h1 { min-width: 0; }
-  @media (min-width: 1024px) { .title-row { margin-top: -8px; } .title-row .page-title-lg { margin-top: 0; } }
+  @media (min-width: 1024px) { .title-row { margin-top: -8px; flex-wrap: wrap; row-gap: 10px; } .title-row h1 { max-width: 100%; } .title-row .page-title-lg { margin-top: 0; } }
   @media (max-width: 1023px) { .title-row { justify-content: space-between; } }
+  @media (max-width: 640px) { .title-row h1.page-title-lg { white-space: normal; overflow-wrap: anywhere; hyphens: auto; text-wrap: balance; font-size: clamp(24px, 7.6vw, 34px); line-height: 1.2; } }
   .title-act { flex: none; }
   @media (max-width: 640px), (min-width: 1024px) and (max-width: 1240px) {
     .title-act { width: 44px; height: 44px; padding: 0; border-radius: 22px; } .title-act span { display: none; } .title-act svg { width: 20px; height: 20px; }
