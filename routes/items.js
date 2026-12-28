@@ -1,3 +1,4 @@
+import { buildItemMediaUrl } from '../utils/itemMediaUrl.js';
 import express from 'express';
 import crypto from 'crypto';
 import multer from 'multer';
@@ -15,7 +16,6 @@ import {
 } from '../utils/encryption.js';
 import {
     ensurePrivateDirectory,
-    normalizeStoredPath,
     readPrivateFileWithinLimit,
     resolveStoredMediaPath,
     writePrivateFile
@@ -43,6 +43,7 @@ import {
     decryptUsername,
     redactBorrowRecordForViewer,
     decryptRoomName,
+    decryptRoomRecord,
     encryptBorrowerContact,
     encryptBorrowerName,
     encryptBorrowNote,
@@ -61,6 +62,14 @@ import {
     encryptItemWarrantyExpiryDate,
     encryptItemWarrantyStartDate
 } from '../utils/protectedFields.js';
+
+import {
+    TRASH_RETENTION_DAYS,
+    listTrash,
+    moveItemToTrash,
+    purgeTrash,
+    restoreFromTrash
+} from '../utils/itemTrash.js';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = dirname(__filename);
@@ -593,7 +602,7 @@ function resolveItemReferenceIds(body, houseKey, existingItem = null, actorUserI
 
 function normalizeBulkItemIds(rawIds) {
     if (!Array.isArray(rawIds)) {
-        throw new Error('Eşya listesi geçersiz');
+        throw createBadRequestError('Eşya listesi geçersiz');
     }
 
     const ids = [];
@@ -608,12 +617,12 @@ function normalizeBulkItemIds(rawIds) {
             seen.add(id);
         }
         if (ids.length > MAX_BULK_ITEM_IDS) {
-            throw new Error(`Tek seferde en fazla ${MAX_BULK_ITEM_IDS} eşya seçilebilir`);
+            throw createBadRequestError(`Tek seferde en fazla ${MAX_BULK_ITEM_IDS} eşya seçilebilir`);
         }
     }
 
     if (!ids.length) {
-        throw new Error('İşlem için en az bir eşya seçin');
+        throw createBadRequestError('İşlem için en az bir eşya seçin');
     }
 
     return ids;
@@ -963,34 +972,6 @@ function resolveStoredPath(storedPath) {
     });
 }
 
-function buildMediaUrl(storedPath) {
-    const normalized = normalizeStoredPath(storedPath);
-    if (!normalized) {
-        return null;
-    }
-
-    const parts = normalized.split('/');
-    const filename = parts.at(-1);
-
-    if (normalized.startsWith(`${MEDIA_CONFIG.invoice.storedThumbnailPrefix}/`)) {
-        return `/api/items/media/invoice-thumbnail/${filename}`;
-    }
-
-    if (normalized.startsWith(`${MEDIA_CONFIG.invoice.storedPathPrefix}/`)) {
-        return `/api/items/media/invoice/${filename}`;
-    }
-
-    if (normalized.startsWith(`${MEDIA_CONFIG.photo.storedThumbnailPrefix}/`)) {
-        return `/api/items/media/thumbnail/${filename}`;
-    }
-
-    if (normalized.startsWith(`${MEDIA_CONFIG.photo.storedPathPrefix}/`)) {
-        return `/api/items/media/photo/${filename}`;
-    }
-
-    return null;
-}
-
 function serializeItem(item, viewerUserId = null) {
     if (!item) {
         return item;
@@ -1101,10 +1082,10 @@ function serializeItem(item, viewerUserId = null) {
         location_name: privatePlaceHidden ? null : publicItem.location_name,
         private_placement: privatePlacementHidden,
         private_location_hidden: !privatePlacementHidden && privateLocationHidden,
-        photo_path: buildMediaUrl(decryptedItem.photo_path),
-        thumbnail_path: buildMediaUrl(decryptedItem.thumbnail_path),
-        invoice_photo_path: buildMediaUrl(decryptedItem.invoice_photo_path),
-        invoice_thumbnail_path: buildMediaUrl(decryptedItem.invoice_thumbnail_path),
+        photo_path: buildItemMediaUrl(decryptedItem.photo_path),
+        thumbnail_path: buildItemMediaUrl(decryptedItem.thumbnail_path),
+        invoice_photo_path: buildItemMediaUrl(decryptedItem.invoice_photo_path),
+        invoice_thumbnail_path: buildItemMediaUrl(decryptedItem.invoice_thumbnail_path),
         can_manage_visibility: viewerUserId !== null && decryptedItem.user_id === viewerUserId,
         can_edit: viewerUserId !== null && decryptedItem.user_id === viewerUserId,
         can_delete: viewerUserId !== null && decryptedItem.user_id === viewerUserId,
@@ -1310,7 +1291,15 @@ function getMediaRecord(type, filename, houseKey, viewerUserId) {
         LIMIT 1
     `;
 
-    return db.prepare(query).get(houseKey, viewerUserId, candidates[0], candidates[1]);
+    const record = db.prepare(query).get(houseKey, viewerUserId, candidates[0], candidates[1]);
+    if (record || (type !== 'thumbnail' && type !== 'photo')) return record;
+
+    // The owner still sees the picture of an item waiting in the trash.
+    return db.prepare(`
+        SELECT id, thumbnail_path AS media_path
+        FROM deleted_items
+        WHERE house_key = ? AND user_id = ? AND thumbnail_path IN (?, ?)
+    `).get(houseKey, viewerUserId, candidates[0], candidates[1]);
 }
 
 router.use(authenticateToken);
@@ -1420,7 +1409,9 @@ router.get('/', (req, res) => {
         const params = [houseKey, req.user.id];
 
         if (category_id) { query += ' AND items.category_id = ?'; params.push(category_id); }
-        if (room_id) {
+        if (room_id === 'none') {
+            query += ' AND items.room_id IS NULL';
+        } else if (room_id) {
             query += ` AND items.room_id = ? AND ${visibleItemPlacementCondition('items')}`;
             params.push(room_id, req.user.id, req.user.id);
         }
@@ -1621,7 +1612,7 @@ router.get('/dashboard-summary', (req, res) => {
             ${ACTIVE_BORROW_JOINS}
             WHERE items.house_key = ? AND ${visibleItemCondition('items')}
             ORDER BY items.created_at DESC, items.id DESC
-            LIMIT 5
+            LIMIT 12
         `).all(houseKey, viewerUserId).map((item) => serializeItem(item, viewerUserId));
 
         const expiredItemIds = db.prepare(`
@@ -1698,42 +1689,88 @@ router.get('/dashboard-summary', (req, res) => {
     }
 });
 
+// Ana ekrandaki oda kapakları: oda başına eşya sayısı ve birkaç fotoğraf.
+const ROOM_PREVIEW_LIMIT = 4;
+
+router.get('/room-previews', (req, res) => {
+    try {
+        const houseKey = req.user.house_key;
+        const items = db.prepare(`
+            SELECT items.*, categories.icon as category_icon,
+                   locations.is_public as location_is_public, locations.created_by as location_created_by,
+                   boxes.is_public as box_is_public, boxes.created_by as box_created_by
+            FROM items
+            LEFT JOIN categories ON items.category_id = categories.id AND categories.house_key = items.house_key
+            LEFT JOIN locations ON items.location_id = locations.id AND locations.house_key = items.house_key
+            LEFT JOIN boxes ON items.box_id = boxes.id AND boxes.house_key = items.house_key
+            WHERE items.house_key = ? AND ${visibleItemCondition('items')}
+            ORDER BY items.updated_at DESC, items.id DESC
+        `).all(houseKey, req.user.id).map((item) => serializeItem(item, req.user.id));
+
+        const rooms = db.prepare('SELECT * FROM rooms WHERE house_key = ? ORDER BY id').all(houseKey);
+        const buckets = new Map(rooms.map((room) => [room.id, []]));
+        const unplaced = [];
+
+        for (const item of items) {
+            if (item.room_id) buckets.get(item.room_id)?.push(item);
+            // Özel kutu ya da konumdaki eşyanın odası bu kullanıcıdan gizlidir; "odası yok" sayılmaz.
+            else if (!item.private_placement && !item.private_location_hidden) unplaced.push(item);
+        }
+
+        const summarize = (list) => ({
+            count: list.length,
+            items: [...list]
+                .sort((a, b) => Number(Boolean(b.photo_path)) - Number(Boolean(a.photo_path)))
+                .slice(0, ROOM_PREVIEW_LIMIT)
+                .map((item) => ({
+                    id: item.id,
+                    thumbnail_path: item.thumbnail_path || item.photo_path || null,
+                    category_icon: item.category_icon || null
+                }))
+        });
+
+        res.json({
+            rooms: rooms.map((room) => ({ id: room.id, name: decryptRoomRecord(room).name, ...summarize(buckets.get(room.id)) })),
+            unplaced: summarize(unplaced)
+        });
+    } catch (err) {
+        console.error('Room previews error:', err);
+        res.status(500).json({ error: 'Odalar yüklenemedi' });
+    }
+});
+
 router.get('/options', (req, res) => {
     try {
         const rows = db.prepare(`
-            SELECT items.id, items.name, items.quantity, items.min_quantity,
-                   CASE
-                       WHEN (
-                           items.box_id IS NOT NULL
-                           AND (
-                               boxes.id IS NULL
-                               OR (boxes.is_public = 0 AND COALESCE(boxes.created_by, -1) <> ?)
-                           )
-                       ) OR (
-                           items.location_id IS NOT NULL
-                           AND (
-                               locations.id IS NULL
-                               OR (locations.is_public = 0 AND COALESCE(locations.created_by, -1) <> ?)
-                           )
-                       ) THEN NULL
-                       ELSE rooms.name
-                   END as room_name
+            SELECT items.*, categories.name as category_name, categories.icon as category_icon,
+                   rooms.name as room_name, locations.name as location_name,
+                   locations.is_public as location_is_public, locations.created_by as location_created_by,
+                   boxes.name as box_name, boxes.code as box_code,
+                   boxes.is_public as box_is_public, boxes.created_by as box_created_by
             FROM items
+            LEFT JOIN categories ON items.category_id = categories.id AND categories.house_key = items.house_key
             LEFT JOIN rooms ON items.room_id = rooms.id AND rooms.house_key = items.house_key
             LEFT JOIN boxes ON items.box_id = boxes.id AND boxes.house_key = items.house_key
             LEFT JOIN locations ON items.location_id = locations.id AND locations.house_key = items.house_key
             WHERE items.house_key = ? AND ${visibleItemCondition('items')}
             ORDER BY items.updated_at DESC, items.id DESC
-        `).all(req.user.id, req.user.id, req.user.house_key, req.user.id);
+        `).all(req.user.house_key, req.user.id);
 
         const items = rows.map((row) => {
-            const item = decryptItemRecord(row);
+            const item = serializeItem(row, req.user.id);
             return {
                 id: item.id,
                 name: item.name,
                 quantity: item.quantity,
                 min_quantity: item.min_quantity,
-                room_name: item.room_name || ''
+                room_id: item.room_id || null,
+                room_name: item.room_name || '',
+                location_name: item.location_name || '',
+                box_name: item.box_name || '',
+                box_code: item.box_code || '',
+                category_name: item.category_name || '',
+                category_icon: item.category_icon || '',
+                thumbnail_path: item.thumbnail_path || item.photo_path || null
             };
         });
 
@@ -1741,6 +1778,59 @@ router.get('/options', (req, res) => {
     } catch (err) {
         console.error('Get item options error:', err);
         res.status(500).json({ error: 'Eşya seçenekleri yüklenemedi' });
+    }
+});
+
+// Deleted items stay recoverable for a while; only their owner sees them.
+router.get('/trash', (req, res) => {
+    try {
+        const items = listTrash({ userId: req.user.id, houseKey: req.user.house_key }).map((row) => {
+            const item = decryptItemRecord(row);
+            return {
+                id: item.id,
+                name: item.name,
+                quantity: item.quantity,
+                thumbnail_path: buildItemMediaUrl(item.thumbnail_path || item.photo_path),
+                deleted_at: item.deleted_at
+            };
+        });
+        res.json({ items, retention_days: TRASH_RETENTION_DAYS });
+    } catch (err) {
+        console.error('List trash error:', err);
+        res.status(500).json({ error: 'Silinen eşyalar yüklenemedi' });
+    }
+});
+
+router.post('/trash/restore', (req, res) => {
+    try {
+        const restoredIds = restoreFromTrash({
+            userId: req.user.id,
+            houseKey: req.user.house_key,
+            ids: normalizeBulkItemIds(req.body?.item_ids)
+        });
+        if (!restoredIds.length) {
+            return res.status(404).json({ error: 'Silinen eşya bulunamadı' });
+        }
+        for (const itemId of restoredIds) recordActivity('item.restored', req, itemId);
+        res.json({ message: 'Eşya geri alındı', restoredIds });
+    } catch (err) {
+        console.error('Restore from trash error:', err);
+        res.status(getRequestErrorStatus(err)).json(buildRequestErrorPayload(err, 'Eşya geri alınamadı'));
+    }
+});
+
+// Without item_ids the whole trash is emptied.
+router.post('/trash/purge', (req, res) => {
+    try {
+        const deletedCount = purgeTrash({
+            userId: req.user.id,
+            houseKey: req.user.house_key,
+            ids: req.body?.item_ids === undefined ? null : normalizeBulkItemIds(req.body.item_ids)
+        });
+        res.json({ message: 'Eşya kalıcı olarak silindi', deletedCount });
+    } catch (err) {
+        console.error('Purge trash error:', err);
+        res.status(getRequestErrorStatus(err)).json(buildRequestErrorPayload(err, 'Eşya kalıcı olarak silinemedi'));
     }
 });
 
@@ -1765,34 +1855,18 @@ router.post('/bulk', (req, res) => {
         const skippedCount = ids.length - editableIds.length;
 
         if (action === 'delete') {
-            const deleteItems = db.transaction((itemsToDelete) => {
-                for (const item of itemsToDelete) {
-                    db.prepare(`
-                        UPDATE borrow_requests
-                        SET status = CASE WHEN status = 'pending' THEN 'cancelled' ELSE status END,
-                            item_id = NULL,
-                            borrow_id = NULL,
-                            updated_at = CURRENT_TIMESTAMP
-                        WHERE item_id = ?
-                    `).run(item.id);
-                    db.prepare('DELETE FROM item_borrows WHERE item_id = ?').run(item.id);
-                    db.prepare('DELETE FROM items WHERE id = ?').run(item.id);
+            db.transaction(() => {
+                for (const item of editableItems) {
+                    moveItemToTrash(item);
                     recordActivity('item.bulk_deleted', req, null, { item_id: item.id });
                 }
-            });
-
-            deleteItems(editableItems);
-            for (const item of editableItems) {
-                deleteStoredFile(item.photo_path);
-                deleteStoredFile(item.thumbnail_path);
-                deleteStoredFile(item.invoice_photo_path);
-                deleteStoredFile(item.invoice_thumbnail_path);
-            }
+            })();
 
             return res.json({
                 message: 'Toplu silme tamamlandı',
                 updatedCount: editableItems.length,
-                skippedCount
+                skippedCount,
+                deletedIds: editableIds
             });
         }
 
@@ -2093,7 +2167,7 @@ router.delete('/attachments/:attachmentId', (req, res) => {
 router.get('/:id', (req, res) => {
     try {
         const item = db.prepare(`
-            SELECT items.*, categories.name as category_name, rooms.name as room_name,
+            SELECT items.*, categories.name as category_name, categories.icon as category_icon, rooms.name as room_name,
                    locations.name as location_name,
                    locations.is_public as location_is_public, locations.created_by as location_created_by,
                    boxes.name as box_name, boxes.code as box_code,
@@ -2796,22 +2870,7 @@ router.delete('/:id', (req, res) => {
             return res.status(403).json({ error: 'Bu eşyayı yalnızca sahibi silebilir' });
         }
 
-        // Delete photo if exists
-        deleteStoredFile(item.photo_path);
-        deleteStoredFile(item.thumbnail_path);
-        deleteStoredFile(item.invoice_photo_path);
-        deleteStoredFile(item.invoice_thumbnail_path);
-
-        db.prepare(`
-            UPDATE borrow_requests
-            SET status = CASE WHEN status = 'pending' THEN 'cancelled' ELSE status END,
-                item_id = NULL,
-                borrow_id = NULL,
-                updated_at = CURRENT_TIMESTAMP
-            WHERE item_id = ?
-        `).run(req.params.id);
-        db.prepare('DELETE FROM item_borrows WHERE item_id = ?').run(req.params.id);
-        db.prepare('DELETE FROM items WHERE id = ?').run(req.params.id);
+        db.transaction(() => moveItemToTrash(item))();
         recordActivity('item.deleted', req, null, { item_id: Number.parseInt(req.params.id, 10) || null });
         res.json({ message: 'Eşya silindi' });
     } catch (err) {

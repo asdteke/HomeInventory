@@ -1,9 +1,9 @@
 import { useEffect, useRef, useState, useCallback } from 'react';
 import { useNavigate } from 'react-router';
-import { X, Camera, AlertCircle, CheckCircle, Flashlight, RefreshCw } from 'lucide-react';
+import { Flashlight, X } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
+import { glass } from '../lib/glass';
 import { loadScannerRuntime } from '../utils/scannerRuntime';
-import '../scanner.css';
 
 const SCANNER_ID = 'qr-scanner';
 const QR_VIDEO_CONSTRAINTS: MediaTrackConstraints = {
@@ -302,7 +302,7 @@ export default function QRScanner({ isOpen, onClose }: QRScannerProps) {
 
             setFlashOn(nextFlashState);
             setFlashSupported(true);
-            setFlashFeedback({ text: nextFlashState ? t('scanner.flash_on') : '', type: 'success' });
+            setFlashFeedback({ text: '', type: 'success' });
         } catch (error) {
             console.log('[QRScanner] Torch change failed:', error);
             setFlashFeedback({ text: t('common.error'), type: 'error' });
@@ -387,7 +387,7 @@ export default function QRScanner({ isOpen, onClose }: QRScannerProps) {
         if (isMountedRef.current) setIsScanning(false);
 
         // Check if it's a valid item URL
-        const itemMatch = decodedText.match(/\/items\/(\d+)\/edit/);
+        const itemMatch = decodedText.match(/\/items\/(\d+)(?:\/edit)?\/?(?:[?#]|$)/);
 
         if (itemMatch) {
             const itemId = itemMatch[1];
@@ -397,7 +397,7 @@ export default function QRScanner({ isOpen, onClose }: QRScannerProps) {
 
             setTimeout(() => {
                 onClose();
-                navigate(`/items/${itemId}/edit`);
+                navigate(`/items/${itemId}`);
             }, 1000);
         } else if (decodedText.includes(window.location.origin)) {
             setSuccess(t('scanner.found_page_redirect'));
@@ -428,97 +428,56 @@ export default function QRScanner({ isOpen, onClose }: QRScannerProps) {
     if (!isOpen) return null;
 
     return (
-        <div className="scanner-overlay">
-            <section className="scanner-shell" role="dialog" aria-modal="true" aria-labelledby="qr-scanner-title">
-                <header className="scanner-header">
-                    <div className="scanner-heading">
-                        <span className="scanner-heading-icon"><Camera className="h-5 w-5" /></span>
-                        <div className="scanner-heading-copy">
-                            <h2 id="qr-scanner-title">{t('scanner.qr_title')}</h2>
-                            <p>{t('scanner.qr_subtitle')}</p>
-                        </div>
-                    </div>
-                    <button type="button" onClick={handleClose} className="scanner-close" aria-label={t('common.close')}>
-                        <X className="h-5 w-5" />
-                    </button>
-                </header>
-
-                <div className="scanner-body">
-                    <div className="scanner-stage">
-                        <div className="scanner-camera">
-                            <div id="qr-reader" ref={scannerRef} />
-                            <div className={`scanner-reticle scanner-reticle--qr ${scanDetected ? 'is-detected' : ''}`} aria-hidden="true"><span /></div>
-                            {isScanning && <div className="scanner-scanline scanner-scanline--qr" aria-hidden="true" />}
-                            {!isScanning && !error && !success && (
-                                <div className="scanner-permission-note"><Camera className="h-3.5 w-3.5" /><span>{t('scanner.init')}</span></div>
-                            )}
-                            {preparingScanner && !isScanning && !error && !success && (
-                                <div className="scanner-state-cover">
-                                    <div className="scanner-state-card"><RefreshCw className="scanner-spinner h-5 w-5" /><span>{t('scanner.init')}</span></div>
-                                </div>
-                            )}
-                            {flashFeedback.text && (
-                                <div className={`scanner-feedback ${flashFeedback.type === 'success' ? 'is-success' : flashFeedback.type === 'error' ? 'is-error' : ''}`}>
-                                    {flashFeedback.text}
-                                </div>
-                            )}
-                        </div>
-
-                        {isScanning && (
-                            <div className="scanner-toolbar">
-                                <button
-                                    type="button"
-                                    onClick={toggleFlash}
-                                    disabled={flashSupported === false || isFlashChanging}
-                                    className={`scanner-control ${flashOn ? 'is-on' : ''}`}
-                                    aria-label={flashSupported === false ? t('scanner.flash_unsupported') : t('scanner.flash_on')}
-                                    aria-pressed={flashOn}
-                                >
-                                    <Flashlight className="h-5 w-5" />
-                                </button>
-                                <div className="scanner-zoom" aria-label={t('scanner.zoom_hint')}>
-                                    {QR_ZOOM_PRESETS.filter((preset) => preset <= maxZoom).map((preset) => (
-                                        <button
-                                            key={preset}
-                                            type="button"
-                                            onClick={() => changeZoom(preset)}
-                                            disabled={zoomSupported === false || isZoomChanging}
-                                            className={Math.abs(zoomLevel - preset) < 0.1 ? 'is-active' : ''}
-                                            aria-pressed={Math.abs(zoomLevel - preset) < 0.1}
-                                        >
-                                            {preset}×
-                                        </button>
-                                    ))}
-                                </div>
-                            </div>
-                        )}
-
-                        {error && (
-                            <div className="scanner-alert" role="alert">
-                                <AlertCircle className="h-5 w-5" />
-                                <div className="scanner-alert-copy">
-                                    <strong>{t('common.error')}</strong>
-                                    <span>{error}</span>
-                                    <div className="scanner-alert-actions">
-                                        <button type="button" onClick={handleRetry} className="scanner-alert-button"><RefreshCw className="mr-1 inline h-3.5 w-3.5" />{t('scanner.retry')}</button>
-                                    </div>
-                                </div>
-                                <button type="button" onClick={handleRetry} className="scanner-alert-dismiss" aria-label={t('scanner.retry')}><X className="h-4 w-4" /></button>
-                            </div>
-                        )}
-                        {success && (
-                            <div className="scanner-alert scanner-alert--success" role="status">
-                                <CheckCircle className="h-5 w-5" />
-                                <div className="scanner-alert-copy"><strong>{t('common.success')}</strong><span>{success}</span></div>
-                            </div>
-                        )}
-                    </div>
-
-                    <div className="scanner-guidance">
-                        <span className="scanner-guidance-icon"><Camera className="h-4 w-4" /></span>
-                        <p>{t('scanner.qr_hint')}<small>{t('scanner.qr_subtitle')}</small></p>
-                    </div>
+        <div className="scanner dark" onKeyDown={(event) => { if (event.key === 'Escape') { event.preventDefault(); event.stopPropagation(); void handleClose(); } }}>
+            <section className="scanner-view" role="dialog" aria-modal="true" aria-labelledby="qr-scanner-title">
+                <div className="scanner-camera">
+                    <div id="qr-reader" ref={scannerRef} />
+                    {!error && <div className={`scanner-reticle scanner-reticle--qr ${isScanning ? 'is-live' : ''} ${scanDetected ? 'is-detected' : ''}`} aria-hidden="true" />}
                 </div>
+                <h2 id="qr-scanner-title">{t('scanner.qr_title')}</h2>
+                <button type="button" onClick={handleClose} className="round glass scanner-close" ref={glass} aria-label={t('common.close')} autoFocus><X /></button>
+
+                {error ? (
+                    <div className="scanner-message" role="alert">
+                        <p>{error}</p>
+                        <button type="button" onClick={handleRetry} className="btn-primary">{t('scanner.retry')}</button>
+                    </div>
+                ) : (
+                    <p className="scanner-hint" role="status">
+                        {success || flashFeedback.text || (isScanning ? t('scanner.qr_hint') : <>{preparingScanner && <span className="spinner" />}{t('scanner.init')}</>)}
+                    </p>
+                )}
+                {isScanning && (
+                    <div className="scanner-tools">
+                        <button
+                            type="button"
+                            onClick={toggleFlash}
+                            disabled={flashSupported === false || isFlashChanging}
+                            className={`round glass ${flashOn ? 'is-on' : ''}`}
+                            ref={glass}
+                            aria-label={flashSupported === false ? t('scanner.flash_unsupported') : t('scanner.torch', { defaultValue: 'Torch' })}
+                            aria-pressed={flashOn}
+                        >
+                            <Flashlight />
+                        </button>
+                        {maxZoom > 1 && (
+                            <div className="scanner-zoom glass" ref={glass} role="group" aria-label={t('scanner.zoom_hint')}>
+                                {QR_ZOOM_PRESETS.filter((preset) => preset <= maxZoom).map((preset) => (
+                                    <button
+                                        key={preset}
+                                        type="button"
+                                        onClick={() => changeZoom(preset)}
+                                        disabled={zoomSupported === false || isZoomChanging}
+                                        className={Math.abs(zoomLevel - preset) < 0.1 ? 'is-active' : ''}
+                                        aria-pressed={Math.abs(zoomLevel - preset) < 0.1}
+                                    >
+                                        {preset}×
+                                    </button>
+                                ))}
+                            </div>
+                        )}
+                    </div>
+                )}
             </section>
         </div>
     );

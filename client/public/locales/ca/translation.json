@@ -83,7 +83,16 @@
             "box": "Caixa",
             "no_box": "Cap caixa",
             "box_help": "Assigna aquest element a una caixa. Mentre està assignat, segueix la ubicació guardada de la caixa.",
-            "box_location_title": "S'utilitzarà la ubicació de la caixa"
+            "box_location_title": "S'utilitzarà la ubicació de la caixa",
+            "error_date": "Escriu la data com a dia.mes.any.",
+            "error_price": "Escriu el preu com a número amb dos decimals com a màxim.",
+            "error_currency": "Escriu el codi de la moneda.",
+            "error_warranty_start": "Afegeix l’inici de la garantia o la data de la factura.",
+            "error_warranty_duration": "Afegeix la durada de la garantia.",
+            "date_format": "DD.MM.AAAA",
+            "pick_date": "tria al calendari",
+            "invoice_warranty": "Factura i garantia",
+            "file_limit": "PDF, imatge o text, fins a 10 MB"
         },
         "messages": {
             "quick_add_success": "✓ \"{{barcode}}\" afegit ràpidament - pots editar-lo més tard",
@@ -149,6 +158,15 @@
             "upload_error": "No s'han pogut carregar els arxius.",
             "delete_error": "No s'ha pogut eliminar el fitxer.",
             "delete_confirm": "Vols eliminar aquest fitxer?"
+        },
+        "quick": {
+            "title": "Addició ràpida",
+            "open": "En són uns quants? Afegeix-los ràpidament",
+            "placeholder": "Piles x4",
+            "photos": "Fotos",
+            "hint": "Pots enganxar una llista sencera o triar moltes fotos i posar-los nom una per una.",
+            "added": "Afegits: {{count}}",
+            "failed": "No s'ha desat"
         }
     },
     "common": {
@@ -210,7 +228,9 @@
         "record_count": "{{count}} registres",
         "copied": "Copied",
         "print_copy_link": "Copy link",
-        "print_launcher_hint": "No print dialog opened? The app window may not support printing. Copy this page link and open it in your browser to print or save as PDF."
+        "print_launcher_hint": "No print dialog opened? The app window may not support printing. Copy this page link and open it in your browser to print or save as PDF.",
+        "move": "Mou",
+        "undo": "Desfés"
     },
     "auth": {
         "login": {
@@ -490,7 +510,7 @@
             "contains_email": "La contrasenya no ha de contenir la informació del teu correu electrònic"
         },
         "account_locked": "Massa intents d'inici de sessió fallits. Torna-ho a provar en {{minutes}} minuts.",
-        "password_guidance_v270": "La contrasenya ha de tenir almenys {{min}} caràcters · 12+ ★"
+        "password_guidance_v270": "Com a mínim {{min}} caràcters. Se’n recomanen {{recommended}} o més; s’admeten espais."
     },
     "navigation": {
         "home": "Inici",
@@ -560,7 +580,7 @@
             "title": "Inici",
             "description_ready": "Cerqueu al vostre inventari, reviseu les darreres incorporacions i passeu ràpidament a la següent tasca.",
             "description_empty": "Comenceu a crear un registre de la llar tranquil i fàcil de cercar des d'un punt d'inici clar.",
-            "loading_description": "Preparant la vista de la llar. Les darreres incorporacions i la cerca ràpida apareixeran en un moment."
+            "loading_description": "S’està preparant la pantalla d’inici."
         },
         "top_bar": {
             "beta": "Beta",
@@ -646,10 +666,10 @@
         "search_item": "Cerca d'element",
         "alerts": {
             "expired_title": "Els articles han caducat!",
-            "expired_desc": "Hi ha {{count}} articles caducats al teu inventari. Si us plau, comprova'ls per a la teva seguretat.",
+            "expired_desc": "Objectes caducats: {{count}}.",
             "view_items": "Veure articles",
             "maintenance_title": "Tasques de manteniment endarrerides!",
-            "maintenance_desc": "Hi ha {{count}} tasques de manteniment endarrerides. Realitzeu el manteniment per allargar la vida útil dels vostres aparells.",
+            "maintenance_desc": "Manteniments endarrerits: {{count}}.",
             "go_to_maintenance": "Anar a Manteniment",
             "low_stock_title": "Alerta de baix estoc",
             "low_stock_desc": "{{count}} articles han caigut per sota del vostre límit mínim d'estoc.",
@@ -871,7 +891,12 @@
             "skipped_boxes": "{{count}} caixes existents omeses.",
             "preview_maintenance": "Tasques de manteniment",
             "skipped_maintenance": "S'han omès {{count}} tasques de manteniment existents.",
-            "restored_maintenance": "S'han restaurat {{count}} tasques de manteniment."
+            "restored_maintenance": "S'han restaurat {{count}} tasques de manteniment.",
+            "restore_row": "Restaura d’una còpia",
+            "restore_row_detail": "Els registres actuals es conserven i s’afegeixen els que falten.",
+            "choose_file": "Tria un fitxer",
+            "open_log": "Mostra",
+            "unlock_failed": "La frase de pas és incorrecta o el fitxer està malmès."
         },
         "about": {
             "title": "Sobre l'aplicació",
@@ -980,7 +1005,8 @@
             "revoke_devices_desc": "Elimina tots els dispositius recordats, requerint 2FA al proper inici de sessió",
             "devices_revoked": "{{count}} dispositiu(s) de confiança eliminat(s)",
             "devices_error": "Error en revocar els dispositius",
-            "preparing_setup": "Preparant la configuració de l'autenticador..."
+            "preparing_setup": "Preparant la configuració de l'autenticador...",
+            "confirm_saved_first": "Confirma que has desat els codis abans de tancar."
         },
         "danger_zone": {
             "title": "Compte",
@@ -1003,7 +1029,8 @@
             "security": "Seguretat",
             "data": "Dades",
             "preferences": "Preferències",
-            "about": "Quant a"
+            "about": "Quant a",
+            "borrow": "Sol·licituds de préstec"
         },
         "workspace_section": {
             "eyebrow": "Compte i cases",
@@ -1077,6 +1104,11 @@
             "description": "Revisa l'historial protegit de canvis d'articles, actualitzacions d'estoc, fitxers adjunts i accions massives.",
             "encrypted_title": "Els registres d'activitat es guarden protegits",
             "encrypted_body": "Les noves accions i detalls d'activitat es guarden xifrats a la base de dades i només es desxifren per a la teva sessió activa."
+        },
+        "install": {
+            "title": "Instal·la com a aplicació",
+            "apple": "Al Safari, toca Comparteix i després Afegeix a la pantalla d’inici.",
+            "action": "Instal·la"
         }
     },
     "inventory": {
@@ -1241,7 +1273,20 @@
             "item_label": "Etiqueta d'article"
         },
         "all_boxes": "Totes les caixes",
-        "box_filter_label": "Filtra per caixa"
+        "box_filter_label": "Filtra per caixa",
+        "show_results": "Mostra {{count}} objectes",
+        "trash": {
+            "title": "Eliminats recentment",
+            "empty": "No s'ha eliminat res recentment",
+            "note": "Els elements es queden aquí {{count}} dies i després s'eliminen per sempre.",
+            "empty_action": "Elimina-ho tot",
+            "restore": "Recupera",
+            "restore_error": "No s'ha pogut recuperar l'element",
+            "purge": "Elimina definitivament",
+            "purge_confirm": "També s'eliminen les fotos i els fitxers adjunts. Això no es pot desfer.",
+            "deleted_one": "S'ha eliminat {{name}}",
+            "deleted_many": "Elements eliminats: {{count}}"
+        }
     },
     "categories": {
         "title": "Categories",
@@ -1291,7 +1336,29 @@
         "update_error": "Categoria d'actualització d'errors",
         "color_required": "El color ha de tenir el format #RRGGBB",
         "empty_description": "Crea algunes categories perquè els nous elements segueixin la mateixa estructura i siguin més fàcils de consultar més endavant.",
-        "empty_title": "Encara no hi ha categories"
+        "empty_title": "Encara no hi ha categories",
+        "icons": {
+            "general": "General",
+            "kitchen": "Cuina",
+            "electronics": "Electrònica",
+            "hobbies": "Aficions",
+            "furniture": "Mobles",
+            "clothing": "Roba",
+            "books": "Llibres",
+            "tools": "Eines",
+            "sports": "Esport",
+            "games": "Jocs",
+            "music": "Música",
+            "garden": "Jardí",
+            "lighting": "Il·luminació",
+            "appliances": "Electrodomèstics",
+            "cleaning": "Neteja",
+            "repair": "Reparació",
+            "bags": "Bosses",
+            "health": "Salut",
+            "kids": "Infants",
+            "gifts": "Regals"
+        }
     },
     "rooms": {
         "title": "Habitacions",
@@ -1533,7 +1600,11 @@
             "format_hint": "Es compatible amb HTML. Per exemple: <b>negreta</b>, <i>cursiva</i>, <a href=\"...\">enllaç</a>",
             "from_label": "Remitent",
             "load_failed_title": "No s'han pogut carregar les eines de correu electrònic",
-            "success_title": "Correu electrònic enviat"
+            "success_title": "Correu electrònic enviat",
+            "limit_label": "Límit",
+            "recipient": "Destinatari",
+            "message_label": "Missatge",
+            "limit_reached": "S’ha arribat al límit d’enviament. Torna-ho a provar d’aquí a un minut."
         },
         "overview": {
             "email_warning_title": "L'enviament de correu electrònic no està configurat",
@@ -1592,6 +1663,24 @@
                 "system": "Salut del sistema",
                 "system_body": "{{count}} hores d'activitat",
                 "storage_chip": "{{count}} MB pujades"
+            },
+            "tab": "Resum",
+            "facts": {
+                "new_today": "Nous avui",
+                "new_week": "Nous els darrers 7 dies",
+                "locked": "Inici de sessió blocat",
+                "memberships": "Pertinences",
+                "join_requests": "Sol·licituds d’adhesió pendents",
+                "shared": "Compartit",
+                "private": "Privat",
+                "lent": "Prestat",
+                "server": "Servidor",
+                "memory": "Ús de memòria",
+                "uptime": "Temps en marxa",
+                "hours": "{{value}} h",
+                "uploads": "Fitxers pujats",
+                "email_ready": "A punt",
+                "email_missing": "Sense configurar"
             }
         },
         "meta": {
@@ -1624,226 +1713,52 @@
     },
     "landing": {
         "nav": {
-            "login": "Inicia sessió",
-            "features": "Característiques",
-            "security": "Seguretat",
-            "details": "Detalls"
+            "login": "Inicia sessió"
         },
-        "hero": {
-            "title_1": "Gestiona-ho tot",
-            "title_2": "A casa teva!",
-            "description": "Digitalitza l'inventari de la teva casa. Categoritza els articles, convida a la família i accedeix-hi des de qualsevol lloc. Modern, segur i fàcil d'utilitzar.",
-            "cta_start": "Comença",
-            "cta_register": "Crea un compte",
-            "stat_free": "Gratis",
-            "stat_access": "Accedeix",
-            "free_badge": "Codi Obert",
-            "badge": "HomeInventory v2.0 ja és aquí",
-            "cta_explore": "Explora les funcions",
-            "cta_login": "Inicia la sessió",
-            "stat_members": "Cases compartides",
-            "stat_vault": "Caixa privada"
+        "title": "Sàpigues on és cada cosa de casa teva.",
+        "lead": "Fes una foto i tria una habitació. Quan necessitis el trepant, només cal que el cerquis.",
+        "start": "Crea un compte",
+        "search_label": "Cerca a la casa d’exemple",
+        "search_placeholder": "Prova-ho: objecte o habitació",
+        "boxes": {
+            "title": "Mira dins la caixa sense obrir-la.",
+            "text": "Enganxa-hi una etiqueta i escaneja-la amb el mòbil. Prova-ho amb una d’aquestes.",
+            "scan": "Escaneja l’etiqueta"
         },
-        "features": {
-            "title": "Per què <1>HomeInventory</1>?",
-            "subtitle": "Totes les funcions per simplificar la gestió de la llar en una sola plataforma",
-            "items": {
-                "categorize": {
-                    "title": "Categoritza els articles",
-                    "desc": "Organitza tots els articles per habitació i categoria, troba el que necessites en segons."
-                },
-                "family": {
-                    "title": "Convida a la família amb la clau de casa",
-                    "desc": "Convida els membres de la família amb la teva clau de casa única, gestiona l'inventari junts."
-                },
-                "access": {
-                    "title": "Accés des de qualsevol lloc",
-                    "desc": "A casa, a la feina o de vacances: accedeix de manera segura al teu inventari des de qualsevol lloc."
-                },
-                "barcode": {
-                    "title": "Afegir ràpid amb codi de barres",
-                    "desc": "Escaneja els codis de barres dels productes, els detalls es completen automàticament."
-                },
-                "security": {
-                    "title": "Segur i privat",
-                    "desc": "Les teves dades estan xifrades i protegides amb una infraestructura compatible amb KVKK."
-                },
-                "backup": {
-                    "title": "Còpia de seguretat i exportació",
-                    "desc": "Fes còpies de seguretat del teu inventari en format JSON, restaura-les quan vulguis."
-                }
-            }
+        "loans": {
+            "title": "Recorda qui ho té.",
+            "text": "Anota qui s’ho ha endut i quan ho ha de tornar. Si passa el dia, rebràs un avís."
         },
-        "cta_bottom": {
-            "title": "Comença a utilitzar-ho ara!",
-            "description": "Crea un compte gratuït i digitalitza l'inventari de casa teva. El registre només triga uns segons.",
-            "button": "Iniciar sessió"
+        "vault": {
+            "title": "Només tu pots llegir la teva caixa.",
+            "text": "Es xifra al teu propi dispositiu. El servidor només veu caràcters sense sentit.",
+            "you": "Tu",
+            "server": "El servidor",
+            "passport": "Número de passaport",
+            "door": "Codi de la porta",
+            "wifi": "Contrasenya del Wi-Fi"
         },
-        "footer": {
-            "desc": "La plataforma fàcil i segura per digitalitzar l'inventari de casa teva.",
-            "links": "Enllaços ràpids",
-            "contact": "Contacta'ns",
-            "copyright": "© {{year}} {{brandName}}. Tots els drets reservats."
+        "own": {
+            "title": "Funciona al teu propi ordinador.",
+            "text": "Les teves dades es queden amb tu. Gratuït, de codi obert i sense subscripció.",
+            "download": "Baixa l’aplicació",
+            "server": "Servidor o NAS",
+            "source": "Codi font"
         },
-        "preview_privacy_notice": "Vista de demostració: no es mostren dades reals d'usuaris.",
-        "sections": {
-            "capabilities": "CAPACITATS DEL PRODUCTE",
-            "capabilities_heading": "Tot el que necessites per a una llar ben gestionada.",
-            "security_eyebrow": "Seguretat de nivell empresarial",
-            "security_heading": "La teva vida privada continua sent privada.",
-            "recovery_setup": "Configuració de la clau de recuperació",
-            "updated": "Última actualització fa 2 dies",
-            "authenticator_required": "Requereix una aplicació d'autenticació",
-            "about": "SOBRE",
-            "workflow": "FLUX DE TREBALL DOMÈSTIC",
-            "workflow_heading": "Una manera més tranquil·la de gestionar el que conté casa teva.",
-            "ready": "PREPARATS PER COMENÇAR",
-            "ready_heading": "Construeix un sistema domèstic més tranquil i millor organitzat.",
-            "hero_vault_caption": "Xifrat i segur",
-            "security_status": "Actiu"
-        },
-        "about": {
-            "headline": "Un sistema de codi obert, multilingüe i que prioritza la seguretat per gestionar l'inventari domèstic.",
-            "description": "HomeInventory no és només una interfície polida; és un sistema pràctic construït per a l'ús quotidià, des de fluxos de codis de barres i QR fins a compartició multi-casa, préstecs, Caixa Forta Personal i còpies de seguretat."
-        },
-        "homeinventory": {
-            "hero": {
-                "statement": "Sap què posseïxes. Troba-ho sense friccions.",
-                "statementAccent": "Inventari compartit per al llars. Caixa personal només per a tu.",
-                "description": "Mantén objectes, garanties, documents importants i seguiment de préstecs en un lloc tranquil. Ves què conté la teva llar d’un cop d’ull.",
-                "primaryCta": "Comença gratis",
-                "secondaryCta": "Veure el producte",
-                "trustSignal": "Flux suggerit: compte • casa • habitacions i categories • articles • còpia de seguretat",
-                "searchPlaceholder": "Cerqueu un article, habitació o codi de barres"
-            },
-            "heroInventoryRows": [
-                {
-                    "name": "Fritadora d'aire",
-                    "meta": "Taulell de cuina • Garantia 08/2028",
-                    "state": null
-                },
-                {
-                    "name": "Joc de taladros",
-                    "meta": "Armari d'emmagatzematge • 14 peces",
-                    "state": "Pres llogat"
-                },
-                {
-                    "name": "Unitat de malla",
-                    "meta": "Consola de TV • Network node",
-                    "state": null
-                },
-                {
-                    "name": "Clau de recanvi de la porta",
-                    "meta": "Calaix d'entrada",
-                    "state": null
-                },
-                {
-                    "name": "PDF de garantia de la caldera",
-                    "meta": "Documents • PDF adjunt",
-                    "state": null
-                },
-                {
-                    "name": "Filtro HEPA",
-                    "meta": "Habitació dels nens • Substituir 11/2026",
-                    "state": null
-                }
-            ],
-            "features": {
-                "eyebrow": "PER QUÈ HOMEINVENTORY",
-                "heading": "Conèixer el que tens facilita la gestió de la vida a casa.",
-                "description": "La llista compartida manté clar l'inventari diari, mentre que la Bóveda Personal manté els registres sensibles fora de vista."
-            },
-            "productLanes": [
-                {
-                    "eyebrow": "Inventari compartit",
-                    "title": "Ves què conté la teva llar en un sol lloc clar.",
-                    "description": "Organitza els articles per habitació, adjunta garanties i notes, i troba el que necessites en segons.",
-                    "signal": "Ús diari",
-                    "metric": "Cerca ràpida",
-                    "note": "Habitacions • categories • notes de garantia"
-                },
-                {
-                    "eyebrow": "Seguiment de préstecs",
-                    "title": "Sempre sap qui té què a casa.",
-                    "description": "Els articles prestats es mantenen al registre, de manera que res no es perd en l’enrenou.",
-                    "signal": "Ús compartit",
-                    "metric": "Historial clar",
-                    "note": "Membres de la llar • historial de préstecs • seguiment de neteja"
-                },
-                {
-                    "eyebrow": "Bústia personal",
-                    "title": "Passaports, actes i codis es mantenen fora de la cerca compartida.",
-                    "description": "Els registres sensibles només són visibles per a tu i es mantenen separats de la llista habitual.",
-                    "signal": "Registres privats",
-                    "metric": "Només tu els pots veure",
-                    "note": "Documents • codis d’accés • notes personals"
-                }
-            ],
-            "security": {
-                "eyebrow": "UTILITZA AMB CONFIANÇA",
-                "heading": "La cerca compartida mai arriba als registres privats.",
-                "description": "La Bóveda Personal es manté separada de l’inventari compartit i està protegida amb seguretat de compte per capes.",
-                "bullets": [
-                    "Els camps sensibles es gestionen per separat i s’emmagatzemen de manera segura.",
-                    "Protegeix l’accés amb 2FA, codis de recuperació i dispositius de confiança."
-                ]
-            },
-            "about": {
-                "eyebrow": "TU MANTENS EL CONTROL",
-                "heading": "HomeInventory està dissenyat per sentir-se tranquil, útil i de confiança en la vida quotidiana.",
-                "description": "La prioritat és ajudar-te a saber què posseïxes i a arribar ràpidament a la informació correcta. La transparència tècnica continua disponible, però no cal que lideri la història.",
-                "pills": [
-                    "Create account",
-                    "Ús compartit a la llar",
-                    "Cerca ràpida",
-                    "Caixa forta personal"
-                ],
-                "strips": [
-                    {
-                        "title": "Create the first account",
-                        "description": "Actualment tot és gratuït; pots utilitzar totes les funcionalitats d'HomeInventory sense pagar.",
-                        "number": "01"
-                    },
-                    {
-                        "title": "Flux compartit a la llar",
-                        "description": "Els membres de la família poden veure i mantenir el mateix inventari domèstic junts.",
-                        "number": "02"
-                    },
-                    {
-                        "title": "Documents i garanties",
-                        "description": "Guarda els rebuts, els detalls de les garanties i les notes de servei a prop de cada article.",
-                        "number": "03"
-                    },
-                    {
-                        "title": "Els registres privats es mantenen separats",
-                        "description": "La informació sensible es manté fora de la llista compartida i només és visible per a tu.",
-                        "number": "04"
-                    }
-                ],
-                "advanced": {
-                    "eyebrow": "Detalls tècnics",
-                    "title": "Transparent per disseny, discretament en segon pla.",
-                    "description": "Per a qualsevol persona que li importi la configuració subjacent, HomeInventory encara manté el seu nucli de codi obert, la llicència MIT i la flexibilitat d'autohospedatge disponibles com a detalls de suport.",
-                    "link": "Veure els detalls tècnics a GitHub"
-                }
-            },
-            "cta": {
-                "eyebrow": "COMENÇA AVUI",
-                "heading": "Crea la teva primera habitació. Afegeix el teu primer article.",
-                "description": "Començar és gratuït, i només es necessiten uns pocs minuts tranquils per construir un sistema domèstic més clar."
-            },
-            "security_panel": {
-                "eyebrow": "Accés limitat",
-                "title": "Els registres privats mai apareixen a la llista compartida",
-                "description": "Passaports, actes i codis d'accés es mantenen separats de l'inventari compartit. Les dades de la volta es guarden encriptades.",
-                "vault_scope": "Abast de la volta",
-                "identity_docs": "Documents d'identitat",
-                "identity_docs_meta": "Passaports, DNI",
-                "property_records": "Registres de propietat",
-                "property_records_meta": "Actes, contractes de lloguer",
-                "access_codes": "Codis d'accés",
-                "access_codes_meta": "Contrasenyes, PIN"
-            }
+        "end": "Comença per una habitació.",
+        "demo": {
+            "drill": "Trepant sense fil",
+            "camera": "Càmera",
+            "plant": "Llengua de sogra",
+            "headphones": "Auriculars",
+            "kettle": "Bullidor",
+            "guitar": "Guitarra acústica",
+            "suitcase": "Maleta",
+            "lamp": "Llum d’escriptori",
+            "radio": "Ràdio",
+            "books": "Llibres de cuina",
+            "mug": "Tassa",
+            "bottle": "Oli d’oliva"
         }
     },
     "intro": {
@@ -1939,7 +1854,8 @@
         "local_not_found": "No està al teu inventari",
         "local_not_found_msg": "Pots utilitzar el codi de barres tal com està o triar una cerca de producte en línia.",
         "search_online": "Cerca en línia",
-        "online_search_privacy": "La cerca en línia comprovarà aquest codi de barres a les bases de dades públiques de productes."
+        "online_search_privacy": "La cerca en línia comprovarà aquest codi de barres a les bases de dades públiques de productes.",
+        "torch": "Llanterna"
     },
     "item_qr": {
         "hint_mobile": "📱 Escaneja aquest codi QR amb el teu telèfon per accedir a l'article ràpidament",
@@ -2487,7 +2403,8 @@
         "joined": "Has entrat a la casa",
         "invalid_key": "Clau de la casa invàlida",
         "members_loaded": "Membres de la Cambra carregats",
-        "key_copied": "Clau de casa copiada"
+        "key_copied": "Clau de casa copiada",
+        "unplaced": "Encara sense habitació"
     },
     "errors": {
         "generic": "S'ha produït un error",
@@ -2667,7 +2584,8 @@
             "has_tasks": "{{count}} Tasques",
             "new_item_warning_title": "Element Desar pendent",
             "new_item_warning_desc": "Primer heu de desar aquest element per afegir un calendari de manteniment.",
-            "manage_desc": "Gestiona els calendaris de manteniment d'aquest aparell o element."
+            "manage_desc": "Gestiona els calendaris de manteniment d'aquest aparell o element.",
+            "frequency_hint": "Deixa-ho buit per a una tasca d’un sol cop"
         },
         "fields": {
             "task_name": "Nom de la tasca",
@@ -2687,7 +2605,8 @@
         },
         "detail_card_desc": "Seguiment de manteniment periòdic o puntual programat per a aquest element.",
         "no_tasks": "Cap tasca de manteniment assignada a aquest element.",
-        "confirm_delete": "Aquesta tasca serà eliminada. Esteu segur?"
+        "confirm_delete": "Aquesta tasca serà eliminada. Esteu segur?",
+        "group_planned": "Planificades"
     },
     "error_boundary": {
         "title": "Alguna cosa necessita un refresc",
@@ -2719,7 +2638,8 @@
             "box_updated": "Caixa actualitzada",
             "box_archived": "Caixa arxivada",
             "box_restored": "Caixa restaurada",
-            "box_deleted": "Caixa eliminada"
+            "box_deleted": "Caixa eliminada",
+            "item_restored": "Element recuperat"
         },
         "box": "Caixa",
         "box_with_id": "Caixa #{{id}}"
@@ -2767,7 +2687,9 @@
             "borrow_close_title": "Retorn de préstec proper",
             "date_body": "{{item}}: {{date}}",
             "remaining_body": "{{item}}: queden {{count}} dies ({{date}})"
-        }
+        },
+        "group_urgent": "Urgent",
+        "group_next": "A continuació"
     },
     "service": {
         "title": "Centre de Servei i Garantia",
@@ -3051,5 +2973,29 @@
             "unknown_origin": "Les claus d'accés no estan disponibles en aquesta adreça.",
             "unsupported_browser": "Aquest navegador no admet claus d'accés."
         }
+    },
+    "home": {
+        "title": "Casa meva",
+        "attention": "Cal revisar",
+        "running_low": "S’estan acabant"
+    },
+    "palette": {
+        "title": "Cerca",
+        "placeholder": "Cerca objectes, habitacions o pàgines",
+        "recent": "Afegits fa poc",
+        "show_all": "Mostra tots els resultats",
+        "actions": "Accions",
+        "add_named": "Afegeix «{{name}}»",
+        "pages": "Pàgines"
+    },
+    "offline": {
+        "title": "Sense connexió",
+        "body": "No es pot arribar al teu servidor de {{brandName}}. S’obrirà sol quan torni la connexió."
+    },
+    "report": {
+        "title": "Informe de valor",
+        "covered": "Elements amb preu: {{priced}} / {{total}}",
+        "csv": "Full de càlcul",
+        "unpriced": "Encara sense preu"
     }
 }

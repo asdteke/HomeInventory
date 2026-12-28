@@ -1,4 +1,4 @@
-# HomeInventory v2.8.0 Release Checklist
+# HomeInventory v3.0.0 Release Checklist
 
 Use this checklist for public HomeInventory source and launcher releases. Local/private branding is deliberately outside this workflow.
 

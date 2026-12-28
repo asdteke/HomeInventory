@@ -495,7 +495,7 @@
     "admin_panel": "Stjórnborð",
     "logout": "Útskrá",
     "menu": "Valmynd",
-    "personal_vault": "Persónuleg Öryggishólf",
+    "personal_vault": "Persónulegt öryggishólf",
     "borrow_requests": "Lánamiðstöð",
     "scan_item_qr": "QR-kóði Atriðis",
     "logout_aria": "Skráðu þig út af reikningnum þínum",
@@ -550,7 +550,7 @@
       "title": "Heim",
       "description_ready": "Leitaðu í birgðakorti þínu, skoðaðu nýlegar viðbætur og farðu hratt í næsta verkefni.",
       "description_empty": "Byrjaðu að byggja upp rólegt, leitarhæft heimilisrit frá einum skýrum upphafspunkti.",
-      "loading_description": "Undirbúningur fyrir heimilissýn. Nýlegar viðbætur og hraðaleit birtast eftir augnablik."
+      "loading_description": "Verið er að undirbúa heimaskjáinn."
     },
     "top_bar": {
       "beta": "Beta",
@@ -636,10 +636,10 @@
     "search_item": "Leita að hlut",
     "alerts": {
       "expired_title": "Vörur eru útrunnar!",
-      "expired_desc": "Það eru {{count}} útrunnar vörur í birgðunum þínum. Vinsamlegast athugaðu þær til öryggis.",
+      "expired_desc": "Útrunnir hlutir: {{count}}.",
       "view_items": "Skoða vörur",
       "maintenance_title": "Áskotnar viðhaldsskyldur!",
-      "maintenance_desc": "Það eru {{count}} töf á viðhaldsverkefnum. Framkvæmdu viðhald til að lengja endingartíma heimilistækjanna þinna.",
+      "maintenance_desc": "Viðhald sem er komið fram yfir: {{count}}.",
       "go_to_maintenance": "Farðu í viðhald",
       "low_stock_title": "Viðvörun um lítinn birgðastöðu",
       "low_stock_desc": "{{count}} hlutir hafa fallið undir lágmarkslager þinn.",
@@ -1045,7 +1045,7 @@
       "title": "Lánbeiðnistillingar",
       "description": "Stjórnaðu reglum um að taka á móti lánsbeiðnum frá öðrum reikningum og skráðu lokaða notendur.",
       "policy_title": "Nýjar lánsbeiðnir",
-      "policy_description": "Stjórnaðu hver getur sent þér lántafyrirspurnir. Birgðir þínar eru aldrei sýndar sem almennt skráning.\n\nAllir skráðir notendur\n\nAðeins staðfestir meðlimir í virkum húsum þínum geta beðið um hluti sem eru þegar sýnilegir innan þess deilda húss.\n\nAðrir notendur geta ekki skoðað eða séð hlutina þína. Þeir geta aðeins sent fyrirspurn með því að slá inn notandanafn eða netfang þitt beint.\n\nÞú getur aðeins sent eina fyrstu-hafta utanaðkomandi fyrirspurn til sama einstaklings á dag. Ef þeir samþykkja fyrirspurnina á ekki þessi takmörkun við lengur um þann einstakling.\n\nÞú getur sent allt að 5 fyrstu-hafta utanaðkomandi fyrirspurnir á dag.\n\nStaðfestu netfangið þitt áður en þú sendir utanaðkomandi lántafyrirspurnir.\n\nÞú getur aðeins boðið hlut til húsmeðlima eða skráðra notenda sem hægt er að bera kennsl á beint.",
+      "policy_description": "Stjórnaðu hverjir geta sent þér lánsbeiðnir. Birgðaskráin þín er aldrei sýnd sem opinber listi.",
       "policy_none": "Ekki taka á móti frá neinum (Sjálfgefið)",
       "policy_house_only": "Aðeins heimilismeðlimir",
       "policy_everyone": "Þú getur ekki sent beiðni til notanda sem þú hefur lokað á.",
@@ -1265,7 +1265,7 @@
     "deleted": "Flokkur fjarlægður",
     "not_found": "Flokkur sem fannst ekki",
     "name_required": "Name required",
-    "load_error": "Error loading",
+    "load_error": "Ekki tókst að hlaða",
     "add_error": "Error adding",
     "update_error": "Error updating",
     "color_required": "Liturinn verður að vera á sniðinu #RRGGBB",
@@ -1342,7 +1342,7 @@
     "deleted": "Herbergi eytt",
     "not_found": "Herbergið fannst ekki",
     "name_required": "Name required",
-    "load_error": "Error loading",
+    "load_error": "Ekki tókst að hlaða",
     "add_error": "Error adding",
     "update_error": "Error updating",
     "empty_description": "Búðu til herbergi eins og eldhús, geymslu eða bílskúr svo staðsetning hluta verði samkvæm og auðveldari að leita.",
@@ -1589,233 +1589,14 @@
     "attempts_reset": "Attempts reset",
     "stats_loaded": "Stats loaded",
     "logs_loaded": "Loggar hlaðnir",
-    "load_error": "Error loading",
+    "load_error": "Ekki tókst að hlaða",
     "action_error": "Action error",
     "load_failed_body": "Stjórnandi leiðin er opin, en yfirferðargögnin komu ekki. Þú getur reynt aftur án þess að yfirgefa síðuna.",
     "load_failed_title": "Yfirlit stjórnanda gat ekki hlaðist"
   },
   "landing": {
     "nav": {
-      "login": "Skrá inn",
-      "features": "Eiginleikar",
-      "security": "Öryggi",
-      "details": "Upplýsingar"
-    },
-    "hero": {
-      "title_1": "Stjórnðu allt",
-      "title_2": "Heima hjá þér!",
-      "description": "Tölvuvæddu heimilishaldulsbúnaðinn þinn. Flokkaðu hluti, bjóða fjölskyldu og fá aðgang hvaðan sem er. Nútímalegt, öruggt og auðvelt í notkun.",
-      "cta_start": "Byrjaðu",
-      "cta_register": "Búa til aðgang",
-      "stat_free": "Ókeypis",
-      "stat_access": "Aðgangur",
-      "free_badge": "Opinn hugbúnaður",
-      "badge": "HomeInventory v2.0 er hér",
-      "cta_explore": "Kannaðu eiginleika",
-      "cta_login": "Skrá inn",
-      "stat_members": "Sameiginleg heimili",
-      "stat_vault": "EinkaGeymsla"
-    },
-    "features": {
-      "title": "Af hverju <1>HomeInventory</1>?",
-      "subtitle": "Allar aðgerðir til að einfalda heimilisstjórnun á einum vettvangi",
-      "items": {
-        "categorize": {
-          "title": "Flokka hluti",
-          "desc": "Skipuleggðu alla hluti eftir herbergi og flokki, finndu það sem þú þarft á sekúndum."
-        },
-        "family": {
-          "title": "Bjóða fjölskyldu með Lyklum að heimili",
-          "desc": "Bjóða fjölskyldumeðlimum með þínum einstaka húslyklum, stjórna birgðunum saman."
-        },
-        "access": {
-          "title": "Aðgangur hvaðan sem er",
-          "desc": "Heima, í vinnu eða í fríi - fáðu öruggan aðgang að birgðum þínum hvaðan sem er."
-        },
-        "barcode": {
-          "title": "Fljótlegt að bæta við með strikamerki",
-          "desc": "Skannaðu strikamerki vöru, upplýsingar fyllast sjálfkrafa inn."
-        },
-        "security": {
-          "title": "Öruggur og persónuvernd",
-          "desc": "Gögn þín eru dulkóðuð og vernduð með KVKK samhæfðri innviði."
-        },
-        "backup": {
-          "title": "Afritun & Útflutningur",
-          "desc": "Afritaðu birgðir þínar í JSON formi, endurheimtu hvenær sem er."
-        }
-      }
-    },
-    "cta_bottom": {
-      "title": "Byrjaðu að nota núna!",
-      "description": "Búðu til ókeypis reikning og stafrænaðu heimilisbirgðir þínar. Skráning tekur aðeins nokkrar sekúndur.",
-      "button": "Innskráning"
-    },
-    "footer": {
-      "desc": "Auðveld og örugg vettvangur til að stafræna heimilisbirgðir þínar.",
-      "links": "Flýtileiðir",
-      "contact": "Hafðu samband við okkur",
-      "copyright": "© {{year}} {{brandName}}. Öll réttindi áskilin."
-    },
-    "preview_privacy_notice": "Sýnidæmi: engin raunveruleg notendagögn eru birt.",
-    "sections": {
-      "capabilities": "EIGINLEIKAR VÖRUNNAR",
-      "capabilities_heading": "Allt sem þú þarft fyrir vel stjórnað heimili.",
-      "security_eyebrow": "Öryggi á fyrirtækjastigi",
-      "security_heading": "Einkalíf þitt helst einkalíf.",
-      "recovery_setup": "Uppsetning endurheimtarlykils",
-      "updated": "Síðast uppfært fyrir 2 dögum",
-      "authenticator_required": "Krefst auðkenningarforrits",
-      "about": "UM",
-      "workflow": "HEIMAVINNUFLÆÐI",
-      "workflow_heading": "Rólegri leið til að stjórna því sem heimilið þitt inniheldur.",
-      "ready": "TILBÚINN AÐ BYRJA",
-      "ready_heading": "Byggðu rólegra og betur skipulagt heimiliskerfi.",
-      "hero_vault_caption": "Dulkóðuð og örugg",
-      "security_status": "Virkt"
-    },
-    "about": {
-      "headline": "Opinn hugbúnaður, fjöltyngt og öryggismiðað kerfi til að stjórna birgðum heimilisins.",
-      "description": "HomeInventory er ekki bara fínpússað viðmót; það er hagnýtt kerfi sem er hannað fyrir daglega notkun, allt frá strikamerkja- og QR-flæði til fjölhúsadeilingar, lántöku, persónulegs geymslu og afritunar."
-    },
-    "homeinventory": {
-      "hero": {
-        "statement": "Vitið hvað þið eigið. Finnið það án viðnáms.",
-        "statementAccent": "Sameiginlegt birgðaskrá fyrir heimilið. Persónulegur öryggisgeymsla aðeins fyrir þig.",
-        "description": "Haltu hlutum, ábyrgðum, mikilvægum skjölum og lántökuskrá á einum rólegum stað. Sjáðu hvað heimilið þitt inniheldur í sneiðsjá.",
-        "primaryCta": "Byrjaðu frítt",
-        "secondaryCta": "Skoða vöruna",
-        "trustSignal": "Tillaga að flæði: reikningur • heim • herbergi og flokka • hluti • afrit",
-        "searchPlaceholder": "Leita að hlut, herbergi eða strikamerki"
-      },
-      "heroInventoryRows": [
-        {
-          "name": "Loftsteikingarofn",
-          "meta": "Eldhúsborð • Ábyrgð 08/2028",
-          "state": null
-        },
-        {
-          "name": "Borþekjasett",
-          "meta": "Geymsluskápur • 14 hlutir",
-          "state": "Lánt"
-        },
-        {
-          "name": "Grindareining",
-          "meta": "Sjónvarpsborð • Network node",
-          "state": null
-        },
-        {
-          "name": "Varahurðarlykill",
-          "meta": "Inngangsskúffa",
-          "state": null
-        },
-        {
-          "name": "Pottakörlukvittun PDF",
-          "meta": "Skjöl • PDF viðhengi",
-          "state": null
-        },
-        {
-          "name": "HEPA síu",
-          "meta": "Barnaherbergi • Skipta 11/2026",
-          "state": null
-        }
-      ],
-      "features": {
-        "eyebrow": "HVERS VEGNA HOMEINVENTORY",
-        "heading": "Að vita hvað þú átt gerir heimilisstjórn auðveldari.",
-        "description": "Sameiginlegur listi heldur daglegri birgðastöðu skýrri, á meðan Persónulegur Fóður geymir viðkvæm skjöl úr augsýn."
-      },
-      "productLanes": [
-        {
-          "eyebrow": "Sameiginleg birgðaskrá",
-          "title": "Sjáðu hvað heimilið þitt inniheldur á einum skýrum stað.",
-          "description": "Skipuleggðu hluti eftir herbergi, tengdu ábyrgðarskilmála og athugasemdir, og finndu það sem þú þarft á sekúndum.",
-          "signal": "Dagleg notkun",
-          "metric": "Fljótlegt leit",
-          "note": "Herbergi • flokkar • ábyrgðarathugasemdir"
-        },
-        {
-          "eyebrow": "Lánaeftirlit",
-          "title": "Vitaðu alltaf hver á hvað í húsinu.",
-          "description": "Lánuð atriði halda sér í færslum, þannig að ekkert týnist í blandinu.",
-          "signal": "Sameiginleg notkun",
-          "metric": "Skýr saga",
-          "note": "Heimilisfólk • lánasaga • hreinni eftirfylgni"
-        },
-        {
-          "eyebrow": "Persónulegur Öryggishólf",
-          "title": "Vegabréf, skjöl og kóðar eru utan sameiginlegrar leit.",
-          "description": "Næmur skjöl sjást aðeins fyrir þig og eru aðskilin frá daglegri lista.",
-          "signal": "Einkaskjöl",
-          "metric": "Aðeins þú getur séð þau",
-          "note": "Skjöl • aðgangskóðar • persónulegar athugasemdir"
-        }
-      ],
-      "security": {
-        "eyebrow": "NOTA MEÐ TRÚNAÐI",
-        "heading": "Sameiginleg leit nær aldrei til einkaskjala.",
-        "description": "Persónulegt geymslusvæði heldur sér frá sameiginlegri skráningu og er varið með lagskipt öryggi reiknings.",
-        "bullets": [
-          "Næm svið eru meðhöndluð aðskilin og geymd á öruggan hátt.",
-          "Verndaðu aðgang með 2FA, varakóðum og traustum tækjum."
-        ]
-      },
-      "about": {
-        "eyebrow": "ÞÚ HEFUR STJÓRN",
-        "heading": "HomeInventory er hannað til að virka rólegt, gagnlegt og áreiðanlegt í daglegu lífi.",
-        "description": "Forgangurinn er að hjálpa þér að vita hvað þú átt og ná aðgengilegum upplýsingum hratt. Tæknileg gagnsæi er enn tiltækt, en það þarf ekki að stýra sögunni.",
-        "pills": [
-          "Create account",
-          "Sameiginleg notkun heimilis",
-          "Hraður leit",
-          "Persónulegur öryggishólf"
-        ],
-        "strips": [
-          {
-            "title": "Create the first account",
-            "description": "Allt er núna ókeypis; þú getur notað alla eiginleika HomeInventory án þess að borga.",
-            "number": "01"
-          },
-          {
-            "title": "Sameiginlegt flæði heimilis",
-            "description": "Fjölskyldumeðlimir geta séð og viðhaldið sama heimilisskrá saman.",
-            "number": "02"
-          },
-          {
-            "title": "Skjöl og ábyrgðir",
-            "description": "Haltu kvittunum, ábyrgðarskilmálum og þjónustunótum nálægt hverju atriði.",
-            "number": "03"
-          },
-          {
-            "title": "Einkaskrár eru áfram aðskildar",
-            "description": "Viðkvæmar upplýsingar halda sig utan deilda listans og sjást aðeins fyrir þig.",
-            "number": "04"
-          }
-        ],
-        "advanced": {
-          "eyebrow": "Tæknilegar upplýsingar",
-          "title": "Gegnsætt að eðlisfari, hljóðlega í bakgrunni.",
-          "description": "Fyrir alla sem hafa áhuga á grunnuppsetningunni heldur HomeInventory enn sínum opna hugbúnaðarkjarna, MIT leyfi og sveigjanleika til sjálfhýsingar sem aukaupplýsingum.",
-          "link": "Skoða tæknilegar upplýsingar á GitHub"
-        }
-      },
-      "cta": {
-        "eyebrow": "BYRJAÐU Í DAG",
-        "heading": "Búðu til fyrsta herbergið þitt. Bættu við fyrstu hlutnum þínum.",
-        "description": "Að byrja er ókeypis og það tekur aðeins nokkrar rólegar mínútur að byggja upp skýrara heimakerfi."
-      },
-      "security_panel": {
-        "eyebrow": "Takmarkaður aðgangur",
-        "title": "Einkaskrár birtast aldrei í sameiginlegri skrá",
-        "description": "Vegabréf, skjöl um eignir og aðgangskóðar haldast aðskilin frá sameiginlegri skrá. Gagnageymsla er vistuð dulkóðuð.",
-        "vault_scope": "Umfang geymslu",
-        "identity_docs": "Auðkenni",
-        "identity_docs_meta": "Vegabréf, skilríki",
-        "property_records": "Eignaskrár",
-        "property_records_meta": "Skjöl um eignir, leigusamningar",
-        "access_codes": "Aðgangskóðar",
-        "access_codes_meta": "Lykilorð, PIN-númer"
-      }
+      "login": "Skrá inn"
     }
   },
   "intro": {
@@ -2074,7 +1855,7 @@
     }
   },
   "vault": {
-    "title": "Persónulegur skúffu",
+    "title": "Persónulegt öryggishólf",
     "subtitle": "Persónulegt svæði sem er afkóðað aðeins í vafranum og er ekki hægt að lesa af netþjóninum í hreinu texti.",
     "status_unlocked": "Skúffa opnuð",
     "status_locked": "Skúffa læst",
@@ -2419,7 +2200,7 @@
     "not_found": "Staðsetning ekki fundin",
     "name_required": "Name required",
     "room_required": "Room required",
-    "load_error": "Error loading",
+    "load_error": "Ekki tókst að hlaða",
     "add_error": "Error adding",
     "update_error": "Error updating",
     "delete_error": "Error deleting"

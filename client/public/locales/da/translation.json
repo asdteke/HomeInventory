@@ -83,7 +83,16 @@
             "box": "Boks",
             "no_box": "Ingen boks",
             "box_help": "Tildel denne genstand til én boks. Mens den er tildelt, følger den boksens gemte placering.",
-            "box_location_title": "Bokslokation vil blive brugt"
+            "box_location_title": "Bokslokation vil blive brugt",
+            "error_date": "Skriv datoen som dag.måned.år.",
+            "error_price": "Skriv prisen som et tal med højst to decimaler.",
+            "error_currency": "Skriv valutakoden.",
+            "error_warranty_start": "Tilføj garantiens start eller fakturadatoen.",
+            "error_warranty_duration": "Tilføj garantiens længde.",
+            "date_format": "DD.MM.ÅÅÅÅ",
+            "pick_date": "vælg i kalender",
+            "invoice_warranty": "Faktura og garanti",
+            "file_limit": "PDF, billede eller tekst, op til 10 MB"
         },
         "messages": {
             "quick_add_success": "✓ \"{{barcode}}\" hurtigt tilføjet - du kan redigere senere",
@@ -149,6 +158,15 @@
             "upload_error": "Filer kunne ikke uploades.",
             "delete_error": "Filen kunne ikke slettes.",
             "delete_confirm": "Slet denne fil?"
+        },
+        "quick": {
+            "title": "Hurtig tilføjelse",
+            "open": "Flere emner? Brug hurtig tilføjelse",
+            "placeholder": "Batterier x4",
+            "photos": "Fotos",
+            "hint": "Du kan indsætte en hel liste eller vælge mange fotos og navngive dem ét ad gangen.",
+            "added": "Tilføjet: {{count}}",
+            "failed": "Ikke gemt"
         }
     },
     "common": {
@@ -210,7 +228,9 @@
         "record_count": "{{count}} poster",
         "copied": "Copied",
         "print_copy_link": "Copy link",
-        "print_launcher_hint": "No print dialog opened? The app window may not support printing. Copy this page link and open it in your browser to print or save as PDF."
+        "print_launcher_hint": "No print dialog opened? The app window may not support printing. Copy this page link and open it in your browser to print or save as PDF.",
+        "move": "Flyt",
+        "undo": "Fortryd"
     },
     "auth": {
         "login": {
@@ -490,7 +510,7 @@
             "contains_email": "Adgangskoden må ikke indeholde dine e-mailoplysninger"
         },
         "account_locked": "For mange mislykkede loginforsøg. Prøv venligst igen om {{minutes}} minutter.",
-        "password_guidance_v270": "Adgangskoden skal være mindst {{min}} lang · 12+ ★"
+        "password_guidance_v270": "Mindst {{min}} tegn. {{recommended}} eller flere anbefales; mellemrum er tilladt."
     },
     "navigation": {
         "home": "Hjem",
@@ -503,7 +523,7 @@
         "admin_panel": "Adminpanel",
         "logout": "Log ud",
         "menu": "Menu",
-        "personal_vault": "Personlig Vault",
+        "personal_vault": "Personlig boks",
         "borrow_requests": "Lånecenter",
         "scan_item_qr": "Element QR",
         "logout_aria": "Log ud af din konto",
@@ -560,7 +580,7 @@
             "title": "Hjem",
             "description_ready": "Søg i dit lager, gennemgå nylige tilføjelser, og gå hurtigt videre til næste opgave.",
             "description_empty": "Begynd at opbygge en rolig, søgbar hjemmejournal fra ét klart udgangspunkt.",
-            "loading_description": "Forbereder din hjemmevisning. Nylige tilføjelser og hurtig søgning vises om et øjeblik."
+            "loading_description": "Din startside gøres klar."
         },
         "top_bar": {
             "beta": "Beta",
@@ -649,7 +669,7 @@
             "expired_desc": "Der er {{count}} udløbne varer i dit lager. Tjek dem venligst for din sikkerhed.",
             "view_items": "Se emner",
             "maintenance_title": "Forsømte vedligeholdsopgaver!",
-            "maintenance_desc": "Der er {{count}} forsømte vedligeholdsopgaver. Udfør vedligeholdelse for at forlænge levetiden på dine apparater.",
+            "maintenance_desc": "Forsinket vedligeholdelse: {{count}}.",
             "go_to_maintenance": "Gå til vedligeholdelse",
             "low_stock_title": "Lav lageradvarsel",
             "low_stock_desc": "{{count}} varer er faldet under din minimumslagertærskel.",
@@ -871,7 +891,12 @@
             "skipped_boxes": "{{count}} eksisterende bokse sprunget over.",
             "preview_maintenance": "Vedligeholdelsesopgaver",
             "skipped_maintenance": "{{count}} eksisterende vedligeholdelsesopgaver sprunget over.",
-            "restored_maintenance": "{{count}} vedligeholdelsesopgaver gendannet."
+            "restored_maintenance": "{{count}} vedligeholdelsesopgaver gendannet.",
+            "restore_row": "Gendan fra sikkerhedskopi",
+            "restore_row_detail": "Eksisterende poster bevares, manglende tilføjes.",
+            "choose_file": "Vælg fil",
+            "open_log": "Vis",
+            "unlock_failed": "Forkert adgangssætning, eller filen er beskadiget."
         },
         "about": {
             "title": "Om applikationen",
@@ -980,7 +1005,8 @@
             "revoke_devices_desc": "Fjern alle huskede enheder, kræver 2FA ved næste login",
             "devices_revoked": "{{count}} betroet(e) enhed(er) fjernet",
             "devices_error": "Kunne ikke tilbagekalde enheder",
-            "preparing_setup": "Forbereder din autentificeringsopsætning..."
+            "preparing_setup": "Forbereder din autentificeringsopsætning...",
+            "confirm_saved_first": "Bekræft, at du har gemt koderne, før du lukker."
         },
         "danger_zone": {
             "title": "Konto",
@@ -1003,7 +1029,8 @@
             "security": "Sikkerhed",
             "data": "Data",
             "preferences": "Indstillinger",
-            "about": "Om"
+            "about": "Om",
+            "borrow": "Låneanmodninger"
         },
         "workspace_section": {
             "eyebrow": "Konto og huse",
@@ -1077,6 +1104,11 @@
             "description": "Gennemgå den beskyttede historie over vareændringer, lageropdateringer, vedhæftede filer og massehandlinger.",
             "encrypted_title": "Aktivitetsregistre gemmes beskyttet",
             "encrypted_body": "Nye aktivitetsaktioner og detaljer gemmes krypteret i databasen og dekrypteres kun for din aktive session."
+        },
+        "install": {
+            "title": "Installer som app",
+            "apple": "Tryk på Del i Safari, og vælg derefter Føj til hjemmeskærm.",
+            "action": "Installer"
         }
     },
     "inventory": {
@@ -1241,7 +1273,20 @@
             "item_label": "Vareetiket"
         },
         "all_boxes": "Alle bokse",
-        "box_filter_label": "Filtrer efter boks"
+        "box_filter_label": "Filtrer efter boks",
+        "show_results": "Vis {{count}} genstande",
+        "trash": {
+            "title": "Slettet for nylig",
+            "empty": "Intet slettet for nylig",
+            "note": "Emner bliver her i {{count}} dage og slettes derefter permanent.",
+            "empty_action": "Slet alle",
+            "restore": "Gendan",
+            "restore_error": "Emnet kunne ikke gendannes",
+            "purge": "Slet permanent",
+            "purge_confirm": "Fotos og vedhæftede filer slettes også. Det kan ikke fortrydes.",
+            "deleted_one": "{{name}} slettet",
+            "deleted_many": "Slettede emner: {{count}}"
+        }
     },
     "categories": {
         "title": "Kategorier",
@@ -1286,12 +1331,34 @@
         "deleted": "Kategori slettet",
         "not_found": "Kategori ikke fundet",
         "name_required": "Name required",
-        "load_error": "Error loading",
+        "load_error": "Kunne ikke indlæses",
         "add_error": "Error adding",
         "update_error": "Error updating",
         "color_required": "Farven skal være i formatet #RRGGBB",
         "empty_description": "Opret nogle kategorier, så nye emner følger den samme struktur og er lettere at gennemse senere.",
-        "empty_title": "Ingen kategorier endnu"
+        "empty_title": "Ingen kategorier endnu",
+        "icons": {
+            "general": "Generelt",
+            "kitchen": "Køkken",
+            "electronics": "Elektronik",
+            "hobbies": "Hobby",
+            "furniture": "Møbler",
+            "clothing": "Tøj",
+            "books": "Bøger",
+            "tools": "Værktøj",
+            "sports": "Sport",
+            "games": "Spil",
+            "music": "Musik",
+            "garden": "Have",
+            "lighting": "Belysning",
+            "appliances": "Apparater",
+            "cleaning": "Rengøring",
+            "repair": "Reparation",
+            "bags": "Tasker",
+            "health": "Sundhed",
+            "kids": "Børn",
+            "gifts": "Gaver"
+        }
     },
     "rooms": {
         "title": "Rum",
@@ -1363,7 +1430,7 @@
         "deleted": "Værelset slettet",
         "not_found": "Værelse ikke fundet",
         "name_required": "Name required",
-        "load_error": "Error loading",
+        "load_error": "Kunne ikke indlæses",
         "add_error": "Error adding",
         "update_error": "Error updating",
         "empty_description": "Opret rum som køkken, opbevaring eller garage, så vareplaceringer forbliver konsistente og lettere at søge.",
@@ -1533,7 +1600,11 @@
             "format_hint": "HTML understøttes. For eksempel: <b>fed</b>, <i>kursiv</i>, <a href=\"...\">link</a>",
             "from_label": "Afsender",
             "load_failed_title": "E-mailværktøjer kunne ikke indlæses",
-            "success_title": "E-mail sendt"
+            "success_title": "E-mail sendt",
+            "limit_label": "Grænse",
+            "recipient": "Modtager",
+            "message_label": "Besked",
+            "limit_reached": "Sendegrænsen er nået. Prøv igen om et minut."
         },
         "overview": {
             "email_warning_title": "E-maillevering er ikke konfigureret",
@@ -1592,6 +1663,24 @@
                 "system": "Systemstatus",
                 "system_body": "{{count}} timers oppetid",
                 "storage_chip": "{{count}} MB-uploads"
+            },
+            "tab": "Oversigt",
+            "facts": {
+                "new_today": "Nye i dag",
+                "new_week": "Nye de seneste 7 dage",
+                "locked": "Login spærret",
+                "memberships": "Medlemskaber",
+                "join_requests": "Afventende anmodninger om at deltage",
+                "shared": "Delt",
+                "private": "Privat",
+                "lent": "Udlånt",
+                "server": "Server",
+                "memory": "Hukommelsesforbrug",
+                "uptime": "Oppetid",
+                "hours": "{{value}} t",
+                "uploads": "Uploadede filer",
+                "email_ready": "Klar",
+                "email_missing": "Ikke sat op"
             }
         },
         "meta": {
@@ -1617,233 +1706,59 @@
         "attempts_reset": "Attempts reset",
         "stats_loaded": "Stats loaded",
         "logs_loaded": "Logs indlæst",
-        "load_error": "Error loading",
+        "load_error": "Kunne ikke indlæses",
         "action_error": "Action error",
         "load_failed_body": "Admin-ruten er åben, men oversigtsdataene ankom ikke. Du kan prøve igen uden at forlade siden.",
         "load_failed_title": "Adminoversigt kunne ikke indlæses"
     },
     "landing": {
         "nav": {
-            "login": "Log ind",
-            "features": "Funktioner",
-            "security": "Sikkerhed",
-            "details": "Detaljer"
+            "login": "Log ind"
         },
-        "hero": {
-            "title_1": "Administrer alt",
-            "title_2": "I dit hjem!",
-            "description": "Digitaliser dit hjemmeinventar. Kategoriser genstande, inviter familien, og få adgang fra hvor som helst. Moderne, sikkert og nemt at bruge.",
-            "cta_start": "Kom i gang",
-            "cta_register": "Opret konto",
-            "stat_free": "Gratis",
-            "stat_access": "Adgang",
-            "free_badge": "Åben kilde",
-            "badge": "HomeInventory v2.0 er her",
-            "cta_explore": "Udforsk funktioner",
-            "cta_login": "Log ind",
-            "stat_members": "Delte hjem",
-            "stat_vault": "Privat hvelv"
+        "title": "Vid, hvor alt i dit hjem er.",
+        "lead": "Tag et foto, og vælg et rum. Når du skal bruge boremaskinen, søger du bare efter den.",
+        "start": "Opret en konto",
+        "search_label": "Søg i eksempelhjemmet",
+        "search_placeholder": "Prøv: genstand eller rum",
+        "boxes": {
+            "title": "Se ind i kassen uden at åbne den.",
+            "text": "Sæt en etiket på, og scan den med telefonen. Prøv en af disse.",
+            "scan": "Scan etiketten"
         },
-        "features": {
-            "title": "Hvorfor <1>HomeInventory</1>?",
-            "subtitle": "Alle funktioner til at forenkle hjemmestyring på én platform",
-            "items": {
-                "categorize": {
-                    "title": "Kategoriser genstande",
-                    "desc": "Organiser alle genstande efter rum og kategori, find hvad du har brug for på få sekunder."
-                },
-                "family": {
-                    "title": "Inviter familien med husnøgle",
-                    "desc": "Inviter familiemedlemmer med din unikke husnøgle, administrer lager sammen."
-                },
-                "access": {
-                    "title": "Adgang fra overalt",
-                    "desc": "Hjemme, på arbejde eller på ferie - få sikker adgang til dit lager fra hvor som helst."
-                },
-                "barcode": {
-                    "title": "Hurtig tilføj med stregkode",
-                    "desc": "Scan produktstregkoder, oplysningerne udfyldes automatisk."
-                },
-                "security": {
-                    "title": "Sikker og privat",
-                    "desc": "Dine data er krypteret og beskyttet med KVKK-kompatibel infrastruktur."
-                },
-                "backup": {
-                    "title": "Sikkerhedskopi og eksport",
-                    "desc": "Tag sikkerhedskopi af dit lager i JSON-format, gendan når som helst."
-                }
-            }
+        "loans": {
+            "title": "Husk, hvem der har det.",
+            "text": "Notér, hvem der har lånt det, og hvornår det skal tilbage. Du får en påmindelse, når dagen er overskredet."
         },
-        "cta_bottom": {
-            "title": "Begynd at bruge nu!",
-            "description": "Opret en gratis konto og digitaliser dit hjemmelager. Registreringen tager kun få sekunder.",
-            "button": "Log ind"
+        "vault": {
+            "title": "Kun du kan læse din vault.",
+            "text": "Den krypteres på din egen enhed. Serveren ser kun ulæselige tegn.",
+            "you": "Du",
+            "server": "Serveren",
+            "passport": "Pasnummer",
+            "door": "Dørkode",
+            "wifi": "Wi-Fi-kode"
         },
-        "footer": {
-            "desc": "Den nemme og sikre platform til at digitalisere dit hjemmelager.",
-            "links": "Hurtige links",
-            "contact": "Kontakt os",
-            "copyright": "© {{year}} {{brandName}}. Alle rettigheder forbeholdes."
+        "own": {
+            "title": "Kører på din egen computer.",
+            "text": "Dine oplysninger bliver hos dig. Gratis, open source, intet abonnement.",
+            "download": "Hent appen",
+            "server": "Server eller NAS",
+            "source": "Kildekode"
         },
-        "preview_privacy_notice": "Demo visning: ingen rigtige brugerdata vises.",
-        "sections": {
-            "capabilities": "PRODUKTFUNKTIONER",
-            "capabilities_heading": "Alt, hvad du behøver for et velfungerende hjem.",
-            "security_eyebrow": "Sikkerhed på virksomhedsniveau",
-            "security_heading": "Dit privatliv forbliver privat.",
-            "recovery_setup": "Opsætning af gendannelsesnøgle",
-            "updated": "Sidst opdateret for 2 dage siden",
-            "authenticator_required": "Kræver Authenticator-app",
-            "about": "OM",
-            "workflow": "HJEMMEARBEJDSGANG",
-            "workflow_heading": "En roligere måde at håndtere, hvad dit hjem indeholder.",
-            "ready": "KLAR TIL AT STARTE",
-            "ready_heading": "Byg et roligere og bedre organiseret hjemmesystem.",
-            "hero_vault_caption": "Krypteret og sikker",
-            "security_status": "Aktiv"
-        },
-        "about": {
-            "headline": "Et open source, flersproget og sikkerhedsfokuseret system til at styre dit boliginventar.",
-            "description": "HomeInventory er ikke bare en poleret grænseflade; det er et praktisk system bygget til daglig brug, fra stregkode- og QR-flows til flerhusdeling, lån, personlig boks og backups."
-        },
-        "homeinventory": {
-            "hero": {
-                "statement": "Kend, hvad du ejer. Find det uden besvær.",
-                "statementAccent": "Fælles inventar for husstanden. Personlig kasse kun til dig.",
-                "description": "Opbevar genstande, garantier, vigtige dokumenter og lånespor i et roligt sted. Se, hvad dit hjem indeholder med et blik.",
-                "primaryCta": "Start Gratis",
-                "secondaryCta": "Se Produktet",
-                "trustSignal": "Foreslået flow: konto • hjem • værelser og kategorier • varer • backup",
-                "searchPlaceholder": "Søg efter en genstand, et rum eller en stregkode"
-            },
-            "heroInventoryRows": [
-                {
-                    "name": "Airfryer",
-                    "meta": "Køkkenbord • Garanti 08/2028",
-                    "state": null
-                },
-                {
-                    "name": "Boremaskinesæt",
-                    "meta": "Opbevaringsskab • 14 dele",
-                    "state": "Lånt"
-                },
-                {
-                    "name": "Mesh-enhed",
-                    "meta": "TV-bord • Network node",
-                    "state": null
-                },
-                {
-                    "name": "Ekstra dørnøgle",
-                    "meta": "Entreskuffe",
-                    "state": null
-                },
-                {
-                    "name": "Kølerhåndbog PDF",
-                    "meta": "Dokumenter • PDF vedhæftet",
-                    "state": null
-                },
-                {
-                    "name": "HEPA-filter",
-                    "meta": "Børneværelse • Udskift 11/2026",
-                    "state": null
-                }
-            ],
-            "features": {
-                "eyebrow": "HVORFOR HOMEINVENTORY",
-                "heading": "At vide, hvad du ejer, gør hverdagen lettere at håndtere.",
-                "description": "Den delte liste holder det daglige lager klart, mens Personlig Bank gemmer følsomme oplysninger ude af syne."
-            },
-            "productLanes": [
-                {
-                    "eyebrow": "Delt lager",
-                    "title": "Se, hvad dit hjem indeholder på ét klart sted.",
-                    "description": "Organiser ting efter rum, vedhæft garantier og noter, og find det, du har brug for, på få sekunder.",
-                    "signal": "Daglig brug",
-                    "metric": "Hurtig søgning",
-                    "note": "Rum • kategorier • garanti noter"
-                },
-                {
-                    "eyebrow": "Låneovervågning",
-                    "title": "Vær altid opmærksom på, hvem der har hvad i huset.",
-                    "description": "Udlånte ting bliver registreret, så intet går tabt i det daglige.",
-                    "signal": "Fælles brug",
-                    "metric": "Klar historik",
-                    "note": "Husstandsmedlemmer • lånehistorik • rengøringsopfølgning"
-                },
-                {
-                    "eyebrow": "Personlig hvelv",
-                    "title": "Pas, skøder og koder holdes ude af delt søgning.",
-                    "description": "Følsomme optegnelser er kun synlige for dig og holdes adskilt fra den daglige liste.",
-                    "signal": "Private optegnelser",
-                    "metric": "Kun du kan se dem",
-                    "note": "Dokumenter • adgangskoder • personlige noter"
-                }
-            ],
-            "security": {
-                "eyebrow": "BRUG MED TILLID",
-                "heading": "Delt søgning når aldrig private optegnelser.",
-                "description": "Personlig hvelv holdes adskilt fra den delte inventarliste og er beskyttet med lagdelt kontosikkerhed.",
-                "bullets": [
-                    "Følsomme felter behandles separat og opbevares sikkert.",
-                    "Beskyt adgangen med 2FA, backup-koder og betroede enheder."
-                ]
-            },
-            "about": {
-                "eyebrow": "DU BEHOLDER KONTROLLEN",
-                "heading": "HomeInventory er designet til at føles rolig, nyttig og pålidelig i dagligdagen.",
-                "description": "Prioriteten er at hjælpe dig med at vide, hvad du ejer, og hurtigt nå den rigtige information. Teknisk gennemsigtighed forbliver tilgængelig, men den behøver ikke lede historien.",
-                "pills": [
-                    "Create account",
-                    "Delt husstandsbrug",
-                    "Hurtig søgning",
-                    "Personlig hvelv"
-                ],
-                "strips": [
-                    {
-                        "title": "Create the first account",
-                        "description": "Alt er i øjeblikket gratis; du kan bruge alle HomeInventory-funktioner uden at betale.",
-                        "number": "01"
-                    },
-                    {
-                        "title": "Delt husstandsflow",
-                        "description": "Familiemedlemmer kan se og vedligeholde den samme husstandsoversigt sammen.",
-                        "number": "02"
-                    },
-                    {
-                        "title": "Dokumenter og garantier",
-                        "description": "Hold kvitteringer, garantidetaljer og service notater tæt på hvert enkelt element.",
-                        "number": "03"
-                    },
-                    {
-                        "title": "Private optegnelser forbliver separate",
-                        "description": "Følsomme oplysninger forbliver ude af den delte liste og er kun synlige for dig.",
-                        "number": "04"
-                    }
-                ],
-                "advanced": {
-                    "eyebrow": "Tekniske detaljer",
-                    "title": "Gennemsigtig af design, stille i baggrunden.",
-                    "description": "For alle, der bekymrer sig om den underliggende opsætning, beholder HomeInventory stadig sin open-source-kerne, MIT-licens og fleksibilitet til selv-hosting som understøttende oplysninger.",
-                    "link": "Se de tekniske detaljer på GitHub"
-                }
-            },
-            "cta": {
-                "eyebrow": "START I DAG",
-                "heading": "Opret dit første rum. Tilføj din første genstand.",
-                "description": "Det er gratis at komme i gang, og det tager kun et par rolige minutter at bygge et klarere hjemmesystem."
-            },
-            "security_panel": {
-                "eyebrow": "Skaleret adgang",
-                "title": "Private optegnelser vises aldrig på den delte liste",
-                "description": "Pas, skøder og adgangskoder forbliver adskilt fra det delte lager. Vault-data gemmes krypteret.",
-                "vault_scope": "Vault-omfang",
-                "identity_docs": "Identitetsdokumenter",
-                "identity_docs_meta": "Pas, ID'er",
-                "property_records": "Ejendomsoptegnelser",
-                "property_records_meta": "Skøder, lejeforhold",
-                "access_codes": "Adgangskoder",
-                "access_codes_meta": "Adgangskoder, PIN-koder"
-            }
+        "end": "Begynd med ét rum.",
+        "demo": {
+            "drill": "Akku-boremaskine",
+            "camera": "Kamera",
+            "plant": "Svigermors skarpe tunge",
+            "headphones": "Høretelefoner",
+            "kettle": "Elkedel",
+            "guitar": "Akustisk guitar",
+            "suitcase": "Kuffert",
+            "lamp": "Skrivebordslampe",
+            "radio": "Radio",
+            "books": "Kogebøger",
+            "mug": "Krus",
+            "bottle": "Olivenolie"
         }
     },
     "intro": {
@@ -1939,7 +1854,8 @@
         "local_not_found": "Ikke på dit lager",
         "local_not_found_msg": "Du kan bruge stregkoden som den er, eller vælge en online produktsøgning.",
         "search_online": "Søg på nettet",
-        "online_search_privacy": "Onlinesøgning vil kontrollere offentlige produktdatabaser for denne stregkode."
+        "online_search_privacy": "Onlinesøgning vil kontrollere offentlige produktdatabaser for denne stregkode.",
+        "torch": "Lommelygte"
     },
     "item_qr": {
         "hint_mobile": "📱 Scan denne QR-kode med din telefon for hurtigt at få adgang til varen",
@@ -2102,7 +2018,7 @@
         }
     },
     "vault": {
-        "title": "Personligt hvelv",
+        "title": "Personlig boks",
         "subtitle": "Et personligt område, der kun dekrypteres i browseren og ikke kan læses af serveren som almindelig tekst.",
         "status_unlocked": "Hvelv åbnet",
         "status_locked": "Hvelv låst",
@@ -2456,7 +2372,7 @@
         "not_found": "Placering ikke fundet",
         "name_required": "Name required",
         "room_required": "Room required",
-        "load_error": "Error loading",
+        "load_error": "Kunne ikke indlæses",
         "add_error": "Error adding",
         "update_error": "Error updating",
         "delete_error": "Error deleting"
@@ -2487,7 +2403,8 @@
         "joined": "Joined house",
         "invalid_key": "Invalid key",
         "members_loaded": "Members loaded",
-        "key_copied": "Key copied"
+        "key_copied": "Key copied",
+        "unplaced": "Intet rum endnu"
     },
     "errors": {
         "generic": "Der opstod en fejl",
@@ -2667,7 +2584,8 @@
             "has_tasks": "{{count}} opgaver",
             "new_item_warning_title": "Element gemning afventer",
             "new_item_warning_desc": "Du skal først gemme dette element for at tilføje en vedligeholdelsesplan.",
-            "manage_desc": "Administrer vedligeholdelsesplaner for denne enhed eller dette element."
+            "manage_desc": "Administrer vedligeholdelsesplaner for denne enhed eller dette element.",
+            "frequency_hint": "Lad feltet stå tomt for en engangsopgave"
         },
         "fields": {
             "task_name": "Opgave navn",
@@ -2687,7 +2605,8 @@
         },
         "detail_card_desc": "Periodisk eller engangs vedligeholdelsesovervågning planlagt for denne vare.",
         "no_tasks": "Ingen vedligeholdelsesopgaver tildelt denne vare.",
-        "confirm_delete": "Denne opgave vil blive slettet. Er du sikker?"
+        "confirm_delete": "Denne opgave vil blive slettet. Er du sikker?",
+        "group_planned": "Planlagte"
     },
     "error_boundary": {
         "title": "Noget trænger til en opdatering",
@@ -2719,7 +2638,8 @@
             "box_updated": "Boks opdateret",
             "box_archived": "Boks arkiveret",
             "box_restored": "Boks gendannet",
-            "box_deleted": "Boks slettet"
+            "box_deleted": "Boks slettet",
+            "item_restored": "Emne gendannet"
         },
         "box": "Boks",
         "box_with_id": "Boks #{{id}}"
@@ -2767,7 +2687,9 @@
             "borrow_close_title": "Lån tilbage snart forfaldent",
             "date_body": "{{item}}: {{date}}",
             "remaining_body": "{{item}}: {{count}} dage tilbage ({{date}})"
-        }
+        },
+        "group_urgent": "Haster",
+        "group_next": "Næste"
     },
     "service": {
         "title": "Service- og garanticenter",
@@ -3051,5 +2973,29 @@
             "unknown_origin": "Adgangsnøgler er ikke tilgængelige på denne adresse.",
             "unsupported_browser": "Denne browser understøtter ikke adgangsnøgler."
         }
+    },
+    "home": {
+        "title": "Mit hjem",
+        "attention": "Skal tjekkes",
+        "running_low": "Ved at slippe op"
+    },
+    "palette": {
+        "title": "Søg",
+        "placeholder": "Søg efter genstande, rum eller sider",
+        "recent": "Tilføjet for nylig",
+        "show_all": "Vis alle resultater",
+        "actions": "Handlinger",
+        "add_named": "Tilføj “{{name}}”",
+        "pages": "Sider"
+    },
+    "offline": {
+        "title": "Ingen forbindelse",
+        "body": "Din {{brandName}}-server kan ikke nås. Den åbner af sig selv, når forbindelsen er tilbage."
+    },
+    "report": {
+        "title": "Værdirapport",
+        "covered": "Emner med pris: {{priced}} / {{total}}",
+        "csv": "Regneark",
+        "unpriced": "Endnu uden pris"
     }
 }

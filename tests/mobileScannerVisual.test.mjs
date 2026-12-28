@@ -4,7 +4,8 @@ import { readFileSync, readdirSync } from 'node:fs';
 
 const scannerSource = readFileSync(new URL('../client/src/components/BarcodeScanner.tsx', import.meta.url), 'utf8');
 const qrScannerSource = readFileSync(new URL('../client/src/components/QRScanner.tsx', import.meta.url), 'utf8');
-const scannerCss = readFileSync(new URL('../client/src/scanner.css', import.meta.url), 'utf8');
+const dailyCss = readFileSync(new URL('../client/src/styles/daily.css', import.meta.url), 'utf8');
+const scannerCss = dailyCss.match(/\/\* Tarayıcılar[\s\S]*$/)?.[0] || '';
 const itemFormSource = readFileSync(new URL('../client/src/components/ItemForm.tsx', import.meta.url), 'utf8');
 
 test('barcode scanner uses a responsive portrait-safe scan box and one camera permission flow', () => {
@@ -91,17 +92,15 @@ test('QR scanner uses the same safe camera lifecycle without replaying one decod
     assert.match(qrScannerSource, /capabilities\.focusMode\?\.includes\('continuous'\)/);
 });
 
-test('scanner accents follow the active HomeInventory or Envanterim brand theme', () => {
-    assert.match(scannerCss, /--scanner-accent: var\(--hi-accent\)/);
-    assert.match(scannerCss, /--scanner-accent-strong: var\(--hi-accent-strong\)/);
-    assert.match(scannerCss, /background: linear-gradient\(135deg, var\(--scanner-accent-strong\), var\(--scanner-accent\)\)/);
-    assert.doesNotMatch(scannerCss, /#75c5a5|#3b8f70|#91d6b7|#64b18e/i);
+test('scanner has no brand colour of its own and keeps controls dark over the camera', () => {
+    assert.doesNotMatch(scannerCss, /#75c5a5|#3b8f70|#91d6b7|#64b18e|linear-gradient/i);
+    assert.match(scannerSource, /className="scanner dark"/);
+    assert.match(qrScannerSource, /className="scanner dark"/);
 });
 
 test('mobile scanner uses dynamic viewport height and safe-area spacing', () => {
     assert.match(scannerCss, /z-index: 110/);
     assert.match(scannerCss, /height: 100dvh/);
-    assert.match(scannerCss, /min-height: min\(230px, 42dvh\)/);
     assert.match(scannerCss, /env\(safe-area-inset-top\)/);
     assert.match(scannerCss, /env\(safe-area-inset-bottom\)/);
     assert.match(scannerCss, /overscroll-behavior: none/);
@@ -113,16 +112,16 @@ test('scanner shows one app reticle instead of the library crop rectangle', () =
     assert.match(scannerCss, /border: 0 !important/);
     assert.match(scannerSource, /setScanDetected\(true\)/);
     assert.match(qrScannerSource, /setScanDetected\(true\)/);
-    assert.match(scannerCss, /\.scanner-reticle\.is-detected/);
-    assert.match(scannerCss, /animation: scanner-detected-trace 320ms cubic-bezier/);
-    assert.match(scannerCss, /center top \/ calc\(100% - 70px\) 2px no-repeat/);
-    assert.match(scannerCss, /left center \/ 2px calc\(100% - 70px\) no-repeat/);
-    assert.match(scannerCss, /background-size: 0 2px, 0 2px, 2px 0, 2px 0/);
     assert.match(qrScannerSource, /await stopScanner\(true\)/);
-    assert.doesNotMatch(scannerCss, /\.scanner-reticle\.is-detected::before/);
-    assert.doesNotMatch(scannerCss, /drop-shadow\(0 0 8px rgba\(52, 211, 153/);
-    assert.doesNotMatch(scannerCss, /\.scanner-reticle\.is-detected \{[\s\S]*?border: 2px solid/);
-    assert.doesNotMatch(scannerCss, /scanner-reticle-pulse/);
+    assert.match(scannerCss, /\.scanner-reticle\.is-detected/);
+    // Çerçeve, kütüphanenin okuduğu alanla aynı ölçüde olmalı.
+    assert.match(scannerCss, /\.scanner-reticle \{[^}]*width: min\(320px, 82cqw\)/);
+    assert.match(scannerCss, /\.scanner-reticle--qr \{[^}]*width: min\(280px, 72cqw, 72cqh\)/);
+    // Video kutusu görüntünün oranında kalmalı; yoksa kütüphane kodu ezilmiş okur.
+    assert.match(scannerCss, /video \{[^}]*width: auto !important; height: 100% !important/);
+    assert.equal(scannerSource.match(/className=\{`scanner-reticle/g)?.length, 1);
+    assert.equal(qrScannerSource.match(/className=\{`scanner-reticle/g)?.length, 1);
+    assert.match(scannerCss, /prefers-reduced-motion: reduce/);
 });
 
 test('scanner guidance is free of unsupported emoji and replacement characters in every runtime locale', () => {

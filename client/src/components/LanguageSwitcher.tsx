@@ -1,8 +1,10 @@
-import React, { useState, useMemo, useEffect, useRef, useId } from 'react';
+import { useState, useMemo, useEffect, useRef, useId } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Globe, Search, X, Check, ChevronDown } from 'lucide-react';
 import { createPortal } from 'react-dom';
+import SheetGrip from './SheetGrip';
 import Tooltip from './Tooltip';
+import { useDialogFocus } from '../hooks/useDialogFocus';
 import { PRODUCT_LANGUAGE_OPTIONS, resolveSupportedLanguageCode } from '../utils/languageSupport';
 
 export interface LanguageOption {
@@ -35,7 +37,8 @@ export default function LanguageSwitcher({
     const [searchQuery, setSearchQuery] = useState('');
     const modalRef = useRef<HTMLDivElement>(null);
     const titleId = useId();
-    const descriptionId = useId();
+    const [focusSearch] = useState(() => typeof window !== 'undefined' && window.matchMedia('(pointer: fine)').matches);
+    useDialogFocus(modalRef, isOpen);
 
     const currentLangCode = resolveSupportedLanguageCode(i18n.resolvedLanguage || i18n.language, 'tr');
     const currentLang = useMemo(
@@ -67,19 +70,15 @@ export default function LanguageSwitcher({
             return undefined;
         }
 
+        // Yakalama evresi: Escape yalnız bu pencereyi kapatır, altındaki menüyü değil.
         const handleEsc = (event: KeyboardEvent) => {
-            if (event.key === 'Escape') {
-                setIsOpen(false);
-            }
+            if (event.key !== 'Escape') return;
+            event.stopPropagation();
+            event.preventDefault();
+            setIsOpen(false);
         };
-
-        const previousBodyOverflow = document.body.style.overflow;
-        document.body.style.overflow = 'hidden';
-        document.addEventListener('keydown', handleEsc);
-        return () => {
-            document.removeEventListener('keydown', handleEsc);
-            document.body.style.overflow = previousBodyOverflow;
-        };
+        document.addEventListener('keydown', handleEsc, true);
+        return () => document.removeEventListener('keydown', handleEsc, true);
     }, [isOpen]);
 
     const handleSelect = async (code: string) => {
@@ -97,35 +96,16 @@ export default function LanguageSwitcher({
         setSearchQuery('');
     };
 
-    const isMinimal = variant === 'minimal';
-    const isSidebar = variant === 'sidebar';
-    const isSidebarCompact = isSidebar && !showLabel;
-    const isExpandedSidebar = isSidebar && showLabel;
-    const triggerClassName = isMinimal
-        ? 'text-(--hi-text-soft) hover:bg-(--hi-panel-muted) hover:text-(--hi-text)'
-        : isSidebar
-            ? `btn-secondary ${isSidebarCompact ? 'justify-center! gap-0! rounded-full! px-0! py-0!' : 'grid! grid-cols-[2rem_minmax(0,1fr)_1.25rem]! items-center! gap-x-3! justify-stretch! rounded-[0.95rem]! px-3! py-2.5! text-sm'}`
-            : 'text-sm bg-(--hi-panel) backdrop-blur-xs border border-(--hi-border) hover:bg-(--hi-panel-strong) text-(--hi-text)';
-
     const renderLanguageButton = (language: LanguageOption) => (
         <button
             key={language.code}
             type="button"
             onClick={() => handleSelect(language.code)}
             aria-current={currentLangCode === language.code ? 'true' : undefined}
-            className={`language-picker-option ${currentLangCode === language.code ? 'is-active' : ''}`}
+            className="menu-item"
         >
-            <span className="language-picker-option-main">
-                <span className="language-picker-option-code">
-                    {language.code}
-                </span>
-                <span className="language-picker-option-label">{language.label}</span>
-            </span>
-            {currentLangCode === language.code && (
-                <span className="language-picker-option-check" aria-hidden="true">
-                    <Check className="h-4 w-4" />
-                </span>
-            )}
+            <span className="truncate" lang={language.code}>{language.label}</span>
+            {currentLangCode === language.code && <Check aria-hidden="true" />}
         </button>
     );
 
@@ -139,38 +119,17 @@ export default function LanguageSwitcher({
                 language: currentLang.label,
                 defaultValue: 'Select language. Current: {{language}}'
             })}
-            className={`flex w-full items-center rounded-xl px-4 py-3 font-medium transition-all duration-200 focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-(--hi-accent) focus-visible:ring-offset-2 focus-visible:ring-offset-(--hi-panel-strong) ${isExpandedSidebar ? 'gap-0' : 'gap-3'} ${triggerClassName} ${className}`}
+            className={`language-trigger is-${variant} ${showLabel ? '' : 'is-icon'} ${className}`.replace(/\s+/g, ' ').trim()}
         >
-            {isExpandedSidebar ? (
-                <>
-                    <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-[0.85rem] bg-(--hi-panel-muted) text-(--hi-text-muted)">
-                        <Globe className="h-[18px] w-[18px]" />
-                    </span>
-                    <span className="min-w-0 truncate text-left text-sm font-semibold leading-[1.2] text-(--hi-text)">
-                        {currentLang.label}
-                    </span>
-                </>
-            ) : (
-                <div className={`flex items-center gap-3 overflow-hidden ${showLabel ? 'flex-1' : 'justify-center'}`}>
-                    <Globe className={`h-5 w-5 shrink-0 ${isMinimal ? 'text-(--hi-text-muted)' : isSidebar ? 'text-(--hi-text-muted)' : 'text-(--hi-secondary)'}`} />
-                    {showLabel && <span className="truncate text-left font-medium">{currentLang.label}</span>}
-                </div>
-            )}
-            {showLabel && !isSidebar && showCodeBadge && (
-                <span className="flex h-5 min-w-[20px] items-center justify-center rounded-md bg-(--hi-panel-muted) px-1.5 text-[8px] font-bold uppercase text-(--hi-text-muted)">
-                    {currentLangCode}
-                </span>
-            )}
-            {showLabel && isSidebar && (
-                <span className="flex h-5 w-5 shrink-0 items-center justify-center justify-self-end text-(--hi-text-muted)">
-                    <ChevronDown className="h-4 w-4" />
-                </span>
-            )}
+            <Globe aria-hidden="true" />
+            {showLabel && <span className="truncate">{currentLang.label}</span>}
+            {showLabel && showCodeBadge && <small>{currentLangCode.toUpperCase()}</small>}
+            {showLabel && variant !== 'minimal' && <ChevronDown aria-hidden="true" className="language-chevron" />}
         </button>
     );
 
     return (
-        <div className="relative">
+        <div className="relative min-w-0">
             {showTooltip ? (
                 <Tooltip
                     label={t('settings.select_language_tooltip', {
@@ -185,104 +144,53 @@ export default function LanguageSwitcher({
             {isOpen && typeof document !== 'undefined' && createPortal(
                 <div
                     data-language-switcher-portal="true"
-                    className="language-picker-backdrop fixed inset-0 z-9999 overflow-y-auto animate-in fade-in duration-200"
+                    className="dialog-scrim"
                     onMouseDown={(event) => {
                         if (event.target === event.currentTarget) {
                             setIsOpen(false);
                         }
                     }}
                 >
-                    <div className="language-picker-frame flex min-h-full items-start justify-center p-4 pb-6 pt-12">
-                        <div
-                            ref={modalRef}
-                            role="dialog"
-                            aria-modal="true"
-                            aria-labelledby={titleId}
-                            aria-describedby={descriptionId}
-                            className="language-picker-dialog flex max-h-[calc(100dvh-4.5rem)] w-full max-w-md flex-col overflow-hidden text-(--hi-text) animate-in zoom-in-95 duration-200"
-                        >
-                            <div className="language-picker-header flex items-start justify-between gap-4">
-                                <div>
-                                    <h3 id={titleId} className="flex items-center gap-2 font-semibold text-(--hi-text)">
-                                        <Globe className="h-5 w-5 text-(--hi-secondary)" />
-                                        {t('settings.select_language')}
-                                    </h3>
-                                    <p id={descriptionId} className="mt-1 text-xs leading-5 text-(--hi-text-soft)">
-                                        {t('settings.language_description')}
-                                    </p>
-                                </div>
-                                <button
-                                    type="button"
-                                    onClick={() => setIsOpen(false)}
-                                    aria-label={t('common.close')}
-                                    className="language-picker-close text-(--hi-text-muted) transition hover:text-(--hi-text) focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-(--hi-accent)"
-                                >
-                                    <X className="h-5 w-5" />
+                    <div ref={modalRef} role="dialog" aria-modal="true" aria-labelledby={titleId} tabIndex={-1} className="dialog language-dialog">
+                        <SheetGrip onClose={() => setIsOpen(false)} />
+                        <header className="dialog-head">
+                            <div><h2 id={titleId}>{t('settings.select_language')}</h2></div>
+                            <button type="button" onClick={() => setIsOpen(false)} aria-label={t('common.close')} className="icon-btn">
+                                <X aria-hidden="true" />
+                            </button>
+                        </header>
+
+                        <label className="language-search">
+                            <Search aria-hidden="true" />
+                            <input
+                                data-autofocus={focusSearch || undefined}
+                                type="text"
+                                placeholder={t('common.search')}
+                                aria-label={t('common.search')}
+                                value={searchQuery}
+                                onChange={(event) => setSearchQuery(event.target.value)}
+                                autoComplete="off"
+                                spellCheck={false}
+                                className="input-field"
+                            />
+                            {searchQuery && (
+                                <button type="button" onClick={() => setSearchQuery('')} aria-label={t('common.clear', { defaultValue: 'Clear search' })}>
+                                    <X aria-hidden="true" />
                                 </button>
-                            </div>
+                            )}
+                        </label>
 
-                            <div className="language-picker-search">
-                                <div className="language-picker-search-field relative">
-                                    <Search className="absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-(--hi-text-muted)" />
-                                    <input
-                                        autoFocus
-                                        type="text"
-                                        placeholder={t('common.search')}
-                                        value={searchQuery}
-                                        onChange={(event) => setSearchQuery(event.target.value)}
-                                        className="language-picker-input w-full py-2.5 pl-10 pr-4 text-sm text-(--hi-text) outline-hidden transition-all placeholder:text-(--hi-text-muted) focus:ring-2 focus:ring-(--hi-accent)"
-                                    />
-                                    {searchQuery && (
-                                        <button
-                                            type="button"
-                                            onClick={() => setSearchQuery('')}
-                                            aria-label={t('common.clear', { defaultValue: 'Clear search' })}
-                                            className="absolute right-2 top-1/2 rounded-lg p-1 text-(--hi-text-muted) transition hover:bg-(--hi-panel-muted) hover:text-(--hi-text) focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-(--hi-accent)"
-                                            style={{ transform: 'translateY(-50%)' }}
-                                        >
-                                            <X className="h-4 w-4" />
-                                        </button>
-                                    )}
-                                </div>
-                            </div>
-
-                            <div className="language-picker-list flex-1 overflow-y-auto">
-                                {searchQuery ? (
-                                    <div className="language-picker-group">
-                                        {filteredLanguages.map(renderLanguageButton)}
-                                    </div>
-                                ) : (
-                                    <div>
-                                        {frequentLanguages.length > 0 && (
-                                            <div className="language-picker-section">
-                                                <p className="language-picker-section-title">
-                                                    {t('settings.frequently_used', { defaultValue: 'Frequently used' })}
-                                                </p>
-                                                <div className="language-picker-group">
-                                                    {frequentLanguages.map(renderLanguageButton)}
-                                                </div>
-                                            </div>
-                                        )}
-
-                                        {otherLanguages.length > 0 && (
-                                            <div className="language-picker-section">
-                                                <p className="language-picker-section-title">
-                                                    {t('settings.other_languages', { defaultValue: 'All languages' })}
-                                                </p>
-                                                <div className="language-picker-group">
-                                                    {otherLanguages.map(renderLanguageButton)}
-                                                </div>
-                                            </div>
-                                        )}
-                                    </div>
-                                )}
-
-                                {filteredLanguages.length === 0 && (
-                                    <div className="p-8 text-center text-(--hi-text-muted)">
-                                        {t('settings.no_language_found', { defaultValue: 'No language matched that search.' })}
-                                    </div>
-                                )}
-                            </div>
+                        <div className="language-list">
+                            {searchQuery ? filteredLanguages.map(renderLanguageButton) : (
+                                <>
+                                    {frequentLanguages.map(renderLanguageButton)}
+                                    <hr />
+                                    {otherLanguages.map(renderLanguageButton)}
+                                </>
+                            )}
+                            {filteredLanguages.length === 0 && (
+                                <p>{t('settings.no_language_found', { defaultValue: 'No language matched that search.' })}</p>
+                            )}
                         </div>
                     </div>
                 </div>,

@@ -58,7 +58,9 @@
         "record_count": "{{count}} kayıt",
         "copied": "Kopyalandı",
         "print_copy_link": "Bağlantıyı kopyala",
-        "print_launcher_hint": "Yazdırma penceresi açılmadı mı? Uygulama penceresi yazdırmayı desteklemeyebilir. Sayfa bağlantısını kopyalayıp tarayıcınızda açın; oradan yazdırabilir veya PDF olarak kaydedebilirsiniz."
+        "print_launcher_hint": "Yazdırma penceresi açılmadı mı? Uygulama penceresi yazdırmayı desteklemeyebilir. Sayfa bağlantısını kopyalayıp tarayıcınızda açın; oradan yazdırabilir veya PDF olarak kaydedebilirsiniz.",
+        "move": "Taşı",
+        "undo": "Geri al"
     },
     "meta": {
         "page_title_sign_in": "Giriş yap",
@@ -619,7 +621,16 @@
             "box_help": "Bu eşyayı tek bir kutuya atayın. Kutudayken kutunun kayıtlı konumunu kullanır.",
             "box_location_title": "Kutunun konumu kullanılacak",
             "remove_photo": "Fotoğrafı kaldır",
-            "visibility_owner_only": "Görünürlüğü yalnızca eşyayı ekleyen kişi değiştirebilir."
+            "visibility_owner_only": "Görünürlüğü yalnızca eşyayı ekleyen kişi değiştirebilir.",
+            "error_date": "Tarihi gün.ay.yıl olarak yazın.",
+            "error_price": "Fiyatı sayı olarak yazın; en fazla iki kuruş hanesi olabilir.",
+            "error_currency": "Para biriminin kodunu yazın.",
+            "error_warranty_start": "Garanti başlangıcını ya da fatura tarihini girin.",
+            "error_warranty_duration": "Garanti süresini girin.",
+            "date_format": "GG.AA.YYYY",
+            "pick_date": "takvimden seç",
+            "invoice_warranty": "Fatura ve garanti",
+            "file_limit": "PDF, görsel ya da metin, en fazla 10 MB"
         },
         "qrcode": {
             "title": "QR Kod",
@@ -689,6 +700,15 @@
             "upload_error": "Dosyalar yüklenemedi.",
             "delete_error": "Dosya silinemedi.",
             "delete_confirm": "Bu dosya silinsin mi?"
+        },
+        "quick": {
+            "title": "Hızlı ekle",
+            "open": "Birden çok eşyayı hızlı ekle",
+            "placeholder": "Pil x4",
+            "photos": "Fotoğraflar",
+            "hint": "Bir listeyi olduğu gibi yapıştırabilir ya da birçok fotoğrafı birden seçip sırayla ad verebilirsin.",
+            "added": "{{count}} eşya eklendi",
+            "failed": "Kaydedilemedi"
         }
     },
     "vault": {
@@ -809,7 +829,8 @@
             "security": "Güvenlik",
             "data": "Veri",
             "preferences": "Tercihler",
-            "about": "Hakkında"
+            "about": "Hakkında",
+            "borrow": "Ödünç talepleri"
         },
         "workspace_section": {
             "eyebrow": "Hesap ve evler",
@@ -883,7 +904,8 @@
             "revoke_devices_desc": "Tüm hatırlanan cihazları kaldır, sonraki girişte 2FA gerekli olur",
             "devices_revoked": "{{count}} güvenilen cihaz kaldırıldı",
             "devices_error": "Cihazlar kaldırılamadı",
-            "preparing_setup": "Kimlik doğrulama kurulumunuzu hazırlıyorum..."
+            "preparing_setup": "Kimlik doğrulama kurulumunuzu hazırlıyorum...",
+            "confirm_saved_first": "Kapatmadan önce kodları kaydettiğinizi işaretleyin."
         },
         "messages": {
             "policy_update_error": "İstek ayarları güncellenemedi.",
@@ -1095,7 +1117,12 @@
             "skipped_attachments": "{{count}} ek dosya atlandı.",
             "preview_maintenance": "Bakım Görevleri",
             "skipped_maintenance": "{{count}} mevcut bakım görevi atlandı.",
-            "restored_maintenance": "{{count}} bakım görevi geri yüklendi."
+            "restored_maintenance": "{{count}} bakım görevi geri yüklendi.",
+            "restore_row": "Yedekten geri yükle",
+            "restore_row_detail": "Var olan kayıtlar korunur, eksik olanlar eklenir.",
+            "choose_file": "Dosya seç",
+            "open_log": "Aç",
+            "unlock_failed": "Parola yanlış ya da dosya bozuk."
         },
         "danger_zone": {
             "title": "Hesap",
@@ -1187,6 +1214,11 @@
             "description": "Eşya değişiklikleri, stok güncellemeleri, ekler ve toplu işlemlerin korumalı geçmişini inceleyin.",
             "encrypted_title": "Aktivite kayıtları korumalı saklanır",
             "encrypted_body": "Yeni aktivite aksiyonları ve detayları veritabanında şifreli tutulur; ekrandaki liste yalnızca açık oturumunuzda çözülür."
+        },
+        "install": {
+            "title": "Uygulama olarak kur",
+            "apple": "Safari'de Paylaş'a, ardından Ana Ekrana Ekle'ye dokunun.",
+            "action": "Kur"
         }
     },
     "inventory": {
@@ -1351,6 +1383,19 @@
             "empty": "Etiket basmak için filtreleri değiştirin veya envantere eşya ekleyin.",
             "sheet_label": "Eşya Etiket Sayfası",
             "item_label": "Eşya Etiketi"
+        },
+        "show_results": "{{count}} eşyayı göster",
+        "trash": {
+            "title": "Son silinenler",
+            "empty": "Son günlerde silinen eşya yok",
+            "note": "Silinen eşya {{count}} gün burada durur, sonra tamamen silinir.",
+            "empty_action": "Hepsini sil",
+            "restore": "Geri al",
+            "restore_error": "Eşya geri alınamadı",
+            "purge": "Kalıcı olarak sil",
+            "purge_confirm": "Fotoğraflar ve ek dosyalar da silinir. Bu geri alınamaz.",
+            "deleted_one": "{{name}} silindi",
+            "deleted_many": "{{count}} eşya silindi"
         }
     },
     "borrow_requests": {
@@ -1537,7 +1582,29 @@
         "add_error": "Kategori eklenirken hata oluştu",
         "update_error": "Kategori güncellenirken hata oluştu",
         "empty_description": "Yeni eşyalar aynı yapıyı izlesin ve daha kolay taransın diye birkaç kategori oluşturun.",
-        "empty_title": "Henüz kategori yok"
+        "empty_title": "Henüz kategori yok",
+        "icons": {
+            "general": "Genel",
+            "kitchen": "Mutfak",
+            "electronics": "Elektronik",
+            "hobbies": "Hobi",
+            "furniture": "Mobilya",
+            "clothing": "Giyim",
+            "books": "Kitap",
+            "tools": "Alet",
+            "sports": "Spor",
+            "games": "Oyun",
+            "music": "Müzik",
+            "garden": "Bahçe",
+            "lighting": "Aydınlatma",
+            "appliances": "Ev aletleri",
+            "cleaning": "Temizlik",
+            "repair": "Tamir",
+            "bags": "Çanta",
+            "health": "Sağlık",
+            "kids": "Çocuk",
+            "gifts": "Hediye"
+        }
     },
     "rooms": {
         "title": "Odalar",
@@ -1787,7 +1854,11 @@
             "format_hint": "HTML desteklenir. Örneğin: <b>kalın</b>, <i>italik</i>, <a href=\"...\">bağlantı</a>",
             "from_label": "Gönderen",
             "load_failed_title": "E-posta araçları yüklenemedi",
-            "success_title": "E-posta gönderildi"
+            "success_title": "E-posta gönderildi",
+            "limit_label": "Sınır",
+            "recipient": "Alıcı",
+            "message_label": "İleti",
+            "limit_reached": "Gönderim sınırına ulaşıldı. Bir dakika sonra yeniden deneyin."
         },
         "overview": {
             "email_warning_title": "E-posta teslimi yapılandırılmadı",
@@ -1846,6 +1917,24 @@
                 "system": "Sistem durumu",
                 "system_body": "{{count}} saat çalışma süresi",
                 "storage_chip": "{{count}} MB yüklemeler"
+            },
+            "tab": "Genel bakış",
+            "facts": {
+                "new_today": "Bugün katılan",
+                "new_week": "Son 7 günde katılan",
+                "locked": "Girişi kilitli",
+                "memberships": "Üyelik",
+                "join_requests": "Bekleyen katılma isteği",
+                "shared": "Paylaşılan",
+                "private": "Özel",
+                "lent": "Ödünçte",
+                "server": "Sunucu",
+                "memory": "Bellek kullanımı",
+                "uptime": "Çalışma süresi",
+                "hours": "{{value}} saat",
+                "uploads": "Yüklenen dosyalar",
+                "email_ready": "Hazır",
+                "email_missing": "Ayarlanmamış"
             }
         },
         "ban_user": "Engelle",
@@ -1945,226 +2034,52 @@
     },
     "landing": {
         "nav": {
-            "login": "Giriş Yap",
-            "features": "Özellikler",
-            "security": "Güvenlik",
-            "details": "Detaylar"
+            "login": "Giriş Yap"
         },
-        "hero": {
-            "badge": "HomeInventory v2.0 burada",
-            "free_badge": "Açık Kaynak",
-            "title_1": "Evindeki Her Şeyi",
-            "title_2": "Tek Yerden Yönet!",
-            "description": "Ev envanterini dijital ortama taşı; 100+ dil desteğiyle eşyalarını yönet, aileni davet et ve hassas alanlarını modern şifreleme ile koru.",
-            "cta_start": "Kuruluma başla",
-            "cta_explore": "Özellikleri İncele",
-            "cta_register": "Kuruluma başla",
-            "stat_free": "Self-hosted kurulum",
-            "stat_access": "Dil Desteği",
-            "cta_login": "Giriş yap",
-            "stat_members": "Ortak evler",
-            "stat_vault": "Kişisel Kasa"
+        "title": "Evde ne nerede, hep bil.",
+        "lead": "Fotoğrafını çek, odasını seç. Matkap lazım olduğunda ara, bul.",
+        "start": "Hesap oluştur",
+        "search_label": "Örnek evde ara",
+        "search_placeholder": "Dene: eşya ya da oda",
+        "boxes": {
+            "title": "Kutuyu açmadan içini gör.",
+            "text": "Etiketini yapıştır, telefonla okut. Şunlardan birinde dene.",
+            "scan": "Etiketi okut"
         },
-        "sections": {
-            "capabilities": "ÜRÜN YETENEKLERİ",
-            "capabilities_heading": "İyi yönetilen bir ev için ihtiyacınız olan her şey.",
-            "security_eyebrow": "Gelişmiş güvenlik",
-            "security_heading": "Özel alanlarınız gerçekten özel kalsın.",
-            "recovery_setup": "Kurtarma Anahtarı Kurulumu",
-            "updated": "Son güncelleme 2 gün önce",
-            "authenticator_required": "Kimlik Doğrulama Uygulaması Gerekir",
-            "about": "HAKKIMIZDA",
-            "workflow": "EV AKIŞI",
-            "workflow_heading": "Evindeki her şeyi daha sakin ve düzenli şekilde yönet.",
-            "ready": "BAŞLAMAYA HAZIR",
-            "ready_heading": "Daha sakin ve daha düzenli bir ev sistemi kur.",
-            "hero_vault_caption": "Şifreli ve güvenli",
-            "security_status": "Etkin"
+        "loans": {
+            "title": "Kimde kaldı, unutma.",
+            "text": "Kime verdiğini ve ne zaman döneceğini yaz. Günü geçerse haber verir."
         },
-        "about": {
-            "headline": "Açık kaynak, çok dilli ve güvenlik odaklı bir ev envanteri sistemi.",
-            "description": "HomeInventory sadece güzel görünen bir vitrin değil; barkod ve QR kullanımından çoklu ev paylaşımına, ödünç takibinden Kişisel Kasa ve yedeklemeye kadar günlük kullanım için tasarlanmış gerçek bir sistemdir."
+        "vault": {
+            "title": "Kasanı senden başkası okuyamaz.",
+            "text": "Kendi cihazında şifrelenir. Sunucunun gördüğü yalnızca anlamsız harflerdir.",
+            "you": "Sen",
+            "server": "Sunucu",
+            "passport": "Pasaport numarası",
+            "door": "Kapı kodu",
+            "wifi": "Wi-Fi şifresi"
         },
-        "features": {
-            "title": "Neden <1>HomeInventory</1>?",
-            "subtitle": "Ev yönetimi, çok dilli kullanım ve hassas veriler için şifreleme tek platformda",
-            "items": {
-                "categorize": {
-                    "title": "Eşyalarını Kategorize Et",
-                    "desc": "Tüm eşyalarını oda ve kategorilere göre düzenle, aradığını saniyeler içinde bul."
-                },
-                "family": {
-                    "title": "Ev Anahtarı ile Aile Davet Et",
-                    "desc": "Özel ev anahtarınla aile üyelerini davet et, birlikte envanteri yönetin."
-                },
-                "access": {
-                    "title": "Her Yerden Erişim Sağla",
-                    "desc": "Evde, iş yerinde veya tatilde; envanterine farklı cihazlardan ve kendi dilinde eriş."
-                },
-                "barcode": {
-                    "title": "Barkod ile Hızlı Ekleme",
-                    "desc": "Ürün barkodunu tarayın; eşleşen bilgiler için herkese açık ürün veritabanlarında arama yapmayı siz seçin."
-                },
-                "security": {
-                    "title": "Alan Bazlı Güvenlik",
-                    "desc": "Hassas eşya alanları ve doğrulama verileri AES-256-GCM tabanlı alan şifreleme ile korunur."
-                },
-                "backup": {
-                    "title": "Yedekleme & Dışa Aktarma",
-                    "desc": "Envanterini JSON formatında yedekle, istediğin zaman geri yükle."
-                }
-            }
+        "own": {
+            "title": "Kendi bilgisayarında çalışır.",
+            "text": "Kayıtların sende kalır. Ücretsiz, açık kaynak, abonelik yok.",
+            "download": "Uygulamayı indir",
+            "server": "Sunucu ya da NAS",
+            "source": "Kaynak kodu"
         },
-        "cta_bottom": {
-            "title": "Ev envanterinizi kurun.",
-            "description": "Hesap oluşturun, oda ve kategorileri ekleyin; ardından eşyaları, belgeleri, garanti bilgilerini ve ödünç geçmişini kaydetmeye başlayın.",
-            "button": "Kuruluma başla"
-        },
-        "footer": {
-            "desc": "Özel ev kayıtları için açık kaynak, self-host edilebilir ev envanteri projesi.",
-            "links": "Hızlı Bağlantılar",
-            "contact": "Bize Ulaşın",
-            "copyright": "© {{year}} {{brandName}}. Tüm hakları saklıdır."
-        },
-        "preview_privacy_notice": "Demo görünüm: gerçek kullanıcı verisi gösterilmez.",
-        "homeinventory": {
-            "hero": {
-                "statement": "HomeInventory çalışıyor. Ev envanterinizi kurun.",
-                "statementAccent": "Önce evi, odaları ve kategorileri oluşturun; sonra eşya, belge, garanti ve ödünç kayıtlarını ekleyin.",
-                "description": "Bu ekran kurulumdan sonra başlangıç rehberi gibi çalışmalı. Hesap oluşturun, ev yapısını kurun, önemli eşyaları ekleyin ve özel kayıtları Kişisel Kasa’da ayrı tutun.",
-                "primaryCta": "Kuruluma başla",
-                "secondaryCta": "Giriş yap",
-                "trustSignal": "Önerilen akış: hesap • ev • odalar ve kategoriler • eşyalar • yedekleme",
-                "searchPlaceholder": "Eşya, oda veya barkodla arayın"
-            },
-            "heroInventoryRows": [
-                {
-                    "name": "Airfryer",
-                    "meta": "Mutfak tezgahı • Garanti 08/2028",
-                    "state": null
-                },
-                {
-                    "name": "Matkap seti",
-                    "meta": "Depo dolabı • 14 parça",
-                    "state": "Ödünç verildi"
-                },
-                {
-                    "name": "Mesh uydu ünitesi",
-                    "meta": "TV ünitesi • Network node",
-                    "state": null
-                },
-                {
-                    "name": "Yedek kapı anahtarı",
-                    "meta": "Antre çekmecesi",
-                    "state": null
-                },
-                {
-                    "name": "Kombi garanti PDF’i",
-                    "meta": "Belgeler • PDF eklendi",
-                    "state": null
-                },
-                {
-                    "name": "HEPA filtre",
-                    "meta": "Çocuk odası • Değişim 11/2026",
-                    "state": null
-                }
-            ],
-            "features": {
-                "eyebrow": "BAŞLANGIÇ",
-                "heading": "Önce evin yapısını kurun, sonra aramak isteyeceğiniz şeyleri ekleyin.",
-                "description": "HomeInventory en iyi; oda ve kategoriler önce oluşturulduğunda, ardından eşya, belge, garanti ve ödünç kayıtları bu yapıya bağlandığında çalışır."
-            },
-            "productLanes": [
-                {
-                    "eyebrow": "Adım 1",
-                    "title": "Bir ev oluşturun veya mevcut eve katılın.",
-                    "description": "Bu kurulumdaki ilk hesabı oluşturun, bir ev başlatın ya da davet/ev anahtarıyla mevcut haneye katılın.",
-                    "signal": "Hesap kurulumu",
-                    "metric": "Önce ev",
-                    "note": "Hesap • ev anahtarı • ev halkı"
-                },
-                {
-                    "eyebrow": "Adım 2",
-                    "title": "Oda, kategori ve günlük eşyaları ekleyin.",
-                    "description": "Eşyaları eklemeden önce evin haritasını kurun. Bu; arama, filtreleme, QR etiketleri ve garanti takibini daha anlaşılır hale getirir.",
-                    "signal": "Envanter kurulumu",
-                    "metric": "Düzenli arama",
-                    "note": "Odalar • kategoriler • eşya detayları"
-                },
-                {
-                    "eyebrow": "Adım 3",
-                    "title": "Gerektiğinde ödünç takibi ve Kişisel Kasa kullanın.",
-                    "description": "Evden çıkan eşyaları takip edin; pasaport, şifre, tapu ve benzeri hassas kayıtları ortak listeden ayrı tutun.",
-                    "signal": "Günlük kullanım",
-                    "metric": "Ortak ve özel",
-                    "note": "Ödünç • yedekleme • Kişisel Kasa"
-                }
-            ],
-            "security": {
-                "eyebrow": "GÜVENEREK KULLANMADAN ÖNCE",
-                "heading": "Önemli kayıtları eklemeden önce güvenlik temelini tamamlayın.",
-                "description": "İlk eşyaları ekledikten sonra hesap korumasını, yedekleme davranışını ve Kişisel Kasa kurulumunu kontrol edin.",
-                "bullets": [
-                    "Hesap ayarlarından iki adımlı doğrulama, yedek kodlar ve kurtarma materyallerini hazırlayın.",
-                    "Vazgeçilmez belgeleri saklamadan önce yedekleme ve geri yüklemeyi test edin."
-                ]
-            },
-            "about": {
-                "eyebrow": "NASIL KULLANILIR",
-                "heading": "Yeni bir HomeInventory kurulumu için pratik başlangıç yolu.",
-                "description": "Bu sayfa, uygulamayı yeni açan kişiye sıradaki adımı göstermeli. Teknik proje bilgileri erişilebilir kalır; ama ilk iş ev envanterini kullanılır hale getirmektir.",
-                "pills": [
-                    "Hesap oluştur",
-                    "Oda ekle",
-                    "Eşya ekle",
-                    "Yedeklemeyi kontrol et"
-                ],
-                "strips": [
-                    {
-                        "number": "01",
-                        "title": "İlk hesabı oluştur",
-                        "description": "Bu kurulum için yerel bir hesapla başlayın. Zaten bir ev varsa ikinci bir ev oluşturmak yerine mevcut eve katılın."
-                    },
-                    {
-                        "number": "02",
-                        "title": "Evi modelleyin",
-                        "description": "Gerçekten kullandığınız oda ve kategorileri ekleyin. Yapıyı evdeki herkesin anlayacağı kadar sade tutun."
-                    },
-                    {
-                        "number": "03",
-                        "title": "Önemli eşyaları kaydedin",
-                        "description": "Daha sonra bulmanız gerekebilecek eşyalar için ad, konum, fiş, garanti tarihi, not ve QR etiketi ekleyin."
-                    },
-                    {
-                        "number": "04",
-                        "title": "Özel ve geri kazanılabilir veriyi koruyun",
-                        "description": "Hassas kayıtlar için Kişisel Kasa kullanın, hesap korumasını açın ve uygulamaya güvenmeden önce yedeklerin çalıştığını doğrulayın."
-                    }
-                ],
-                "advanced": {
-                    "eyebrow": "Teknik notlar",
-                    "title": "Dağıtım detayları mı gerekiyor?",
-                    "description": "Bu kurulumu siz yönetiyorsanız Docker rehberini, ortam ayarlarını, yedekleme konumunu ve kaynak depoyu el altında tutun.",
-                    "link": "Proje dokümantasyonunu GitHub’da açın"
-                }
-            },
-            "cta": {
-                "eyebrow": "BURADAN BAŞLA",
-                "heading": "Hesabınızı oluşturun ve ilk evi kurun.",
-                "description": "Sonra oda ve kategorileri ekleyin, ilk eşyaları kaydedin; önemli kayıtları saklamadan önce yedekleme ve güvenlik ayarlarını kontrol edin."
-            },
-            "security_panel": {
-                "eyebrow": "Özel bilgiler için",
-                "title": "Hassas kayıtlar ortak envanterden ayrı kalır",
-                "description": "Pasaport, tapu, şifre ve benzeri bilgileri ortak ev listesinden ayrı saklayın. Bu alan yalnızca size ait kayıtlar için tasarlanmıştır.",
-                "vault_scope": "Özel alan",
-                "identity_docs": "Kimlik belgeleri",
-                "identity_docs_meta": "Pasaport, kimlik kartı",
-                "property_records": "Tapu ve mülkiyet",
-                "property_records_meta": "Tapu, kira sözleşmesi",
-                "access_codes": "Şifreler ve PIN’ler",
-                "access_codes_meta": "Şifre, PIN, anahtar"
-            }
+        "end": "Bir odayla başla.",
+        "demo": {
+            "drill": "Akülü matkap",
+            "camera": "Fotoğraf makinesi",
+            "plant": "Paşa kılıcı",
+            "headphones": "Kulaklık",
+            "kettle": "Çaydanlık",
+            "guitar": "Akustik gitar",
+            "suitcase": "Valiz",
+            "lamp": "Masa lambası",
+            "radio": "Radyo",
+            "books": "Yemek kitapları",
+            "mug": "Kupa",
+            "bottle": "Zeytinyağı"
         }
     },
     "intro": {
@@ -2296,7 +2211,8 @@
         "found_item_redirect": "Eşya bulundu! Yönlendiriliyor...",
         "found_page_redirect": "Sayfa bulundu! Yönlendiriliyor...",
         "invalid_qr": "Bu, HomeInventory eşya QR kodu değil.",
-        "not_found": "Ürün bulunamadı. Farklı bir barkod deneyin."
+        "not_found": "Ürün bulunamadı. Farklı bir barkod deneyin.",
+        "torch": "Flaş"
     },
     "item_qr": {
         "hint_mobile": "📱 Bu QR kodu telefonunuzla okutarak eşyaya hızlıca ulaşabilirsiniz",
@@ -2498,7 +2414,8 @@
         "joined": "Eve katıldınız",
         "invalid_key": "Geçersiz ev anahtarı",
         "members_loaded": "Ev üyeleri yüklendi",
-        "key_copied": "Ev anahtarı kopyalandı"
+        "key_copied": "Ev anahtarı kopyalandı",
+        "unplaced": "Odası yok"
     },
     "errors": {
         "generic": "Bir hata oluştu",
@@ -2667,7 +2584,8 @@
             "has_tasks": "{{count}} Görev",
             "new_item_warning_title": "Eşya Kaydı Bekleniyor",
             "new_item_warning_desc": "Bakım takvimi eklemek için önce bu eşyayı kaydetmeniz gerekmektedir.",
-            "manage_desc": "Bu cihaza veya eşyaya ait bakımları düzenleyin."
+            "manage_desc": "Bu cihaza veya eşyaya ait bakımları düzenleyin.",
+            "frequency_hint": "Tek seferlik iş için boş bırakın"
         },
         "fields": {
             "task_name": "Görev Adı",
@@ -2687,7 +2605,8 @@
         },
         "detail_card_desc": "Bu eşya için planlanmış periyodik veya tek seferlik bakım takipleri.",
         "no_tasks": "Bu eşyaya atanmış herhangi bir bakım görevi bulunmuyor.",
-        "confirm_delete": "Bu görev silinecek. Emin misiniz?"
+        "confirm_delete": "Bu görev silinecek. Emin misiniz?",
+        "group_planned": "Planlananlar"
     },
     "error_boundary": {
         "title": "Bir şeyin yenilenmesi gerekiyor",
@@ -2721,7 +2640,8 @@
             "box_updated": "Kutu güncellendi",
             "box_archived": "Kutu arşivlendi",
             "box_restored": "Kutu geri getirildi",
-            "box_deleted": "Kutu silindi"
+            "box_deleted": "Kutu silindi",
+            "item_restored": "Eşya geri alındı"
         }
     },
     "alerts": {
@@ -2767,7 +2687,9 @@
             "borrow_close_title": "Ödünç iade tarihi yaklaşıyor",
             "date_body": "{{item}}: {{date}}",
             "remaining_body": "{{item}}: {{count}} gün kaldı ({{date}})"
-        }
+        },
+        "group_urgent": "Acil",
+        "group_next": "Sırada"
     },
     "service": {
         "title": "Servis ve Garanti Merkezi",
@@ -3051,5 +2973,29 @@
             "unknown_origin": "Bu adreste geçiş anahtarları kullanılamıyor.",
             "unsupported_browser": "Bu tarayıcı geçiş anahtarlarını desteklemiyor."
         }
+    },
+    "home": {
+        "title": "Evim",
+        "attention": "Bakılacaklar",
+        "running_low": "Azalanlar"
+    },
+    "palette": {
+        "title": "Ara",
+        "placeholder": "Eşya, oda veya sayfa ara",
+        "recent": "Son eklenenler",
+        "show_all": "Tüm sonuçları göster",
+        "actions": "İşlemler",
+        "add_named": "“{{name}}” ekle",
+        "pages": "Sayfalar"
+    },
+    "offline": {
+        "title": "Bağlantı yok",
+        "body": "{{brandName}} sunucusuna ulaşılamıyor. Bağlantı gelince kendiliğinden açılır."
+    },
+    "report": {
+        "title": "Değer raporu",
+        "covered": "{{total}} eşyanın {{priced}} tanesinin fiyatı var",
+        "csv": "Tablo olarak indir",
+        "unpriced": "Fiyatı olmayanlar"
     }
 }

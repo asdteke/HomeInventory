@@ -83,7 +83,16 @@
             "box": "Bokosi",
             "no_box": "Palibe bokosi",
             "box_help": "Perekani chinthuchi m'bokosi limodzi. Pamene yaperekedwa, ikutsatira malo osungidwa a bokosilo.",
-            "box_location_title": "Malo a bokosi adzagwiritsidwa ntchito"
+            "box_location_title": "Malo a bokosi adzagwiritsidwa ntchito",
+            "error_date": "Lembani deti ngati tsiku.mwezi.chaka.",
+            "error_price": "Lembani mtengo ngati nambala yokhala ndi madesimolo osapitirira awiri.",
+            "error_currency": "Lembani kodi ya ndalama.",
+            "error_warranty_start": "Onjezani deti loyambira la chitsimikizo kapena la invoisi.",
+            "error_warranty_duration": "Onjezani kutalika kwa chitsimikizo.",
+            "date_format": "TT.MM.CCCC",
+            "pick_date": "sankhani pa kalendala",
+            "invoice_warranty": "Invoisi ndi chitsimikizo",
+            "file_limit": "PDF, chithunzi kapena mawu, mpaka 10 MB"
         },
         "messages": {
             "quick_add_success": "✓ \"{{barcode}}\" imeongezwa haraka - unaweza kuhariri baadaye",
@@ -149,6 +158,15 @@
             "upload_error": "Mafayilo sanathe kukweza.",
             "delete_error": "Fayilo sinathe kuchotsedwa.",
             "delete_confirm": "Chotsani fayiloyi?"
+        },
+        "quick": {
+            "title": "Onjezani mwachangu",
+            "open": "Ndi zambiri? Onjezani mwachangu",
+            "placeholder": "Mabatire x4",
+            "photos": "Zithunzi",
+            "hint": "Mutha kumata mndandanda wonse, kapena kusankha zithunzi zambiri ndi kuzitchula imodzi imodzi.",
+            "added": "Zowonjezedwa: {{count}}",
+            "failed": "Sizinasungidwe"
         }
     },
     "common": {
@@ -210,7 +228,9 @@
         "record_count": "Zolemba za {{count}}",
         "copied": "Copied",
         "print_copy_link": "Copy link",
-        "print_launcher_hint": "No print dialog opened? The app window may not support printing. Copy this page link and open it in your browser to print or save as PDF."
+        "print_launcher_hint": "No print dialog opened? The app window may not support printing. Copy this page link and open it in your browser to print or save as PDF.",
+        "move": "Sunthani",
+        "undo": "Bwezerani"
     },
     "auth": {
         "login": {
@@ -395,12 +415,12 @@
         "logging_in": "Kulowa mu...",
         "welcome": "Takulandilani ku {{brandName}}",
         "username_email": "Dzina la wogwiritsa ntchito kapena Imelo",
-        "username": "Lumikizanani nafe",
+        "username": "Dzina la wogwiritsa",
         "email": "Imelo",
         "password": "Nambala Yachinsinsi",
         "confirm_password": "Tsimikizani Mawu Achinsinsi",
         "new_password": "Chinsinsi Chatsopano",
-        "current_password": "Lumikizanani nafe",
+        "current_password": "Mawu achinsinsi apano",
         "no_account": "Kodi mulibe akaunti?",
         "have_account": "Kodi muli kale ndi akaunti?",
         "or": "or",
@@ -490,7 +510,7 @@
             "contains_email": "Mawu achinsinsi sayenera kukhala ndi imelo yanu"
         },
         "account_locked": "Zoyeserera zambiri zomwe zalephera kulowa. Chonde yesaninso pakadutsa mphindi{{minutes}}.",
-        "password_guidance_v270": "Mawu achinsinsi ayenera kukhala osachepera {{min}} zilembo zazitali · 12+ ★"
+        "password_guidance_v270": "Zilembo zosachepera {{min}}. Tikulangiza {{recommended}} kapena kuposerapo; mipata ndi yololedwa."
     },
     "navigation": {
         "home": "Nyumbani",
@@ -560,10 +580,10 @@
             "title": "Nyumbani",
             "description_ready": "Tafuta katika hesabu yako, angalia nyongeza za hivi karibuni, na hama haraka kwenda kwenye kazi inayofuata.",
             "description_empty": "Anza kujenga rekodi ya nyumba iliyopumzika, inayoweza kutafutwa kutoka sehemu moja wazi ya kuanza.",
-            "loading_description": "Kuandaa mwonekano wa nyumba yako. Viongozo vya karibuni na utafutaji wa haraka vitaonekana hivi punde."
+            "loading_description": "Tikukonza maonekedwe a nyumba yanu."
         },
         "top_bar": {
-            "beta": "Lumikizanani nafe",
+            "beta": "Beta",
             "items_tracked": "Vitu vinavyofuatiliwa: {{count}}",
             "total_quantity": "Jumla ya kiasi: {{count}}",
             "shared_items": "Vitu vilivyoshirikiwa: {{count}}",
@@ -634,7 +654,7 @@
         "add_first_item": "Onjezani chinthu chanu choyamba",
         "view_all": "Onani Zonse",
         "total_quantity": "Kuchuluka Kwathunthu",
-        "top_room": "Lumikizanani nafe",
+        "top_room": "Chipinda chodzaza kwambiri",
         "category_count": "ZOKHUD",
         "items_count": "zinthu",
         "private_items": "Vitu Vyangu Binafsi",
@@ -646,10 +666,10 @@
         "search_item": "Tafuta Kipengele",
         "alerts": {
             "expired_title": "Zinthu Zatha Nthawi Yake!",
-            "expired_desc": "Muli ndi zinthu {{count}} zomwe zatha nthawi yake mukatoni yanu. Chonde zowonetseni kuti mukhale otetezeka.",
+            "expired_desc": "Zinthu zomwe nthawi yake yatha: {{count}}.",
             "view_items": "Onani Zinthu",
             "maintenance_title": "Ntchito Zokonza Zochedwa!",
-            "maintenance_desc": "Muli ndi ntchito zokonza {{count}} zomwe zachedwa. Konzani zinthu kuti zida zanu zizikhala ndi nthawi yayitali yogwiritsira ntchito.",
+            "maintenance_desc": "Ntchito zomwe zachedwa: {{count}}.",
             "go_to_maintenance": "Pitani ku Zokonza",
             "low_stock_title": "Chidziwitso cha Katundu Wotsika",
             "low_stock_desc": "Zinthu {{count}} zatsika pansi pa malire a katundu wanu wocheperako.",
@@ -663,7 +683,7 @@
         "title": "BETA:",
         "text": "{{brandName}} kwa sasa ipo katika hatua ya majaribio na burudani. Hakuna dhamana inayotolewa kwa uhifadhi wa data au usalama. Tafadhali hifadhi nakala za taarifa muhimu.",
         "contact": "Wasiliana:",
-        "badge": "Lumikizanani nafe",
+        "badge": "Beta",
         "aria_label": "Tangazo la beta",
         "tooltip": "Vipengele vya ufikiaji wa mapema bado vinaweza kubadilika."
     },
@@ -871,7 +891,12 @@
             "skipped_boxes": "{{count}}mabokosi omwe alipo adalumphidwa.",
             "preview_maintenance": "Ntchito zokonza",
             "skipped_maintenance": "Ntchito zokonza {{count}} zomwe zilipo zadumphidwa.",
-            "restored_maintenance": "Ntchito zokonza {{count}} zabwezeretsedwa."
+            "restored_maintenance": "Ntchito zokonza {{count}} zabwezeretsedwa.",
+            "restore_row": "Bwezerani kuchokera ku zosunga",
+            "restore_row_detail": "Zolemba zomwe zilipo zimasungidwa, zosowa zimaonjezedwa.",
+            "choose_file": "Sankhani fayilo",
+            "open_log": "Onani",
+            "unlock_failed": "Mawu achinsinsi ndi olakwika, kapena fayilo yawonongeka."
         },
         "about": {
             "title": "Zokhudza Kugwiritsa Ntchito",
@@ -980,7 +1005,8 @@
             "revoke_devices_desc": "Ondoa vifaa vyote vilivyohifadhiwa, vinavyotaka 2FA kwenye kuingia kijaribu",
             "devices_revoked": "{{count}} kifaa kilichotegemewa kimeondolewa",
             "devices_error": "Imeshindwa kuondoa vifaa",
-            "preparing_setup": "Kukonzekera wanu authenticator kukhazikitsa..."
+            "preparing_setup": "Kukonzekera wanu authenticator kukhazikitsa...",
+            "confirm_saved_first": "Tsimikizirani kuti mwasunga makodi musanatseke."
         },
         "danger_zone": {
             "title": "Akaunti",
@@ -1003,7 +1029,8 @@
             "security": "Usalama",
             "data": "Takwimu",
             "preferences": "Mapendeleo",
-            "about": "Kuhusu"
+            "about": "Kuhusu",
+            "borrow": "Zopempha zobwereka"
         },
         "workspace_section": {
             "eyebrow": "Akaunti na nyumba",
@@ -1067,7 +1094,7 @@
             "blocks_title": "Ogwiritsa Ntchito Oletsedwa",
             "blocks_description": "Ogwiritsa ntchito omwe mwaletsa kukutumizirani zopempha zatsopano za ngongole.",
             "no_blocks": "Palibe ogwiritsa ntchito oletsedwa omwe adapezeka.",
-            "unblock_btn": "Lumikizanani nafe",
+            "unblock_btn": "Tsegulani",
             "policy_none_desc": "Zopempha zonse zomwe zikubwera zimatsekedwa zokha.",
             "policy_house_only_desc": "Anthu okhawo omwe atsimikiziridwa m 'nyumba zanu zogwira ntchito amatha kupempha zinthu zomwe zikuwoneka kale mkati mwa nyumba yomwe mwagawana.",
             "policy_everyone_desc": "Ogwiritsa ntchito ena sangathe kusakatula kapena kuwona zinthu zanu. Iwo akhoza kungotumiza pempho mwa kulowa dzina lanu lolowera kapena imelo mwachindunji."
@@ -1077,6 +1104,11 @@
             "description": "Onani mbiri yotetezedwa ya kusintha kwa zinthu, zosintha za katundu, zowonjezera, ndi zochita zambiri.",
             "encrypted_title": "Zolemba za ntchito zimasungidwa zotetezedwa",
             "encrypted_body": "Zochita zatsopano za ntchito ndi tsatanetsatane zimasungidwa mwachinsinsi mu database ndipo zimangosungidwa pa gawo lanu logwira ntchito."
+        },
+        "install": {
+            "title": "Ikani ngati app",
+            "apple": "Mu Safari, dinani Share, kenako Add to Home Screen.",
+            "action": "Ikani"
         }
     },
     "inventory": {
@@ -1145,7 +1177,7 @@
             "return_pending_hint": "Mbiriyo idzatsekedwa pambuyo poti wobwereketsa atsimikizira kuti adalandiranso chinthucho.",
             "return_pending_lender_title": "{{name}} adatsimikizira kuti chinthuchi chabwezedwa",
             "return_pending_self_title": "Ndi inu, kuyembekezera chitsimikiziro cha risiti",
-            "site_member": "Lumikizanani nafe",
+            "site_member": "Membala wa tsambali",
             "site_member_identifier": "Dzina la wogwiritsa ntchito kapena imelo",
             "site_member_identifier_placeholder": "Dzina lenileni kapena imelo",
             "site_member_privacy_hint": "Kupereka kumawonekera mu Ngongole Center pokhapokha ngati akauntiyo ilipo ndipo imalola zopereka zomwe zikubwera.",
@@ -1241,7 +1273,20 @@
             "item_label": "Chizindikiro cha Item"
         },
         "all_boxes": "Mabokosi onse",
-        "box_filter_label": "Sefa ndi bokosi"
+        "box_filter_label": "Sefa ndi bokosi",
+        "show_results": "Onetsani zinthu {{count}}",
+        "trash": {
+            "title": "Zochotsedwa posachedwa",
+            "empty": "Palibe chochotsedwa posachedwa",
+            "note": "Zinthu zimakhala pano masiku {{count}}, kenako zimachotsedwa kwamuyaya.",
+            "empty_action": "Chotsani zonse",
+            "restore": "Bwezeretsani",
+            "restore_error": "Chinthu sichinabwezedwe",
+            "purge": "Chotsani kwamuyaya",
+            "purge_confirm": "Zithunzi ndi mafayilo ophatikizidwa zidzachotsedwanso. Izi sizingabwezedwe.",
+            "deleted_one": "{{name}} chachotsedwa",
+            "deleted_many": "Zinthu zochotsedwa: {{count}}"
+        }
     },
     "categories": {
         "title": "Makundi",
@@ -1291,7 +1336,29 @@
         "update_error": "Cholakwika posintha gulu",
         "color_required": "Mtundu uyenera kukhala mu fomati ya #RRGGBB",
         "empty_description": "Pangani magulu angapo kuti zinthu zatsopano zitsatire momwe zimakhalira komanso kuti zikhale zosavuta kuzijambula pambuyo pake.",
-        "empty_title": "Palibe magulu panobe"
+        "empty_title": "Palibe magulu panobe",
+        "icons": {
+            "general": "Zonse",
+            "kitchen": "Khitchini",
+            "electronics": "Zamagetsi",
+            "hobbies": "Zosangalatsa",
+            "furniture": "Mipando",
+            "clothing": "Zovala",
+            "books": "Mabuku",
+            "tools": "Zida",
+            "sports": "Masewera olimbitsa thupi",
+            "games": "Masewera",
+            "music": "Nyimbo",
+            "garden": "Munda",
+            "lighting": "Nyali",
+            "appliances": "Zipangizo za m'nyumba",
+            "cleaning": "Ukhondo",
+            "repair": "Kukonza",
+            "bags": "Zikwama",
+            "health": "Thanzi",
+            "kids": "Ana",
+            "gifts": "Mphatso"
+        }
     },
     "rooms": {
         "title": "Vyumba",
@@ -1533,7 +1600,11 @@
             "format_hint": "HTML imathandizidwa.",
             "from_label": "Wotumiza",
             "load_failed_title": "Zida zamaimelo sizinatheke",
-            "success_title": "Imelo yatumizidwa"
+            "success_title": "Imelo yatumizidwa",
+            "limit_label": "Malire",
+            "recipient": "Wolandira",
+            "message_label": "Uthenga",
+            "limit_reached": "Mwafika pamalire otumiza. Yesaninso pakatha mphindi imodzi."
         },
         "overview": {
             "email_warning_title": "Utoaji wa barua pepe haujapangwa",
@@ -1592,6 +1663,24 @@
                 "system": "Afya ya mfumo",
                 "system_body": "{{count}} saa za uptime",
                 "storage_chip": "{{count}} MB zimepakiwa"
+            },
+            "tab": "Chidule",
+            "facts": {
+                "new_today": "Atsopano lero",
+                "new_week": "Atsopano m'masiku 7 apitawa",
+                "locked": "Kulowa kwatsekedwa",
+                "memberships": "Umembala",
+                "join_requests": "Zopempha zolowa zomwe zikudikira",
+                "shared": "Zogawana",
+                "private": "Zachinsinsi",
+                "lent": "Zobwerekedwa",
+                "server": "Seva",
+                "memory": "Kagwiritsidwe ka memori",
+                "uptime": "Nthawi yogwira ntchito",
+                "hours": "Maola {{value}}",
+                "uploads": "Mafayilo okwezedwa",
+                "email_ready": "Zakonzeka",
+                "email_missing": "Sizinakhazikitsidwe"
             }
         },
         "meta": {
@@ -1624,226 +1713,52 @@
     },
     "landing": {
         "nav": {
-            "login": "Ingia",
-            "features": "Vipengele",
-            "security": "Usalama",
-            "details": "Maelezo"
+            "login": "Ingia"
         },
-        "hero": {
-            "title_1": "Dhibiti Kila Kitu",
-            "title_2": "Ndani ya Nyumba Yako!",
-            "description": "Digitalisha hesabu ya nyumba yako. Panga vitu kwa makundi, mkaribishe familia, na pata kutoka mahali popote. Kisasa, salama, na rahisi kutumia.",
-            "cta_start": "Get Started",
-            "cta_register": "Unda Akaunti",
-            "stat_free": "Bure",
-            "stat_access": "Access",
-            "free_badge": "Lumikizanani nafe",
-            "badge": "HomeInventory v2.0 iko hapa",
-            "cta_explore": "Chunguza vipengele",
-            "cta_login": "Lowani muakaunti",
-            "stat_members": "Nyumba zogawana",
-            "stat_vault": "Chinsinsi Vault"
+        "title": "Dziwani komwe chilichonse chili m'nyumba mwanu.",
+        "lead": "Jambulani chithunzi ndi kusankha chipinda. Mukafuna chobowolera, ingochifufuzani.",
+        "start": "Tsegulani akaunti",
+        "search_label": "Fufuzani m'nyumba yachitsanzo",
+        "search_placeholder": "Yesani: chinthu kapena chipinda",
+        "boxes": {
+            "title": "Onani mkati mwa bokosi osalitsegula.",
+            "text": "Mamatizanipo lebulo ndi kulisikani ndi foni yanu. Yesani limodzi mwa awa.",
+            "scan": "Sikani lebulo"
         },
-        "features": {
-            "title": "Chifukwa chiyani <1>HomeInventory</1>?",
-            "subtitle": "Zinthu zonse zothandiza kusamalira nyumba mu nsanja imodzi.",
-            "items": {
-                "categorize": {
-                    "title": "Panga Vitu",
-                    "desc": "Pangilia vitu vyote kwa chumba na kategoria, pata unachohitaji ndani ya sekunde."
-                },
-                "family": {
-                    "title": "Mkaribishe Familia kwa Kitufe cha Nyumba",
-                    "desc": "Kualika wanajamii wa familia kwa ufunguo wako wa nyumba wa kipekee, simamia hesabu pamoja."
-                },
-                "access": {
-                    "title": "Pata Kutoka Popote",
-                    "desc": "At home, at work, or on vacation - securely access your inventory from anywhere."
-                },
-                "barcode": {
-                    "title": "Ongeza Haraka kwa Barcode",
-                    "desc": "Skana barcod za bidhaa, maelezo yatakamilishwa kiotomatiki."
-                },
-                "security": {
-                    "title": "Secure and Private",
-                    "desc": "Your data is encrypted and protected with KVKK compliant infrastructure."
-                },
-                "backup": {
-                    "title": "Hifadhi & Hamisha",
-                    "desc": "Hifadhi nakala ya hesabu yako kwa mfumo wa JSON, rudisha wakati wowote unapotaka."
-                }
-            }
+        "loans": {
+            "title": "Kumbukirani amene ali nacho.",
+            "text": "Lembani amene wabwereka ndi tsiku lobweza. Mudzalandira chikumbutso tsikulo likadutsa."
         },
-        "cta_bottom": {
-            "title": "Anza Kutumia Sasa!",
-            "description": "Tengeneza akaunti ya bure na uweke dijiti hesabu ya nyumba yako. Usajili unachukua sekunde chache tu.",
-            "button": "Ingia"
+        "vault": {
+            "title": "Inu nokha ndi amene mungawerenge chosungira chanu chachinsinsi.",
+            "text": "Zimatsekedwa ndi kodi pa chipangizo chanu. Seva imangoona zilembo zopanda tanthauzo.",
+            "you": "Inu",
+            "server": "Seva",
+            "passport": "Nambala ya pasipoti",
+            "door": "Kodi ya pakhomo",
+            "wifi": "Nambala yachinsinsi ya Wi-Fi"
         },
-        "footer": {
-            "desc": "Jukwaa rahisi na salama la kuweka dijiti hesabu ya nyumba yako.",
-            "links": "Viungo vya Haraka",
-            "contact": "Wasiliana Nasi",
-            "copyright": "© {{year}} {{brandName}}. Haki zote zimehifadhiwa."
+        "own": {
+            "title": "Imagwira ntchito pa kompyuta yanu.",
+            "text": "Zolemba zanu zimakhala nanu. Zaulere, gwero lotseguka, palibe kulembetsa kolipira.",
+            "download": "Tsitsani app",
+            "server": "Seva kapena NAS",
+            "source": "Kodi ya gwero"
         },
-        "preview_privacy_notice": "Mwonekano wa maonyesho: hakuna data halisi ya mtumiaji inaonyeshwa.",
-        "sections": {
-            "capabilities": "UWEZO WA BIDHAA",
-            "capabilities_heading": "Kila kitu unachohitaji kwa nyumba inayosimamiwa vizuri.",
-            "security_eyebrow": "Usalama wa kiwango cha biashara",
-            "security_heading": "Maisha yako ya kibinafsi yanabaki kuwa ya faragha.",
-            "recovery_setup": "Usanidi wa Ufunguo wa Urejeshaji",
-            "updated": "Ilisasishwa mwisho siku 2 zilizopita",
-            "authenticator_required": "Inahitaji Programu ya Kithibitishaji",
-            "about": "KUHUSU",
-            "workflow": "MTIRIRIKO WA KAZI WA NYUMBANI",
-            "workflow_heading": "Njia tulivu ya kudhibiti kile ambacho nyumba yako ina.",
-            "ready": "TAYARI KUANZA",
-            "ready_heading": "Jenga mfumo wa nyumbani tulivu, uliopangwa vyema.",
-            "hero_vault_caption": "Imesimbwa kwa njia fiche na salama",
-            "security_status": "Inatumika"
-        },
-        "about": {
-            "headline": "Mfumo huria, wa lugha nyingi, wa kwanza wa usalama wa kudhibiti hesabu yako ya nyumbani.",
-            "description": "HomeInventory sio tu kiolesura kilichosafishwa; ni mfumo wa vitendo uliojengwa kwa matumizi ya kila siku, kutoka kwa msimbo pau na mtiririko wa QR hadi kushiriki nyumba nyingi, kukopa, Vault ya Kibinafsi, na nakala rudufu."
-        },
-        "homeinventory": {
-            "hero": {
-                "statement": "Jua kile ulicho nacho. Kipate bila mgongano.",
-                "statementAccent": "Orodha ya pamoja ya kaya. Hazina ya Kibinafsi ni yako tu.",
-                "description": "Hifadhi vitu, dhamana, nyaraka muhimu, na ufuatiliaji wa ukopaji mahali pamoja tulivu. Angalia kile kilicho ndani ya nyumba yako kwa mtazamo mmoja.",
-                "primaryCta": "Anza Bure",
-                "secondaryCta": "Angalia Bidhaa",
-                "trustSignal": "Mayendedwe oyenera: akaunti • kunyumba • zipinda ndi magulu • zinthu • kusunga",
-                "searchPlaceholder": "Tafuta bidhaa, chumba, au msimbo wa bar"
-            },
-            "heroInventoryRows": [
-                {
-                    "name": "Friti ya hewa",
-                    "meta": "Kaunta ya jikoni • Dhamana 08/2028",
-                    "state": null
-                },
-                {
-                    "name": "Seti ya drill",
-                    "meta": "Kabati la kuhifadhi • Vipande 14",
-                    "state": "Imeokolewa"
-                },
-                {
-                    "name": "Kitengo cha mesh",
-                    "meta": "Kwenyewe cha TV • Network node",
-                    "state": null
-                },
-                {
-                    "name": "Ufunguo wa mlango wa ziada",
-                    "meta": "Kichunguzi cha kuingilia",
-                    "state": null
-                },
-                {
-                    "name": "PDF ya dhamana ya boiler",
-                    "meta": "Nyaraka • PDF imeambatishwa",
-                    "state": null
-                },
-                {
-                    "name": "Kichujio cha HEPA",
-                    "meta": "Chumba cha watoto • Badilisha 11/2026",
-                    "state": null
-                }
-            ],
-            "features": {
-                "eyebrow": "KWANINI HOMEINVENTORY",
-                "heading": "Kujua unachomiliki kunarahisisha kusimamia maisha ya nyumbani.",
-                "description": "Orodha iliyoshirikiwa inahakikisha hesabu za kila siku ziko wazi, wakati Personal Vault inahifadhi rekodi nyeti za mbali na macho."
-            },
-            "productLanes": [
-                {
-                    "eyebrow": "Hesabu iliyoshirikiwa",
-                    "title": "Angalia kile kilicho ndani ya nyumba yako mahali pamoja kwa uwazi.",
-                    "description": "Panga vitu kulingana na chumba, ambatanisha dhamana na maelezo, na pata unachohitaji kwa sekunde.",
-                    "signal": "Matumizi ya kila siku",
-                    "metric": "Utafutaji wa haraka",
-                    "note": "Vyumba • makundi • maelezo ya dhamana"
-                },
-                {
-                    "eyebrow": "Ufuatiliaji wa kukopa",
-                    "title": "Daima jua nani ana nini ndani ya nyumba.",
-                    "description": "Vitu vilivyokopwa vinabaki kwenye rekodi, kwa hivyo hakuna kitu kinachopotea.",
-                    "signal": "Matumizi ya pamoja",
-                    "metric": "Rekodi wazi",
-                    "note": "Wajumbe wa kaya • rekodi ya kukopa • ufuatiliaji wa msafishaji"
-                },
-                {
-                    "eyebrow": "Hifadhi Binafsi",
-                    "title": "Pasipoti, hati, na misimbo haionekani kwenye utafutaji wa pamoja.",
-                    "description": "Rekodi nyeti zinaonekana kwako tu na zinabaki tofauti na orodha ya kila siku.",
-                    "signal": "Rekodi za kibinafsi",
-                    "metric": "Wewe pekee ndiyo unaweza kuziaona",
-                    "note": "Nyaraka • misimbo ya kufikia • maelezo binafsi"
-                }
-            ],
-            "security": {
-                "eyebrow": "TUMIA KWA KUJIELEWA",
-                "heading": "Utafutaji wa pamoja haufiki kwenye rekodi za kibinafsi.",
-                "description": "Kifaa cha Kibinafsi kinabaki tofauti na hesabu ya pamoja na kilindwa kwa usalama wa tabaka la akaunti.",
-                "bullets": [
-                    "Sehemu nyeti zinashughulikiwa kipekee na kuhifadhiwa kwa usalama.",
-                    "Linda ufikiaji kwa 2FA, misimbo ya nakala, na vifaa vinavyotambulika."
-                ]
-            },
-            "about": {
-                "eyebrow": "WEWE UNAENDELEA KUDHIBITI",
-                "heading": "HomeInventory imeundwa kudhihirishwa kuwa tulivu, yenye manufaa, na ya kuaminika katika maisha ya kila siku.",
-                "description": "Kipaumbele ni kukusaidia kujua unachomiliki na kufikia taarifa sahihi haraka. Uwazi wa kiufundi unabaki kupatikana, lakini hauhitaji kuwa kielelezo cha hadithi.",
-                "pills": [
-                    "Create account",
-                    "Matumizi ya pamoja ya kaya",
-                    "Utafutaji wa haraka",
-                    "Hazina ya Kibinafsi"
-                ],
-                "strips": [
-                    {
-                        "title": "Create the first account",
-                        "description": "Pakadali pano chilichonse ndi chaulere; mutha kugwiritsa ntchito zonse za HomeInventory popanda kulipira.",
-                        "number": "01"
-                    },
-                    {
-                        "title": "Mtiririko wa kaya ya pamoja",
-                        "description": "Wajumbe wa familia wanaweza kuona na kudumisha hesabu ile ile ya kaya pamoja.",
-                        "number": "02"
-                    },
-                    {
-                        "title": "Nyaraka na dhamana",
-                        "description": "Hifadhi risiti, maelezo ya dhamana, na kumbuka kwa huduma karibu na kila kipengele.",
-                        "number": "03"
-                    },
-                    {
-                        "title": "Rekodi binafsi zinabaki tofauti",
-                        "description": "Taarifa za hatari hubaki nje ya orodha ya pamoja na zinaonekana kwako tu.",
-                        "number": "04"
-                    }
-                ],
-                "advanced": {
-                    "eyebrow": "Maelezo ya kiufundi",
-                    "title": "Uwazi kwa muundo, kimya kimya nyuma.",
-                    "description": "Kwa yeyote anayejali kuhusu usanidi wa msingi, HomeInventory bado inahifadhi msingi wake wa chanzo huria, leseni ya MIT, na uraia wa kujihostia kwa ajili ya maelezo ya msaada.",
-                    "link": "Tazama maelezo ya kiufundi kwenye GitHub"
-                }
-            },
-            "cta": {
-                "eyebrow": "ANZA LEO",
-                "heading": "Unda chumba chako cha kwanza. Ongeza kipengee chako cha kwanza.",
-                "description": "Kuanzia ni bure, na kunachukua dakika chache tulivu tu kuunda mfumo wa nyumba ulio wazi zaidi."
-            },
-            "security_panel": {
-                "eyebrow": "Ufikiaji wa kipengele",
-                "title": "Rekodi za faragha hazionekani kamwe katika orodha ya pamoja",
-                "description": "Pasipoti, hati, na misimbo ya kufikia hubaki tofauti na hesabu ya pamoja. Data ya ghala inahifadhiwa kwa usimbaji fiche.",
-                "vault_scope": "Eneo la ghala",
-                "identity_docs": "Nyaraka za utambulisho",
-                "identity_docs_meta": "Pasipoti, vitambulisho",
-                "property_records": "Rekodi za mali",
-                "property_records_meta": "Hati, upangaji",
-                "access_codes": "Msimbo wa kufikia",
-                "access_codes_meta": "Nywila, PINs"
-            }
+        "end": "Yambani ndi chipinda chimodzi.",
+        "demo": {
+            "drill": "Chobowolera chopanda waya",
+            "camera": "Kamera",
+            "plant": "Chomera cha sansevieria",
+            "headphones": "Zomvetsera za m'makutu",
+            "kettle": "Ketulo",
+            "guitar": "Gitala la akositiki",
+            "suitcase": "Sutikesi",
+            "lamp": "Nyali ya patebulo",
+            "radio": "Wailesi",
+            "books": "Mabuku ophikira",
+            "mug": "Kapu",
+            "bottle": "Mafuta a azitona"
         }
     },
     "intro": {
@@ -1939,7 +1854,8 @@
         "local_not_found": "Osati m'ndandanda yanu",
         "local_not_found_msg": "Mutha kugwiritsa ntchito barcode momwe ilili kapena kusankha kusaka pa intaneti.",
         "search_online": "Sakani pa intaneti",
-        "online_search_privacy": "Kusaka pa intaneti kudzayang'ana nkhokwe zapagulu za barcode iyi."
+        "online_search_privacy": "Kusaka pa intaneti kudzayang'ana nkhokwe zapagulu za barcode iyi.",
+        "torch": "Tochi"
     },
     "item_qr": {
         "hint_mobile": "📱 Sambaza msimbo huu wa QR na simu yako ili kufikia kipengele haraka",
@@ -2338,7 +2254,7 @@
         "consent_notice": "Ndikuvomereza Migwirizano Yantchito ndikutsimikizira kuti ndawerenga Chidziwitso Chazinsinsi.",
         "consent_checkbox": "Pitirizani",
         "consent_submit": "Kusunga...",
-        "consent_submitting": "Mukuyenera kutsimikizira Migwirizano ya Kagwiritsidwe Ntchito ndi Zinsinsi Zazinsinsi musanapitilize.",
+        "consent_submitting": "Tikusunga...",
         "consent_required": "Unahitaji kuthibitisha Masharti ya Huduma na Taarifa ya Faragha kabla ya kuendelea.",
         "document_badge": "Chikalata chazamalamulo",
         "data_privacy_badge": "Zambiri ndi zinsinsi",
@@ -2371,7 +2287,7 @@
                 "what": "Zomwe timasonkhanitsa ndikukonza",
                 "why": "Sababu tunaposindika",
                 "sharing": "Uhifadhi na uhamishaji",
-                "rights": "Pamafunso okhudza mfundo zomwe zikugwira ntchito pakukhazikitsa uku:"
+                "rights": "Ufulu wanu"
             }
         },
         "terms_description": "Mfundo za kukhazikitsa uku kwa {{brandName}} akufotokoza kagwiritsidwe ntchito kovomerezeka, udindo wanu wachitetezo, ndi zotsatirapo za kuchotsa akaunti m'njira yomveka bwino, yosavuta kuyimbanso.",
@@ -2487,7 +2403,8 @@
         "joined": "Mwalowa m’nyumba",
         "invalid_key": "Chinsinsi cha nyumba cholakwika",
         "members_loaded": "Mamembala a nyumba atulidwa",
-        "key_copied": "Chinsinsi cha nyumba chakopedwa"
+        "key_copied": "Chinsinsi cha nyumba chakopedwa",
+        "unplaced": "Palibe chipinda pano"
     },
     "errors": {
         "generic": "Tatizo limetokea",
@@ -2667,7 +2584,8 @@
             "has_tasks": "Ntchito {{count}}",
             "new_item_warning_title": "Kusunga Chinthu Kukudikira",
             "new_item_warning_desc": "Muyenera kusunga chinthuchi kaye musanawonjezere dongosolo lokonza.",
-            "manage_desc": "Samalirani dongosolo lokonzekera zida izi."
+            "manage_desc": "Samalirani dongosolo lokonzekera zida izi.",
+            "frequency_hint": "Siyani opanda kanthu pa ntchito ya kamodzi"
         },
         "fields": {
             "task_name": "Dzina la Ntchito",
@@ -2687,7 +2605,8 @@
         },
         "detail_card_desc": "Kutsata ntchito yokonza nthawi zonse kapena nthawi imodzi yomwe yakonzedwa pachinthuchi.",
         "no_tasks": "Palibe ntchito zokonza zomwe zaperekedwa pachinthuchi.",
-        "confirm_delete": "Ntchitoyi ifufutidwa. Mukutsimikiza?"
+        "confirm_delete": "Ntchitoyi ifufutidwa. Mukutsimikiza?",
+        "group_planned": "Zokonzedwa"
     },
     "error_boundary": {
         "title": "China chake chimafuna kutsitsimutsidwa",
@@ -2719,7 +2638,8 @@
             "box_updated": "Bokosi lasinthidwa",
             "box_archived": "Bokosi lasungidwa",
             "box_restored": "Bokosi labwezeretsedwa",
-            "box_deleted": "Bokosi lafufutidwa"
+            "box_deleted": "Bokosi lafufutidwa",
+            "item_restored": "Chinthu chabwezedwa"
         },
         "box": "Bokosi",
         "box_with_id": "Bokosi #{{id}}"
@@ -2767,7 +2687,9 @@
             "borrow_close_title": "Kubwereka kubwerera posachedwa",
             "date_body": "{{item}}: {{date}}",
             "remaining_body": "{{item}}: {{count}} masiku otsala ({{date}})"
-        }
+        },
+        "group_urgent": "Zachangu",
+        "group_next": "Zotsatira"
     },
     "service": {
         "title": "Utumiki ndi Chitsimikizo Center",
@@ -3051,5 +2973,29 @@
             "unknown_origin": "Ma passkey sapezeka pa adilesi iyi.",
             "unsupported_browser": "Msakatuli uyu sagwirizana ndi ma passkey."
         }
+    },
+    "home": {
+        "title": "Nyumba yanga",
+        "attention": "Zofunika kuonedwa",
+        "running_low": "Zikutha"
+    },
+    "palette": {
+        "title": "Fufuzani",
+        "placeholder": "Fufuzani zinthu, zipinda kapena masamba",
+        "recent": "Zoonjezedwa posachedwa",
+        "show_all": "Onetsani zotsatira zonse",
+        "actions": "Zochita",
+        "add_named": "Onjezani “{{name}}”",
+        "pages": "Masamba"
+    },
+    "offline": {
+        "title": "Palibe kulumikizana",
+        "body": "Seva yanu ya {{brandName}} sikupezeka. Idzatsegulika yokha kulumikizana kukabwerera."
+    },
+    "report": {
+        "title": "Lipoti la mtengo",
+        "covered": "Zinthu zokhala ndi mtengo: {{priced}} / {{total}}",
+        "csv": "Tebulo",
+        "unpriced": "Zopanda mtengo pakali pano"
     }
 }

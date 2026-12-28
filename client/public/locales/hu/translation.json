@@ -83,7 +83,16 @@
             "box": "Doboz",
             "no_box": "Nincs doboz",
             "box_help": "Rendeld ezt a tételt egy dobozhoz. Amíg rendelve van, követi a doboz mentett helyét.",
-            "box_location_title": "A doboz helye lesz használva"
+            "box_location_title": "A doboz helye lesz használva",
+            "error_date": "A dátumot nap.hónap.év alakban írja be.",
+            "error_price": "Az árat számként írja be, legfeljebb két tizedesjeggyel.",
+            "error_currency": "Írja be a pénznem kódját.",
+            "error_warranty_start": "Adja meg a garancia kezdetét vagy a számla dátumát.",
+            "error_warranty_duration": "Adja meg a garancia időtartamát.",
+            "date_format": "NN.HH.ÉÉÉÉ",
+            "pick_date": "választás a naptárból",
+            "invoice_warranty": "Számla és garancia",
+            "file_limit": "PDF, kép vagy szöveg, legfeljebb 10 MB"
         },
         "messages": {
             "quick_add_success": "✓ \"{{barcode}}\" gyors hozzáadva - később szerkesztheted",
@@ -149,6 +158,15 @@
             "upload_error": "A fájlok nem tölthetők fel.",
             "delete_error": "A fájl nem törölhető.",
             "delete_confirm": "Törli ezt a fájlt?"
+        },
+        "quick": {
+            "title": "Gyors hozzáadás",
+            "open": "Több elem? Használd a gyors hozzáadást",
+            "placeholder": "Elem x4",
+            "photos": "Fotók",
+            "hint": "Beilleszthetsz egy teljes listát, vagy kiválaszthatsz sok fotót, és egyenként elnevezheted őket.",
+            "added": "Hozzáadva: {{count}}",
+            "failed": "Nincs mentve"
         }
     },
     "common": {
@@ -210,7 +228,9 @@
         "record_count": "{{count}} rekord",
         "copied": "Copied",
         "print_copy_link": "Copy link",
-        "print_launcher_hint": "No print dialog opened? The app window may not support printing. Copy this page link and open it in your browser to print or save as PDF."
+        "print_launcher_hint": "No print dialog opened? The app window may not support printing. Copy this page link and open it in your browser to print or save as PDF.",
+        "move": "Áthelyezés",
+        "undo": "Visszavonás"
     },
     "auth": {
         "login": {
@@ -490,7 +510,7 @@
             "contains_email": "A jelszó nem tartalmazhatja az e-mail adatait"
         },
         "account_locked": "Túl sok sikertelen bejelentkezési kísérlet. Kérjük, próbálja újra {{minutes}} perc múlva.",
-        "password_guidance_v270": "A jelszónak legalább {{min}} karakter hosszúnak kell lennie · 12+ ★"
+        "password_guidance_v270": "Legalább {{min}} karakter. {{recommended}} vagy több ajánlott; szóköz is használható."
     },
     "navigation": {
         "home": "Főoldal",
@@ -560,7 +580,7 @@
             "title": "Kezdőlap",
             "description_ready": "Keresd át készleted, tekintsd át a legújabb hozzáadásokat, és lépj gyorsan a következő feladatra.",
             "description_empty": "Kezdd el egy nyugodt, kereshető otthoni rekord felépítését egyetlen tiszta kiindulópontból.",
-            "loading_description": "Otthon nézeted előkészítése. A legújabb hozzáadások és a gyors keresés egy pillanat múlva megjelennek."
+            "loading_description": "A kezdőlap előkészítése."
         },
         "top_bar": {
             "beta": "Béta",
@@ -646,10 +666,10 @@
         "search_item": "Elem keresése",
         "alerts": {
             "expired_title": "Az árucikkek lejártak!",
-            "expired_desc": "{{count}} lejárt árucikk van a készletedben. Kérjük, ellenőrizd őket a biztonságod érdekében.",
+            "expired_desc": "Lejárt tételek: {{count}}.",
             "view_items": "Árucikkek megtekintése",
             "maintenance_title": "Elmaradt karbantartási feladatok!",
-            "maintenance_desc": "Van {{count}} elmaradt karbantartási feladat. Végezze el a karbantartást eszközei élettartamának meghosszabbítása érdekében.",
+            "maintenance_desc": "Elmaradt feladatok: {{count}}.",
             "go_to_maintenance": "Ugrás a karbantartáshoz",
             "low_stock_title": "Alacsony készletszint riasztás",
             "low_stock_desc": "{{count}} termék esett az Ön minimum készletszintje alá.",
@@ -871,7 +891,12 @@
             "skipped_boxes": "{{count}} meglévő doboz kihagyva.",
             "preview_maintenance": "Karbantartási feladatok",
             "skipped_maintenance": "{{count}} meglévő karbantartási feladat kihagyva.",
-            "restored_maintenance": "{{count}} karbantartási feladat visszaállítva."
+            "restored_maintenance": "{{count}} karbantartási feladat visszaállítva.",
+            "restore_row": "Visszaállítás mentésből",
+            "restore_row_detail": "A meglévő bejegyzések megmaradnak, a hiányzók hozzáadódnak.",
+            "choose_file": "Fájl választása",
+            "open_log": "Megnyitás",
+            "unlock_failed": "Hibás jelmondat, vagy a fájl sérült."
         },
         "about": {
             "title": "Az alkalmazásról",
@@ -980,7 +1005,8 @@
             "revoke_devices_desc": "Távolítson el minden elmentett eszközt, a következő bejelentkezéskor 2FA szükséges",
             "devices_revoked": "{{count}} megbízható eszköz eltávolítva",
             "devices_error": "Sikertelen eszköz visszavonás",
-            "preparing_setup": "Az autentifikátor beállításának előkészítése..."
+            "preparing_setup": "Az autentifikátor beállításának előkészítése...",
+            "confirm_saved_first": "Bezárás előtt erősítse meg, hogy elmentette a kódokat."
         },
         "danger_zone": {
             "title": "Fiók",
@@ -1003,7 +1029,8 @@
             "security": "Biztonság",
             "data": "Adatok",
             "preferences": "Beállítások",
-            "about": "Névjegy"
+            "about": "Névjegy",
+            "borrow": "Kölcsönkérések"
         },
         "workspace_section": {
             "eyebrow": "Fiók és házak",
@@ -1077,6 +1104,11 @@
             "description": "Tekintse át az elemek változásainak, a készletfrissítéseknek, a csatolmányoknak és a tömeges műveleteknek a védett előzményeit.",
             "encrypted_title": "A tevékenységi feljegyzések védve vannak tárolva",
             "encrypted_body": "Az új tevékenységi műveletek és részletek titkosítva kerülnek tárolásra az adatbázisban, és csak az aktív munkamenethez vannak visszafejtve."
+        },
+        "install": {
+            "title": "Telepítés alkalmazásként",
+            "apple": "Safariban koppintson a Megosztás, majd a Főképernyőhöz adás gombra.",
+            "action": "Telepítés"
         }
     },
     "inventory": {
@@ -1241,7 +1273,20 @@
             "item_label": "Címke"
         },
         "all_boxes": "Minden doboz",
-        "box_filter_label": "Do bozonként szűrés"
+        "box_filter_label": "Do bozonként szűrés",
+        "show_results": "Elemek mutatása: {{count}}",
+        "trash": {
+            "title": "Nemrég törölt",
+            "empty": "Nincs nemrég törölt elem",
+            "note": "Az elemek {{count}} napig maradnak itt, utána végleg törlődnek.",
+            "empty_action": "Összes törlése",
+            "restore": "Visszaállítás",
+            "restore_error": "Az elemet nem sikerült visszaállítani",
+            "purge": "Végleges törlés",
+            "purge_confirm": "A fotók és a csatolt fájlok is törlődnek. Ez nem vonható vissza.",
+            "deleted_one": "{{name}} törölve",
+            "deleted_many": "Törölt elemek: {{count}}"
+        }
     },
     "categories": {
         "title": "Kategóriák",
@@ -1286,12 +1331,34 @@
         "deleted": "Kategória törölve",
         "not_found": "Kategória nem talált",
         "name_required": "Name required",
-        "load_error": "Error loading",
+        "load_error": "Nem sikerült betölteni",
         "add_error": "Error adding",
         "update_error": "Error updating",
         "color_required": "A színnek #RRGGBB formátumúnak kell lennie",
         "empty_description": "Hozzon létre néhány kategóriát, hogy az új tételek ugyanazt a struktúrát kövessék, és később könnyebb legyen átnézni őket.",
-        "empty_title": "Még nincsenek kategóriák"
+        "empty_title": "Még nincsenek kategóriák",
+        "icons": {
+            "general": "Általános",
+            "kitchen": "Konyha",
+            "electronics": "Elektronika",
+            "hobbies": "Hobbi",
+            "furniture": "Bútor",
+            "clothing": "Ruházat",
+            "books": "Könyvek",
+            "tools": "Szerszámok",
+            "sports": "Sport",
+            "games": "Játékok",
+            "music": "Zene",
+            "garden": "Kert",
+            "lighting": "Világítás",
+            "appliances": "Háztartási gépek",
+            "cleaning": "Takarítás",
+            "repair": "Javítás",
+            "bags": "Táskák",
+            "health": "Egészség",
+            "kids": "Gyerekek",
+            "gifts": "Ajándékok"
+        }
     },
     "rooms": {
         "title": "Szobák",
@@ -1363,7 +1430,7 @@
         "deleted": "Szoba törölve",
         "not_found": "Szoba nem talált",
         "name_required": "Name required",
-        "load_error": "Error loading",
+        "load_error": "Nem sikerült betölteni",
         "add_error": "Error adding",
         "update_error": "Error updating",
         "empty_description": "Hozzon létre helyiségeket, mint konyha, raktár vagy garázs, hogy a tételek helyei következetesek legyenek és könnyebben kereshetők.",
@@ -1533,7 +1600,11 @@
             "format_hint": "A HTML támogatott. Például: <b>félkövér</b>, <i>dőlt</i>, <a href=\"...\">link</a>",
             "from_label": "Feladó",
             "load_failed_title": "Az e-mail eszközök nem tudták betölteni",
-            "success_title": "E-mail elküldve"
+            "success_title": "E-mail elküldve",
+            "limit_label": "Korlát",
+            "recipient": "Címzett",
+            "message_label": "Üzenet",
+            "limit_reached": "Elérte a küldési korlátot. Próbálja újra egy perc múlva."
         },
         "overview": {
             "email_warning_title": "Az e-mail küldés nincs konfigurálva",
@@ -1592,6 +1663,24 @@
                 "system": "Rendszer állapota",
                 "system_body": "{{count}} órás üzemidő",
                 "storage_chip": "{{count}} MB feltöltés"
+            },
+            "tab": "Áttekintés",
+            "facts": {
+                "new_today": "Ma érkezett",
+                "new_week": "Új az elmúlt 7 napban",
+                "locked": "Zárolt belépés",
+                "memberships": "Tagságok",
+                "join_requests": "Függő csatlakozási kérések",
+                "shared": "Megosztott",
+                "private": "Privát",
+                "lent": "Kölcsönadva",
+                "server": "Szerver",
+                "memory": "Memóriahasználat",
+                "uptime": "Üzemidő",
+                "hours": "{{value}} óra",
+                "uploads": "Feltöltött fájlok",
+                "email_ready": "Kész",
+                "email_missing": "Nincs beállítva"
             }
         },
         "meta": {
@@ -1617,233 +1706,59 @@
         "attempts_reset": "Attempts reset",
         "stats_loaded": "Stats loaded",
         "logs_loaded": "Naplók betöltve",
-        "load_error": "Error loading",
+        "load_error": "Nem sikerült betölteni",
         "action_error": "Action error",
         "load_failed_body": "Az admin útvonal nyitva van, de az áttekintő adatok nem érkeztek meg. Megpróbálhatja újra anélkül, hogy elhagyná az oldalt.",
         "load_failed_title": "Az admin áttekintés nem tölthető be"
     },
     "landing": {
         "nav": {
-            "login": "Bejelentkezés",
-            "features": "Jellemzők",
-            "security": "Biztonság",
-            "details": "Részletek"
+            "login": "Bejelentkezés"
         },
-        "hero": {
-            "title_1": "Mindent kezel",
-            "title_2": "Otthonodban!",
-            "description": "Digitalizáld otthoni készleted. Kategorizáld a tárgyakat, hívd meg a családtagokat, és férj hozzá bárhonnan. Modern, biztonságos és könnyen használható.",
-            "cta_start": "Kezdés",
-            "cta_register": "Fiók létrehozása",
-            "stat_free": "Ingyenes",
-            "stat_access": "Hozzáférés",
-            "free_badge": "Nyílt forráskód",
-            "badge": "Itt van a HomeInventory v2.0",
-            "cta_explore": "Felfedezd a funkciókat",
-            "cta_login": "Bejelentkezés",
-            "stat_members": "Megosztott otthonok",
-            "stat_vault": "Privát pénztár"
+        "title": "Tudja, mi hol van otthon.",
+        "lead": "Fotózza le, és válasszon szobát. Ha kell a fúró, csak keressen rá.",
+        "start": "Fiók létrehozása",
+        "search_label": "Keresés a mintaotthonban",
+        "search_placeholder": "Próbálja ki: tárgy vagy szoba",
+        "boxes": {
+            "title": "Nézzen a dobozba kinyitás nélkül.",
+            "text": "Ragasszon rá címkét, és olvassa be a telefonjával. Próbálja ki az egyiken.",
+            "scan": "Címke beolvasása"
         },
-        "features": {
-            "title": "Miért <1>HomeInventory</1>?",
-            "subtitle": "Minden funkció egy platformon az otthon menedzselésének egyszerűsítésére",
-            "items": {
-                "categorize": {
-                    "title": "Tárgyak kategorizálása",
-                    "desc": "Szervezd az összes tárgyat szobánként és kategóriánként, találj meg mindent másodpercek alatt."
-                },
-                "family": {
-                    "title": "Család meghívása házkulccsal",
-                    "desc": "Hívd meg családtagjaidat az egyedi házkulcsoddal, kezeljétek együtt a készletet."
-                },
-                "access": {
-                    "title": "Hozzáférés bárhonnan",
-                    "desc": "Otthon, munkahelyen vagy nyaraláson - biztonságosan férhetsz hozzá a készletedhez bárhonnan."
-                },
-                "barcode": {
-                    "title": "Gyors hozzáadás vonalkóddal",
-                    "desc": "Szkennelj termékvonalkódokat, az adatok automatikusan kitöltődnek."
-                },
-                "security": {
-                    "title": "Biztonságos és privát",
-                    "desc": "Az adataid titkosítva vannak és a KVKK-kompatibilis infrastruktúrával védve."
-                },
-                "backup": {
-                    "title": "Biztonsági mentés és export",
-                    "desc": "Készíts biztonsági mentést a készletedről JSON formátumban, bármikor visszaállíthatod."
-                }
-            }
+        "loans": {
+            "title": "Jegyezze fel, kinél van.",
+            "text": "Írja fel, ki vette kölcsön és mikorra kell visszahoznia. Ha a nap eltelik, emlékeztetőt kap."
         },
-        "cta_bottom": {
-            "title": "Kezdj el használni most!",
-            "description": "Hozz létre egy ingyenes fiókot és digitalizáld az otthoni készletedet. A regisztráció csak néhány másodpercet vesz igénybe.",
-            "button": "Bejelentkezés"
+        "vault": {
+            "title": "A tárolóját csak Ön olvashatja.",
+            "text": "A titkosítás a saját eszközén történik. A szerver csak értelmetlen jeleket lát.",
+            "you": "Ön",
+            "server": "A szerver",
+            "passport": "Útlevélszám",
+            "door": "Ajtókód",
+            "wifi": "Wi-Fi jelszó"
         },
-        "footer": {
-            "desc": "Az egyszerű és biztonságos platform az otthoni készlet digitalizálásához.",
-            "links": "Gyors hivatkozások",
-            "contact": "Kapcsolatfelvétel",
-            "copyright": "© {{year}} {{brandName}}. Minden jog fenntartva."
+        "own": {
+            "title": "A saját számítógépén fut.",
+            "text": "A bejegyzései Önnél maradnak. Ingyenes, nyílt forráskódú, előfizetés nélkül.",
+            "download": "Alkalmazás letöltése",
+            "server": "Szerver vagy NAS",
+            "source": "Forráskód"
         },
-        "preview_privacy_notice": "Demó nézet: valós felhasználói adat nem jelenik meg.",
-        "sections": {
-            "capabilities": "TERMÉKLEHETŐSÉGEK",
-            "capabilities_heading": "Minden, amire szükséged van egy jól kezelt otthonhoz.",
-            "security_eyebrow": "Vállalati szintű biztonság",
-            "security_heading": "A magánéleted titkos marad.",
-            "recovery_setup": "Helyreállítási kulcs beállítása",
-            "updated": "Utoljára 2 napja frissítve",
-            "authenticator_required": "Hitelesítési alkalmazás szükséges",
-            "about": "RÓL",
-            "workflow": "OTTHONI MUNKAFOLYAMAT",
-            "workflow_heading": "Egy nyugodtabb módja annak, hogy kezeld, mit tartalmaz otthonodban.",
-            "ready": "KÉSZEN ÁLL KEZDÉSRE",
-            "ready_heading": "Építs egy nyugodtabb, jobban szervezett otthoni rendszert.",
-            "hero_vault_caption": "Titkosított és biztonságos",
-            "security_status": "Aktív"
-        },
-        "about": {
-            "headline": "Egy nyílt forráskódú, többnyelvű, biztonsági szempontból álló rendszer az otthonod készletének kezelésére.",
-            "description": "A HomeInventory nem csupán egy kifinomult felület; ez egy gyakorlati, mindennapi használatra épült, a sávkódoktól és QR-folyamoktól kezdve a több házas megosztáson, kölcsönzésen, személyes széfezésen át a biztonsági mentéseken át."
-        },
-        "homeinventory": {
-            "hero": {
-                "statement": "Tudd, mi a tiéd. Találd meg súrlódás nélkül.",
-                "statementAccent": "Megosztott készlet a háztartás számára. Személyes Trezor csak neked.",
-                "description": "Tartsd egy helyen a tárgyakat, garanciákat, fontos dokumentumokat és a kölcsönzések nyilvántartását. Lásd egy pillantással, mi van otthonodban.",
-                "primaryCta": "Kezd el ingyen",
-                "secondaryCta": "Tekintsd meg a terméket",
-                "trustSignal": "Javasolt folyamat: fiók • otthon • szobák és kategóriák • tárgyak • biztonsági mentés",
-                "searchPlaceholder": "Keresés tárgy, helyiség vagy vonalkód alapján"
-            },
-            "heroInventoryRows": [
-                {
-                    "name": "Légsütő",
-                    "meta": "Konyhapult • Garancia 2028/08",
-                    "state": null
-                },
-                {
-                    "name": "Fúrószett",
-                    "meta": "Tárolószekrény • 14 darab",
-                    "state": "Kölcsönzött"
-                },
-                {
-                    "name": "Hálózati egység",
-                    "meta": "TV állvány • Network node",
-                    "state": null
-                },
-                {
-                    "name": "Pót ajtókulcs",
-                    "meta": "Bejárati fiók",
-                    "state": null
-                },
-                {
-                    "name": "Kazán garancia PDF",
-                    "meta": "Dokumentumok • PDF csatolva",
-                    "state": null
-                },
-                {
-                    "name": "HEPA szűrő",
-                    "meta": "Gyerekszoba • Csere 2026/11",
-                    "state": null
-                }
-            ],
-            "features": {
-                "eyebrow": "MIÉRT HOMEINVENTORY",
-                "heading": "Ha tudod, mi a tulajdonod, a mindennapi otthoni élet könnyebben kezelhető.",
-                "description": "A megosztott lista áttekinthetővé teszi a napi készletet, míg a Személyes Trezorban a érzékeny feljegyzések rejtve maradnak."
-            },
-            "productLanes": [
-                {
-                    "eyebrow": "Megosztott készlet",
-                    "title": "Lásd, mit tartalmaz otthonod egyetlen áttekinthető helyen.",
-                    "description": "Rendezze a tárgyakat szobák szerint, csatoljon garanciákat és jegyzeteket, és találja meg, amire szüksége van másodpercek alatt.",
-                    "signal": "Mindennapi használat",
-                    "metric": "Gyors keresés",
-                    "note": "Szobák • kategóriák • garanciális jegyzetek"
-                },
-                {
-                    "eyebrow": "Kölcsönzés nyomon követése",
-                    "title": "Mindig tudja, ki mit használ a ház körül.",
-                    "description": "A kölcsönzött tárgyak nyilvántartásban maradnak, így semmi sem vész el a forgatagban.",
-                    "signal": "Megosztott használat",
-                    "metric": "Tiszta előzmények",
-                    "note": "Háztartás tagjai • kölcsönzési előzmények • takarító követés"
-                },
-                {
-                    "eyebrow": "Személyes Trezsor",
-                    "title": "Útlevelek, okiratok és kódok kimaradnak a megosztott keresésből.",
-                    "description": "Az érzékeny feljegyzések csak Ön számára láthatóak, és elkülönülnek a mindennapi listától.",
-                    "signal": "Privát feljegyzések",
-                    "metric": "Csak Ön láthatja őket",
-                    "note": "Dokumentumok • hozzáférési kódok • személyes jegyzetek"
-                }
-            ],
-            "security": {
-                "eyebrow": "BIZALOMMAL HASZNÁLHATÓ",
-                "heading": "A megosztott keresés soha nem éri el a privát feljegyzéseket.",
-                "description": "A Személyes Trezor elkülönül a megosztott készlettől és többrétegű fiókbiztonsággal védett.",
-                "bullets": [
-                    "Az érzékeny mezőket külön kezelik és biztonságosan tárolják.",
-                    "Védje a hozzáférést 2FA-val, biztonsági kódokkal és megbízható eszközökkel."
-                ]
-            },
-            "about": {
-                "eyebrow": "ÖN MARAD IRÁNYÍTÁS ALATT",
-                "heading": "Az HomeInventory úgy lett tervezve, hogy nyugodt, hasznos és megbízható érzést nyújtson a mindennapi életben.",
-                "description": "A prioritás az, hogy segítsünk Önnek tudni, mi a tulajdona, és gyorsan elérni a megfelelő információt. A technikai átláthatóság továbbra is elérhető marad, de nem kell, hogy ez vezesse a történetet.",
-                "pills": [
-                    "Create account",
-                    "Megosztott háztartási használat",
-                    "Gyors keresés",
-                    "Személyes Trezor"
-                ],
-                "strips": [
-                    {
-                        "title": "Create the first account",
-                        "description": "Minden jelenleg ingyenes; az összes HomeInventory funkciót használhatja fizetés nélkül.",
-                        "number": "01"
-                    },
-                    {
-                        "title": "Megosztott háztartási folyamat",
-                        "description": "A családtagok együtt tekinthetik meg és tarthatják karban ugyanazt a háztartási leltárt.",
-                        "number": "02"
-                    },
-                    {
-                        "title": "Dokumentumok és garanciák",
-                        "description": "Tartsa a nyugtákat, garanciális adatokat és szervizjegyzeteket minden tétel mellett.",
-                        "number": "03"
-                    },
-                    {
-                        "title": "A privát feljegyzések külön maradnak",
-                        "description": "Az érzékeny információk kívül maradnak a megosztott listán, és csak Ön számára láthatóak.",
-                        "number": "04"
-                    }
-                ],
-                "advanced": {
-                    "eyebrow": "Műszaki részletek",
-                    "title": "Tervezésük szerint átlátszó, csendben a háttérben.",
-                    "description": "Bárki számára, akit érdekel az alapvető beállítás, az HomeInventory továbbra is megőrzi nyílt forráskódú magját, MIT licencét és az önálló hosztolás rugalmasságát támogató részletekként.",
-                    "link": "Tekintse meg a műszaki részleteket a GitHubon"
-                }
-            },
-            "cta": {
-                "eyebrow": "KEZDJEN EL MA",
-                "heading": "Hozza létre első szobáját. Adja hozzá első tárgyát.",
-                "description": "A kezdés ingyenes, és csak néhány nyugodt percbe telik, hogy egy tisztább otthoni rendszert építsen."
-            },
-            "security_panel": {
-                "eyebrow": "Korlátozott hozzáférés",
-                "title": "A privát rekordok soha nem jelennek meg a megosztott listán",
-                "description": "Az útlevelek, okiratok és hozzáférési kódok külön maradnak a megosztott készlettől. A tárolt adatokat titkosítva tárolják.",
-                "vault_scope": "Pénztár hatóköre",
-                "identity_docs": "Személyazonosító okmányok",
-                "identity_docs_meta": "Útlevelek, személyi igazolványok",
-                "property_records": "Ingatlannyilvántartás",
-                "property_records_meta": "Okiratok, bérletek",
-                "access_codes": "Hozzáférési kódok",
-                "access_codes_meta": "Jelszavak, PIN-kódok"
-            }
+        "end": "Kezdje egyetlen szobával.",
+        "demo": {
+            "drill": "Akkus fúró",
+            "camera": "Fényképezőgép",
+            "plant": "Anyósnyelv",
+            "headphones": "Fejhallgató",
+            "kettle": "Vízforraló",
+            "guitar": "Akusztikus gitár",
+            "suitcase": "Bőrönd",
+            "lamp": "Asztali lámpa",
+            "radio": "Rádió",
+            "books": "Szakácskönyvek",
+            "mug": "Bögre",
+            "bottle": "Olívaolaj"
         }
     },
     "intro": {
@@ -1939,7 +1854,8 @@
         "local_not_found": "Nincs a készletében",
         "local_not_found_msg": "A vonalkódot használhatja a jelenlegi formájában, vagy választhat online termékkutatást.",
         "search_online": "Keresés online",
-        "online_search_privacy": "Az online keresés a nyilvános termékadatbázisokban ellenőrzi ezt a vonalkódot."
+        "online_search_privacy": "Az online keresés a nyilvános termékadatbázisokban ellenőrzi ezt a vonalkódot.",
+        "torch": "Zseblámpa"
     },
     "item_qr": {
         "hint_mobile": "📱 Használd a telefonodat a QR-kód beolvasásához, hogy gyorsan hozzáférj a tárgyhoz",
@@ -2456,7 +2372,7 @@
         "not_found": "Helyszín nem található",
         "name_required": "Name required",
         "room_required": "Room required",
-        "load_error": "Error loading",
+        "load_error": "Nem sikerült betölteni",
         "add_error": "Error adding",
         "update_error": "Error updating",
         "delete_error": "Error deleting"
@@ -2487,7 +2403,8 @@
         "joined": "Joined house",
         "invalid_key": "Invalid key",
         "members_loaded": "Members loaded",
-        "key_copied": "Key copied"
+        "key_copied": "Key copied",
+        "unplaced": "Még nincs szobája"
     },
     "errors": {
         "generic": "Hiba történt",
@@ -2667,7 +2584,8 @@
             "has_tasks": "{{count}} feladat",
             "new_item_warning_title": "Tétel mentése folyamatban",
             "new_item_warning_desc": "Először mentenie kell ezt a tételt, hogy hozzáadhasson egy karbantartási ütemtervet.",
-            "manage_desc": "Kezelje ennek a készüléknek vagy tételnek a karbantartási ütemterveit."
+            "manage_desc": "Kezelje ennek a készüléknek vagy tételnek a karbantartási ütemterveit.",
+            "frequency_hint": "Egyszeri feladatnál hagyja üresen"
         },
         "fields": {
             "task_name": "Feladat neve",
@@ -2687,7 +2605,8 @@
         },
         "detail_card_desc": "Az elemhez ütemezett rendszeres vagy egyszeri karbantartás nyomon követése.",
         "no_tasks": "Ehhez a tételhez nem rendeltünk karbantartási feladatokat.",
-        "confirm_delete": "Ezt a feladatot törölni fogjuk. Biztos benne?"
+        "confirm_delete": "Ezt a feladatot törölni fogjuk. Biztos benne?",
+        "group_planned": "Tervezett"
     },
     "error_boundary": {
         "title": "Valami frissítésre szorul",
@@ -2719,7 +2638,8 @@
             "box_updated": "Doboz frissítve",
             "box_archived": "Doboz archiválva",
             "box_restored": "Doboz visszaállítva",
-            "box_deleted": "Doboz törölve"
+            "box_deleted": "Doboz törölve",
+            "item_restored": "Elem visszaállítva"
         },
         "box": "Doboz",
         "box_with_id": "Doboz #{{id}}"
@@ -2767,7 +2687,9 @@
             "borrow_close_title": "Kölcsönzés visszahozatala hamarosan esedékes",
             "date_body": "{{item}}: {{date}}",
             "remaining_body": "{{item}}: {{count}} nap van hátra ({{date}})"
-        }
+        },
+        "group_urgent": "Sürgős",
+        "group_next": "Következő"
     },
     "service": {
         "title": "Szerviz- és Garanciaközpont",
@@ -3051,5 +2973,29 @@
             "unknown_origin": "Az azonosítókulcsok nem érhetők el ezen a címen.",
             "unsupported_browser": "Ez a böngésző nem támogatja az azonosítókulcsokat."
         }
+    },
+    "home": {
+        "title": "Otthonom",
+        "attention": "Ellenőrizendő",
+        "running_low": "Fogytán"
+    },
+    "palette": {
+        "title": "Keresés",
+        "placeholder": "Tárgyak, szobák vagy oldalak keresése",
+        "recent": "Nemrég hozzáadott",
+        "show_all": "Összes találat mutatása",
+        "actions": "Műveletek",
+        "add_named": "„{{name}}” hozzáadása",
+        "pages": "Oldalak"
+    },
+    "offline": {
+        "title": "Nincs kapcsolat",
+        "body": "A {{brandName}} szerver nem érhető el. Magától megnyílik, amint helyreáll a kapcsolat."
+    },
+    "report": {
+        "title": "Értékkimutatás",
+        "covered": "Árral rendelkező elemek: {{priced}} / {{total}}",
+        "csv": "Táblázat",
+        "unpriced": "Még nincs ára"
     }
 }

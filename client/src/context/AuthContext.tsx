@@ -1,5 +1,7 @@
-import { createContext, useContext, useState, useEffect, ReactNode } from 'react';
+import { createContext, useContext, useState, useEffect, useRef, ReactNode } from 'react';
 import axios, { AxiosError } from 'axios';
+import { invalidateCache } from '../utils/apiCache';
+import { clearImages } from '../utils/imageStore';
 
 export interface User {
     id: number;
@@ -19,6 +21,8 @@ export interface HouseRequest {
 export interface AuthContextType {
     user: User | null;
     loading: boolean;
+    /** Oturum açıktı ama açılışta sunucuya ulaşılamadı. */
+    unreachable: boolean;
     membershipState: string;
     pendingHouseRequest: HouseRequest | null;
     houseMemberCount: number;
@@ -94,6 +98,8 @@ function buildClientAuthError(error: any, fallbackMessage: string): Error {
     return wrappedError;
 }
 
+const SIGNED_IN_KEY = 'signed_in';
+
 interface AuthProviderProps {
     children: ReactNode;
 }
@@ -109,8 +115,22 @@ export const AuthProvider = ({ children }: AuthProviderProps) => {
     const [mustAcceptLegal, setMustAcceptLegal] = useState<boolean>(false);
     const [totpEnabled, setTotpEnabled] = useState<boolean>(false);
     const [loading, setLoading] = useState<boolean>(true);
+    const [unreachable, setUnreachable] = useState<boolean>(false);
+
+    // Bellekteki eşya verisi ve fotoğraflar oturumun kişisine ve evine aittir.
+    const cacheOwnerRef = useRef('');
+    const claimCaches = (owner: string) => {
+        if (cacheOwnerRef.current !== owner) {
+            invalidateCache();
+            clearImages();
+        }
+        cacheOwnerRef.current = owner;
+    };
 
     const resetAuthState = () => {
+        claimCaches('');
+        localStorage.removeItem(SIGNED_IN_KEY);
+        setUnreachable(false);
         setUser(null);
         setMembershipState('no_house');
         setPendingHouseRequest(null);
@@ -125,6 +145,9 @@ export const AuthProvider = ({ children }: AuthProviderProps) => {
     const fetchUser = async (): Promise<User | null> => {
         try {
             const response = await axios.get('/api/auth/me');
+            claimCaches(`${response.data.user?.id}:${response.data.user?.active_house_key || response.data.user?.house_key || ""}`);
+            localStorage.setItem(SIGNED_IN_KEY, '1');
+            setUnreachable(false);
             setUser(response.data.user);
             setMembershipState(response.data.membership_state || 'no_house');
             setPendingHouseRequest(response.data.pending_house_request || null);
@@ -138,6 +161,13 @@ export const AuthProvider = ({ children }: AuthProviderProps) => {
         } catch (error: any) {
             if (error?.response?.status === 429) {
                 console.warn('Auth check rate limited; keeping current session state.');
+                return user;
+            }
+
+            // Bağlantı koptu diye oturum kapanmış sayılmaz.
+            const status = error?.response?.status;
+            if ((!status || status >= 502) && localStorage.getItem(SIGNED_IN_KEY)) {
+                if (!user) setUnreachable(true);
                 return user;
             }
 
@@ -241,6 +271,7 @@ export const AuthProvider = ({ children }: AuthProviderProps) => {
         <AuthContext.Provider value={{
             user,
             loading,
+            unreachable,
             membershipState,
             pendingHouseRequest,
             houseMemberCount,

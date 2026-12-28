@@ -83,7 +83,16 @@
             "box": "Laatikko",
             "no_box": "Ei laatikkoa",
             "box_help": "Kohde voidaan liittää yhteen laatikkoon. Kun se on liitetty, se seuraa laatikon tallennettua sijaintia.",
-            "box_location_title": "Laatikon sijaintia käytetään"
+            "box_location_title": "Laatikon sijaintia käytetään",
+            "error_date": "Kirjoita päivämäärä muodossa päivä.kuukausi.vuosi.",
+            "error_price": "Kirjoita hinta lukuna, enintään kaksi desimaalia.",
+            "error_currency": "Kirjoita valuuttakoodi.",
+            "error_warranty_start": "Lisää takuun alkupäivä tai laskun päivä.",
+            "error_warranty_duration": "Lisää takuun pituus.",
+            "date_format": "PP.KK.VVVV",
+            "pick_date": "valitse kalenterista",
+            "invoice_warranty": "Lasku ja takuu",
+            "file_limit": "PDF, kuva tai teksti, enintään 10 Mt"
         },
         "messages": {
             "quick_add_success": "✓ \"{{barcode}}\" nopea lisäys - voit muokata myöhemmin",
@@ -149,6 +158,15 @@
             "upload_error": "Tiedostoja ei voitu ladata.",
             "delete_error": "Tiedostoa ei voitu poistaa.",
             "delete_confirm": "Poistetaanko tämä tiedosto?"
+        },
+        "quick": {
+            "title": "Pikalisäys",
+            "open": "Useita tuotteita? Käytä pikalisäystä",
+            "placeholder": "Paristot x4",
+            "photos": "Valokuvat",
+            "hint": "Voit liittää koko luettelon tai valita monta kuvaa ja nimetä ne yksi kerrallaan.",
+            "added": "Lisätty: {{count}}",
+            "failed": "Ei tallennettu"
         }
     },
     "common": {
@@ -210,7 +228,9 @@
         "record_count": "{{count}} tietuetta",
         "copied": "Copied",
         "print_copy_link": "Copy link",
-        "print_launcher_hint": "No print dialog opened? The app window may not support printing. Copy this page link and open it in your browser to print or save as PDF."
+        "print_launcher_hint": "No print dialog opened? The app window may not support printing. Copy this page link and open it in your browser to print or save as PDF.",
+        "move": "Siirrä",
+        "undo": "Kumoa"
     },
     "auth": {
         "login": {
@@ -490,7 +510,7 @@
             "contains_email": "Salasana ei saa sisältää sähköpostiosoitettasi tietoja"
         },
         "account_locked": "Liian monta epäonnistunutta kirjautumisyritystä. Yritä uudelleen {{minutes}} minuutin kuluttua.",
-        "password_guidance_v270": "Salasanan tulee olla vähintään {{min}} merkkiä pitkä · 12+ ★"
+        "password_guidance_v270": "Vähintään {{min}} merkkiä. Suositus on {{recommended}} tai enemmän; välilyönnit sallitaan."
     },
     "navigation": {
         "home": "Koti",
@@ -560,7 +580,7 @@
             "title": "Koti",
             "description_ready": "Hae varastostasi, tarkastele viimeisimpiä lisäyksiä ja siirry nopeasti seuraavaan tehtävään.",
             "description_empty": "Aloita rauhallisen, haettavan kotitietueen rakentaminen yhdestä selkeästä lähtökohdasta.",
-            "loading_description": "Valmistellaan kotinäkymääsi. Viimeisimmät lisäykset ja pikahaku näkyvät hetken kuluttua."
+            "loading_description": "Kotinäkymää valmistellaan."
         },
         "top_bar": {
             "beta": "Beeta",
@@ -646,10 +666,10 @@
         "search_item": "Etsi kohde",
         "alerts": {
             "expired_title": "Tavarat ovat vanhentuneet!",
-            "expired_desc": "Varastossasi on {{count}} vanhentunutta tavaraa. Tarkista ne turvallisuutesi vuoksi.",
+            "expired_desc": "Vanhentuneet tavarat: {{count}}.",
             "view_items": "Näytä kohteet",
             "maintenance_title": "Myöhässä olevat huoltotehtävät!",
-            "maintenance_desc": "On olemassa {{count}} myöhässä olevaa huoltotehtävää. Suorita huolto pidentääksesi laitteidesi käyttöikää.",
+            "maintenance_desc": "Myöhässä olevat huollot: {{count}}.",
             "go_to_maintenance": "Siirry huoltoon",
             "low_stock_title": "Vähissä oleva varasto -hälytys",
             "low_stock_desc": "{{count}} tuotetta on pudonnut vähimmäisvarastorajan alapuolelle.",
@@ -871,7 +891,12 @@
             "skipped_boxes": "{{count}} olemassa olevaa laatikkoa ohitettu.",
             "preview_maintenance": "Huoltotehtävät",
             "skipped_maintenance": "{{count}} olemassa olevaa huoltotehtävää ohitettu.",
-            "restored_maintenance": "{{count}} huoltotehtävää palautettu."
+            "restored_maintenance": "{{count}} huoltotehtävää palautettu.",
+            "restore_row": "Palauta varmuuskopiosta",
+            "restore_row_detail": "Nykyiset tiedot säilyvät, puuttuvat lisätään.",
+            "choose_file": "Valitse tiedosto",
+            "open_log": "Näytä",
+            "unlock_failed": "Väärä salalause tai tiedosto on vioittunut."
         },
         "about": {
             "title": "Tietoja sovelluksesta",
@@ -980,7 +1005,8 @@
             "revoke_devices_desc": "Poista kaikki muistissa olevat laitteet, edellyttäen kaksivaiheista tunnistautumista seuraavalla sisäänkirjautumisella",
             "devices_revoked": "{{count}} luotettua laitetta poistettiin",
             "devices_error": "Laitteiden peruuttaminen epäonnistui",
-            "preparing_setup": "Valmisteletko autentikointilaitetta..."
+            "preparing_setup": "Valmisteletko autentikointilaitetta...",
+            "confirm_saved_first": "Vahvista ennen sulkemista, että tallensit koodit."
         },
         "danger_zone": {
             "title": "Tili",
@@ -1003,7 +1029,8 @@
             "security": "Turvallisuus",
             "data": "Tiedot",
             "preferences": "Asetukset",
-            "about": "Tietoja"
+            "about": "Tietoja",
+            "borrow": "Lainapyynnöt"
         },
         "workspace_section": {
             "eyebrow": "Tili ja talot",
@@ -1077,6 +1104,11 @@
             "description": "Tarkista kohteen muutosten, varastopäivitysten, liitteiden ja massatoimintojen suojattu historia.",
             "encrypted_title": "Toimintatiedot tallennetaan suojattuna",
             "encrypted_body": "Uudet toimintatoimet ja yksityiskohdat tallennetaan salattuna tietokantaan ja ne puretaan vain aktiivisen istuntosi ajaksi."
+        },
+        "install": {
+            "title": "Asenna sovellukseksi",
+            "apple": "Napauta Safarissa Jaa ja sitten Lisää Koti-valikkoon.",
+            "action": "Asenna"
         }
     },
     "inventory": {
@@ -1241,7 +1273,20 @@
             "item_label": "Tuotteen nimike"
         },
         "all_boxes": "Kaikki laatikot",
-        "box_filter_label": "Suodata laatikon mukaan"
+        "box_filter_label": "Suodata laatikon mukaan",
+        "show_results": "Näytä tavarat ({{count}})",
+        "trash": {
+            "title": "Äskettäin poistetut",
+            "empty": "Ei äskettäin poistettuja",
+            "note": "Tuotteet säilyvät täällä {{count}} päivää, minkä jälkeen ne poistetaan pysyvästi.",
+            "empty_action": "Poista kaikki",
+            "restore": "Palauta",
+            "restore_error": "Tuotetta ei voitu palauttaa",
+            "purge": "Poista pysyvästi",
+            "purge_confirm": "Myös valokuvat ja liitetiedostot poistetaan. Tätä ei voi kumota.",
+            "deleted_one": "{{name}} poistettu",
+            "deleted_many": "Poistettuja tuotteita: {{count}}"
+        }
     },
     "categories": {
         "title": "Kategoriat",
@@ -1286,12 +1331,34 @@
         "deleted": "Kategoria poistettu",
         "not_found": "Kategoriaa ei löydy",
         "name_required": "Name required",
-        "load_error": "Error loading",
+        "load_error": "Lataus epäonnistui",
         "add_error": "Error adding",
         "update_error": "Error updating",
         "color_required": "Värin on oltava muodossa #RRGGBB",
         "empty_description": "Luo muutama kategoria, jotta uudet kohteet noudattavat samaa rakennetta ja niitä on helpompi tarkastella myöhemmin.",
-        "empty_title": "Ei vielä kategorioita"
+        "empty_title": "Ei vielä kategorioita",
+        "icons": {
+            "general": "Yleiset",
+            "kitchen": "Keittiö",
+            "electronics": "Elektroniikka",
+            "hobbies": "Harrastukset",
+            "furniture": "Huonekalut",
+            "clothing": "Vaatteet",
+            "books": "Kirjat",
+            "tools": "Työkalut",
+            "sports": "Urheilu",
+            "games": "Pelit",
+            "music": "Musiikki",
+            "garden": "Puutarha",
+            "lighting": "Valaistus",
+            "appliances": "Kodinkoneet",
+            "cleaning": "Siivous",
+            "repair": "Korjaus",
+            "bags": "Laukut",
+            "health": "Terveys",
+            "kids": "Lapset",
+            "gifts": "Lahjat"
+        }
     },
     "rooms": {
         "title": "Huoneet",
@@ -1363,7 +1430,7 @@
         "deleted": "Huone poistettu",
         "not_found": "Huonetta ei löydetty",
         "name_required": "Name required",
-        "load_error": "Error loading",
+        "load_error": "Lataus epäonnistui",
         "add_error": "Error adding",
         "update_error": "Error updating",
         "empty_description": "Luo huoneita, kuten keittiö, varasto tai autotalli, jotta kohteiden sijainnit pysyvät yhdenmukaisina ja niitä on helpompi etsiä.",
@@ -1533,7 +1600,11 @@
             "format_hint": "HTML tuetaan. Esimerkiksi: <b>lihavoitu</b>, <i>kursivoitu</i>, <a href=\"...\">linkki</a>",
             "from_label": "Lähettäjä",
             "load_failed_title": "Sähköpostityökaluja ei voitu ladata",
-            "success_title": "Sähköposti lähetetty"
+            "success_title": "Sähköposti lähetetty",
+            "limit_label": "Raja",
+            "recipient": "Vastaanottaja",
+            "message_label": "Viesti",
+            "limit_reached": "Lähetysraja täynnä. Yritä uudelleen minuutin kuluttua."
         },
         "overview": {
             "email_warning_title": "Sähköpostin lähetys ei ole määritetty",
@@ -1592,6 +1663,24 @@
                 "system": "Järjestelmän tila",
                 "system_body": "{{count}} tuntia käyttöaikaa",
                 "storage_chip": "{{count}} Mt latauksia"
+            },
+            "tab": "Yleiskuva",
+            "facts": {
+                "new_today": "Uudet tänään",
+                "new_week": "Uudet 7 päivän aikana",
+                "locked": "Kirjautuminen lukittu",
+                "memberships": "Jäsenyydet",
+                "join_requests": "Odottavat liittymispyynnöt",
+                "shared": "Jaetut",
+                "private": "Yksityiset",
+                "lent": "Lainassa",
+                "server": "Palvelin",
+                "memory": "Muistin käyttö",
+                "uptime": "Käyntiaika",
+                "hours": "{{value}} t",
+                "uploads": "Ladatut tiedostot",
+                "email_ready": "Valmis",
+                "email_missing": "Ei määritetty"
             }
         },
         "meta": {
@@ -1617,233 +1706,59 @@
         "attempts_reset": "Attempts reset",
         "stats_loaded": "Stats loaded",
         "logs_loaded": "Lokit ladattu",
-        "load_error": "Error loading",
+        "load_error": "Lataus epäonnistui",
         "action_error": "Action error",
         "load_failed_body": "Ylläpitäjän reitti on avoinna, mutta yleiskatsausdataa ei saapunut. Voit yrittää uudelleen poistumatta sivulta.",
         "load_failed_title": "Ylläpitäjän yleiskatsausta ei voitu ladata"
     },
     "landing": {
         "nav": {
-            "login": "Kirjaudu",
-            "features": "Ominaisuudet",
-            "security": "Turvallisuus",
-            "details": "Tiedot"
+            "login": "Kirjaudu"
         },
-        "hero": {
-            "title_1": "Hallitse kaikkea",
-            "title_2": "Kodissasi!",
-            "description": "Digitoi kotisi inventaario. Luokittele tavarat, kutsu perheesi ja pääse niihin mistä tahansa. Moderni, turvallinen ja helppokäyttöinen.",
-            "cta_start": "Aloita",
-            "cta_register": "Luo tili",
-            "stat_free": "Ilmainen",
-            "stat_access": "Pääsy",
-            "free_badge": "Avoin lähdekoodi",
-            "badge": "HomeInventory v2.0 on täällä",
-            "cta_explore": "Tutustu ominaisuuksiin",
-            "cta_login": "Kirjaudu sisään",
-            "stat_members": "Jaetut kodit",
-            "stat_vault": "Yksityinen holvi"
+        "title": "Tiedä, missä kaikki kotonasi on.",
+        "lead": "Ota kuva ja valitse huone. Kun tarvitset porakonetta, etsi se haulla.",
+        "start": "Luo tili",
+        "search_label": "Hae esimerkkikodista",
+        "search_placeholder": "Kokeile: tavara tai huone",
+        "boxes": {
+            "title": "Näe laatikon sisään avaamatta sitä.",
+            "text": "Liimaa siihen tarra ja skannaa se puhelimella. Kokeile jotakin näistä.",
+            "scan": "Skannaa tarra"
         },
-        "features": {
-            "title": "Miksi <1>HomeInventory</1>?",
-            "subtitle": "Kaikki ominaisuudet kodin hallinnan yksinkertaistamiseen yhdellä alustalla",
-            "items": {
-                "categorize": {
-                    "title": "Luokittele tavarat",
-                    "desc": "Järjestä kaikki tavarat huoneen ja kategorian mukaan, löydä tarvitsemasi sekunneissa."
-                },
-                "family": {
-                    "title": "Kutsu perhe avaimella",
-                    "desc": "Kutsu perheenjäseniä ainutlaatuisella talosi avaimella, hallinnoi inventaariota yhdessä."
-                },
-                "access": {
-                    "title": "Pääsy mistä tahansa",
-                    "desc": "Kotona, töissä tai lomalla - pääset turvallisesti käsiksi inventaarioosi mistä tahansa."
-                },
-                "barcode": {
-                    "title": "Nopeasti lisää viivakoodilla",
-                    "desc": "Skannaa tuotteen viivakoodit, tiedot täytetään automaattisesti."
-                },
-                "security": {
-                    "title": "Turvallinen ja yksityinen",
-                    "desc": "Tietosi on salattu ja suojattu KVKK-yhteensopivalla infrastruktuurilla."
-                },
-                "backup": {
-                    "title": "Varmuuskopioi & Vie",
-                    "desc": "Varmuuskopioi inventaariosi JSON-muodossa, palauta milloin haluat."
-                }
-            }
+        "loans": {
+            "title": "Muista, kenellä se on.",
+            "text": "Merkitse, kuka lainasi sen ja milloin se pitää palauttaa. Saat muistutuksen, kun päivä on ohi."
         },
-        "cta_bottom": {
-            "title": "Aloita käyttö nyt!",
-            "description": "Luo ilmainen tili ja digitalisoi kotisi inventaario. Rekisteröityminen vie vain muutaman sekunnin.",
-            "button": "Kirjaudu sisään"
+        "vault": {
+            "title": "Vain sinä voit lukea holvisi.",
+            "text": "Se salataan omalla laitteellasi. Palvelin näkee vain lukukelvotonta sotkua.",
+            "you": "Sinä",
+            "server": "Palvelin",
+            "passport": "Passin numero",
+            "door": "Ovikoodi",
+            "wifi": "Wi-Fi-salasana"
         },
-        "footer": {
-            "desc": "Helppo ja turvallinen alusta kotisi inventaarion digitalisointiin.",
-            "links": "Pikavalinnat",
-            "contact": "Ota yhteyttä",
-            "copyright": "© {{year}} {{brandName}}. Kaikki oikeudet pidätetään."
+        "own": {
+            "title": "Toimii omalla tietokoneellasi.",
+            "text": "Tietosi pysyvät sinulla. Ilmainen, avoin lähdekoodi, ei tilausta.",
+            "download": "Lataa sovellus",
+            "server": "Palvelin tai NAS",
+            "source": "Lähdekoodi"
         },
-        "preview_privacy_notice": "Demonäkymä: ei näytetä todellisia käyttäjätietoja.",
-        "sections": {
-            "capabilities": "TUOTEOMINAISUUDET",
-            "capabilities_heading": "Kaikki, mitä tarvitset hyvin hoidettuun kotiin.",
-            "security_eyebrow": "Yritystason turvallisuus",
-            "security_heading": "Yksityiselämäsi pysyy yksityisenä.",
-            "recovery_setup": "Palautusavaimen asetus",
-            "updated": "Viimeksi päivitetty 2 päivää sitten",
-            "authenticator_required": "Vaatii autentikointisovelluksen",
-            "about": "TIETOA",
-            "workflow": "KOTITYÖNKULKU",
-            "workflow_heading": "Rauhallisempi tapa hallita kotisi sisältöä.",
-            "ready": "VALMIINA ALOITTAMAAN",
-            "ready_heading": "Rakenna rauhallisempi ja paremmin järjestetty kotijärjestelmä.",
-            "hero_vault_caption": "Salattu ja turvallinen",
-            "security_status": "Aktiivinen"
-        },
-        "about": {
-            "headline": "Avoimen lähdekoodin, monikielinen, turvallisuuspainotteinen järjestelmä kotivaraston hallintaan.",
-            "description": "HomeInventory ei ole pelkkä hiottu käyttöliittymä; se on käytännöllinen järjestelmä, joka on suunniteltu jokapäiväiseen käyttöön, viivakoodista ja QR-virroista monitalon jakamiseen, lainaamiseen, henkilökohtaiseen holviin ja varmuuskopioihin."
-        },
-        "homeinventory": {
-            "hero": {
-                "statement": "Tunne, mitä omistat. Löydä se ilman kitkaa.",
-                "statementAccent": "Jaettu inventaario kotitaloudelle. Henkilökohtainen holvi vain sinulle.",
-                "description": "Säilytä esineet, takuut, tärkeät asiakirjat ja lainaseuranta yhdessä rauhallisessa paikassa. Näe, mitä kotisi sisältää yhdellä silmäyksellä.",
-                "primaryCta": "Aloita ilmaiseksi",
-                "secondaryCta": "Katso tuote",
-                "trustSignal": "Ehdotettu kulku: tili • koti • huoneet ja kategoriat • esineet • varmuuskopio",
-                "searchPlaceholder": "Etsi esinettä, huonetta tai viivakoodia"
-            },
-            "heroInventoryRows": [
-                {
-                    "name": "Ilman öljyä toimiva friteerauskeitin",
-                    "meta": "Keittiötaso • Takuu 08/2028",
-                    "state": null
-                },
-                {
-                    "name": "Porasarja",
-                    "meta": "Säilytyskaappi • 14 osaa",
-                    "state": "Lainassa"
-                },
-                {
-                    "name": "Mesh-yksikkö",
-                    "meta": "TV-taso • Network node",
-                    "state": null
-                },
-                {
-                    "name": "Varaoven avain",
-                    "meta": "Sisäänmenolaatikko",
-                    "state": null
-                },
-                {
-                    "name": "Kattilan takuu PDF",
-                    "meta": "Asiakirjat • PDF liitetty",
-                    "state": null
-                },
-                {
-                    "name": "HEPA-suodatin",
-                    "meta": "Lastenhuone • Vaihda 11/2026",
-                    "state": null
-                }
-            ],
-            "features": {
-                "eyebrow": "MIKSI HOMEINVENTORY",
-                "heading": "Tietäminen, mitä omistat, tekee kodin arjesta helpommin hallittavaa.",
-                "description": "Jaettu lista pitää päivittäisen inventaarion selkeänä, kun taas Henkilökohtainen Holvi pitää arkaluonteiset tiedot poissa silmistä."
-            },
-            "productLanes": [
-                {
-                    "eyebrow": "Jaettu inventaario",
-                    "title": "Katso, mitä kotisi sisältää yhdestä selkeästä paikasta.",
-                    "description": "Järjestä tavarat huoneittain, liitä takuut ja muistiinpanot, ja löydä tarvitsemasi sekunneissa.",
-                    "signal": "Päivittäinen käyttö",
-                    "metric": "Nopea haku",
-                    "note": "Huoneet • kategoriat • takuumuistiinpanot"
-                },
-                {
-                    "eyebrow": "Lainauksen seuranta",
-                    "title": "Tiedä aina, kenellä on mitäkin kotona.",
-                    "description": "Lainatut tavarat pysyvät rekisterissä, joten mikään ei katoa.",
-                    "signal": "Yhteiskäyttö",
-                    "metric": "Selkeä historia",
-                    "note": "Kotitalouden jäsenet • lainahistoria • siivoojan seuranta"
-                },
-                {
-                    "eyebrow": "Henkilökohtainen holvi",
-                    "title": "Passit, asiakirjat ja koodit pysyvät jaetun haun ulkopuolella.",
-                    "description": "Arkaluontoiset tiedot pysyvät näkyvissä vain sinulle ja pysyvät erillään tavallisesta listasta.",
-                    "signal": "Yksityiset tiedot",
-                    "metric": "Vain sinä voit nähdä ne",
-                    "note": "Asiakirjat • käyttöoikeuskoodit • henkilökohtaiset muistiinpanot"
-                }
-            ],
-            "security": {
-                "eyebrow": "KÄYTÄ LUOTTAVAISUDELLA",
-                "heading": "Jaettu haku ei koskaan ulotu yksityisiin tietoihin.",
-                "description": "Henkilökohtainen holvi pysyy erillään jaetusta varastosta ja on suojattu kerroksellisella tiliturvallisuudella.",
-                "bullets": [
-                    "Arkaluontoisia kenttiä käsitellään erikseen ja säilytetään turvallisesti.",
-                    "Suojaa pääsy 2FA:lla, varakodeilla ja luotetuilla laitteilla."
-                ]
-            },
-            "about": {
-                "eyebrow": "SINÄ PYSYT HALLINNASSA",
-                "heading": "HomeInventory on suunniteltu tuntumaan rauhalliselta, hyödylliseltä ja luotettavalta jokapäiväisessä elämässä.",
-                "description": "Ensisijaisena tavoitteena on auttaa sinua tietämään, mitä omistat, ja löytämään oikeat tiedot nopeasti. Tekninen läpinäkyvyys pysyy saatavilla, mutta sen ei tarvitse olla tarinan keskiössä.",
-                "pills": [
-                    "Create account",
-                    "Jaettu kodinkäyttö",
-                    "Nopea haku",
-                    "Henkilökohtainen holvi"
-                ],
-                "strips": [
-                    {
-                        "title": "Create the first account",
-                        "description": "Kaikki on tällä hetkellä ilmaista; voit käyttää kaikkia HomeInventory-ominaisuuksia maksamatta.",
-                        "number": "01"
-                    },
-                    {
-                        "title": "Jaettu kodinkäyttöprosessi",
-                        "description": "Perheenjäsenet voivat tarkastella ja ylläpitää samaa kotitalouden inventaariota yhdessä.",
-                        "number": "02"
-                    },
-                    {
-                        "title": "Asiakirjat ja takuut",
-                        "description": "Säilytä kuitit, takuutiedot ja huoltopäiväkirjat lähellä kutakin esinettä.",
-                        "number": "03"
-                    },
-                    {
-                        "title": "Yksityiset tiedot pysyvät erillään",
-                        "description": "Herkät tiedot pysyvät jaetun listan ulkopuolella ja ovat näkyvissä vain sinulle.",
-                        "number": "04"
-                    }
-                ],
-                "advanced": {
-                    "eyebrow": "Tekniset tiedot",
-                    "title": "Läpinäkyvä suunnittelussa, hiljaa taustalla.",
-                    "description": "Niille, joita kiinnostaa taustalla oleva järjestely, HomeInventory säilyttää edelleen avoimen lähdekoodin ytimen, MIT-lisenssin ja itseisännöintimahdollisuuden tukitietona.",
-                    "link": "Katso tekniset tiedot GitHubissa"
-                }
-            },
-            "cta": {
-                "eyebrow": "ALOITA TÄNÄÄN",
-                "heading": "Luo ensimmäinen huoneesi. Lisää ensimmäinen esineesi.",
-                "description": "Aloittaminen on ilmaista, ja vie vain muutaman rauhallisen minuutin rakentaaksesi selkeämmän kotijärjestelmän."
-            },
-            "security_panel": {
-                "eyebrow": "Rajattu pääsy",
-                "title": "Yksityiset tiedot eivät koskaan näy jaetussa luettelossa",
-                "description": "Passit, asiakirjat ja pääsykoodit pysyvät erillään jaetusta varastosta. Valtin tiedot tallennetaan salattuna.",
-                "vault_scope": "Valtin kattavuus",
-                "identity_docs": "Henkilöllisyysasiakirjat",
-                "identity_docs_meta": "Passit, henkilökortit",
-                "property_records": "Kiinteistötiedot",
-                "property_records_meta": "Asiakirjat, vuokrasopimukset",
-                "access_codes": "Pääsykoodit",
-                "access_codes_meta": "Salasanat, PIN-koodit"
-            }
+        "end": "Aloita yhdestä huoneesta.",
+        "demo": {
+            "drill": "Akkuporakone",
+            "camera": "Kamera",
+            "plant": "Anopinkieli",
+            "headphones": "Kuulokkeet",
+            "kettle": "Vedenkeitin",
+            "guitar": "Akustinen kitara",
+            "suitcase": "Matkalaukku",
+            "lamp": "Pöytälamppu",
+            "radio": "Radio",
+            "books": "Keittokirjat",
+            "mug": "Muki",
+            "bottle": "Oliiviöljy"
         }
     },
     "intro": {
@@ -1939,7 +1854,8 @@
         "local_not_found": "Ei varastossasi",
         "local_not_found_msg": "Voit käyttää viivakoodia sellaisenaan tai valita verkkotuotehaun.",
         "search_online": "Etsi verkossa",
-        "online_search_privacy": "Online-haku tarkistaa tämän viivakoodin julkisista tuotetietokannoista."
+        "online_search_privacy": "Online-haku tarkistaa tämän viivakoodin julkisista tuotetietokannoista.",
+        "torch": "Taskulamppu"
     },
     "item_qr": {
         "hint_mobile": "📱 Skannaa tämä QR-koodi puhelimellasi päästäksesi tuotteeseen nopeasti",
@@ -2456,7 +2372,7 @@
         "not_found": "Sijaintia ei löydetty",
         "name_required": "Name required",
         "room_required": "Room required",
-        "load_error": "Error loading",
+        "load_error": "Lataus epäonnistui",
         "add_error": "Error adding",
         "update_error": "Error updating",
         "delete_error": "Error deleting"
@@ -2487,7 +2403,8 @@
         "joined": "Joined house",
         "invalid_key": "Invalid key",
         "members_loaded": "Members loaded",
-        "key_copied": "Key copied"
+        "key_copied": "Key copied",
+        "unplaced": "Ei vielä huonetta"
     },
     "errors": {
         "generic": "Tapahtui virhe",
@@ -2667,7 +2584,8 @@
             "has_tasks": "{{count}} Tehtävää",
             "new_item_warning_title": "Kohteen tallennus vireillä",
             "new_item_warning_desc": "Sinun on ensin tallennettava tämä kohde lisätäksesi huoltoaikataulun.",
-            "manage_desc": "Hallinnoi tämän laitteen tai esineen huoltoaikatauluja."
+            "manage_desc": "Hallinnoi tämän laitteen tai esineen huoltoaikatauluja.",
+            "frequency_hint": "Jätä tyhjäksi, jos tehtävä on kertaluonteinen"
         },
         "fields": {
             "task_name": "Tehtävän nimi",
@@ -2687,7 +2605,8 @@
         },
         "detail_card_desc": "Tämän kohteen säännöllinen tai yksittäinen huollon seuranta on ajoitettu.",
         "no_tasks": "Tälle kohteelle ei ole määritetty huoltotehtäviä.",
-        "confirm_delete": "Tämä tehtävä poistetaan. Oletko varma?"
+        "confirm_delete": "Tämä tehtävä poistetaan. Oletko varma?",
+        "group_planned": "Suunnitellut"
     },
     "error_boundary": {
         "title": "Jokin kaipaa päivitystä",
@@ -2719,7 +2638,8 @@
             "box_updated": "Laatikko päivitetty",
             "box_archived": "Laatikko arkistoitu",
             "box_restored": "Laatikko palautettu",
-            "box_deleted": "Laatikko poistettu"
+            "box_deleted": "Laatikko poistettu",
+            "item_restored": "Tuote palautettu"
         },
         "box": "Laatikko",
         "box_with_id": "Laatikko #{{id}}"
@@ -2767,7 +2687,9 @@
             "borrow_close_title": "Lainan palautus pian erääntymässä",
             "date_body": "{{item}}: {{date}}",
             "remaining_body": "{{item}}: {{count}} päivää jäljellä ({{date}})"
-        }
+        },
+        "group_urgent": "Kiireelliset",
+        "group_next": "Seuraavaksi"
     },
     "service": {
         "title": "Huolto- ja takuuasema",
@@ -3051,5 +2973,29 @@
             "unknown_origin": "Pääsyavaimet eivät ole käytettävissä tässä osoitteessa.",
             "unsupported_browser": "Tämä selain ei tue pääsyavaimia."
         }
+    },
+    "home": {
+        "title": "Kotini",
+        "attention": "Tarkistettavat",
+        "running_low": "Loppumassa"
+    },
+    "palette": {
+        "title": "Haku",
+        "placeholder": "Hae tavaroita, huoneita tai sivuja",
+        "recent": "Viimeksi lisätyt",
+        "show_all": "Näytä kaikki tulokset",
+        "actions": "Toiminnot",
+        "add_named": "Lisää ”{{name}}”",
+        "pages": "Sivut"
+    },
+    "offline": {
+        "title": "Ei yhteyttä",
+        "body": "{{brandName}}-palvelimeen ei saada yhteyttä. Se avautuu itsestään, kun yhteys palaa."
+    },
+    "report": {
+        "title": "Arvoraportti",
+        "covered": "Hinnoiteltuja tuotteita: {{priced}} / {{total}}",
+        "csv": "Taulukko",
+        "unpriced": "Vielä ilman hintaa"
     }
 }

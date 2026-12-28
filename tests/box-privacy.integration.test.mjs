@@ -991,6 +991,13 @@ test('box privacy survives standard/full backups and missing media entries never
         method: 'DELETE'
     }, restoreJar);
     assert.equal(deleteRestoredItem.status, 200);
+    // The file waits in the trash with its item and goes when the trash is emptied.
+    assert.equal(existsSync(join(tempDir, restoredItem.photo_path)), true);
+    const purgeRestoredItem = await request(port, '/api/items/trash/purge', {
+        method: 'POST',
+        body: { item_ids: [restoredItem.id] }
+    }, restoreJar);
+    assert.equal(purgeRestoredItem.status, 200);
     assert.equal(existsSync(join(tempDir, restoredItem.photo_path)), false);
     assert.equal(existsSync(join(tempDir, backedUpItem.photo_path)), true);
 

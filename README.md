@@ -1,17 +1,33 @@
-<p align="center">
+<h1 align="center">
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="client/public/brand/logo-full-dark.svg" />
-    <img src="client/public/brand/logo-full-light.svg" alt="HomeInventory Logo" width="420" />
+    <img src="client/public/brand/logo-full-light.svg" alt="HomeInventory" width="380" />
+  </picture>
+</h1>
+
+<p align="center">
+  <strong>Know where everything in your home is.</strong><br/>
+  A private home inventory that you host yourself, for one person or the whole household.
+</p>
+
+<p align="center">
+  <a href="#features">Features</a> ·
+  <a href="#install">Install</a> ·
+  <a href="#security">Security</a> ·
+  <a href="#documentation">Documentation</a>
+</p>
+
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="docs/assets/screenshot-inventory-dark.png" />
+    <img src="docs/assets/screenshot-inventory.png" alt="Inventory with photos of each item" width="100%" />
   </picture>
 </p>
 
-<h1 align="center">HomeInventory</h1>
-
-<!-- Release status: v2.8.0 release line. -->
-
 <p align="center">
-  <strong>Private, self-hostable household inventory for shared homes.</strong><br/>
-  Track items, warranties, documents, borrowing, and sensitive personal records from one calm React app.
+  <a href="https://github.com/asdteke/HomeInventory/releases"><img src="https://img.shields.io/github/v/release/asdteke/HomeInventory?color=111827" alt="Latest release" /></a>
+  <a href="https://github.com/asdteke/HomeInventory/actions/workflows/ci.yml"><img src="https://github.com/asdteke/HomeInventory/actions/workflows/ci.yml/badge.svg" alt="CI" /></a>
+  <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-111827" alt="MIT license" /></a>
 </p>
 
 <p align="center">
@@ -22,202 +38,71 @@
   <a href="README.ar.md">العربية</a>
 </p>
 
+**New in 3.0:** a redesigned interface on the web, on phones and in the desktop app, plus quick add, a value report and 30 days to restore deleted items. Your existing data carries over. [See what changed](CHANGELOG.md)
+
+## Features
+
+- **Find it:** Search by name or room, scan a barcode, or scan the QR label on a box or shelf.
+- **Add it quickly:** Take a photo, paste a whole list, or pick many photos and name them one by one.
+- **Boxes:** Record what is inside each box and where the box is, then print a QR label for it.
+- **Share your home:** Everyone in the household sees the shared items. Anything you mark as private stays yours.
+- **Lending:** See who has what and when it is due back.
+- **Reminders:** Warranty end dates, expiry dates, low stock and recurring maintenance, with a shopping list.
+- **Value report:** Recorded prices added up by room, ready to print or open as a spreadsheet.
+- **Undo:** Deleted items can be restored for 30 days, with their photos and history.
+- **Personal Vault:** Records for IDs, deeds and access codes are encrypted in your browser before they are sent.
+- **Backups:** Automatic daily database backups on the server, and exports you can protect with a passphrase.
+
+Runs in the browser, installs on a phone like an app, and has light and dark themes in more than 100 languages. English and Turkish are reviewed most closely.
+
 <p align="center">
-  <img src="https://img.shields.io/github/stars/asdteke/HomeInventory?style=for-the-badge&logo=github&color=f4c542" alt="GitHub stars" />
-  <img src="https://img.shields.io/github/last-commit/asdteke/HomeInventory?style=for-the-badge&color=2f6f55" alt="Last commit" />
-  <img src="https://github.com/asdteke/HomeInventory/actions/workflows/ci.yml/badge.svg" alt="CI status" />
-  <img src="https://img.shields.io/badge/security-AES--256--GCM-2f6f55?style=for-the-badge" alt="AES-256-GCM encryption" />
-  <img src="https://img.shields.io/badge/PWA-ready-334155?style=for-the-badge" alt="PWA ready" />
-  <img src="https://img.shields.io/badge/Docker-supported-2496ED?style=for-the-badge&logo=docker&logoColor=white" alt="Docker supported" />
-  <img src="https://img.shields.io/badge/license-MIT-111827?style=for-the-badge" alt="MIT license" />
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="docs/assets/screenshot-phone-dark.png" />
+    <img src="docs/assets/screenshot-phone.png" alt="Home, inventory and item screens on a phone" width="86%" />
+  </picture>
 </p>
 
 <p align="center">
-  <a href="#preview">Preview</a> ·
-  <a href="#why-homeinventory">Why</a> ·
-  <a href="#features">Features</a> ·
-  <a href="#security--privacy">Security</a> ·
-  <a href="PRIVACY.md">Privacy Policy</a> ·
-  <a href="#code-signing-policy">Code signing policy</a> ·
-  <a href="#quick-start">Quick Start</a> ·
-  <a href="#documentation">Docs</a> ·
-  <a href="CHANGELOG.md">Changelog</a> ·
-  <a href="ROADMAP.md">Roadmap</a>
-</p>
-
----
-
-## Preview
-
-<p align="center">
-  <img src="docs/assets/screenshot-landing.png" alt="HomeInventory landing page preview" width="82%" />
+  <img src="docs/assets/screenshot-report.png" alt="Value report by room" width="49%" />
+  <img src="docs/assets/screenshot-box-detail.png" alt="Contents of a storage box" width="49%" />
 </p>
 
 <details>
-<summary><strong>More screenshots: Inventory, Boxes, Box Contents, Borrow Center, Personal Vault, Categories</strong></summary>
+<summary>More screenshots</summary>
 
 <br/>
 
 <p align="center">
-  <img src="docs/assets/screenshot-inventory.png" alt="Inventory screen" width="82%" />
+  <img src="docs/assets/screenshot-landing.png" alt="Landing page" width="82%" />
 </p>
 <p align="center">
-  <img src="docs/assets/screenshot-boxes.png" alt="Boxes screen" width="82%" />
+  <img src="docs/assets/screenshot-boxes.png" alt="Boxes" width="82%" />
 </p>
 <p align="center">
-  <img src="docs/assets/screenshot-box-detail.png" alt="Box contents screen" width="82%" />
+  <img src="docs/assets/screenshot-borrow.png" alt="Borrow Center" width="82%" />
 </p>
 <p align="center">
-  <img src="docs/assets/screenshot-borrow.png" alt="Borrow Center screen" width="82%" />
+  <img src="docs/assets/screenshot-vault.png" alt="Personal Vault" width="82%" />
 </p>
 <p align="center">
-  <img src="docs/assets/screenshot-vault.png" alt="Personal Vault screen" width="82%" />
-</p>
-<p align="center">
-  <img src="docs/assets/screenshot-categories.png" alt="Categories screen" width="82%" />
+  <img src="docs/assets/screenshot-categories.png" alt="Categories" width="82%" />
 </p>
 
 </details>
 
-HomeInventory is built for families, roommates, and small households that need a practical inventory without turning private records into a shared spreadsheet.
+## Install
 
-> [!NOTE]
-> **v2.8.0 is the current release line.** It adds a ready-made multi-architecture Docker image, one-command secret setup, automatic server backups with restore, a new-version notice for self-hosters, and a faster desktop launcher with optional updates and an optional app window.
+### Desktop app
 
-## Why HomeInventory
+The easiest way to run it on your own computer.
 
-- **One household, many people:** create or join homes, switch the active home, and keep shared inventory scoped to the right members.
-- **Real item records:** track photos, rooms, locations, categories, quantities, warranty dates, invoice data, notes, and attachments.
-- **Bulk-friendly inventory:** select multiple items, move them between rooms or categories, adjust visibility, delete safely, and filter by stock, dates, warranties, borrowing, owner, and location.
-- **Camera-first mobile entry:** take item and invoice photos directly from supported mobile browsers, or keep using gallery/file uploads.
-- **TypeScript-powered client:** the React interface now runs on a TypeScript/Vite codebase, improving editor feedback, refactor confidence, and build-time checks.
-- **Sensitive data has a better place:** Personal Vault keeps highly private records away from regular household search and collaboration.
-- **Fast lookup in daily life:** use search, barcode scanning, QR labels, and mobile-friendly screens when you are standing in front of the shelf.
-- **Built to self-host:** Express, SQLite, Docker support, environment documentation, and production secret-loading flows are included.
+1. Download the package for your system from [Releases](https://github.com/asdteke/HomeInventory/releases): `.dmg` for macOS, `.exe` or `.msi` for Windows, `.AppImage`, `.deb` or `.rpm` for Linux.
+2. Open the app and install HomeInventory. The first install needs an internet connection.
+3. Start HomeInventory. To use it on your phone, scan the QR code while on the same network.
 
-## Features
+More in the [desktop app guide](GUI_LAUNCHER.md).
 
-| Area | What it covers |
-| --- | --- |
-| Inventory | Items, camera/gallery photos, rooms, categories, locations, quantities, warranty and invoice metadata |
-| Boxes | Shared or personal boxes, single/bulk item assignment, camera/gallery photos, room selection with inline location creation, guarded moves/deletion, and existing QR label printing |
-| Bulk operations | Multi-select, bulk category/room/location/visibility updates, bulk deletion, quick stock adjustment, advanced filters, and sorting |
-| Shared homes | Create homes, join with house access flows, switch active homes, and keep data scoped by membership |
-| Borrow Center | Incoming, outgoing, and active lending records with clear request states |
-| Personal Vault | Client-side encrypted vault flow for IDs, property documents, access codes, and sensitive notes |
-| Shopping List | Manual and inventory-linked shopping items, completed history, and low-stock suggestions |
-| Smart Maintenance | Recurring item-care tasks, overdue indicators, and automated next-due-date calculations |
-| Labels and scanning | Local-first barcode lookup with opt-in public catalogue search, responsive Full HD barcode/QR scanning, supported-device flash and zoom controls, branded item/box QR label sheets, room/shelf labels, and print cut guides |
-| Alerts and service | Focused low-stock, expiration, warranty, maintenance, and borrow-return surfaces |
-| Backup and restore | Owner-only standard/full export and import with passphrase encryption, box metadata/assignments/archive state, and optional media/attachment coverage |
-| Automatic server backups | Admin-only scheduled SQLite snapshots (daily by default, keep 7) with download, upload, and a verified restore that is applied on the next restart after a safety snapshot; see [DOCKER.md](DOCKER.md#backup) |
-| Activity history | Protected item activity log for edits, stock changes, attachments, borrowing, and bulk actions |
-| Auth and recovery | JWT auth, Google OAuth, email verification, TOTP 2FA, trusted devices, and recovery keys |
-| Desktop Launcher | Optional Tauri GUI plus release packages for local setup, dependency checks, profile start/stop, automatic browser opening, backups, logs, advanced settings, port checks, QR/LAN access, and [opt-in offline HTTPS for mobile camera access](docs/offline-mobile-https.md) |
-| Internationalization | 100+ selectable UI locale packs with fallback behavior and automated validation checks |
-
-## Security & Privacy
-
-- **AES-256-GCM encryption at rest** protects sensitive inventory, auth, and profile fields before they are written to disk or SQLite.
-- **Encrypted media handling** strips image metadata and stores protected media blobs instead of raw uploads.
-- **Encrypted activity logging** protects item activity actions and metadata before writing audit history to SQLite.
-- **Household-scoped authorization** keeps rooms, categories, items, media, and backups limited to the active household membership.
-- **Independent box and item privacy** lets a shared box contain each member's private items without revealing them in normal inventory views, while personal boxes and their exact placement remain creator-only. Household-owner backups include private household records for disaster recovery; the download dialog enables passphrase encryption by default.
-- **Personal Vault separation** keeps highly sensitive records out of normal shared inventory flows.
-- **Rate limiting and hardened auth routes** reduce brute-force and abuse risk around login, backup, and interactive endpoints.
-- **Dependency security maintenance** keeps high-severity npm advisories closed in CI; the remaining Tauri/GLib advisory is tracked as an upstream Linux launcher dependency issue.
-
-> [!IMPORTANT]
-> HomeInventory uses strong server-side encryption, but the main inventory encryption key is still managed by the server. An operator with database access and runtime secrets can decrypt protected inventory data. Use Personal Vault for records that need stronger separation from shared household workflows.
-
-## Code signing policy
-
-HomeInventory is preparing a SignPath Foundation application for free Windows code signing. Acceptance and production signing have not been confirmed; current Windows packages are not Authenticode-signed by SignPath. See the [Code signing policy](CODE_SIGNING.md) for signing scope, maintainer roles, verification and provider attribution, and the [Privacy Policy](PRIVACY.md) for data handling and network services.
-
-## Architecture
-
-```text
-React SPA (Vite, PWA, Tailwind)
-        |
-        v
-Express API (JWT, OAuth, rate limiting)
-        |
-        v
-SQLite storage + encrypted media
-```
-
-## Tech Stack
-
-| Backend | Frontend |
-| --- | --- |
-| Node.js, Express, better-sqlite3 | React 19, Vite, Tailwind CSS |
-| JWT, bcrypt, Passport Google OAuth 2.0 | React Router v8, react-i18next |
-| Helmet, express-rate-limit, i18next | Lucide React, html5-qrcode |
-| Sharp, encrypted media storage | PWA-ready responsive UI |
-
-## Quick Start
-
-Choose the setup method that best fits your workflow:
-
-### Option A: Desktop GUI Launcher
-
-For local/self-hosted use, the Desktop GUI Launcher can verify dependencies, configure a local environment, isolate database/uploads per profile, and run both frontend and backend services from one window.
-
-1. **Download:** Go to the [GitHub Releases](https://github.com/asdteke/HomeInventory/releases) page and download the launcher package for your OS (`.dmg` for macOS, `.exe`/`.msi` for Windows, `.AppImage`/`.deb`/`.rpm` for Linux).
-2. **Install & Open:** Install and launch the application.
-3. **Start:** Click **Launch HomeInventory**. The launcher checks ports, starts the API and UI, then shows the local URL and a QR code for devices on the same network.
-
-For isolation details and advanced settings, see [GUI_LAUNCHER.md](GUI_LAUNCHER.md).
-
----
-
-### Option B: Terminal Setup
-
-#### Prerequisites
-- Node.js 22.24.0+
-- npm 9+
-- Git
-
-#### 1. Install dependencies
-```bash
-git clone https://github.com/asdteke/HomeInventory.git
-cd HomeInventory
-npm run install-all
-```
-
-#### 2. Create a local environment file
-```bash
-npm run setup
-```
-This creates `.env` from `.env.example` (if it does not exist yet) and fills `JWT_SECRET`, `APP_ENCRYPTION_KEY` and `APP_ENCRYPTION_KEY_ID` with strong random values. Existing values are never overwritten. For local development, also set:
-```env
-NODE_ENV=development
-PORT=3001
-SITE_URL=http://localhost:5173
-```
-> [!WARNING]
-> Back up `APP_ENCRYPTION_KEY` and `APP_ENCRYPTION_KEY_ID`: encrypted data, including photos, cannot be recovered without them.
->
-> Prefer to do it by hand? Use `openssl rand -hex 32` for `JWT_SECRET` and `openssl rand -base64 32` for `APP_ENCRYPTION_KEY`.
-
-#### 3. Run the app
-```bash
-npm run dev
-```
-- Frontend: `http://localhost:5173`
-- Backend API: `http://localhost:3001`
-
-#### 4. Build for production
-```bash
-npm run build
-npm start
-```
-
----
-
-### Option C: Docker Setup
-
-Deploy HomeInventory from the pre-built image — no source checkout and no local build required:
+### Docker
 
 ```bash
 curl -O https://raw.githubusercontent.com/asdteke/HomeInventory/main/docker-compose.yml
@@ -228,35 +113,74 @@ docker run --rm --user "$(id -u):$(id -g)" -v "$PWD/secrets:/secrets" \
 docker compose up -d
 ```
 
-Compose pulls `ghcr.io/asdteke/homeinventory:latest`, the newest release, available for amd64, arm64 and armv7. The `docker run` line generates the three secret files in `secrets/` without overwriting existing ones; back them up, because encrypted data cannot be recovered without the encryption key.
+Then open `http://localhost:3001`. The image runs on amd64, arm64 and armv7. For a domain, a reverse proxy and updates, see the [Docker guide](DOCKER.md).
 
-For advanced configuration, reverse proxy setup, and production deployment, see [DOCKER.md](DOCKER.md).
+### From source
+
+You need Node.js 22.24.0 or newer, npm 9 or newer, and Git.
+
+```bash
+git clone https://github.com/asdteke/HomeInventory.git
+cd HomeInventory
+npm run install-all
+npm run setup
+```
+
+`npm run setup` creates `.env` and fills in the keys with strong random values. It never overwrites existing ones.
+
+To run it on your own computer, set these in `.env`:
+
+```env
+NODE_ENV=development
+PORT=3001
+SITE_URL=http://localhost:5173
+```
+
+Then start the app. The interface opens at `http://localhost:5173` and the API at `http://localhost:3001`.
+
+```bash
+npm run dev
+```
+
+For production, set your own address as `SITE_URL` and `NODE_ENV=production`, then build and start:
+
+```bash
+npm run build
+npm start
+```
+
+> **Back up your encryption key.** With Docker it is in the `secrets/` folder. From source it is `APP_ENCRYPTION_KEY` and `APP_ENCRYPTION_KEY_ID` in `.env`. Without it, encrypted data and photos cannot be recovered.
+
+## Security
+
+- Sensitive inventory, account and profile fields are encrypted with AES-256-GCM before they are stored.
+- Photos are encrypted too, and location and camera details are removed from them.
+- Members only see the homes they belong to.
+- Sign-in supports passkeys, two-step verification, trusted devices and recovery keys. Google sign-in is optional.
+
+> **What the server can read:** the main inventory key is kept on the server, so whoever runs it can decrypt the inventory. Use Personal Vault for records that need to stay out of their reach.
+
+To report a vulnerability, see [SECURITY.md](SECURITY.md). For how data is handled, see the [privacy policy](PRIVACY.md).
 
 ## Documentation
 
-- [DOCKER.md](DOCKER.md): Docker, reverse proxy, and self-hosting notes
-- [GUI_LAUNCHER.md](GUI_LAUNCHER.md): Desktop GUI Launcher setup, isolation details, and development guide
-- [README_ENVIRONMENT_SETUP.md](README_ENVIRONMENT_SETUP.md): environment variables and secret-management setup
-- [CONTRIBUTING.md](CONTRIBUTING.md): contribution guidelines
-- [SECURITY.md](SECURITY.md): vulnerability reporting process
-- [CHANGELOG.md](CHANGELOG.md): release history and upgrade notes
-- [ROADMAP.md](ROADMAP.md): short-term project direction
-- [docs/release-checklist.md](docs/release-checklist.md): release, signing, launcher, and artifact verification
+- [DOCKER.md](DOCKER.md): Docker, reverse proxy, backup and updates
+- [GUI_LAUNCHER.md](GUI_LAUNCHER.md): desktop app
+- [README_ENVIRONMENT_SETUP.md](README_ENVIRONMENT_SETUP.md): settings and secrets
+- [CHANGELOG.md](CHANGELOG.md): release history
+- [ROADMAP.md](ROADMAP.md): what comes next
+- [CONTRIBUTING.md](CONTRIBUTING.md): how to contribute
 
-Recommended GitHub topics for maintainers: `home-inventory`, `self-hosted`, `inventory-management`, `household`, `pwa`, `sqlite`, `express`, `react`, `docker`, `privacy`, `qr-code`, `barcode`, `2fa`.
+Built with React, Express and SQLite.
 
-## Language Note
+## Code signing policy
 
-The product ships with **100+ selectable UI locale packs**. English and Turkish are the most actively reviewed product languages; other locales can fall back per key when a translation is incomplete.
+HomeInventory is preparing an application to SignPath Foundation for free Windows code signing. It has not been accepted yet, so current Windows packages are not signed by SignPath. See the [code signing policy](CODE_SIGNING.md) and the [privacy policy](PRIVACY.md).
 
 ## Contributing
 
-Issues and pull requests are welcome. For larger changes, open an issue first so the implementation can stay aligned with the security model, household scoping, and localization structure.
-
-## Legal Note
-
-HomeInventory is an independent open-source project. It is not affiliated with, endorsed by, or connected to any commercial product or company using a similar name.
+Issues and pull requests are welcome. For a larger change, please open an issue first.
 
 ## License
 
-MIT. See [LICENSE](LICENSE).
+[MIT](LICENSE). HomeInventory is an independent open-source project and is not connected to any product or company with a similar name.

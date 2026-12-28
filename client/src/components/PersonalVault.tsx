@@ -1,33 +1,21 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
+import { createPortal } from 'react-dom';
 import axios from 'axios';
 import { useTranslation } from 'react-i18next';
-import {
-    CalendarDays,
-    Camera,
-    ImagePlus,
-    KeyRound,
-    Lock,
-    LockOpen,
-    Package,
-    Save,
-    Search,
-    ShieldAlert,
-    ShieldCheck,
-    Tag,
-    Trash2,
-    XCircle
-} from 'lucide-react';
+import { Camera, ChevronDown, ImagePlus, Lock, Plus, Search, X } from 'lucide-react';
 import { copyTextToClipboard } from '../utils/clipboard';
 import { useVault } from '../context/VaultContext';
 import { MAX_PHOTO_UPLOAD_MB, isPhotoUploadTooLarge } from '../utils/mediaLimits';
 import { validateVaultPassphrase } from '../utils/personalVaultCrypto';
 import FloatingToast from './FloatingToast';
-import { ConfirmDialog } from './ModalDialog';
+import ItemThumb from './ItemThumb';
+import ModalDialog, { ConfirmDialog } from './ModalDialog';
+import { EmptyState, LoadingState } from './ProductUI';
+import { glass } from '../lib/glass';
 import { formatDateForLanguage, parseServerTimestamp } from '../utils/appFormatting';
 import { getCategoryPresentation } from '../utils/categoryDisplay';
 import { getRoomPresentation } from '../utils/roomDisplay';
 import { BRAND_KEY } from '../constants/branding';
-import '../vault-settings-v25.css';
 
 interface CurrencyOption {
     code: string;
@@ -627,6 +615,16 @@ function createImageUrlFromBytes(bytes: Uint8Array, type = 'image/webp'): string
     return URL.createObjectURL(new Blob([bytes as any], { type }));
 }
 
+function VaultField({ label, hint, children }: { label: string; hint?: string; children: React.ReactNode }) {
+    return (
+        <label className="field">
+            <span className="field-label">{label}</span>
+            {children}
+            {hint && <span className="field-hint">{hint}</span>}
+        </label>
+    );
+}
+
 export default function PersonalVault() {
     const { t: tRaw, i18n } = useTranslation();
     const t = tRaw as any;
@@ -669,6 +667,8 @@ export default function PersonalVault() {
     const [deletingId, setDeletingId] = useState<string | null>(null);
     const [pendingDeleteItem, setPendingDeleteItem] = useState<VaultItem | null>(null);
     const [editingId, setEditingId] = useState<string | null>(null);
+    const [formOpen, setFormOpen] = useState<boolean>(false);
+    const [detailId, setDetailId] = useState<string | null>(null);
     const [formState, setFormState] = useState<VaultFormData>(createInitialVaultFormData);
     const [showInvoiceSection, setShowInvoiceSection] = useState<boolean>(false);
     const [photoDraft, setPhotoDraft] = useState<PhotoDraft | null>(null);
@@ -1012,6 +1012,7 @@ export default function PersonalVault() {
     }, [photoViewer.open]);
 
     const resetForm = () => {
+        setFormOpen(false);
         setEditingId(null);
         setFormState(createInitialVaultFormData());
         setShowInvoiceSection(false);
@@ -1216,6 +1217,9 @@ export default function PersonalVault() {
     };
 
     const handleEdit = (item: VaultItem) => {
+        setDetailId(null);
+        setItemsError('');
+        setFormOpen(true);
         setEditingId(item.id);
         setPhotoMarkedForRemoval(false);
         replacePhotoDraft(null);
@@ -1288,9 +1292,8 @@ export default function PersonalVault() {
         }
     };
 
-    if (vaultLoading) {
-        return <div className="flex justify-center py-20"><div className="spinner"></div></div>;
-    }
+    // Kasa açıkken durum yenilemesi ekranı boşaltmasın.
+    if (vaultLoading && !vaultUnlocked) return <LoadingState title={t('common.loading')} />;
 
     const hasStructuredInvoiceContent = hasInvoiceContent(formState);
     const effectiveWarrantyStartDate = formState.warranty_start_date || formState.invoice_date;
@@ -1303,774 +1306,369 @@ export default function PersonalVault() {
     const photoActionLabel = (hasActiveFormPhoto || hasStoredFormPhoto) ? photoCopy.replaceAction : photoCopy.attachAction;
     const showPendingPhotoRemoval = Boolean(editingItem?.has_photo) && photoMarkedForRemoval && !photoDraft;
 
+    const detailItem = items.find((item) => item.id === detailId) || null;
+    const filtering = Boolean(search.trim() || categoryFilter || roomFilter);
+    const openNewForm = () => {
+        if (editingId) resetForm();
+        setItemsError('');
+        setFormOpen(true);
+    };
+    // Yarım kalan yeni kayıt pencere kapanınca kaybolmaz; düzenleme kaybolur, çünkü aslı duruyor.
+    const closeForm = () => {
+        if (photoViewer.open || savingItem) return;
+        if (editingId) resetForm();
+        else setFormOpen(false);
+    };
+    const openFormPhoto = () => {
+        if (photoDraft) openDraftPhotoViewer();
+        else if (editingItem?.has_photo && !photoMarkedForRemoval) void openStoredPhotoViewer(editingItem);
+    };
+    const describe = (item: VaultItem) => [
+        item.room_name && getVisibleRoomName({ id: item.room_id, name: item.room_name }),
+        item.location_details,
+        item.category_name && getVisibleCategoryName({ id: item.category_id, name: item.category_name })
+    ].filter(Boolean).join(', ');
+
     return (
-        <div className="vault-page-v25 space-y-6 animate-fade-in">
-            <div className="vault-intro vault-intro-v26 flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between">
-                <div>
-                    <h1>{t('vault.title')}</h1>
-                    <p>{t('vault.subtitle')}</p>
-                </div>
-                <div className="flex flex-wrap items-center gap-3">
-                    {vaultConfigured && (
-                        <span className={`inline-flex items-center gap-2 rounded-full px-3 py-2 text-sm font-medium ${vaultUnlocked ? 'bg-emerald-100 text-emerald-700 dark:bg-emerald-500/10 dark:text-emerald-300' : 'bg-amber-100 text-amber-700 dark:bg-amber-500/10 dark:text-amber-300'}`}>
-                            {vaultUnlocked ? <ShieldCheck className="h-4 w-4" /> : <ShieldAlert className="h-4 w-4" />}
-                            {vaultUnlocked ? t('vault.status_unlocked') : t('vault.status_locked')}
-                        </span>
-                    )}
-                    {vaultConfigured && vaultUnlocked && (
-                        <button type="button" onClick={lockVault} className="btn-secondary inline-flex items-center gap-2">
-                            <Lock className="h-4 w-4" />
-                            {t('vault.lock_action')}
-                        </button>
-                    )}
-                </div>
-            </div>
+        <>
+            <header className="title-row clear-top">
+                <h1 className="page-title-lg truncate">{t('vault.title')}</h1>
+                {vaultConfigured && vaultUnlocked && (
+                    <div className="flex flex-none items-center gap-1">
+                        <button type="button" className="btn-secondary title-act" onClick={openNewForm} aria-label={t('vault.record_new_title')}><Plus /><span>{t('vault.record_new_title')}</span></button>
+                        <button type="button" className="btn-ghost title-act" onClick={lockVault} aria-label={t('vault.lock_action')}><Lock /><span>{t('vault.lock_action')}</span></button>
+                    </div>
+                )}
+            </header>
 
             {!vaultConfigured && (
-                <section className="vault-setup-layout vault-onboarding-v26">
-                    <div className="vault-onboarding-story-v26">
-                        <span className="vault-onboarding-mark-v26" aria-hidden="true">
-                            <ShieldCheck className="h-6 w-6" />
-                        </span>
+                <div className="vault-gate">
+                    <form onSubmit={handleSetup} className="stack" aria-labelledby="vault-setup">
                         <div>
-                            <p className="vault-onboarding-eyebrow-v26">{t('vault.protection_title')}</p>
-                            <h2 className="section-title text-2xl text-(--hi-text)">{t('vault.setup_title')}</h2>
-                            <p className="vault-onboarding-description-v26">{t('vault.setup_description')}</p>
+                            <h2 id="vault-setup">{t('vault.setup_title')}</h2>
+                            <p className="quiet mt-2">{t('vault.setup_description')}</p>
                         </div>
-
-                        <div className="vault-protection-stream-v26">
-                            <div className="vault-protection-step-v26">
-                                <span aria-hidden="true"><Lock className="h-4 w-4" /></span>
-                                <p>{t('vault.protection_item_1')}</p>
-                            </div>
-                            <div className="vault-protection-step-v26">
-                                <span aria-hidden="true"><ShieldCheck className="h-4 w-4" /></span>
-                                <p>{t('vault.protection_item_2')}</p>
-                            </div>
-                            <div className="vault-protection-step-v26">
-                                <span aria-hidden="true"><KeyRound className="h-4 w-4" /></span>
-                                <p>{t('vault.protection_item_3')}</p>
-                            </div>
-                        </div>
-                    </div>
-
-                    <form onSubmit={handleSetup} className="flex flex-col vault-setup-form vault-setup-form-v26 gap-y-5">
-                        <div className="vault-setup-form-heading-v26">
-                            <span aria-hidden="true"><KeyRound className="h-5 w-5" /></span>
-                            <div>
-                                <h3>{t('vault.passphrase')}</h3>
-                                <p>{t('vault.setup_warning')}</p>
-                            </div>
-                        </div>
-
-                        <div className="vault-passphrase-fields-v26 space-y-4">
-                            <div>
-                                <label className="mb-2 block text-sm font-medium text-(--hi-text-soft)">{t('vault.passphrase')}</label>
-                                <input
-                                    type="password"
-                                    value={setupPassphrase}
-                                    onChange={(event) => setSetupPassphrase(event.target.value)}
-                                    className="input-field"
-                                    placeholder={t('vault.passphrase_placeholder')}
-                                    autoComplete="new-password"
-                                />
-                            </div>
-                            <div>
-                                <label className="mb-2 block text-sm font-medium text-(--hi-text-soft)">{t('vault.passphrase_confirm')}</label>
-                                <input
-                                    type="password"
-                                    value={setupPassphraseConfirm}
-                                    onChange={(event) => setSetupPassphraseConfirm(event.target.value)}
-                                    className="input-field"
-                                    placeholder={t('vault.passphrase_confirm_placeholder')}
-                                    autoComplete="new-password"
-                                />
-                            </div>
-                        </div>
-
-                        {setupError && (
-                            <div className="rounded-2xl border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-700 dark:border-red-500/30 dark:bg-red-500/10 dark:text-red-300">
-                                {setupError}
-                            </div>
-                        )}
-
-                        <button type="submit" disabled={vaultActionLoading} className="btn-primary inline-flex items-center gap-2">
-                            <KeyRound className="h-4 w-4" />
-                            {vaultActionLoading ? t('vault.setting_up') : t('vault.setup_action')}
-                        </button>
+                        <VaultField label={t('vault.passphrase')}>
+                            <input
+                                type="password"
+                                value={setupPassphrase}
+                                onChange={(event) => setSetupPassphrase(event.target.value)}
+                                className="input-field"
+                                placeholder={t('vault.passphrase_placeholder')}
+                                autoComplete="new-password"
+                            />
+                        </VaultField>
+                        <VaultField label={t('vault.passphrase_confirm')}>
+                            <input
+                                type="password"
+                                value={setupPassphraseConfirm}
+                                onChange={(event) => setSetupPassphraseConfirm(event.target.value)}
+                                className="input-field"
+                                placeholder={t('vault.passphrase_confirm_placeholder')}
+                                autoComplete="new-password"
+                            />
+                        </VaultField>
+                        {setupError && <p className="field-error" role="alert">{setupError}</p>}
+                        <p className="vault-warning">{t('vault.setup_warning')}</p>
+                        <button type="submit" disabled={vaultActionLoading} className="btn-primary">{vaultActionLoading ? t('vault.setting_up') : t('vault.setup_action')}</button>
                     </form>
-                </section>
+                    <aside>
+                        <h3>{t('vault.protection_title')}</h3>
+                        <p>{t('vault.protection_item_1')}</p>
+                        <p>{t('vault.protection_item_2')}</p>
+                    </aside>
+                </div>
             )}
 
             {vaultConfigured && !vaultUnlocked && (
-                <div className="vault-unlock-layout grid gap-6 lg:grid-cols-[1fr_0.9fr]">
-                    <form onSubmit={handleUnlock} className="flex flex-col vault-unlock-panel gap-y-5">
+                <div className="vault-gate">
+                    <form onSubmit={handleUnlock} className="stack" aria-labelledby="vault-unlock">
                         <div>
-                            <h2 className="section-title text-2xl text-(--hi-text)">{t('vault.unlock_title')}</h2>
-                            <p className="mt-2 text-sm text-(--hi-text-soft)">{t('vault.unlock_description')}</p>
+                            <h2 id="vault-unlock">{t('vault.unlock_title')}</h2>
+                            <p className="quiet mt-2">{t('vault.unlock_description')}</p>
                         </div>
-
-                        <div className="flex flex-wrap gap-2">
-                            <button
-                                type="button"
-                                onClick={() => setUnlockMode('passphrase')}
-                                className={`rounded-xl px-4 py-2 text-sm font-medium transition ${unlockMode === 'passphrase' ? 'bg-(--hi-accent) text-white' : 'bg-(--hi-panel-muted) text-(--hi-text-soft)'}`}
-                            >
-                                {t('vault.unlock_with_passphrase')}
-                            </button>
-                            <button
-                                type="button"
-                                onClick={() => setUnlockMode('recovery')}
-                                className={`rounded-xl px-4 py-2 text-sm font-medium transition ${unlockMode === 'recovery' ? 'bg-(--hi-accent) text-white' : 'bg-(--hi-panel-muted) text-(--hi-text-soft)'}`}
-                            >
-                                {t('vault.unlock_with_recovery')}
-                            </button>
+                        <div role="tablist" aria-labelledby="vault-unlock" className="segmented">
+                            {(['passphrase', 'recovery'] as const).map((mode) => (
+                                <button key={mode} type="button" role="tab" aria-selected={unlockMode === mode} onClick={() => setUnlockMode(mode)}>{t(mode === 'passphrase' ? 'vault.passphrase' : 'vault.recovery_file_key_label')}</button>
+                            ))}
                         </div>
-
                         <input
                             type={unlockMode === 'recovery' ? 'text' : 'password'}
                             value={unlockSecret}
                             onChange={(event) => setUnlockSecret(event.target.value)}
                             className="input-field"
+                            aria-label={t(unlockMode === 'recovery' ? 'vault.unlock_with_recovery' : 'vault.unlock_with_passphrase')}
                             placeholder={unlockMode === 'recovery' ? t('vault.unlock_recovery_placeholder') : t('vault.unlock_passphrase_placeholder')}
                             autoComplete={unlockMode === 'recovery' ? 'off' : 'current-password'}
                         />
-
-                        {unlockError && (
-                            <div className="rounded-2xl border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-700 dark:border-red-500/30 dark:bg-red-500/10 dark:text-red-300">
-                                {unlockError}
-                            </div>
-                        )}
-
-                        <button type="submit" disabled={vaultActionLoading} className="btn-primary inline-flex items-center gap-2">
-                            <LockOpen className="h-4 w-4" />
-                            {vaultActionLoading ? t('vault.unlocking') : t('vault.unlock_action')}
-                        </button>
+                        {unlockError && <p className="field-error" role="alert">{unlockError}</p>}
+                        <button type="submit" disabled={vaultActionLoading} className="btn-primary">{vaultActionLoading ? t('vault.unlocking') : t('vault.unlock_action')}</button>
                     </form>
-
-                    <aside className="vault-security-panel space-y-5">
-                        <div className="flex items-center gap-4">
-                            <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-(--hi-accent-soft) text-(--hi-accent)">
-                                <ShieldAlert className="h-5 w-5" />
-                            </div>
-                            <h2 className="section-title text-2xl text-(--hi-text)">{t('vault.security_note_title')}</h2>
-                        </div>
-                        <div className="space-y-3 text-sm leading-7 text-(--hi-text-soft)">
-                            <p>{t('vault.security_note_1')}</p>
-                            <p>{t('vault.security_note_2')}</p>
-                        </div>
+                    <aside>
+                        <h3>{t('vault.security_note_title')}</h3>
+                        <p>{t('vault.security_note_1')}</p>
+                        <p>{t('vault.security_note_2')}</p>
                     </aside>
                 </div>
             )}
 
             {setupSuccessKey && (
-                <div className="vault-recovery-panel space-y-4">
-                    <div className="flex flex-col gap-3 lg:flex-row lg:items-center lg:justify-between">
-                        <div>
-                            <h2 className="section-title text-2xl text-(--hi-text)">{t('vault.recovery_ready_title')}</h2>
-                            <p className="mt-2 text-sm text-(--hi-text-soft)">{t('vault.recovery_ready_description')}</p>
-                        </div>
-                        <div className="flex flex-wrap gap-2">
-                            <button
-                                type="button"
-                                onClick={async () => { await copyTextToClipboard(setupSuccessKey); }}
-                                className="btn-secondary"
-                            >
-                                {t('common.copy')}
-                            </button>
-                            <button
-                                type="button"
-                                onClick={() => downloadRecoveryKeyFile(setupSuccessKey, {
-                                    title: t('vault.recovery_file_title'),
-                                    createdLabel: t('vault.recovery_file_created_label'),
-                                    keyLabel: t('vault.recovery_file_key_label'),
-                                    warning: t('vault.recovery_file_warning')
-                                })}
-                                className="btn-secondary"
-                            >
-                                {t('common.download')}
-                            </button>
-                        </div>
+                <section className="vault-recovery" aria-labelledby="vault-recovery">
+                    <h2 id="vault-recovery">{t('vault.recovery_ready_title')}</h2>
+                    <p>{t('vault.recovery_ready_description')}</p>
+                    <code>{setupSuccessKey}</code>
+                    <div className="flex flex-wrap gap-2">
+                        <button
+                            type="button"
+                            onClick={async () => { await copyTextToClipboard(setupSuccessKey); setToast({ title: t('common.copied'), description: '' }); }}
+                            className="btn-primary"
+                        >
+                            {t('common.copy')}
+                        </button>
+                        <button
+                            type="button"
+                            onClick={() => downloadRecoveryKeyFile(setupSuccessKey, {
+                                title: t('vault.recovery_file_title'),
+                                createdLabel: t('vault.recovery_file_created_label'),
+                                keyLabel: t('vault.recovery_file_key_label'),
+                                warning: t('vault.recovery_file_warning')
+                            })}
+                            className="btn-secondary"
+                        >
+                            {t('common.download')}
+                        </button>
                     </div>
-                    <p className="text-sm text-(--hi-text-soft)">{t('vault.recovery_visible_once')}</p>
-                    <div className="rounded-2xl border border-(--hi-border) bg-(--hi-panel-strong) px-4 py-4 font-mono text-sm tracking-[0.2em] text-(--hi-text)">
-                        {setupSuccessKey}
-                    </div>
-                </div>
+                </section>
             )}
 
             {vaultConfigured && vaultUnlocked && (
-                <div className="vault-secure-reveal vault-secure-workspace grid gap-6 xl:grid-cols-[1fr_1.05fr]">
-                    <form onSubmit={handleSubmitItem} className="flex flex-col vault-record-form gap-y-6">
-                        <div className="flex items-center justify-between gap-3">
-                            <div>
-                                <h2 className="section-title text-2xl text-(--hi-text)">
-                                    {editingId ? t('vault.record_edit_title') : t('vault.record_new_title')}
-                                </h2>
-                                <p className="mt-2 text-sm text-(--hi-text-soft)">{t('vault.record_form_subtitle')}</p>
+                <>
+                    {(items.length > 0 || filtering) && (
+                        <div className="vault-filters">
+                            <div className="vault-search">
+                                <Search aria-hidden="true" />
+                                <input type="search" value={search} onChange={(event) => setSearch(event.target.value)} className="input-field" placeholder={t('vault.search_placeholder')} aria-label={t('vault.search_placeholder')} />
                             </div>
-                            {editingId && (
-                                <button type="button" onClick={resetForm} className="btn-secondary inline-flex items-center gap-2">
-                                    <XCircle className="h-4 w-4" />
-                                    {t('common.cancel')}
-                                </button>
-                            )}
+                            <select value={categoryFilter} onChange={(event) => setCategoryFilter(event.target.value)} className="input-field" aria-label={t('items.form.category')}>
+                                <option value="">{t('vault.all_categories')}</option>
+                                {categories.map((category) => <option key={category.id} value={category.id}>{getVisibleCategoryName(category)}</option>)}
+                            </select>
+                            <select value={roomFilter} onChange={(event) => setRoomFilter(event.target.value)} className="input-field" aria-label={t('items.form.room')}>
+                                <option value="">{t('vault.all_rooms')}</option>
+                                {rooms.map((room) => <option key={room.id} value={room.id}>{getVisibleRoomName(room)}</option>)}
+                            </select>
                         </div>
+                    )}
 
-                        <div className="space-y-5">
-                            <div>
-                                <label className="mb-2 block text-sm font-medium text-(--hi-text)">
-                                    {t('items.form.name')} <span className="text-red-500">{t('items.form.required')}</span>
-                                </label>
-                                <input
-                                    type="text"
-                                    name="name"
-                                    value={formState.name}
-                                    onChange={handleFieldChange}
-                                    className="input-field"
-                                    placeholder={t('items.form.name_placeholder')}
-                                    required
-                                />
-                            </div>
+                    {itemsError && !formOpen && <p className="field-error mt-5" role="alert">{itemsError}</p>}
 
-                            <div>
-                                <label className="mb-2 block text-sm font-medium text-(--hi-text)">{t('items.form.description')}</label>
-                                <textarea
-                                    name="description"
-                                    value={formState.description}
-                                    onChange={handleFieldChange}
-                                    className="input-field min-h-[110px] resize-none"
-                                    placeholder={t('items.form.description_placeholder')}
-                                    rows={4}
-                                />
-                            </div>
+                    {itemsLoading && items.length === 0 ? <LoadingState title={t('common.loading')} /> : filteredItems.length === 0 ? (
+                        <EmptyState
+                            title={items.length === 0 ? t('vault.empty_title') : t('vault.empty_filter_title')}
+                            description={items.length === 0 ? t('vault.empty_description') : t('vault.empty_filter_description')}
+                            actions={items.length === 0 ? <button type="button" className="btn-primary" onClick={openNewForm}><Plus />{t('vault.record_new_title')}</button> : undefined}
+                        />
+                    ) : (
+                        <div className="lines mt-3!">
+                            {filteredItems.map((item) => (
+                                <button key={item.id} type="button" className="line" aria-haspopup="dialog" onClick={() => setDetailId(item.id)}>
+                                    {itemPhotoPreviewUrls[item.id]
+                                        ? <span className="photo is-small"><img src={itemPhotoPreviewUrls[item.id]} alt="" loading="lazy" /></span>
+                                        : <ItemThumb className="is-small" icon={item.category_icon} />}
+                                    <span className="line-copy">
+                                        <strong>{item.name}</strong>
+                                        <small>{describe(item) || item.description}</small>
+                                    </span>
+                                    {Number(item.quantity) > 1 && <span className="line-side">{item.quantity}</span>}
+                                </button>
+                            ))}
+                        </div>
+                    )}
 
-                            <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
-                                <div>
-                                    <label className="mb-2 block text-sm font-medium text-(--hi-text)">{t('items.form.quantity')}</label>
-                                    <input
-                                        type="number"
-                                        name="quantity"
-                                        value={formState.quantity}
-                                        onChange={handleFieldChange}
-                                        className="input-field"
-                                        min="1"
-                                        step="1"
-                                    />
-                                </div>
-                                <div>
-                                    <label className="mb-2 block text-sm font-medium text-(--hi-text)">{t('items.form.barcode')}</label>
-                                    <input
-                                        type="text"
-                                        name="barcode"
-                                        value={formState.barcode}
-                                        onChange={handleFieldChange}
-                                        className="input-field font-mono"
-                                        placeholder={t('items.form.barcode_placeholder')}
-                                    />
-                                    <p className="mt-2 text-xs text-(--hi-text-soft)">{t('vault.barcode_privacy_hint')}</p>
-                                </div>
-                            </div>
-
-                            <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
-                                <div>
-                                    <label className="mb-2 block text-sm font-medium text-(--hi-text)">{t('items.form.category')}</label>
-                                    <select
-                                        name="category_id"
-                                        value={formState.category_id}
-                                        onChange={handleFieldChange}
-                                        className="input-field"
-                                        disabled={optionsLoading}
-                                    >
-                                        <option value="">{t('items.form.select_category')}</option>
-                                        {categories.map((category) => (
-                                            <option key={category.id} value={category.id}>
-                                                {category.icon} {getVisibleCategoryName(category)}
-                                            </option>
-                                        ))}
-                                    </select>
-                                </div>
-                                <div>
-                                    <label className="mb-2 block text-sm font-medium text-(--hi-text)">{t('items.form.room')}</label>
-                                    <select
-                                        name="room_id"
-                                        value={formState.room_id}
-                                        onChange={handleFieldChange}
-                                        className="input-field"
-                                        disabled={optionsLoading}
-                                    >
-                                        <option value="">{t('items.form.select_room')}</option>
-                                        {rooms.map((room) => (
-                                            <option key={room.id} value={room.id}>
-                                                {getVisibleRoomName(room)}
-                                            </option>
-                                        ))}
-                                    </select>
-                                </div>
-                            </div>
-
-                            <div>
-                                <label className="mb-2 block text-sm font-medium text-(--hi-text)">{t('items.form.location_details')}</label>
-                                <input
-                                    type="text"
-                                    name="location_details"
-                                    value={formState.location_details}
-                                    onChange={handleFieldChange}
-                                    className="input-field"
-                                    placeholder={t('items.form.location_help')}
-                                />
-                            </div>
-
-                            <section className="vault-form-section vault-photo-control">
-                                <div className="flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between">
-                                    <div className="min-w-0">
-                                        <p className="text-sm font-medium text-(--hi-text)">{t('items.form.photo')}</p>
-                                        <p className="mt-1 text-xs text-(--hi-text-soft)">{photoCopy.hint}</p>
-                                    </div>
-                                    <div className="flex flex-wrap gap-2">
-                                        <input
-                                            ref={fileInputRef}
-                                            type="file"
-                                            accept="image/*"
-                                            onChange={handlePhotoFileChange}
-                                            className="hidden"
-                                        />
-                                        <input
-                                            ref={cameraInputRef}
-                                            type="file"
-                                            accept="image/*"
-                                            capture="environment"
-                                            onChange={handlePhotoFileChange}
-                                            className="hidden"
-                                        />
-                                        <button
-                                            type="button"
-                                            onClick={() => cameraInputRef.current?.click()}
-                                            disabled={photoProcessing || savingItem}
-                                            className="btn-secondary inline-flex items-center gap-2"
-                                        >
-                                            <Camera className="h-4 w-4" />
-                                            {t('items.form.take_photo', { defaultValue: 'Take Photo' })}
-                                        </button>
-                                        <button
-                                            type="button"
-                                            onClick={() => fileInputRef.current?.click()}
-                                            disabled={photoProcessing || savingItem}
-                                            className="btn-secondary inline-flex items-center gap-2"
-                                        >
-                                            <ImagePlus className="h-4 w-4" />
-                                            {photoActionLabel}
-                                        </button>
-                                        {canRemoveFormPhoto && (
-                                            <button
-                                                type="button"
-                                                onClick={handleRemovePhoto}
-                                                disabled={photoProcessing || savingItem}
-                                                className="inline-flex items-center gap-2 rounded-[12px] border border-red-500/20 bg-red-500/5 px-4 py-2 text-sm font-medium text-red-300 transition-colors hover:bg-red-500/10 disabled:cursor-not-allowed disabled:opacity-60"
-                                            >
-                                                <Trash2 className="h-4 w-4" />
-                                                {showPendingPhotoRemoval ? t('common.cancel') : t('common.delete')}
-                                            </button>
-                                        )}
-                                    </div>
-                                </div>
-
-                                {photoProcessing && (
-                                    <p className="mt-3 text-xs text-(--hi-text-soft)">{photoCopy.processing}</p>
-                                )}
-
-                                {showPendingPhotoRemoval && (
-                                    <p className="mt-3 rounded-2xl border border-[rgba(184,153,104,0.24)] bg-(--hi-secondary-soft) px-3 py-2 text-xs text-(--hi-secondary-strong)">
-                                        {photoCopy.pendingRemoval}
-                                    </p>
-                                )}
-
-                                {hasActiveFormPhoto ? (
-                                    <div className="mt-4 space-y-3">
-                                        <button
-                                            type="button"
-                                            onClick={() => {
-                                                if (photoDraft) {
-                                                    openDraftPhotoViewer();
-                                                } else if (editingItem?.has_photo && !photoMarkedForRemoval) {
-                                                    void openStoredPhotoViewer(editingItem);
-                                                }
-                                            }}
-                                            className="vault-photo-preview group block w-full overflow-hidden text-left"
-                                        >
-                                            <img
-                                                src={activeFormPhotoPreviewUrl}
-                                                alt={formState.name || t('items.form.photo')}
-                                                className="h-56 w-full object-cover transition duration-200 group-hover:scale-[1.01]"
-                                            />
-                                        </button>
-                                        <button
-                                            type="button"
-                                            onClick={() => {
-                                                if (photoDraft) {
-                                                    openDraftPhotoViewer();
-                                                } else if (editingItem?.has_photo && !photoMarkedForRemoval) {
-                                                    void openStoredPhotoViewer(editingItem);
-                                                }
-                                            }}
-                                            className="text-xs font-medium text-(--hi-accent) underline-offset-4 transition hover:text-(--hi-accent-strong) hover:underline"
-                                        >
-                                            {photoCopy.openFullAction}
-                                        </button>
-                                    </div>
-                                ) : (
-                                    <div className="vault-photo-empty mt-4 px-4 py-6 text-sm text-(--hi-text-soft)">
-                                        {photoCopy.emptyState}
-                                    </div>
-                                )}
-                            </section>
-
-                            <section className="vault-form-section vault-invoice-control item-invoice-accordion-v27">
+                    <ModalDialog
+                        isOpen={Boolean(detailItem)}
+                        title={detailItem?.name}
+                        onClose={() => !photoViewer.open && setDetailId(null)}
+                        footer={detailItem && (
+                            <>
                                 <button
                                     type="button"
-                                    onClick={() => setShowInvoiceSection((currentValue) => !currentValue)}
-                                    className="item-invoice-toggle-v27 flex w-full items-center justify-between gap-4 px-4 py-4 text-left transition-colors"
+                                    onClick={() => { setDetailId(null); setPendingDeleteItem(detailItem); }}
+                                    aria-haspopup="dialog"
+                                    disabled={deletingId === detailItem.id}
+                                    className="btn-ghost me-auto text-(--hi-danger)!"
                                 >
-                                    <div>
-                                        <p className="font-medium text-(--hi-text)">{t('items.form.invoice_section')}</p>
-                                        <p className="text-sm text-(--hi-text-soft)">
-                                            {showInvoiceSection ? t('items.form.invoice_section_help') : t('items.form.invoice_section_collapsed')}
-                                        </p>
-                                    </div>
-                                    <div className="flex items-center gap-3">
-                                        {hasStructuredInvoiceContent && !showInvoiceSection && (
-                                            <span className="rounded-full border border-(--hi-border) bg-(--hi-accent-soft) px-2.5 py-1 text-xs font-medium text-(--hi-accent)">
-                                                {t('items.form.invoice_section_filled')}
-                                            </span>
-                                        )}
-                                        <CalendarDays className="h-5 w-5 text-(--hi-text-soft)" />
-                                    </div>
+                                    {deletingId === detailItem.id ? t('common.deleting', { defaultValue: 'Deleting...' }) : t('common.delete')}
                                 </button>
-
-                                {showInvoiceSection && (
-                                    <div className="vault-invoice-fields space-y-4 border-t border-(--hi-border) px-4 pb-4 pt-4">
-                                        <p className="text-xs text-(--hi-text-soft)">{t('items.form.invoice_security')}</p>
-
-                                        <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
-                                            <div>
-                                                <label className="mb-2 block text-sm font-medium text-(--hi-text)">{t('items.form.invoice_price')}</label>
-                                                <input
-                                                    type="number"
-                                                    name="invoice_price"
-                                                    value={formState.invoice_price}
-                                                    onChange={handleFieldChange}
-                                                    className="input-field"
-                                                    min="0"
-                                                    step="0.01"
-                                                    placeholder={t('items.form.invoice_price_placeholder')}
-                                                />
-                                            </div>
-                                            <div>
-                                                <label className="mb-2 block text-sm font-medium text-(--hi-text)">{t('items.form.invoice_currency')}</label>
-                                                <select
-                                                    name="invoice_currency"
-                                                    value={formState.invoice_currency}
-                                                    onChange={handleFieldChange}
-                                                    className="input-field"
-                                                >
-                                                    <option value="">{t('common.select')}</option>
-                                                    {CURRENCY_OPTIONS.map((currency) => (
-                                                        <option key={currency.code} value={currency.code}>
-                                                            {currency.label}
-                                                        </option>
-                                                    ))}
-                                                    <option value={CUSTOM_CURRENCY_OPTION}>{t('common.other')}</option>
-                                                </select>
-                                                {formState.invoice_currency === CUSTOM_CURRENCY_OPTION && (
-                                                    <input
-                                                        type="text"
-                                                        value={formState.invoice_currency_custom}
-                                                        onChange={(event) => handleCustomCurrencyChange(event.target.value)}
-                                                        className="input-field mt-3 uppercase"
-                                                        inputMode="text"
-                                                        autoComplete="off"
-                                                        maxLength={10}
-                                                        placeholder="NOK / BTC"
-                                                    />
-                                                )}
-                                            </div>
-                                        </div>
-
-                                        <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
-                                            <div>
-                                                <label className="mb-2 block text-sm font-medium text-(--hi-text)">{t('items.form.invoice_date')}</label>
-                                                <input
-                                                    type="date"
-                                                    name="invoice_date"
-                                                    value={formState.invoice_date}
-                                                    onChange={handleFieldChange}
-                                                    className="input-field"
-                                                />
-                                            </div>
-                                            <div>
-                                                <label className="mb-2 block text-sm font-medium text-(--hi-text)">{t('items.form.warranty_start_date')}</label>
-                                                <input
-                                                    type="date"
-                                                    name="warranty_start_date"
-                                                    value={formState.warranty_start_date}
-                                                    onChange={handleFieldChange}
-                                                    className="input-field"
-                                                />
-                                            </div>
-                                        </div>
-
-                                        <p className="text-xs text-(--hi-text-soft)">{t('items.form.warranty_calculation_help')}</p>
-
-                                        <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
-                                            <div>
-                                                <label className="mb-2 block text-sm font-medium text-(--hi-text)">{t('items.form.warranty_duration_value')}</label>
-                                                <input
-                                                    type="text"
-                                                    name="warranty_duration_value"
-                                                    value={formState.warranty_duration_value}
-                                                    onChange={(event) => handleWarrantyDurationChange(event.target.value)}
-                                                    className="input-field"
-                                                    inputMode="numeric"
-                                                    autoComplete="off"
-                                                    placeholder={t('items.form.warranty_duration_placeholder')}
-                                                />
-                                            </div>
-                                            <div>
-                                                <label className="mb-2 block text-sm font-medium text-(--hi-text)">{t('items.form.warranty_duration_unit')}</label>
-                                                <select
-                                                    name="warranty_duration_unit"
-                                                    value={formState.warranty_duration_unit}
-                                                    onChange={handleFieldChange}
-                                                    className="input-field"
-                                                >
-                                                    <option value="">{t('common.select')}</option>
-                                                    {WARRANTY_DURATION_OPTIONS.map((option) => (
-                                                        <option key={option.code} value={option.code}>
-                                                            {t(option.labelKey)}
-                                                        </option>
-                                                    ))}
-                                                </select>
-                                            </div>
-                                        </div>
-
-                                        <div>
-                                            <label className="mb-2 block text-sm font-medium text-(--hi-text)">{t('items.form.warranty_expiry_date')}</label>
-                                            <input
-                                                type="date"
-                                                name="warranty_expiry_date"
-                                                value={displayedWarrantyExpiryDate}
-                                                onChange={handleFieldChange}
-                                                className={`input-field ${calculatedWarrantyExpiryDate ? 'cursor-not-allowed bg-(--hi-panel-muted)' : ''}`}
-                                                readOnly={Boolean(calculatedWarrantyExpiryDate)}
-                                            />
-                                        </div>
-                                    </div>
+                                <button type="button" onClick={() => handleEdit(detailItem)} className="btn-primary">{t('common.edit')}</button>
+                            </>
+                        )}
+                    >
+                        {detailItem && (
+                            <div className="stack">
+                                {itemPhotoPreviewUrls[detailItem.id] && (
+                                    <button type="button" onClick={() => { void openStoredPhotoViewer(detailItem); }} className="zoomable photo vault-photo-large" aria-label={photoCopy.openFullAction}>
+                                        <img src={itemPhotoPreviewUrls[detailItem.id]} alt={detailItem.name || t('items.form.photo')} />
+                                    </button>
                                 )}
-                            </section>
-                        </div>
+                                {detailItem.description && <p className="whitespace-pre-wrap wrap-anywhere">{detailItem.description}</p>}
+                                <dl className="facts">
+                                    {([
+                                        [t('items.form.quantity'), detailItem.quantity],
+                                        [t('items.form.category'), detailItem.category_name && getVisibleCategoryName({ id: detailItem.category_id, name: detailItem.category_name })],
+                                        [t('items.form.room'), detailItem.room_name && getVisibleRoomName({ id: detailItem.room_id, name: detailItem.room_name })],
+                                        [t('items.form.location_details'), detailItem.location_details],
+                                        [t('items.form.barcode'), detailItem.barcode],
+                                        [t('items.form.invoice_price'), detailItem.invoice_price && `${detailItem.invoice_price} ${detailItem.invoice_currency || ''}`],
+                                        [t('items.form.invoice_date'), detailItem.invoice_date && formatLocalDate(detailItem.invoice_date, i18n.language)],
+                                        [t('items.form.warranty_expiry_date'), detailItem.warranty_expiry_date && formatLocalDate(detailItem.warranty_expiry_date, i18n.language)],
+                                        [t('vault.updated_at'), formatLocalDateTime(detailItem.updated_at || detailItem.created_at, i18n.language)]
+                                    ] as Array<[string, React.ReactNode]>).filter(([, value]) => value).map(([label, value]) => <div key={label}><dt>{label}</dt><dd>{value}</dd></div>)}
+                                </dl>
+                            </div>
+                        )}
+                    </ModalDialog>
 
-                        <div className="vault-inline-note px-4 py-3 text-sm text-(--hi-text-soft)">
-                            <p>{photoCopy.hint}</p>
-                            <p className="mt-1">{photoCopy.privacyNote}</p>
-                        </div>
+                    <ModalDialog
+                        isOpen={formOpen}
+                        title={editingId ? t('vault.record_edit_title') : t('vault.record_new_title')}
+                        widthClassName="max-w-[620px]"
+                        onClose={closeForm}
+                        footer={(
+                            <>
+                                <button type="button" onClick={resetForm} disabled={savingItem} className="btn-secondary">{t('common.cancel')}</button>
+                                <button type="submit" form="vault-form" disabled={savingItem || photoProcessing} className="btn-primary">{savingItem || photoProcessing ? t('items.form.submitting') : t('common.save')}</button>
+                            </>
+                        )}
+                    >
+                        <form id="vault-form" onSubmit={handleSubmitItem} className="stack">
+                            <VaultField label={t('items.form.name')}>
+                                <input type="text" name="name" value={formState.name} onChange={handleFieldChange} className="input-field" placeholder={t('items.form.name_placeholder')} required />
+                            </VaultField>
 
-                        <button type="submit" disabled={savingItem || photoProcessing} className="btn-primary inline-flex items-center gap-2">
-                            <Save className="h-4 w-4" />
-                            {savingItem || photoProcessing
-                                ? t('items.form.submitting')
-                                : editingId
-                                    ? t('vault.record_save_edit')
-                                    : t('vault.record_save_new')}
-                        </button>
-                    </form>
-
-                    <div className="vault-record-browser space-y-4">
-                        <div className="vault-filter-bar space-y-4">
-                            <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
-                                <div className="relative sm:col-span-2">
-                                    <Search className="absolute left-4 top-1/2 h-5 w-5 -translate-y-1/2 text-(--hi-text-muted)" />
+                            <div className="field">
+                                <span className="field-label">{t('items.form.photo')}</span>
+                                <div className="vault-photo-field">
+                                    {hasActiveFormPhoto && (
+                                        <button type="button" onClick={openFormPhoto} className="zoomable photo" aria-label={photoCopy.openFullAction}>
+                                            <img src={activeFormPhotoPreviewUrl} alt={formState.name || t('items.form.photo')} />
+                                        </button>
+                                    )}
+                                    <input ref={fileInputRef} type="file" accept="image/*" onChange={handlePhotoFileChange} className="hidden" />
                                     <input
-                                        type="text"
-                                        value={search}
-                                        onChange={(event) => setSearch(event.target.value)}
-                                        className="input-field pl-12"
-                                        placeholder={t('vault.search_placeholder')}
+                                        ref={cameraInputRef}
+                                        type="file"
+                                        accept="image/*"
+                                        capture="environment"
+                                        onChange={handlePhotoFileChange}
+                                        className="hidden"
                                     />
+                                    <button type="button" onClick={() => fileInputRef.current?.click()} disabled={photoProcessing || savingItem} className="btn-secondary"><ImagePlus />{photoActionLabel}</button>
+                                    <button type="button" onClick={() => cameraInputRef.current?.click()} disabled={photoProcessing || savingItem} className="btn-secondary"><Camera />{t('items.form.take_photo', { defaultValue: 'Take Photo' })}</button>
+                                    {canRemoveFormPhoto && <button type="button" onClick={handleRemovePhoto} disabled={photoProcessing || savingItem} className="btn-ghost">{showPendingPhotoRemoval ? t('common.cancel') : t('common.delete')}</button>}
                                 </div>
-                                <select
-                                    value={categoryFilter}
-                                    onChange={(event) => setCategoryFilter(event.target.value)}
-                                    className="input-field"
-                                >
-                                    <option value="">{t('vault.all_categories')}</option>
-                                    {categories.map((category) => (
-                                        <option key={category.id} value={category.id}>
-                                            {category.icon} {getVisibleCategoryName(category)}
-                                        </option>
-                                    ))}
-                                </select>
-                                <select
-                                    value={roomFilter}
-                                    onChange={(event) => setRoomFilter(event.target.value)}
-                                    className="input-field"
-                                >
-                                    <option value="">{t('vault.all_rooms')}</option>
-                                    {rooms.map((room) => (
-                                        <option key={room.id} value={room.id}>
-                                            {getVisibleRoomName(room)}
-                                        </option>
-                                    ))}
-                                </select>
+                                <p className="field-hint" role="status">{photoProcessing ? photoCopy.processing : showPendingPhotoRemoval ? photoCopy.pendingRemoval : photoCopy.hint}</p>
                             </div>
-                        </div>
 
-                        {itemsError && (
-                            <div className="rounded-xl border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-700 dark:border-red-500/30 dark:bg-red-500/10 dark:text-red-300">
-                                {itemsError}
+                            <div className="vault-pair">
+                                <VaultField label={t('items.form.category')}>
+                                    <select name="category_id" value={formState.category_id} onChange={handleFieldChange} className="input-field" disabled={optionsLoading}>
+                                        <option value="">{t('items.form.select_category')}</option>
+                                        {categories.map((category) => <option key={category.id} value={category.id}>{getVisibleCategoryName(category)}</option>)}
+                                    </select>
+                                </VaultField>
+                                <VaultField label={t('items.form.quantity')}>
+                                    <input type="number" name="quantity" value={formState.quantity} onChange={handleFieldChange} className="input-field" min="1" step="1" />
+                                </VaultField>
+                                <VaultField label={t('items.form.room')}>
+                                    <select name="room_id" value={formState.room_id} onChange={handleFieldChange} className="input-field" disabled={optionsLoading}>
+                                        <option value="">{t('items.form.select_room')}</option>
+                                        {rooms.map((room) => <option key={room.id} value={room.id}>{getVisibleRoomName(room)}</option>)}
+                                    </select>
+                                </VaultField>
+                                <VaultField label={t('items.form.location_details')}>
+                                    <input type="text" name="location_details" value={formState.location_details} onChange={handleFieldChange} className="input-field" placeholder={t('items.form.location_help')} />
+                                </VaultField>
                             </div>
-                        )}
 
-                        {itemsLoading ? (
-                            <div className="vault-record-state flex justify-center py-16"><div className="spinner"></div></div>
-                        ) : filteredItems.length === 0 ? (
-                            <div className="vault-record-state p-8 text-center">
-                                <Package className="mx-auto mb-4 h-12 w-12 text-(--hi-text-muted) opacity-45" />
-                                <h3 className="text-lg font-semibold text-(--hi-text)">
-                                    {items.length === 0 ? t('vault.empty_title') : t('vault.empty_filter_title')}
-                                </h3>
-                                <p className="mt-2 text-sm text-(--hi-text-soft)">
-                                    {items.length === 0 ? t('vault.empty_description') : t('vault.empty_filter_description')}
-                                </p>
-                            </div>
-                        ) : (
-                            <div className="vault-record-list space-y-3">
-                                {filteredItems.map((item) => (
-                                    <article key={item.id} className="vault-record-row p-5">
-                                        <div className="flex flex-col gap-4 lg:flex-row lg:items-start lg:justify-between">
-                                            <div className="min-w-0 flex-1">
-                                                <div className="flex flex-wrap items-start gap-2">
-                                                    <h3 className="min-w-0 flex-1 text-lg font-semibold text-(--hi-text) wrap-anywhere">
-                                                        {item.name}
-                                                    </h3>
-                                                    <span className="rounded-full border border-(--hi-border) bg-(--hi-panel-muted) px-2.5 py-1 text-xs font-medium text-(--hi-text-soft)">
-                                                        x{item.quantity}
-                                                    </span>
-                                                </div>
+                            <VaultField label={t('items.form.description')}>
+                                <textarea name="description" value={formState.description} onChange={handleFieldChange} className="input-field" placeholder={t('items.form.description_placeholder')} />
+                            </VaultField>
+                            <VaultField label={t('items.form.barcode')} hint={t('vault.barcode_privacy_hint')}>
+                                <input type="text" name="barcode" value={formState.barcode} onChange={handleFieldChange} className="input-field" placeholder={t('items.form.barcode_placeholder')} />
+                            </VaultField>
 
-                                                <div className="mt-3 flex flex-wrap gap-2">
-                                                    {item.category_name && (
-                                                        <span
-                                                            className="inline-flex items-center gap-1 rounded-full px-2.5 py-1 text-xs font-medium"
-                                                            style={{
-                                                                backgroundColor: item.category_color ? `${item.category_color}15` : 'rgba(15, 23, 42, 0.08)',
-                                                                color: item.category_color || '#475569'
-                                                            }}
-                                                        >
-                                                            {item.category_icon || <Tag className="h-3 w-3" />}
-                                                            {getVisibleCategoryName({ id: item.category_id, name: item.category_name })}
-                                                        </span>
-                                                    )}
-                                                    {item.room_name && (
-                                                        <span className="badge text-xs py-0.5">
-                                                            {getVisibleRoomName({ id: item.room_id, name: item.room_name })}
-                                                        </span>
-                                                    )}
-                                                    {item.barcode && (
-                                                        <span className="rounded-full border border-(--hi-border) bg-(--hi-panel-muted) px-2.5 py-1 font-mono text-xs text-(--hi-text-soft)">
-                                                            {item.barcode}
-                                                        </span>
-                                                    )}
-                                                </div>
-
-                                                {itemPhotoPreviewUrls[item.id] && (
-                                                    <div className="mt-4 space-y-3">
-                                                        <button
-                                                            type="button"
-                                                            onClick={() => { void openStoredPhotoViewer(item); }}
-                                                            className="vault-photo-preview group block w-full overflow-hidden text-left"
-                                                        >
-                                                            <img
-                                                                src={itemPhotoPreviewUrls[item.id]}
-                                                                alt={item.name || t('items.form.photo')}
-                                                                className="h-52 w-full object-cover transition duration-200 group-hover:scale-[1.01]"
-                                                                loading="lazy"
-                                                            />
-                                                        </button>
-                                                        <button
-                                                            type="button"
-                                                            onClick={() => { void openStoredPhotoViewer(item); }}
-                                                            className="text-xs font-medium text-(--hi-accent) underline-offset-4 transition hover:text-(--hi-accent-strong) hover:underline"
-                                                        >
-                                                            {photoCopy.openFullAction}
-                                                        </button>
-                                                    </div>
-                                                )}
-
-                                                {item.description && (
-                                                    <p className="mt-3 whitespace-pre-wrap text-sm text-(--hi-text-soft)">
-                                                        {item.description}
-                                                    </p>
-                                                )}
-
-                                                {item.location_details && (
-                                                    <p className="mt-3 text-sm text-(--hi-text-soft)">
-                                                        {t('items.form.location_details')}: {item.location_details}
-                                                    </p>
-                                                )}
-
-                                                {(item.invoice_price || item.invoice_date || item.warranty_expiry_date) && (
-                                                    <div className="vault-record-finance mt-4 px-4 py-3 text-sm text-(--hi-text-soft)">
-                                                        {item.invoice_price && (
-                                                            <p>
-                                                                {t('items.form.invoice_price')}: {item.invoice_price} {item.invoice_currency || ''}
-                                                            </p>
-                                                        )}
-                                                        {item.invoice_date && (
-                                                            <p>
-                                                                {t('items.form.invoice_date')}: {formatLocalDate(item.invoice_date, i18n.language)}
-                                                            </p>
-                                                        )}
-                                                        {item.warranty_expiry_date && (
-                                                            <p>
-                                                                {t('items.form.warranty_expiry_date')}: {formatLocalDate(item.warranty_expiry_date, i18n.language)}
-                                                            </p>
-                                                        )}
-                                                    </div>
-                                                )}
-
-                                                <p className="mt-4 text-xs text-(--hi-text-muted)">
-                                                    {t('vault.updated_at')}: {formatLocalDateTime(item.updated_at || item.created_at, i18n.language)}
-                                                </p>
-                                            </div>
-
-                                            <div className="flex gap-2 lg:shrink-0">
-                                                <button type="button" onClick={() => handleEdit(item)} className="btn-secondary">
-                                                    {t('common.edit')}
-                                                </button>
-                                                <button
-                                                    type="button"
-                                                    onClick={() => setPendingDeleteItem(item)}
-                                                    aria-haspopup="dialog"
-                                                    disabled={deletingId === item.id}
-                                                    className="inline-flex items-center gap-2 rounded-[12px] border border-red-500/18 bg-red-500/6 px-4 py-2 text-sm font-medium text-red-400 transition-colors hover:bg-red-500/10 focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-red-400 focus-visible:ring-offset-2 focus-visible:ring-offset-(--hi-panel-strong) disabled:cursor-not-allowed disabled:opacity-60"
-                                                >
-                                                    <Trash2 className="h-4 w-4" />
-                                                    {deletingId === item.id ? t('common.deleting', { defaultValue: 'Deleting...' }) : t('common.delete')}
-                                                </button>
-                                            </div>
-                                        </div>
-                                    </article>
-                                ))}
-                            </div>
-                        )}
-                    </div>
-                </div>
+                            <button type="button" onClick={() => setShowInvoiceSection((currentValue) => !currentValue)} className="vault-fold" aria-expanded={showInvoiceSection}>
+                                <span>{t('items.form.invoice_section')}</span>
+                                {hasStructuredInvoiceContent && !showInvoiceSection && <small>{t('items.form.invoice_section_filled')}</small>}
+                                <ChevronDown aria-hidden="true" />
+                            </button>
+                            {showInvoiceSection && (
+                                <div className="vault-pair">
+                                    <VaultField label={t('items.form.invoice_price')}>
+                                        <input type="number" name="invoice_price" value={formState.invoice_price} onChange={handleFieldChange} className="input-field" min="0" step="0.01" placeholder={t('items.form.invoice_price_placeholder')} />
+                                    </VaultField>
+                                    <VaultField label={t('items.form.invoice_currency')}>
+                                        <select name="invoice_currency" value={formState.invoice_currency} onChange={handleFieldChange} className="input-field">
+                                            <option value="">{t('common.select')}</option>
+                                            {CURRENCY_OPTIONS.map((currency) => <option key={currency.code} value={currency.code}>{currency.label}</option>)}
+                                            <option value={CUSTOM_CURRENCY_OPTION}>{t('common.other')}</option>
+                                        </select>
+                                    </VaultField>
+                                    {formState.invoice_currency === CUSTOM_CURRENCY_OPTION && (
+                                        <input
+                                            type="text"
+                                            value={formState.invoice_currency_custom}
+                                            onChange={(event) => handleCustomCurrencyChange(event.target.value)}
+                                            className="input-field col-span-full uppercase"
+                                            aria-label={t('items.form.invoice_currency')}
+                                            inputMode="text"
+                                            autoComplete="off"
+                                            maxLength={10}
+                                            placeholder="NOK / BTC"
+                                        />
+                                    )}
+                                    <VaultField label={t('items.form.invoice_date')}>
+                                        <input type="date" name="invoice_date" value={formState.invoice_date} onChange={handleFieldChange} className="input-field" />
+                                    </VaultField>
+                                    <VaultField label={t('items.form.warranty_start_date')}>
+                                        <input type="date" name="warranty_start_date" value={formState.warranty_start_date} onChange={handleFieldChange} className="input-field" />
+                                    </VaultField>
+                                    <VaultField label={t('items.form.warranty_duration_value')}>
+                                        <input
+                                            type="text"
+                                            name="warranty_duration_value"
+                                            value={formState.warranty_duration_value}
+                                            onChange={(event) => handleWarrantyDurationChange(event.target.value)}
+                                            className="input-field"
+                                            inputMode="numeric"
+                                            autoComplete="off"
+                                            placeholder={t('items.form.warranty_duration_placeholder')}
+                                        />
+                                    </VaultField>
+                                    <VaultField label={t('items.form.warranty_duration_unit')}>
+                                        <select name="warranty_duration_unit" value={formState.warranty_duration_unit} onChange={handleFieldChange} className="input-field">
+                                            <option value="">{t('common.select')}</option>
+                                            {WARRANTY_DURATION_OPTIONS.map((option) => <option key={option.code} value={option.code}>{t(option.labelKey)}</option>)}
+                                        </select>
+                                    </VaultField>
+                                    <div className="col-span-full">
+                                        <VaultField label={t('items.form.warranty_expiry_date')} hint={t('items.form.warranty_calculation_help')}>
+                                            <input type="date" name="warranty_expiry_date" value={displayedWarrantyExpiryDate} onChange={handleFieldChange} className="input-field" readOnly={Boolean(calculatedWarrantyExpiryDate)} />
+                                        </VaultField>
+                                    </div>
+                                </div>
+                            )}
+                            {itemsError && <p className="field-error" role="alert">{itemsError}</p>}
+                        </form>
+                    </ModalDialog>
+                </>
             )}
 
             <ConfirmDialog
                 isOpen={Boolean(pendingDeleteItem)}
                 title={t('vault.delete_title', { defaultValue: 'Delete this vault record?' })}
-                description={t('vault.delete_description', { defaultValue: 'Deleting a personal vault record permanently removes its encrypted content.' })}
+                description={t('vault.delete_warning', { defaultValue: 'This action cannot be undone. Remove the record only if you no longer need it in your private vault.' })}
                 confirmLabel={deletingId ? t('common.deleting', { defaultValue: 'Deleting...' }) : t('common.delete')}
                 cancelLabel={t('common.cancel')}
                 confirmButtonClassName="btn-danger"
@@ -2079,12 +1677,7 @@ export default function PersonalVault() {
                 onClose={() => !deletingId && setPendingDeleteItem(null)}
                 onConfirm={handleDelete}
             >
-                <div className="rounded-2xl border border-(--hi-border) bg-(--hi-panel-muted) px-4 py-3">
-                    <p className="font-medium text-(--hi-text)">{pendingDeleteItem?.name}</p>
-                    <p className="mt-1 text-sm leading-6 text-(--hi-text-soft)">
-                        {t('vault.delete_warning', { defaultValue: 'This action cannot be undone. Remove the record only if you no longer need it in your private vault.' })}
-                    </p>
-                </div>
+                <p className="font-semibold wrap-anywhere">{pendingDeleteItem?.name}</p>
             </ConfirmDialog>
 
             <FloatingToast
@@ -2095,50 +1688,21 @@ export default function PersonalVault() {
                 onClose={() => setToast(null)}
             />
 
-            {photoViewer.open && (
-                <div className="vault-photo-backdrop fixed inset-0 z-50 flex items-center justify-center px-4 py-6" onClick={closePhotoViewer}>
-                    <div
-                        role="dialog"
-                        aria-modal="true"
-                        aria-labelledby="vault-photo-viewer-title"
-                        className="vault-photo-dialog w-full max-w-6xl p-4"
-                        onClick={(event) => event.stopPropagation()}
-                    >
-                        <div className="mb-4 flex items-start justify-between gap-4">
-                            <div className="min-w-0">
-                                <h2 id="vault-photo-viewer-title" className="truncate text-lg font-semibold text-(--hi-text)">
-                                    {photoViewer.title || t('items.form.photo')}
-                                </h2>
-                                {photoViewer.caption && (
-                                    <p className="mt-1 truncate text-sm text-(--hi-text-soft)">{photoViewer.caption}</p>
-                                )}
-                                <p className="mt-1 text-xs text-(--hi-text-muted)">{photoCopy.viewerHint}</p>
-                            </div>
-                            <button type="button" onClick={closePhotoViewer} className="btn-secondary inline-flex items-center gap-2">
-                                <XCircle className="h-4 w-4" />
-                                {t('common.close')}
-                            </button>
-                        </div>
-
-                        <div className="vault-photo-stage flex min-h-[320px] max-h-[78vh] items-center justify-center overflow-auto p-3">
-                            {photoViewer.loading ? (
-                                <div className="flex flex-col items-center gap-3 text-sm text-(--hi-text-soft)">
-                                    <div className="spinner"></div>
-                                    <p>{photoCopy.viewerLoading}</p>
-                                </div>
-                            ) : photoViewer.error ? (
-                                <p className="text-sm text-red-300">{photoViewer.error}</p>
-                            ) : (
-                                <img
-                                    src={photoViewer.url}
-                                    alt={photoViewer.caption || photoViewer.title || t('items.form.photo')}
-                                    className="max-h-[72vh] w-auto max-w-full object-contain"
-                                />
-                            )}
+            {photoViewer.open && createPortal(
+                <div role="dialog" aria-modal="true" aria-label={photoViewer.caption || photoViewer.title} className="viewer dark">
+                    <div className="viewer-stage" onClick={(event) => { if (!(event.target instanceof HTMLImageElement)) closePhotoViewer(); }}>
+                        <div className="viewer-media">
+                            {photoViewer.loading
+                                ? <p role="status"><span className="spinner" />{photoCopy.viewerLoading}</p>
+                                : photoViewer.error
+                                    ? <p role="alert">{photoViewer.error}</p>
+                                    : <img src={photoViewer.url} alt={photoViewer.caption || photoViewer.title || t('items.form.photo')} />}
                         </div>
                     </div>
-                </div>
+                    <button type="button" onClick={closePhotoViewer} className="round glass viewer-close" ref={glass} aria-label={t('common.close')} autoFocus><X /></button>
+                </div>,
+                document.body
             )}
-        </div>
+        </>
     );
 }

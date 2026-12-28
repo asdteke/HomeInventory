@@ -19,12 +19,12 @@ test('app window sidebar labels match the client locales', () => {
 });
 
 test('launcher sidebar and the app agree on the pages it may open', () => {
-  const rustRoutes = [...appWindow.slice(appWindow.indexOf('CONTENT_ROUTES')).matchAll(/"(\/[a-z-]*)"/g)].slice(0, 8).map(m => m[1]);
-  const clientRoutes = [...shell.slice(shell.indexOf('LAUNCHER_SHELL_ROUTES')).matchAll(/'(\/[a-z-]*)'/g)].slice(0, 8).map(m => m[1]);
+  const rustRoutes = [...appWindow.slice(appWindow.indexOf('CONTENT_ROUTES')).matchAll(/"(\/[a-z/-]*)"/g)].slice(0, 9).map(m => m[1]);
+  const clientRoutes = [...shell.slice(shell.indexOf('LAUNCHER_SHELL_ROUTES')).matchAll(/'(\/[a-z/-]*)'/g)].slice(0, 9).map(m => m[1]);
   assert.deepEqual(rustRoutes, clientRoutes);
-  for (const route of [...sidebar.matchAll(/route: '(\/[a-z-]*)'/g)].map(m => m[1])) {
+  for (const route of [...sidebar.matchAll(/route: '(\/[a-z/-]*)'/g)].map(m => m[1])) {
     assert.ok(clientRoutes.includes(route), `${route} is allowed by the app`);
   }
   // Inside the launcher window the app hides its own sidebar.
-  assert.match(layout, /\{!launcherShell && <aside/);
+  assert.match(layout, /\{!launcherShell && \(?\s*<aside/);
 });

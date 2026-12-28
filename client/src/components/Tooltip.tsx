@@ -7,6 +7,7 @@ export interface TooltipProps {
     side?: 'top' | 'right';
     className?: string;
     panelClassName?: string;
+    disabled?: boolean;
 }
 
 export default function Tooltip({
@@ -14,7 +15,8 @@ export default function Tooltip({
     children,
     side = 'top',
     className = '',
-    panelClassName = ''
+    panelClassName = '',
+    disabled = false
 }: TooltipProps) {
     const tooltipId = useId();
     const triggerRef = useRef<HTMLSpanElement>(null);
@@ -35,7 +37,7 @@ export default function Tooltip({
         if (!trigger) return;
 
         const triggerRect = trigger.getBoundingClientRect();
-        const panelWidth = panelRef.current?.getBoundingClientRect().width || 0;
+        const { width: panelWidth = 0, height: panelHeight = 0 } = panelRef.current?.getBoundingClientRect() || {};
         const viewportPadding = 16;
 
         if (side === 'right') {
@@ -50,10 +52,11 @@ export default function Tooltip({
 
         const halfPanel = panelWidth / 2;
         const centeredLeft = triggerRect.left + triggerRect.width / 2;
+        const fitsAbove = triggerRect.top - 8 - panelHeight >= 8;
         setPosition({
             left: Math.min(window.innerWidth - viewportPadding - halfPanel, Math.max(viewportPadding + halfPanel, centeredLeft)),
-            top: triggerRect.top - 8,
-            transform: 'translate(-50%, -100%)'
+            top: fitsAbove ? triggerRect.top - 8 : triggerRect.bottom + 8,
+            transform: fitsAbove ? 'translate(-50%, -100%)' : 'translate(-50%, 0)'
         });
     }, [side]);
 
@@ -86,18 +89,19 @@ export default function Tooltip({
             className={`group/tooltip relative inline-flex ${className}`.trim()}
             onMouseEnter={() => setIsOpen(true)}
             onMouseLeave={() => setIsOpen(false)}
-            onFocusCapture={() => setIsOpen(true)}
+            onClickCapture={() => setIsOpen(false)}
+            onFocusCapture={(event) => { if (event.target.matches(':focus-visible')) setIsOpen(true); }}
             onBlurCapture={(event) => {
                 if (!event.currentTarget.contains(event.relatedTarget as Node | null)) setIsOpen(false);
             }}
         >
             {child}
-            {isOpen && typeof document !== 'undefined' && createPortal(
+            {isOpen && !disabled && typeof document !== 'undefined' && createPortal(
                 <span
                     ref={panelRef}
                     id={tooltipId}
                     role="tooltip"
-                    className={`app-tooltip-panel pointer-events-none fixed z-10000 w-max max-w-[min(18rem,calc(100vw-2rem))] rounded-xl border border-(--hi-border) bg-(--hi-panel-strong) px-3 py-2 text-center text-xs font-medium leading-5 text-(--hi-text) shadow-(--hi-shadow-soft) sm:text-left ${panelClassName}`.trim()}
+                    className={`tooltip ${panelClassName}`.trim()}
                     style={{ left: position.left, top: position.top, transform: position.transform }}
                 >
                     {label}

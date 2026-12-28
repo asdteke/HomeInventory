@@ -19,8 +19,9 @@ pub(crate) fn open_url(url: &str) -> Result<(), String> {
 
     #[cfg(target_os = "windows")]
     let mut command = {
-        let mut command = ProcessCommand::new("cmd");
-        command.args(["/C", "start", "", url]);
+        // Not `cmd /C start`: a `&` in the address would run as a second command.
+        let mut command = ProcessCommand::new("rundll32");
+        command.args(["url.dll,FileProtocolHandler", url]);
         use std::os::windows::process::CommandExt;
         command.creation_flags(0x08000000); // CREATE_NO_WINDOW
         command

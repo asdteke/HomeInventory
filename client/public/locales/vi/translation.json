@@ -83,7 +83,16 @@
             "box": "Hộp",
             "no_box": "Không có hộp",
             "box_help": "Gán mục này vào một hộp. Khi được gán, nó theo vị trí đã lưu của hộp.",
-            "box_location_title": "Vị trí hộp sẽ được sử dụng"
+            "box_location_title": "Vị trí hộp sẽ được sử dụng",
+            "error_date": "Nhập ngày theo dạng ngày.tháng.năm.",
+            "error_price": "Nhập giá bằng số, tối đa hai chữ số thập phân.",
+            "error_currency": "Nhập mã tiền tệ.",
+            "error_warranty_start": "Thêm ngày bắt đầu bảo hành hoặc ngày hóa đơn.",
+            "error_warranty_duration": "Thêm thời hạn bảo hành.",
+            "date_format": "NN.TT.NNNN",
+            "pick_date": "chọn trên lịch",
+            "invoice_warranty": "Hóa đơn và bảo hành",
+            "file_limit": "PDF, ảnh hoặc văn bản, tối đa 10 MB"
         },
         "messages": {
             "quick_add_success": "✓ \"{{barcode}}\" đã được thêm nhanh - bạn có thể chỉnh sửa sau",
@@ -149,6 +158,15 @@
             "upload_error": "Không thể tải tệp lên.",
             "delete_error": "Không thể xóa tệp.",
             "delete_confirm": "Xóa tệp này?"
+        },
+        "quick": {
+            "title": "Thêm nhanh",
+            "open": "Có nhiều món? Dùng thêm nhanh",
+            "placeholder": "Pin x4",
+            "photos": "Ảnh",
+            "hint": "Bạn có thể dán cả danh sách, hoặc chọn nhiều ảnh rồi đặt tên từng ảnh.",
+            "added": "Đã thêm: {{count}}",
+            "failed": "Chưa lưu được"
         }
     },
     "common": {
@@ -210,7 +228,9 @@
         "record_count": "{{count}} bản ghi",
         "copied": "Đã sao chép",
         "print_copy_link": "Sao chép liên kết",
-        "print_launcher_hint": "Hộp thoại in không mở? Cửa sổ ứng dụng có thể không hỗ trợ in. Hãy sao chép liên kết trang này và mở trong trình duyệt để in hoặc lưu thành PDF."
+        "print_launcher_hint": "Hộp thoại in không mở? Cửa sổ ứng dụng có thể không hỗ trợ in. Hãy sao chép liên kết trang này và mở trong trình duyệt để in hoặc lưu thành PDF.",
+        "move": "Chuyển",
+        "undo": "Hoàn tác"
     },
     "auth": {
         "login": {
@@ -490,7 +510,7 @@
             "contains_email": "Mật khẩu không được chứa thông tin email của bạn"
         },
         "account_locked": "Quá nhiều lần đăng nhập thất bại. Vui lòng thử lại sau {{minutes}} phút.",
-        "password_guidance_v270": "Mật khẩu phải dài ít nhất {{min}} ký tự · 12+ ★"
+        "password_guidance_v270": "Cần ít nhất {{min}} ký tự. Nên dùng {{recommended}} ký tự trở lên; được dùng dấu cách."
     },
     "navigation": {
         "home": "Trang chủ",
@@ -560,7 +580,7 @@
             "title": "Trang chủ",
             "description_ready": "Tìm kiếm trong kho hàng của bạn, xem lại các bổ sung gần đây và nhanh chóng sang nhiệm vụ tiếp theo.",
             "description_empty": "Bắt đầu xây dựng một hồ sơ nhà yên tĩnh, có thể tìm kiếm từ một điểm khởi đầu rõ ràng.",
-            "loading_description": "Đang chuẩn bị chế độ xem nhà của bạn. Các mục mới thêm và tìm kiếm nhanh sẽ xuất hiện trong chốc lát."
+            "loading_description": "Đang chuẩn bị trang nhà của bạn."
         },
         "top_bar": {
             "beta": "Phiên bản Beta",
@@ -646,10 +666,10 @@
         "search_item": "Tìm Kiếm Mục",
         "alerts": {
             "expired_title": "Các mặt hàng đã hết hạn!",
-            "expired_desc": "Có {{count}} mặt hàng đã hết hạn trong kho của bạn. Vui lòng kiểm tra chúng để đảm bảo an toàn.",
+            "expired_desc": "Món đồ đã hết hạn: {{count}}.",
             "view_items": "Xem mặt hàng",
             "maintenance_title": "Các nhiệm vụ bảo trì quá hạn!",
-            "maintenance_desc": "Có {{count}} nhiệm vụ bảo trì quá hạn. Thực hiện bảo trì để kéo dài tuổi thọ của thiết bị.",
+            "maintenance_desc": "Công việc quá hạn: {{count}}.",
             "go_to_maintenance": "Đi đến Bảo trì",
             "low_stock_title": "Cảnh báo hàng tồn kho thấp",
             "low_stock_desc": "{{count}} mặt hàng đã giảm xuống dưới hạn mức tồn kho tối thiểu của bạn.",
@@ -871,7 +891,12 @@
             "skipped_boxes": "{{count}} hộp hiện có đã bị bỏ qua.",
             "preview_maintenance": "Nhiệm vụ bảo trì",
             "skipped_maintenance": "Đã bỏ qua {{count}} nhiệm vụ bảo trì hiện có.",
-            "restored_maintenance": "Đã khôi phục {{count}} nhiệm vụ bảo trì."
+            "restored_maintenance": "Đã khôi phục {{count}} nhiệm vụ bảo trì.",
+            "restore_row": "Khôi phục từ bản sao lưu",
+            "restore_row_detail": "Giữ bản ghi hiện có, thêm bản ghi còn thiếu.",
+            "choose_file": "Chọn tệp",
+            "open_log": "Xem",
+            "unlock_failed": "Sai cụm mật khẩu hoặc tệp bị hỏng."
         },
         "about": {
             "title": "Về ứng dụng",
@@ -980,7 +1005,8 @@
             "revoke_devices_desc": "Xóa tất cả các thiết bị đã nhớ, yêu cầu 2FA khi đăng nhập lần tiếp theo",
             "devices_revoked": "{{count}} thiết bị tin cậy đã bị xóa",
             "devices_error": "Không thể thu hồi các thiết bị",
-            "preparing_setup": "Chuẩn bị thiết lập trình xác thực của bạn..."
+            "preparing_setup": "Chuẩn bị thiết lập trình xác thực của bạn...",
+            "confirm_saved_first": "Hãy xác nhận đã lưu mã trước khi đóng."
         },
         "danger_zone": {
             "title": "Tài khoản",
@@ -1003,7 +1029,8 @@
             "security": "Bảo mật",
             "data": "Dữ liệu",
             "preferences": "Tùy chọn",
-            "about": "Giới thiệu"
+            "about": "Giới thiệu",
+            "borrow": "Yêu cầu mượn"
         },
         "workspace_section": {
             "eyebrow": "Tài khoản và nhà",
@@ -1077,6 +1104,11 @@
             "description": "Xem lại lịch sử được bảo vệ của các thay đổi mặt hàng, cập nhật kho, tệp đính kèm và hành động hàng loạt.",
             "encrypted_title": "Bản ghi hoạt động được lưu trữ được bảo vệ",
             "encrypted_body": "Các hành động và chi tiết hoạt động mới được lưu trữ được mã hóa trong cơ sở dữ liệu và chỉ được giải mã cho phiên hoạt động của bạn."
+        },
+        "install": {
+            "title": "Cài như một ứng dụng",
+            "apple": "Trong Safari, chạm Chia sẻ, rồi chọn Thêm vào Màn hình chính.",
+            "action": "Cài đặt"
         }
     },
     "inventory": {
@@ -1241,7 +1273,20 @@
             "item_label": "Nhãn mặt hàng"
         },
         "all_boxes": "Tất cả các hộp",
-        "box_filter_label": "Lọc theo hộp"
+        "box_filter_label": "Lọc theo hộp",
+        "show_results": "Hiện {{count}} món đồ",
+        "trash": {
+            "title": "Đã xóa gần đây",
+            "empty": "Chưa xóa mục nào gần đây",
+            "note": "Các mục được giữ ở đây {{count}} ngày, sau đó bị xóa vĩnh viễn.",
+            "empty_action": "Xóa tất cả",
+            "restore": "Khôi phục",
+            "restore_error": "Không thể khôi phục mục",
+            "purge": "Xóa vĩnh viễn",
+            "purge_confirm": "Ảnh và tệp đính kèm cũng bị xóa. Không thể hoàn tác.",
+            "deleted_one": "Đã xóa {{name}}",
+            "deleted_many": "Số mục đã xóa: {{count}}"
+        }
     },
     "categories": {
         "title": "Danh Mục",
@@ -1291,7 +1336,29 @@
         "update_error": "Lỗi cập nhật danh mục",
         "color_required": "Màu phải ở định dạng #RRGGBB",
         "empty_description": "Tạo một vài danh mục để các mục mới theo cùng một cấu trúc và dễ dàng xem lại sau.",
-        "empty_title": "Chưa có danh mục nào"
+        "empty_title": "Chưa có danh mục nào",
+        "icons": {
+            "general": "Chung",
+            "kitchen": "Nhà bếp",
+            "electronics": "Điện tử",
+            "hobbies": "Sở thích",
+            "furniture": "Nội thất",
+            "clothing": "Quần áo",
+            "books": "Sách",
+            "tools": "Dụng cụ",
+            "sports": "Thể thao",
+            "games": "Trò chơi",
+            "music": "Âm nhạc",
+            "garden": "Vườn",
+            "lighting": "Đèn",
+            "appliances": "Đồ gia dụng",
+            "cleaning": "Vệ sinh",
+            "repair": "Sửa chữa",
+            "bags": "Túi",
+            "health": "Sức khỏe",
+            "kids": "Trẻ em",
+            "gifts": "Quà tặng"
+        }
     },
     "rooms": {
         "title": "Phòng",
@@ -1533,7 +1600,11 @@
             "format_hint": "HTML được hỗ trợ. Ví dụ: <b>in đậm</b>, <i>nghiêng</i>, <a href=\"...\">liên kết</a>",
             "from_label": "Người gửi",
             "load_failed_title": "Công cụ email không thể tải",
-            "success_title": "Email đã được gửi"
+            "success_title": "Email đã được gửi",
+            "limit_label": "Giới hạn",
+            "recipient": "Người nhận",
+            "message_label": "Tin nhắn",
+            "limit_reached": "Đã đạt giới hạn gửi. Hãy thử lại sau một phút."
         },
         "overview": {
             "email_warning_title": "Giao email chưa được cấu hình",
@@ -1592,6 +1663,24 @@
                 "system": "Tình trạng hệ thống",
                 "system_body": "{{count}} giờ hoạt động",
                 "storage_chip": "{{count}} MB tải lên"
+            },
+            "tab": "Tổng quan",
+            "facts": {
+                "new_today": "Mới hôm nay",
+                "new_week": "Mới trong 7 ngày qua",
+                "locked": "Bị khóa đăng nhập",
+                "memberships": "Tư cách thành viên",
+                "join_requests": "Yêu cầu tham gia đang chờ",
+                "shared": "Được chia sẻ",
+                "private": "Riêng tư",
+                "lent": "Đang cho mượn",
+                "server": "Máy chủ",
+                "memory": "Bộ nhớ đã dùng",
+                "uptime": "Thời gian hoạt động",
+                "hours": "{{value}} giờ",
+                "uploads": "Tệp tải lên",
+                "email_ready": "Sẵn sàng",
+                "email_missing": "Chưa thiết lập"
             }
         },
         "meta": {
@@ -1624,226 +1713,52 @@
     },
     "landing": {
         "nav": {
-            "login": "Đăng nhập",
-            "features": "Tính năng",
-            "security": "Bảo mật",
-            "details": "Chi tiết"
+            "login": "Đăng nhập"
         },
-        "hero": {
-            "title_1": "Quản lý mọi thứ",
-            "title_2": "Trong ngôi nhà của bạn!",
-            "description": "Số hóa kho đồ trong nhà của bạn. Phân loại các món đồ, mời gia đình, và truy cập từ bất cứ đâu. Hiện đại, an toàn, và dễ sử dụng.",
-            "cta_start": "Bắt đầu",
-            "cta_register": "Tạo tài khoản",
-            "stat_free": "Miễn phí",
-            "stat_access": "Truy cập",
-            "free_badge": "Mã nguồn mở",
-            "badge": "HomeInventory v2.0 đã có mặt",
-            "cta_explore": "Khám phá các tính năng",
-            "cta_login": "Đăng nhập",
-            "stat_members": "Nhà chia sẻ",
-            "stat_vault": "Kho Riêng"
+        "title": "Biết rõ mọi thứ trong nhà đang ở đâu.",
+        "lead": "Chụp ảnh và chọn phòng. Khi cần máy khoan, chỉ việc tìm là thấy.",
+        "start": "Tạo tài khoản",
+        "search_label": "Tìm trong nhà mẫu",
+        "search_placeholder": "Thử xem: món đồ hoặc phòng",
+        "boxes": {
+            "title": "Xem trong hộp mà không cần mở.",
+            "text": "Dán nhãn lên hộp rồi quét bằng điện thoại. Hãy thử một trong các hộp này.",
+            "scan": "Quét nhãn"
         },
-        "features": {
-            "title": "Tại sao <1>HomeInventory</1>?",
-            "subtitle": "Tất cả các tính năng để đơn giản hóa quản lý nhà trong một nền tảng",
-            "items": {
-                "categorize": {
-                    "title": "Phân loại đồ vật",
-                    "desc": "Tổ chức tất cả các món đồ theo phòng và loại, tìm những gì bạn cần trong vài giây."
-                },
-                "family": {
-                    "title": "Mời gia đình với Chìa khóa nhà",
-                    "desc": "Mời các thành viên trong gia đình bằng chìa khóa nhà độc đáo của bạn, quản lý kho cùng nhau."
-                },
-                "access": {
-                    "title": "Truy cập từ bất cứ đâu",
-                    "desc": "Ở nhà, tại nơi làm việc, hay khi đi nghỉ - truy cập kho một cách an toàn từ bất cứ đâu."
-                },
-                "barcode": {
-                    "title": "Thêm nhanh bằng mã vạch",
-                    "desc": "Quét mã vạch sản phẩm, thông tin sẽ được điền tự động."
-                },
-                "security": {
-                    "title": "An toàn và riêng tư",
-                    "desc": "Dữ liệu của bạn được mã hóa và bảo vệ theo hạ tầng tuân thủ KVKK."
-                },
-                "backup": {
-                    "title": "Sao lưu & Xuất dữ liệu",
-                    "desc": "Sao lưu kho của bạn ở định dạng JSON, khôi phục bất cứ khi nào bạn muốn."
-                }
-            }
+        "loans": {
+            "title": "Nhớ ai đang giữ đồ.",
+            "text": "Ghi lại ai mượn và khi nào trả. Quá ngày bạn sẽ được nhắc."
         },
-        "cta_bottom": {
-            "title": "Bắt đầu sử dụng ngay!",
-            "description": "Tạo tài khoản miễn phí và số hóa kho nhà của bạn. Việc đăng ký chỉ mất vài giây.",
-            "button": "Đăng nhập"
+        "vault": {
+            "title": "Chỉ bạn đọc được kho của mình.",
+            "text": "Dữ liệu được mã hóa trên thiết bị của bạn. Máy chủ chỉ thấy những ký tự vô nghĩa.",
+            "you": "Bạn",
+            "server": "Máy chủ",
+            "passport": "Số hộ chiếu",
+            "door": "Mã cửa",
+            "wifi": "Mật khẩu Wi-Fi"
         },
-        "footer": {
-            "desc": "Nền tảng dễ dàng và an toàn để số hóa kho nhà của bạn.",
-            "links": "Liên kết nhanh",
-            "contact": "Liên hệ với chúng tôi",
-            "copyright": "© {{year}} {{brandName}}. Bảo lưu mọi quyền."
+        "own": {
+            "title": "Chạy trên máy tính của chính bạn.",
+            "text": "Dữ liệu ở lại với bạn. Miễn phí, mã nguồn mở, không thuê bao.",
+            "download": "Tải ứng dụng",
+            "server": "Máy chủ hoặc NAS",
+            "source": "Mã nguồn"
         },
-        "preview_privacy_notice": "Xem bản demo: không hiển thị dữ liệu người dùng thực.",
-        "sections": {
-            "capabilities": "KHẢ NĂNG SẢN PHẨM",
-            "capabilities_heading": "Mọi thứ bạn cần cho một ngôi nhà được quản lý tốt.",
-            "security_eyebrow": "Bảo mật cấp doanh nghiệp",
-            "security_heading": "Cuộc sống riêng tư của bạn vẫn được giữ kín.",
-            "recovery_setup": "Thiết lập khóa khôi phục",
-            "updated": "Cập nhật lần cuối 2 ngày trước",
-            "authenticator_required": "Yêu cầu ứng dụng Authenticator",
-            "about": "GIỚI THIỆU",
-            "workflow": "QUY TRÌNH LÀM VIỆC TẠI NHÀ",
-            "workflow_heading": "Một cách bình tĩnh hơn để quản lý những gì ngôi nhà của bạn chứa.",
-            "ready": "SẴN SÀNG BẮT ĐẦU",
-            "ready_heading": "Xây dựng một hệ thống gia đình yên tĩnh hơn, được tổ chức tốt hơn.",
-            "hero_vault_caption": "Mã hóa và bảo mật",
-            "security_status": "Hoạt động"
-        },
-        "about": {
-            "headline": "Một hệ thống mã nguồn mở, đa ngôn ngữ, ưu tiên bảo mật để quản lý hàng tồn kho trong nhà của bạn.",
-            "description": "HomeInventory không chỉ là một giao diện bóng bẩy; nó là một hệ thống thiết thực được xây dựng để sử dụng hàng ngày, từ quy trình mã vạch và QR đến chia sẻ, mượn, Kho lưu trữ cá nhân và sao lưu nhiều nhà."
-        },
-        "homeinventory": {
-            "hero": {
-                "statement": "Biết những gì bạn sở hữu. Tìm thấy chúng mà không gặp trở ngại.",
-                "statementAccent": "Kho chung cho hộ gia đình. Kho cá nhân chỉ dành cho bạn.",
-                "description": "Giữ đồ vật, bảo hành, tài liệu quan trọng và theo dõi việc mượn trong một nơi yên tĩnh. Nhìn thấy những gì trong nhà bạn chỉ với cái liếc mắt.",
-                "primaryCta": "Bắt đầu miễn phí",
-                "secondaryCta": "Xem sản phẩm",
-                "trustSignal": "Luồng đề xuất: tài khoản • trang chủ • phòng và danh mục • mục • sao lưu",
-                "searchPlaceholder": "Tìm kiếm một món đồ, phòng, hoặc mã vạch"
-            },
-            "heroInventoryRows": [
-                {
-                    "name": "Nồi chiên không dầu",
-                    "meta": "Quầy bếp • Bảo hành đến 08/2028",
-                    "state": null
-                },
-                {
-                    "name": "Bộ khoan",
-                    "meta": "Tủ đựng đồ • 14 món",
-                    "state": "Đang được mượn"
-                },
-                {
-                    "name": "Đơn vị lưới",
-                    "meta": "Kệ TV • Network node",
-                    "state": null
-                },
-                {
-                    "name": "Chìa khóa cửa dự phòng",
-                    "meta": "Ngăn kéo lối vào",
-                    "state": null
-                },
-                {
-                    "name": "PDF bảo hành nồi hơi",
-                    "meta": "Tài liệu • PDF đính kèm",
-                    "state": null
-                },
-                {
-                    "name": "Bộ lọc HEPA",
-                    "meta": "Phòng trẻ em • Thay 11/2026",
-                    "state": null
-                }
-            ],
-            "features": {
-                "eyebrow": "TẠI SAO HOMEINVENTORY",
-                "heading": "Biết rõ những gì bạn sở hữu giúp cuộc sống ở nhà dễ quản lý hơn.",
-                "description": "Danh sách chia sẻ giữ hàng tồn kho hàng ngày rõ ràng, trong khi Kho cá nhân giữ các hồ sơ nhạy cảm ngoài tầm nhìn."
-            },
-            "productLanes": [
-                {
-                    "eyebrow": "Hàng tồn kho chia sẻ",
-                    "title": "Xem những gì ngôi nhà của bạn chứa trong một nơi rõ ràng.",
-                    "description": "Sắp xếp các món đồ theo phòng, đính kèm bảo hành và ghi chú, và tìm những gì bạn cần trong vài giây.",
-                    "signal": "Sử dụng hàng ngày",
-                    "metric": "Tìm kiếm nhanh",
-                    "note": "Phòng • danh mục • ghi chú bảo hành"
-                },
-                {
-                    "eyebrow": "Theo dõi việc mượn",
-                    "title": "Luôn biết ai có gì trong nhà.",
-                    "description": "Những món đồ đã mượn vẫn ở trên hồ sơ, vì vậy không có gì bị thất lạc giữa những lần luân chuyển.",
-                    "signal": "Sử dụng chung",
-                    "metric": "Lịch sử rõ ràng",
-                    "note": "Thành viên trong gia đình • lịch sử mượn • theo dõi vệ sinh"
-                },
-                {
-                    "eyebrow": "Kho cá nhân",
-                    "title": "Hộ chiếu, giấy tờ và mã không xuất hiện trong tìm kiếm chia sẻ.",
-                    "description": "Hồ sơ nhạy cảm chỉ hiển thị với bạn và được giữ riêng khỏi danh sách hàng ngày.",
-                    "signal": "Hồ sơ cá nhân",
-                    "metric": "Chỉ bạn mới có thể xem chúng",
-                    "note": "Tài liệu • mã truy cập • ghi chú cá nhân"
-                }
-            ],
-            "security": {
-                "eyebrow": "SỬ DỤNG MỘT CÁCH TỰ TIN",
-                "heading": "Tìm kiếm chia sẻ không bao giờ truy cập vào hồ sơ cá nhân.",
-                "description": "Két cá nhân được giữ riêng khỏi kho hàng chia sẻ và được bảo vệ bằng nhiều lớp bảo mật tài khoản.",
-                "bullets": [
-                    "Các trường nhạy cảm được xử lý riêng và lưu trữ an toàn.",
-                    "Bảo vệ truy cập bằng 2FA, mã dự phòng và các thiết bị tin cậy."
-                ]
-            },
-            "about": {
-                "eyebrow": "BẠN KIỂM SOÁT MỌI THỨ",
-                "heading": "HomeInventory được thiết kế để mang lại cảm giác yên tĩnh, hữu ích và đáng tin cậy trong cuộc sống hàng ngày.",
-                "description": "Ưu tiên là giúp bạn biết những gì bạn sở hữu và nhanh chóng tiếp cận thông tin chính xác. Tính minh bạch về kỹ thuật vẫn được cung cấp, nhưng không cần phải dẫn dắt câu chuyện.",
-                "pills": [
-                    "Create account",
-                    "Sử dụng chung trong gia đình",
-                    "Tìm kiếm nhanh",
-                    "Kho cá nhân"
-                ],
-                "strips": [
-                    {
-                        "title": "Create the first account",
-                        "description": "Mọi thứ hiện tại đều miễn phí; bạn có thể sử dụng tất cả các tính năng của HomeInventory mà không phải trả tiền.",
-                        "number": "01"
-                    },
-                    {
-                        "title": "Luồng sử dụng chung trong gia đình",
-                        "description": "Các thành viên trong gia đình có thể xem và duy trì cùng một kho hàng trong gia đình cùng nhau.",
-                        "number": "02"
-                    },
-                    {
-                        "title": "Tài liệu và bảo hành",
-                        "description": "Giữ biên lai, chi tiết bảo hành và ghi chú dịch vụ gần mỗi món đồ.",
-                        "number": "03"
-                    },
-                    {
-                        "title": "Hồ sơ cá nhân vẫn được giữ riêng",
-                        "description": "Thông tin nhạy cảm sẽ không xuất hiện trong danh sách chia sẻ và chỉ hiển thị với bạn.",
-                        "number": "04"
-                    }
-                ],
-                "advanced": {
-                    "eyebrow": "Chi tiết kỹ thuật",
-                    "title": "Minh bạch theo thiết kế, lặng lẽ ở nền.",
-                    "description": "Dành cho bất kỳ ai quan tâm đến cấu hình nền tảng, HomeInventory vẫn giữ lõi mã nguồn mở, giấy phép MIT và khả năng tự lưu trữ như các chi tiết hỗ trợ.",
-                    "link": "Xem chi tiết kỹ thuật trên GitHub"
-                }
-            },
-            "cta": {
-                "eyebrow": "BẮT ĐẦU NGAY HÔM NAY",
-                "heading": "Tạo phòng đầu tiên của bạn. Thêm món đồ đầu tiên của bạn.",
-                "description": "Bắt đầu miễn phí, và chỉ mất vài phút thư giãn để xây dựng một hệ thống nhà rõ ràng hơn."
-            },
-            "security_panel": {
-                "eyebrow": "Truy cập theo phạm vi",
-                "title": "Hồ sơ riêng tư không bao giờ xuất hiện trong danh sách được chia sẻ",
-                "description": "Hộ chiếu, giấy tờ, và mã truy cập vẫn được giữ riêng biệt với kho hàng được chia sẻ. Dữ liệu kho được lưu trữ dưới dạng mã hóa.",
-                "vault_scope": "Phạm vi kho",
-                "identity_docs": "Tài liệu định danh",
-                "identity_docs_meta": "Hộ chiếu, giấy tờ tùy thân",
-                "property_records": "Hồ sơ tài sản",
-                "property_records_meta": "Giấy chứng nhận quyền sở hữu, hợp đồng thuê",
-                "access_codes": "Mã truy cập",
-                "access_codes_meta": "Mật khẩu, mã PIN"
-            }
+        "end": "Bắt đầu với một căn phòng.",
+        "demo": {
+            "drill": "Máy khoan pin",
+            "camera": "Máy ảnh",
+            "plant": "Cây lưỡi hổ",
+            "headphones": "Tai nghe",
+            "kettle": "Ấm đun nước",
+            "guitar": "Đàn guitar mộc",
+            "suitcase": "Va li",
+            "lamp": "Đèn bàn",
+            "radio": "Đài radio",
+            "books": "Sách nấu ăn",
+            "mug": "Cốc",
+            "bottle": "Dầu ô liu"
         }
     },
     "intro": {
@@ -1939,7 +1854,8 @@
         "local_not_found": "Không có trong kho của bạn",
         "local_not_found_msg": "Bạn có thể sử dụng mã vạch như hiện tại hoặc chọn tìm kiếm sản phẩm trực tuyến.",
         "search_online": "Tìm kiếm trực tuyến",
-        "online_search_privacy": "Tìm kiếm trực tuyến sẽ kiểm tra cơ sở dữ liệu sản phẩm công cộng để tìm mã vạch này."
+        "online_search_privacy": "Tìm kiếm trực tuyến sẽ kiểm tra cơ sở dữ liệu sản phẩm công cộng để tìm mã vạch này.",
+        "torch": "Đèn pin"
     },
     "item_qr": {
         "hint_mobile": "📱 Quét mã QR này bằng điện thoại của bạn để truy cập mục nhanh chóng",
@@ -2487,7 +2403,8 @@
         "joined": "Bạn đã tham gia nhà",
         "invalid_key": "Khóa nhà không hợp lệ",
         "members_loaded": "Đã tải thành viên nhà",
-        "key_copied": "Đã sao chép khóa nhà"
+        "key_copied": "Đã sao chép khóa nhà",
+        "unplaced": "Chưa có phòng"
     },
     "errors": {
         "generic": "Đã xảy ra lỗi",
@@ -2667,7 +2584,8 @@
             "has_tasks": "{{count}} Nhiệm vụ",
             "new_item_warning_title": "Lưu mục đang chờ",
             "new_item_warning_desc": "Bạn phải lưu mục này trước để thêm lịch bảo trì.",
-            "manage_desc": "Quản lý lịch bảo trì cho thiết bị hoặc mục này."
+            "manage_desc": "Quản lý lịch bảo trì cho thiết bị hoặc mục này.",
+            "frequency_hint": "Để trống nếu chỉ làm một lần"
         },
         "fields": {
             "task_name": "Tên nhiệm vụ",
@@ -2687,7 +2605,8 @@
         },
         "detail_card_desc": "Theo dõi bảo trì định kỳ hoặc một lần được lên lịch cho mục này.",
         "no_tasks": "Không có nhiệm vụ bảo trì nào được gán cho mục này.",
-        "confirm_delete": "Nhiệm vụ này sẽ bị xóa. Bạn có chắc không?"
+        "confirm_delete": "Nhiệm vụ này sẽ bị xóa. Bạn có chắc không?",
+        "group_planned": "Đã lên kế hoạch"
     },
     "error_boundary": {
         "title": "Một cái gì đó cần được làm mới",
@@ -2719,7 +2638,8 @@
             "box_updated": "Hộp đã cập nhật",
             "box_archived": "Hộp đã lưu trữ",
             "box_restored": "Hộp đã khôi phục",
-            "box_deleted": "Hộp đã xóa"
+            "box_deleted": "Hộp đã xóa",
+            "item_restored": "Đã khôi phục mục"
         },
         "box": "Hộp",
         "box_with_id": "Hộp #{{id}}"
@@ -2767,7 +2687,9 @@
             "borrow_close_title": "Vay lợi nhuận đến hạn sớm",
             "date_body": "{{item}}: {{date}}",
             "remaining_body": "{{item}}: {{count}} ngày còn lại ({{date}})"
-        }
+        },
+        "group_urgent": "Khẩn cấp",
+        "group_next": "Tiếp theo"
     },
     "service": {
         "title": "Trung tâm dịch vụ và bảo hành",
@@ -3051,5 +2973,29 @@
             "unknown_origin": "Khóa truy cập không khả dụng tại địa chỉ này.",
             "unsupported_browser": "Trình duyệt này không hỗ trợ khóa truy cập."
         }
+    },
+    "home": {
+        "title": "Nhà của tôi",
+        "attention": "Cần xem",
+        "running_low": "Sắp hết"
+    },
+    "palette": {
+        "title": "Tìm kiếm",
+        "placeholder": "Tìm món đồ, phòng hoặc trang",
+        "recent": "Mới thêm",
+        "show_all": "Xem tất cả kết quả",
+        "actions": "Thao tác",
+        "add_named": "Thêm “{{name}}”",
+        "pages": "Trang"
+    },
+    "offline": {
+        "title": "Không có kết nối",
+        "body": "Không thể kết nối đến máy chủ {{brandName}} của bạn. Trang sẽ tự mở khi có kết nối lại."
+    },
+    "report": {
+        "title": "Báo cáo giá trị",
+        "covered": "Mục có giá: {{priced}} / {{total}}",
+        "csv": "Bảng tính",
+        "unpriced": "Chưa có giá"
     }
 }

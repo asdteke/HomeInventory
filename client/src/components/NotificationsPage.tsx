@@ -1,132 +1,78 @@
-import { useEffect, useMemo, useState } from 'react';
-import axios from 'axios';
-import { Link } from 'react-router';
+import { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { AlertTriangle, ArrowUpRight, Bell, CheckCircle2, Clock, Package, ShieldCheck, Wrench } from 'lucide-react';
-import { LoadingState } from './ProductUI';
-import '../operations-v25.css';
+import ItemThumb from './ItemThumb';
+import PageLink from './PageLink';
+import { EmptyState, LoadingState } from './ProductUI';
+import { fetchWithCache, getCachedData, hasCache } from '../utils/apiCache';
+import { formatBorrowDate } from '../utils/borrowFormatting';
+import { formatRelativeDay } from '../utils/relativeDay';
+import { getRequestErrorMessage } from '../utils/httpRequests';
 
-const TYPE_ICON: Record<string, any> = {
-    stock: Package,
-    expiry: Clock,
-    warranty: ShieldCheck,
-    maintenance: Wrench,
-    borrow: Bell
-};
+const NOTICES_URL = '/api/notifications';
 
-function severityClass(severity: string) {
-    if (severity === 'danger') {
-        return 'is-danger';
-    }
-    if (severity === 'warning') {
-        return 'is-warning';
-    }
-    return 'is-info';
+function NoticeRow({ notice }: { notice: any }) {
+    const { t, i18n } = useTranslation();
+    const language = i18n.resolvedLanguage || i18n.language || 'en';
+    const title = notice.titleKey ? t(notice.titleKey, { ...(notice.titleParams || {}), defaultValue: notice.title }) : notice.title;
+    const body = notice.bodyKey ? t(notice.bodyKey, { ...(notice.bodyParams || {}), defaultValue: notice.body }) : notice.body;
+    const isStock = notice.type === 'stock';
+    return (
+        <PageLink to={notice.target || '/items'} heroId={notice.item?.id} title={body}>
+            <ItemThumb className="is-small" src={notice.item?.thumbnail_path} icon={notice.item?.category_icon} heroId={notice.item?.id} />
+            <span className="todo-copy">
+                <strong>{notice.item?.name || title}</strong>
+                <small>{notice.item ? (notice.task || title) : body}</small>
+            </span>
+            <span className={`todo-due ${notice.severity === 'danger' || isStock ? 'is-warn' : ''}`} title={notice.date && formatBorrowDate(notice.date, language)}>
+                {isStock ? `${notice.quantity}/${notice.min_quantity}` : formatRelativeDay(notice.date, language)}
+            </span>
+        </PageLink>
+    );
 }
 
 export default function NotificationsPage() {
     const { t } = useTranslation();
-    const [notifications, setNotifications] = useState<any[]>([]);
-    const [summary, setSummary] = useState<any>({});
-    const [loading, setLoading] = useState(true);
+    const [notices, setNotices] = useState<any[]>(() => getCachedData(NOTICES_URL)?.notifications || []);
+    const [loading, setLoading] = useState(!hasCache(NOTICES_URL));
+    const [failure, setFailure] = useState('');
 
     useEffect(() => {
-        let mounted = true;
-        const load = async () => {
-            setLoading(true);
-            try {
-                const response = await axios.get('/api/notifications');
-                if (mounted) {
-                    setNotifications(response.data.notifications || []);
-                    setSummary(response.data.summary || {});
-                }
-            } finally {
-                if (mounted) {
-                    setLoading(false);
-                }
-            }
-        };
+        let active = true;
+        fetchWithCache(NOTICES_URL, (data) => active && setNotices(data.notifications || []))
+            .catch((error) => active && setFailure(getRequestErrorMessage(error, t('common.server_error'))))
+            .finally(() => active && setLoading(false));
+        return () => { active = false; };
+    }, [t]);
 
-        load();
-        return () => {
-            mounted = false;
-        };
-    }, []);
+    if (loading) return <LoadingState title={t('common.loading')} />;
 
-    const meta = useMemo(() => ([
-        { label: t('notifications.meta_total', { count: summary.total || 0, defaultValue: '{{count}} bildirim' }), tone: 'default' as const },
-        ...(summary.danger ? [{ label: t('notifications.meta_urgent', { count: summary.danger, defaultValue: '{{count}} acil' }), tone: 'warning' as const }] : [])
-    ]), [summary, t]);
-
-    if (loading) {
-        return <LoadingState title={t('common.loading')} />;
-    }
+    const urgent = notices.filter((notice) => notice.severity === 'danger');
+    const next = notices.filter((notice) => notice.severity !== 'danger');
 
     return (
-        <div className="operations-page-v25 animate-fade-in">
-            <header className="operations-intro-v25">
-                <div className="operations-intro-copy-v25">
-                    <span className="operations-hero-icon-v25 is-info" aria-hidden="true">
-                        <Bell />
-                    </span>
-                    <div>
-                        <h1>{t('notifications.title', { defaultValue: 'Bildirim Merkezi' })}</h1>
-                        <p>{t('notifications.description', { defaultValue: 'Stok, garanti, bakım, son kullanma ve ödünç iade uyarıları.' })}</p>
-                    </div>
-                </div>
-                <div className="operations-intro-meta-v25" aria-label={t('notifications.title', { defaultValue: 'Bildirim Merkezi' })}>
-                    {meta.map((item) => (
-                        <span key={item.label} className={item.tone === 'warning' ? 'is-warning' : ''}>{item.label}</span>
-                    ))}
-                </div>
-            </header>
-
-            <section className="operations-workspace-v25" aria-live="polite">
-                {notifications.length === 0 ? (
-                    <div className="operations-inline-empty-v25">
-                        <span className="operations-empty-icon-v25"><CheckCircle2 /></span>
-                        <div>
-                            <h2>{t('notifications.empty_title', { defaultValue: 'Şu an ilgilenmeniz gereken bir uyarı yok' })}</h2>
-                            <p>{t('notifications.empty_desc', { defaultValue: 'Düşük stok, yaklaşan tarih veya gecikmiş bakım olduğunda burada görünecek.' })}</p>
-                        </div>
-                        <Link to="/items" className="btn-secondary">{t('navigation.inventory')}</Link>
-                    </div>
-                ) : (
-                    <div className="operations-list-v25">
-                    {notifications.map((notification) => {
-                        const Icon = TYPE_ICON[notification.type] || AlertTriangle;
-                        const title = notification.titleKey
-                            ? t(notification.titleKey, {
-                                ...(notification.titleParams || {}),
-                                defaultValue: notification.title
-                            })
-                            : notification.title;
-                        const body = notification.bodyKey
-                            ? t(notification.bodyKey, {
-                                ...(notification.bodyParams || {}),
-                                defaultValue: notification.body
-                            })
-                            : notification.body;
-                        return (
-                            <Link
-                                key={notification.id}
-                                to={notification.target || '/items'}
-                                className="operations-row-v25 group"
-                            >
-                                <span className={`operations-row-icon-v25 ${severityClass(notification.severity)}`}>
-                                    <Icon />
-                                </span>
-                                <span className="operations-row-copy-v25">
-                                    <strong>{title}</strong>
-                                    <span>{body}</span>
-                                </span>
-                                <ArrowUpRight className="operations-row-arrow-v25" aria-hidden="true" />
-                            </Link>
-                        );
-                    })}
-                    </div>
+        <>
+            <h1 className="page-title-lg clear-top truncate">{t('navigation.notifications')}</h1>
+            <div aria-live="polite">
+                {notices.length === 0 && (
+                    <EmptyState
+                        title={failure || t('notifications.empty_title')}
+                        description={failure ? undefined : t('notifications.empty_desc')}
+                        actions={<PageLink to="/items" className="btn-secondary">{t('navigation.inventory')}</PageLink>}
+                    />
                 )}
-            </section>
-        </div>
+                {urgent.length > 0 && (
+                    <section aria-labelledby="notices-urgent">
+                        <div className="heading-row is-first"><h2 id="notices-urgent">{t('notifications.group_urgent', { defaultValue: 'Urgent' })}</h2></div>
+                        <div className="todo">{urgent.map((notice) => <NoticeRow key={notice.id} notice={notice} />)}</div>
+                    </section>
+                )}
+                {next.length > 0 && (
+                    <section aria-labelledby="notices-next">
+                        <div className={`heading-row ${urgent.length ? '' : 'is-first'}`}><h2 id="notices-next">{t('notifications.group_next', { defaultValue: 'Next up' })}</h2></div>
+                        <div className="todo">{next.map((notice) => <NoticeRow key={notice.id} notice={notice} />)}</div>
+                    </section>
+                )}
+            </div>
+        </>
     );
 }

@@ -83,7 +83,16 @@
             "box": "Bhokisi",
             "no_box": "Hapana bhokisi",
             "box_help": "Sanganisa chinhu ichi nebhokisi rimwe. Panguva yacho, chinotevera nzvimbo yakapihwa yebhokisi.",
-            "box_location_title": "Nzvimbo yebhokisi ichashandiswa"
+            "box_location_title": "Nzvimbo yebhokisi ichashandiswa",
+            "error_date": "Nyora zuva sezuva.mwedzi.gore.",
+            "error_price": "Nyora mutengo senhamba ine madhesimari asingapfuuri maviri.",
+            "error_currency": "Nyora kodhi yemari.",
+            "error_warranty_start": "Isa zuva rekutanga kwewaranti kana reinivhoisi.",
+            "error_warranty_duration": "Isa kureba kwewaranti.",
+            "date_format": "ZZ.MM.GGGG",
+            "pick_date": "sarudza pakarenda",
+            "invoice_warranty": "Invoisi newaranti",
+            "file_limit": "PDF, mufananidzo kana zvinyorwa, kusvika 10 MB"
         },
         "messages": {
             "quick_add_success": "✓ \"{{barcode}}\" yakawedzerwa nekukurumidza - unogona kugadzirisa gare gare",
@@ -149,6 +158,15 @@
             "upload_error": "Mafaira haana kukwanisa kurodhwa.",
             "delete_error": "Faira haina kukwanisa kudzimwa.",
             "delete_confirm": "Dzima faira iri here?"
+        },
+        "quick": {
+            "title": "Wedzera nekukurumidza",
+            "open": "Zvakawanda here? Wedzera nekukurumidza",
+            "placeholder": "Mabhatiri x4",
+            "photos": "Mifananidzo",
+            "hint": "Unogona kunama rondedzero yese, kana kusarudza mifananidzo yakawanda woipa mazita umwe neumwe.",
+            "added": "Zvawedzerwa: {{count}}",
+            "failed": "Hazvina kuchengetwa"
         }
     },
     "common": {
@@ -210,7 +228,9 @@
         "record_count": "{{count}} marekodhi",
         "copied": "Copied",
         "print_copy_link": "Copy link",
-        "print_launcher_hint": "No print dialog opened? The app window may not support printing. Copy this page link and open it in your browser to print or save as PDF."
+        "print_launcher_hint": "No print dialog opened? The app window may not support printing. Copy this page link and open it in your browser to print or save as PDF.",
+        "move": "Fambisa",
+        "undo": "Dzosera"
     },
     "auth": {
         "login": {
@@ -490,7 +510,7 @@
             "contains_email": "Password haifanire kunge iine ruzivo rwako rweemail"
         },
         "account_locked": "Kuedza kupinda kwakundikana kwakawanda. Ndapota edzazve mumaminitsi {{minutes}}.",
-        "password_guidance_v270": "Pasiwedhi inofanira kuva nemavara anosvika {{min}} kana kupfuura · 12+ ★"
+        "password_guidance_v270": "Mavara asingapfuuri pasi pe{{min}}. Tinokurudzira {{recommended}} kana kupfuura; nzvimbo dzisina chinhu dzinobvumirwa."
     },
     "navigation": {
         "home": "Kumba",
@@ -503,7 +523,7 @@
         "admin_panel": "Bhodhi reAdmin",
         "logout": "Kubuda",
         "menu": "Menyu",
-        "personal_vault": "Pahofisi Yemunhu",
+        "personal_vault": "Bhokisi Rakavanzika",
         "borrow_requests": "Kukumbira Kwekukwereta",
         "scan_item_qr": "QR yezvinhu",
         "logout_aria": "Buda muaccount yako",
@@ -560,7 +580,7 @@
             "title": "Peji rekutanga",
             "description_ready": "Tsvaga zvinhu zviri muinventory yako, ongorora zvangowedzerwa nguva pfupi yadarika, uye pindira nokukurumidza pabasa rinotevera.",
             "description_empty": "Tanga kuvaka rekodhi yakadzikama, inogona kutsvakwa yemumba kubva pane imwe nzvimbo yakajeka yekutanga.",
-            "loading_description": "Kugadzirira maonero emumba mako. Zvinongedzo zvichangoburwa uye kutsvaga nekukurumidza zvichaonekwa mumaawa mashoma."
+            "loading_description": "Tiri kugadzirira maonero emba yako."
         },
         "top_bar": {
             "beta": "Beta",
@@ -646,10 +666,10 @@
         "search_item": "Tsvaga Chinhu",
         "alerts": {
             "expired_title": "Zvinhu Zvasvitswa Nguva Yazvo!",
-            "expired_desc": "Kune {{count}} zvinhu zvapera nguva muzvitoro zvako. Ndapota zviongororei kuti muve vakachengeteka.",
+            "expired_desc": "Zvinhu zvapera nguva: {{count}}.",
             "view_items": "Ona Zvinhu",
             "maintenance_title": "Mabasa Ekuramba Akapfuura Nguva Yokugadzirisa!",
-            "maintenance_desc": "Pane mabasa ekugadzirisa akasara {{count}}. Ita kugadzirisa kuti uwedzere hupenyu hwezvishandiso zvako.",
+            "maintenance_desc": "Mabasa anonoka: {{count}}.",
             "go_to_maintenance": "Enda kuKugadzirisa",
             "low_stock_title": "Yambiro yeStock Shoma",
             "low_stock_desc": "{{count}} zvinhu zvaderera kupfuura muganhu wako wepasi we stock.",
@@ -871,7 +891,12 @@
             "skipped_boxes": "{{count}} mabhokisi aripo akasvetwa.",
             "preview_maintenance": "Mabasa ekuchengetedza",
             "skipped_maintenance": "{{count}} mabasa ekuchengetedza aripo akasvetwa.",
-            "restored_maintenance": "{{count}} mabasa ekuchengetedza adzoserwa."
+            "restored_maintenance": "{{count}} mabasa ekuchengetedza adzoserwa.",
+            "restore_row": "Dzosa kubva kubhakapu",
+            "restore_row_detail": "Marekodhi aripo anochengetwa, asipo anowedzerwa.",
+            "choose_file": "Sarudza faira",
+            "open_log": "Ona",
+            "unlock_failed": "Mutsara wakavanzika hausiwo, kana kuti faira rakakuvara."
         },
         "about": {
             "title": "Nezve Chikumbiro",
@@ -980,7 +1005,8 @@
             "revoke_devices_desc": "Bvisa zvishandiso zvese zvakayeukwa, zvinoda 2FA pakupinda kunotevera",
             "devices_revoked": "{{count}} chishandiso(s) chakavimbika chabviswa",
             "devices_error": "Kukundikana kubvisa zvishandiso",
-            "preparing_setup": "Kugadzirira yako Authenticator Setup ..."
+            "preparing_setup": "Kugadzirira yako Authenticator Setup ...",
+            "confirm_saved_first": "Simbisa kuti wachengeta makodhi usati wavhara."
         },
         "danger_zone": {
             "title": "Akaunti",
@@ -1003,7 +1029,8 @@
             "security": "Chengetedzo",
             "data": "Dhata",
             "preferences": "Zvido",
-            "about": "Nezve"
+            "about": "Nezve",
+            "borrow": "Zvikumbiro zvekukwereta"
         },
         "workspace_section": {
             "eyebrow": "Akaunti nemisha",
@@ -1077,6 +1104,11 @@
             "description": "Ongorora nhoroondo yakadzivirirwa yeshanduko dzezvinhu, kugadziridzwa kwezvitoro, zvinyorwa, uye zviito zvebulk.",
             "encrypted_title": "Zvinyorwa zvechiitiko zvakachengetwa zvadzivirirwa",
             "encrypted_body": "Maitiro matsva ebasa uye ruzivo zvakachengetwa zvakavharidzirwa mudhatabhesi uye zvinongoburitswa panguva yesesheni yako iripo."
+        },
+        "install": {
+            "title": "Isa seapp",
+            "apple": "MuSafari, baya Share, wobva wabaya Add to Home Screen.",
+            "action": "Isa"
         }
     },
     "inventory": {
@@ -1241,7 +1273,20 @@
             "item_label": "Chiratidzo cheChinhu"
         },
         "all_boxes": "Mabhokisi ese",
-        "box_filter_label": "Sarudza nebhokisi"
+        "box_filter_label": "Sarudza nebhokisi",
+        "show_results": "Ratidza zvinhu {{count}}",
+        "trash": {
+            "title": "Zvichangobviswa",
+            "empty": "Hapana chichangobviswa",
+            "note": "Zvinhu zvinogara pano mazuva {{count}}, zvobva zvabviswa zvachose.",
+            "empty_action": "Bvisa zvese",
+            "restore": "Dzosa",
+            "restore_error": "Chinhu hachina kukwanisa kudzoserwa",
+            "purge": "Bvisa zvachose",
+            "purge_confirm": "Mifananidzo nemafaira akabatanidzwa zvichabviswawo. Izvi hazvidzoserwi.",
+            "deleted_one": "{{name}} chabviswa",
+            "deleted_many": "Zvinhu zvabviswa: {{count}}"
+        }
     },
     "categories": {
         "title": "Zvikamu",
@@ -1291,7 +1336,29 @@
         "update_error": "Pane chakanganisika pakuvandudza chikamu",
         "color_required": "Ruvara runofanira kuva mufomati ye #RRGGBB",
         "empty_description": "Gadzira zvimwe zvikamu kuti zvinhu zvitsva zvitevedzere chimiro chimwe uye zvive nyore kuongorora gare gare.",
-        "empty_title": "Hapana zvikamu parizvino"
+        "empty_title": "Hapana zvikamu parizvino",
+        "icons": {
+            "general": "Zvakawanda",
+            "kitchen": "Kicheni",
+            "electronics": "Zvemagetsi",
+            "hobbies": "Zvekuvaraidza",
+            "furniture": "Fenicha",
+            "clothing": "Zvipfeko",
+            "books": "Mabhuku",
+            "tools": "Maturusi",
+            "sports": "Mitambo yemuviri",
+            "games": "Mitambo",
+            "music": "Mimhanzi",
+            "garden": "Gadheni",
+            "lighting": "Mwenje",
+            "appliances": "Michina yemumba",
+            "cleaning": "Kuchenesa",
+            "repair": "Kugadzirisa",
+            "bags": "Mabhegi",
+            "health": "Utano",
+            "kids": "Vana",
+            "gifts": "Zvipo"
+        }
     },
     "rooms": {
         "title": "Imba",
@@ -1533,7 +1600,11 @@
             "format_hint": "HTML inotsigirwa. Semuenzaniso: <b>bold</b>, <i>italic</i>, <a href=\"...\">link</a>",
             "from_label": "Anotumira",
             "load_failed_title": "Zvishandiso zveemail hazvina kukwanisa kurodha",
-            "success_title": "Email yatumwa"
+            "success_title": "Email yatumwa",
+            "limit_label": "Muganhu",
+            "recipient": "Anogamuchira",
+            "message_label": "Meseji",
+            "limit_reached": "Wasvika pamuganhu wekutumira. Edza zvakare mushure meminiti."
         },
         "overview": {
             "email_warning_title": "Kuendesa maemail hakugadziriswe",
@@ -1592,6 +1663,24 @@
                 "system": "Hutano hweSistimu",
                 "system_body": "{{count}} maawa ekumhanya",
                 "storage_chip": "{{count}} MB zvataurwa"
+            },
+            "tab": "Tarisiro yese",
+            "facts": {
+                "new_today": "Vatsva nhasi",
+                "new_week": "Vatsva mumazuva 7 apfuura",
+                "locked": "Kupinda kwakakiyiwa",
+                "memberships": "Unhengo",
+                "join_requests": "Zvikumbiro zvekujoina zvakamirira",
+                "shared": "Zvakagovaniswa",
+                "private": "Zvepachivande",
+                "lent": "Zvakakweretwa",
+                "server": "Sevha",
+                "memory": "Kushandiswa kwememori",
+                "uptime": "Nguva yekushanda",
+                "hours": "Maawa {{value}}",
+                "uploads": "Mafaira akaiswa",
+                "email_ready": "Zvakagadzirira",
+                "email_missing": "Hazvisati zvarongwa"
             }
         },
         "meta": {
@@ -1624,226 +1713,52 @@
     },
     "landing": {
         "nav": {
-            "login": "Pinda Mukati",
-            "features": "Zvimiro",
-            "security": "Kuchengeteka",
-            "details": "Mashoko"
+            "login": "Pinda Mukati"
         },
-        "hero": {
-            "title_1": "Ronga Zvose",
-            "title_2": "Kumba Kwako!",
-            "description": "Shandura zvinyorwa zvemumba zvako kuita zvemagetsi. Rongedza zvinhu, kukoka mhuri, uye uwane kubva kune chero kupi zvako. Zvemazuva ano, zvakachengeteka, uye zviri nyore kushandisa.",
-            "cta_start": "Tanga Izvozvi",
-            "cta_register": "Gadzira Akaunti",
-            "stat_free": "Pasina Muripo",
-            "stat_access": "Pinda Mukati",
-            "free_badge": "Vhura Sosi",
-            "badge": "HomeInventory v2.0 yasvika",
-            "cta_explore": "Ongorora Zvimiro",
-            "cta_login": "Pinda",
-            "stat_members": "Dzimba dzakagoverwa",
-            "stat_vault": "Vharuvhu Yemunhu"
+        "title": "Ziva kuti chinhu chose chiri mumba mako chiri kupi.",
+        "lead": "Tora mufananidzo wosarudza kamuri. Kana uchida dhirii, ingoritsvaga.",
+        "start": "Gadzira akaundi",
+        "search_label": "Tsvaga mumba yemuenzaniso",
+        "search_placeholder": "Edza: chinhu kana kamuri",
+        "boxes": {
+            "title": "Ona zviri mubhokisi usingarivhuri.",
+            "text": "Namira rebhuri pariri woriskena nefoni yako. Edza rimwe remaya.",
+            "scan": "Skena rebhuri"
         },
-        "features": {
-            "title": "Sei <1>HomeInventory</1>?",
-            "subtitle": "Zvese zvinhu zvinokubatsira kuronga imba mumunda mumwechete",
-            "items": {
-                "categorize": {
-                    "title": "Rongedza Zvinhu",
-                    "desc": "Ronga zvinhu zvose nemakamuri uye zvikamu, uwane zvaunoda mumasekonzi."
-                },
-                "family": {
-                    "title": "Kukoka Mhuri neKi ki yeImba",
-                    "desc": "Koka nhengo dzemhuri nekhibhodi yako yepamba yakasarudzika, gadzirai inventory pamwe chete."
-                },
-                "access": {
-                    "title": "Kuwana Kubva Kupi Kwese",
-                    "desc": "Pamba, kubasa, kana pazororo - svika zvakachengeteka pa inventory yako kubva kupi zvako."
-                },
-                "barcode": {
-                    "title": "Kuwedzera Nekukurumidza neBarcode",
-                    "desc": "Skanai mabhaakodhi ezvigadzirwa, ruzivo runopindirwa otomatiki."
-                },
-                "security": {
-                    "title": "Chengetedzo uye Kuvanzika",
-                    "desc": "Dhata rako rakavanzwa uye rakachengetedzwa ne KVKK inoenderana nehuwandu hweinfrastructure."
-                },
-                "backup": {
-                    "title": "Backup & Tumira Kunze",
-                    "desc": "Ita backup ye inventory yako muJSON fomati, dzorerai paunenge uchida."
-                }
-            }
+        "loans": {
+            "title": "Rangarira kuti ndiani anacho.",
+            "text": "Nyora kuti ndiani akachikwereta uye chinofanira kudzoka rini. Uchawana chiyeuchidzo kana zuva rapfuura."
         },
-        "cta_bottom": {
-            "title": "Tanga Kushandisa Zvino!",
-            "description": "Gadzira account yemahara uye digitiza inventory yepamba yako. Kunyoresa kunotora masekondi mashoma chete.",
-            "button": "Loga Mukati"
+        "vault": {
+            "title": "Iwe chete ndiwe unogona kuverenga chivigiro chako.",
+            "text": "Zvinovharirwa nekodhi pamudziyo wako. Sevha inongoona mavara asina zvaanoreva.",
+            "you": "Iwe",
+            "server": "Sevha",
+            "passport": "Nhamba yepasipoti",
+            "door": "Kodhi yemukova",
+            "wifi": "Pasiwedhi yeWi-Fi"
         },
-        "footer": {
-            "desc": "Chikuva chiri nyore uye chakachengeteka chekudigitala inventory yepamba yako.",
-            "links": "Hyper Links",
-            "contact": "Bata Nesu",
-            "copyright": "© {{year}} {{brandName}}. Kodzero dzese dzakachengetedzwa."
+        "own": {
+            "title": "Inoshanda pakombiyuta yako.",
+            "text": "Marekodhi ako anoramba aripo newe. Mahara, kodhi yakavhurika, hapana kunyoresa kunobhadharwa.",
+            "download": "Dhawunirodha app",
+            "server": "Sevha kana NAS",
+            "source": "Kodhi yekutangira"
         },
-        "preview_privacy_notice": "Maonero eDemo: hapana data chaiyo yemushandisi inoratidzwa.",
-        "sections": {
-            "capabilities": "ZVINOGONESWA NECHIBereko",
-            "capabilities_heading": "Zvese zvaunoda kuti ube nemusha unochengetedzwa zvakanaka.",
-            "security_eyebrow": "Kuchengeteka kwedanho repamusoro",
-            "security_heading": "Hupenyu hwako hwakavandika hunoramba hwakavandika.",
-            "recovery_setup": "Kugadziriswa kweKiyi yeKudzorera",
-            "updated": "Yakapedzisira kuvandudzwa mazuva maviri apfuura",
-            "authenticator_required": "Inoda Authenticator App",
-            "about": "NEZVE",
-            "workflow": "MASHANDIRO EMUSHA",
-            "workflow_heading": "Nzira yakadzikama yekugadzirisa zviri mumusha mako.",
-            "ready": "WAKAGADZIRIRA KUTANGA",
-            "ready_heading": "Vaka hurongwa hwedzimba hwakadzikama, hwakarongeka zviri nani.",
-            "hero_vault_caption": "Zvakavandika & zvakachengeteka",
-            "security_status": "Inoshanda"
-        },
-        "about": {
-            "headline": "Chirongwa chepachena, chemitauro yakawanda, chinokoshesa kuchengeteka pakugadzirisa zvinyorwa zveimba yako.",
-            "description": "HomeInventory haisiriyo chete inoyevedza kutarisa; ihurongwa hunoshanda hwakagadzirirwa kushandiswa mazuva ose, kubva pama barcode nema QR flows kusvika pakugovana dzimba dzakawanda, kukwereta, Personal Vault, uye ma backups."
-        },
-        "homeinventory": {
-            "hero": {
-                "statement": "Ziva zvauchine. Zviwane pasina kukakavara.",
-                "statementAccent": "Zvinyorwa zvakagovaniswa zvemumba. Vault Yemunhu wega inokungwarira.",
-                "description": "Chengeta zvinhu, warranties, zvinyorwa zvakakosha, uye kutevera zvikwereti panzvimbo imwe chete yakanyarara. Ona zvemumba mako nekukurumidza.",
-                "primaryCta": "Tanga Mahara",
-                "secondaryCta": "Ona Chigadzirwa",
-                "trustSignal": "Mafambiro akakurudzirwa: account • musha • makamuri uye zvikamu • zvinhu • backup",
-                "searchPlaceholder": "Tsvaga chinhu, imba, kana barcode"
-            },
-            "heroInventoryRows": [
-                {
-                    "name": "Muchina wekufaya nemhepo",
-                    "meta": "Kounita yekicheni • Waranti 08/2028",
-                    "state": null
-                },
-                {
-                    "name": "Chigadzirwa cheDrill",
-                    "meta": "Kabhodhi rekuchengetera • Zvidimbu 14",
-                    "state": "Chakakweretwa"
-                },
-                {
-                    "name": "Chikamu chemesh",
-                    "meta": "Tafura yeTV • Network node",
-                    "state": null
-                },
-                {
-                    "name": "Kiyi yemusuwo yekuchengetera",
-                    "meta": "Dhirowa repamusuwo",
-                    "state": null
-                },
-                {
-                    "name": "PDF yewaranti yeboiler",
-                    "meta": "Magwaro • PDF rakabatanidzwa",
-                    "state": null
-                },
-                {
-                    "name": "Sefa yeHEPA",
-                    "meta": "Imba yevana • Shandura 11/2026",
-                    "state": null
-                }
-            ],
-            "features": {
-                "eyebrow": "NEI HOMEINVENTORY",
-                "heading": "Kuziva zvawakararama nazvo kunoita kuti hupenyu hwepamba huve nyore kutarisira.",
-                "description": "Rondedzero yakagovaniswa inochengetedza inventory yezuva nezuva yakajeka, nepo Personal Vault ichichengetedza zvinyorwa zvakavanzika zvisiri pakuonekwa."
-            },
-            "productLanes": [
-                {
-                    "eyebrow": "Inventory yakagovaniswa",
-                    "title": "Ona zvinenge zviri mumba mako panzvimbo imwe yakajeka.",
-                    "description": "Ronga zvinhu nenzvimbo dzemakamuri, batidza magwaro ekuchengetedza uye manotsi, uye tsvaga zvaunoda mumasekonzi.",
-                    "signal": "Kushandisa zuva nezuva",
-                    "metric": "Tsvagiridzo inokurumidza",
-                    "note": "Makamuri • zvikamu • manotsi ekuchengetedza"
-                },
-                {
-                    "eyebrow": "Kutevera zvikwereti",
-                    "title": "Gara uchiziva munhu ane chii mumba.",
-                    "description": "Zvikwereti zvinoramba zviri pamarekodhi, saka hapana chinozorasika.",
-                    "signal": "Kushandisa pamwe",
-                    "metric": "Nhoroondo yakajeka",
-                    "note": "Nhengo dzemhuri • nhoroondo yezvikwereti • kutevera kusvibisa"
-                },
-                {
-                    "eyebrow": "Purasitiki Yemunhu",
-                    "title": "Mapasipoti, magwaro, uye makodhi hazviwonekwe mukutsvaga kwakagoverwa.",
-                    "description": "Zvinyorwa zvakanyanya zvakavanzika zvinoonekwa newe chete uye zvinoramba zvakasiyana neorunyorwa rwezuva nezuva.",
-                    "signal": "Zvinhu zvakavanzika",
-                    "metric": "Iwe chete ndiwe unoona",
-                    "note": "Magwaro • makodhi ekupinda • manotsi ako ega"
-                }
-            ],
-            "security": {
-                "eyebrow": "SHANDISA NEKUVIMBWA",
-                "heading": "Kutsvaga kwakagoverwa hakubati zvinyorwa zvakavanzika.",
-                "description": "Dura Rako Roga rinoramba rakamira zvakasiyana neorunyoro rwakagoverwa uye rakadzivirirwa nekuchengeteka kwematanho mazhinji eaccount.",
-                "bullets": [
-                    "Mindoro yakanyanya kuvanzika inobatwa zvakasiyana uye inochengetwa zvakachengeteka.",
-                    "Chengetedza mukana wekupinda ne2FA, makodhi ekutsigira, uye midziyo yakavimbika."
-                ]
-            },
-            "about": {
-                "eyebrow": "IWE UNORAMBA UCHIDZORA",
-                "heading": "HomeInventory yakagadzirwa kuti inzwe yakadzikama, inobatsira, uye inovimbika muupenyu hwezuva nezuva.",
-                "description": "Chinokosha ndechekukubatsira kuziva zvawakaita uye kusvika kumashoko akakodzera nekukurumidza. Kujeka kwehunyanzvi kunoramba kuripo, asi hakudi kutungamira nyaya.",
-                "pills": [
-                    "Create account",
-                    "Kushandiswa kwemhuri kwakagoverwa",
-                    "Kutsvaga nekukurumidza",
-                    "Vault Yemunhu"
-                ],
-                "strips": [
-                    {
-                        "title": "Create the first account",
-                        "description": "Zvese parizvino zviri mahara; unogona kushandisa zvese zvemukati meHomeInventory pasina kubhadhara.",
-                        "number": "01"
-                    },
-                    {
-                        "title": "Kufamba kwemhuri kwakagoverwa",
-                        "description": "Nhengo dzemhuri dzinogona kuona nekuchengetedza inventory yemhuri imwe chete pamwe chete.",
-                        "number": "02"
-                    },
-                    {
-                        "title": "Zvinyorwa uye waranti",
-                        "description": "Chengetedza risiti, mashoko ewaranti, uye manotsi ebasa padhuze nechimwe nechimwe chinhu.",
-                        "number": "03"
-                    },
-                    {
-                        "title": "Zvinyorwa zvemunhu zvinoramba zvakaparadzana",
-                        "description": "Ruzivo rwakakosha runoramba rusina kuiswa murondedzero yakagovaniswa uye runoramba ruchionekwa newe chete.",
-                        "number": "04"
-                    }
-                ],
-                "advanced": {
-                    "eyebrow": "Zvinyorwa zveunyanzvi",
-                    "title": "Pachena nekuda kwekugadzirirwa, zvakanyarara kumashure.",
-                    "description": "Kune munhu wese anofarira nezvekugadziriswa kwepasi, HomeInventory ichiri kuchengeta musimboti wayo weopen-source, rezinesi reMIT, uye kugona kwekuvhura-kwega sekujeka kwezvinyorwa zvekutsigira.",
-                    "link": "Ona zvinyorwa zveunyanzvi paGitHub"
-                }
-            },
-            "cta": {
-                "eyebrow": "TANGA NHASI",
-                "heading": "Gadzira imba yako yekutanga. Wedzera chinhu chako chekutanga.",
-                "description": "Kutanga hakuna muripo, uye kunongotora maminitsi mashoma akanyarara kuvaka hurongwa hwepamba hwakajeka."
-            },
-            "security_panel": {
-                "eyebrow": "Kuwanikwa kwakaganhurirwa",
-                "title": "Zvinyorwa zvakavanzika hazvionekwe pane rondedzero inogoverwa",
-                "description": "Mapasipoti, zvitupa, uye makodhi ekuwana zvinoramba zvakaparadzana kubva muinventory inogoverwa. Dhata revhault rinonyorwa rakavanzwa.",
-                "vault_scope": "Muganhu wevhault",
-                "identity_docs": "Zvinyorwa zvechitupa",
-                "identity_docs_meta": "Mapasipoti, Zvitupa",
-                "property_records": "Zvinyorwa zvepfuma",
-                "property_records_meta": "Zvibvumirano, mapepa ekurenda",
-                "access_codes": "Makodhi ekuwana",
-                "access_codes_meta": "Mapassword, maPIN"
-            }
+        "end": "Tanga nekamuri rimwe.",
+        "demo": {
+            "drill": "Dhirii risina waya",
+            "camera": "Kamera",
+            "plant": "Chirimwa chesansevieria",
+            "headphones": "Mahedhifoni",
+            "kettle": "Ketero",
+            "guitar": "Gitare reakostiki",
+            "suitcase": "Sutukezi",
+            "lamp": "Mwenje wepatafura",
+            "radio": "Redhiyo",
+            "books": "Mabhuku ekubika",
+            "mug": "Kapu",
+            "bottle": "Mafuta emuorivhi"
         }
     },
     "intro": {
@@ -1939,7 +1854,8 @@
         "local_not_found": "Hazvina muinventory yako",
         "local_not_found_msg": "Unogona kushandisa barcode sezvazviri kana kusarudza kutsvaga chigadzirwa paIndaneti.",
         "search_online": "Tsvaga online",
-        "online_search_privacy": "Kutsvaga kwepamhepo kunoongorora dhatabhesi zvechigadzirwa chebhakodhi iyi."
+        "online_search_privacy": "Kutsvaga kwepamhepo kunoongorora dhatabhesi zvechigadzirwa chebhakodhi iyi.",
+        "torch": "Tochi"
     },
     "item_qr": {
         "hint_mobile": "📱 Skanai QR kodhi iyi nefoni yako kuti muwane chinhu ichi nekukurumidza",
@@ -2102,7 +2018,7 @@
         }
     },
     "vault": {
-        "title": "Pahofisi Yemunhu",
+        "title": "Bhokisi Rakavanzika",
         "subtitle": "Nzvimbo yemunhu pachake inongovhurwa chete mubrowser uye haigoni kuverengwa neserver seyakarurama.",
         "status_unlocked": "Hofisi yakavhurwa",
         "status_locked": "Hofisi yakavharwa",
@@ -2371,7 +2287,7 @@
                 "what": "Nderipi data ratinounganidza nekugadzirisa",
                 "why": "Nei tichigadzirisa",
                 "sharing": "Kuchengetedza nekufambisa",
-                "rights": "Pamibvunzo maererano nematemu anoshanda pakuiswa uku:"
+                "rights": "Kodzero dzako"
             }
         },
         "terms_description": "Mitemo yekuisa {{brandName}} iyi inotsanangura kushandiswa kunobvumirwa, mabasa ako ekuchengeteka, uye mhedzisiro yekudzimwa kweakaundi nenzira yakajeka, iri nyore kuverenga.",
@@ -2487,7 +2403,8 @@
         "joined": "Iye zvino unogona muimba",
         "invalid_key": "Kiyi yeimba isina kushanda",
         "members_loaded": "Mumwe nemumwe meimba vazarurwa",
-        "key_copied": "Kiyi yeimba yakopwa"
+        "key_copied": "Kiyi yeimba yakopwa",
+        "unplaced": "Hachisati chine kamuri"
     },
     "errors": {
         "generic": "Kukanganisa kwakaitika",
@@ -2667,7 +2584,8 @@
             "has_tasks": "{{count}} Mabasa",
             "new_item_warning_title": "Chengetedza Chinyorwa Chiri Kumutemi",
             "new_item_warning_desc": "Unofanira kuchengetedza chinyorwa ichi kutanga kuti uwedzere hurongwa hwekugadzirisa.",
-            "manage_desc": "Tarisira hurongwa hwekugadzirisa kwechigadzirwa ichi kana chinyorwa."
+            "manage_desc": "Tarisira hurongwa hwekugadzirisa kwechigadzirwa ichi kana chinyorwa.",
+            "frequency_hint": "Siya pasina chinhu kana riri basa rekamwe chete"
         },
         "fields": {
             "task_name": "Zita reBasa",
@@ -2687,7 +2605,8 @@
         },
         "detail_card_desc": "Kuteedzera kwekugadzirisa nguva dzose kana kamwe chete kwakarongeka kune chinhu ichi.",
         "no_tasks": "Hapana mabasa ekugadzirisa akapihwa kune chinhu ichi.",
-        "confirm_delete": "Basa iri richabviswa. Uri nechokwadi here?"
+        "confirm_delete": "Basa iri richabviswa. Uri nechokwadi here?",
+        "group_planned": "Zvakarongwa"
     },
     "error_boundary": {
         "title": "Chimwe chinhu chinoda kuzorodzwa",
@@ -2719,7 +2638,8 @@
             "box_updated": "Bhokisi rakagadziridzwa",
             "box_archived": "Bhokisi rakachengetedzwa",
             "box_restored": "Bhokisi rakadzorerwa",
-            "box_deleted": "Bhokisi rabviswa"
+            "box_deleted": "Bhokisi rabviswa",
+            "item_restored": "Chinhu chadzoserwa"
         },
         "box": "Bhokisi",
         "box_with_id": "Bhokisi #{{id}}"
@@ -2767,7 +2687,9 @@
             "borrow_close_title": "Kudzorera chikwereti kuchasvika nguva pfupi",
             "date_body": "{{item}}: {{date}}",
             "remaining_body": "{{item}}: mazuva {{count}} asara ({{date}})"
-        }
+        },
+        "group_urgent": "Zvinokurumidza",
+        "group_next": "Zvinotevera"
     },
     "service": {
         "title": "Centre reSevhisi neWarranty",
@@ -3051,5 +2973,29 @@
             "unknown_origin": "Ma passkey haawanikwe pakero iyi.",
             "unsupported_browser": "Bhurawuza iyi haitsigire ma passkey."
         }
+    },
+    "home": {
+        "title": "Musha wangu",
+        "attention": "Zvinoda kutariswa",
+        "running_low": "Zvava kupera"
+    },
+    "palette": {
+        "title": "Tsvaga",
+        "placeholder": "Tsvaga zvinhu, makamuri kana mapeji",
+        "recent": "Zvichangowedzerwa",
+        "show_all": "Ratidza zvese zvawanikwa",
+        "actions": "Zviito",
+        "add_named": "Wedzera “{{name}}”",
+        "pages": "Mapeji"
+    },
+    "offline": {
+        "title": "Hapana kubatana",
+        "body": "Sevha yako ye{{brandName}} haisi kusvikika. Ichazvivhura yega kana kubatana kwadzoka."
+    },
+    "report": {
+        "title": "Mushumo wemutengo",
+        "covered": "Zvinhu zvine mutengo: {{priced}} / {{total}}",
+        "csv": "Tafura",
+        "unpriced": "Hazvisati zvine mutengo"
     }
 }

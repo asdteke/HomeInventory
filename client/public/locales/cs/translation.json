@@ -83,7 +83,16 @@
             "box": "Schránka",
             "no_box": "Žádná krabice",
             "box_help": "Přiřaďte tento předmět do jedné schránky. Během přiřazení následuje uloženou lokaci schránky.",
-            "box_location_title": "Bude použita lokace schránky"
+            "box_location_title": "Bude použita lokace schránky",
+            "error_date": "Zadejte datum jako den.měsíc.rok.",
+            "error_price": "Zadejte cenu jako číslo s nejvýše dvěma desetinnými místy.",
+            "error_currency": "Zadejte kód měny.",
+            "error_warranty_start": "Doplňte začátek záruky nebo datum faktury.",
+            "error_warranty_duration": "Doplňte délku záruky.",
+            "date_format": "DD.MM.RRRR",
+            "pick_date": "vybrat z kalendáře",
+            "invoice_warranty": "Faktura a záruka",
+            "file_limit": "PDF, obrázek nebo text, do 10 MB"
         },
         "messages": {
             "quick_add_success": "✓ „{{barcode}}“ rychle přidáno - můžete upravit později",
@@ -149,6 +158,15 @@
             "upload_error": "Soubory se nepodařilo nahrát.",
             "delete_error": "Soubor se nepodařilo odstranit.",
             "delete_confirm": "Odstranit tento soubor?"
+        },
+        "quick": {
+            "title": "Rychlé přidání",
+            "open": "Přidáváte víc věcí? Zkuste rychlé přidání",
+            "placeholder": "Baterie x4",
+            "photos": "Fotografie",
+            "hint": "Můžete vložit celý seznam nebo vybrat více fotografií a postupně je pojmenovat.",
+            "added": "Přidáno: {{count}}",
+            "failed": "Neuloženo"
         }
     },
     "common": {
@@ -210,7 +228,9 @@
         "record_count": "{{count}} záznamů",
         "copied": "Zkopírováno",
         "print_copy_link": "Kopírovat odkaz",
-        "print_launcher_hint": "Nezobrazilo se okno tisku? Okno aplikace tisk nemusí podporovat. Zkopírujte odkaz na tuto stránku a otevřete jej v prohlížeči, kde můžete tisknout nebo uložit jako PDF."
+        "print_launcher_hint": "Nezobrazilo se okno tisku? Okno aplikace tisk nemusí podporovat. Zkopírujte odkaz na tuto stránku a otevřete jej v prohlížeči, kde můžete tisknout nebo uložit jako PDF.",
+        "move": "Přesunout",
+        "undo": "Zpět"
     },
     "auth": {
         "login": {
@@ -490,7 +510,7 @@
             "contains_email": "Heslo nesmí obsahovat vaše e-mailové údaje"
         },
         "account_locked": "Příliš mnoho neúspěšných pokusů o přihlášení. Zkuste to prosím znovu za {{minutes}} minut.",
-        "password_guidance_v270": "Heslo musí mít alespoň {{min}} znaků · 12+ ★"
+        "password_guidance_v270": "Nejméně {{min}} znaků. Doporučuje se {{recommended}} nebo více; mezery jsou povoleny."
     },
     "navigation": {
         "home": "Domů",
@@ -560,7 +580,7 @@
             "title": "Domů",
             "description_ready": "Prohledejte svůj inventář, zkontrolujte nedávné přírůstky a rychle přejděte k dalšímu úkolu.",
             "description_empty": "Začněte budovat klidný, vyhledatelný záznam domova z jednoho jasného výchozího bodu.",
-            "loading_description": "Připravuje se zobrazení domova. Nedávné přírůstky a rychlé vyhledávání se brzy objeví."
+            "loading_description": "Připravujeme úvodní přehled."
         },
         "top_bar": {
             "beta": "Beta",
@@ -646,10 +666,10 @@
         "search_item": "Vyhledat položku",
         "alerts": {
             "expired_title": "Položky vypršely!",
-            "expired_desc": "Ve vašem inventáři je {{count}} prošlých položek. Zkontrolujte je prosím pro vaši bezpečnost.",
+            "expired_desc": "Prošlé položky: {{count}}.",
             "view_items": "Zobrazit položky",
             "maintenance_title": "Požadavky na údržbu po termínu!",
-            "maintenance_desc": "Existuje {{count}} zpožděných úkolů údržby. Proveďte údržbu, aby se prodloužila životnost vašich spotřebičů.",
+            "maintenance_desc": "Úkoly po termínu: {{count}}.",
             "go_to_maintenance": "Přejít na Údržbu",
             "low_stock_title": "Upozornění na nízký stav zásob",
             "low_stock_desc": "{{count}} položek spadlo pod váš minimální limit zásob.",
@@ -871,7 +891,12 @@
             "skipped_boxes": "{{count}} existujících krabic přeskočeno.",
             "preview_maintenance": "Úkoly údržby",
             "skipped_maintenance": "Přeskočeno {{count}} existujících úkolů údržby.",
-            "restored_maintenance": "Obnoveno {{count}} úkolů údržby."
+            "restored_maintenance": "Obnoveno {{count}} úkolů údržby.",
+            "restore_row": "Obnovit ze zálohy",
+            "restore_row_detail": "Stávající záznamy zůstanou, chybějící se přidají.",
+            "choose_file": "Vybrat soubor",
+            "open_log": "Otevřít",
+            "unlock_failed": "Nesprávná přístupová fráze, nebo je soubor poškozený."
         },
         "about": {
             "title": "O aplikaci",
@@ -980,7 +1005,8 @@
             "revoke_devices_desc": "Odstraňte všechna zapamatovaná zařízení, při příštím přihlášení bude vyžadováno 2FA",
             "devices_revoked": "{{count}} důvěryhodné zařízení(í) odstraněno",
             "devices_error": "Nepodařilo se odvolat zařízení",
-            "preparing_setup": "Připravuji tvé nastavení autentizátoru..."
+            "preparing_setup": "Připravuji tvé nastavení autentizátoru...",
+            "confirm_saved_first": "Před zavřením potvrďte, že jste si kódy uložili."
         },
         "danger_zone": {
             "title": "Účet",
@@ -1003,7 +1029,8 @@
             "security": "Bezpečnost",
             "data": "Data",
             "preferences": "Předvolby",
-            "about": "O"
+            "about": "O",
+            "borrow": "Žádosti o půjčení"
         },
         "workspace_section": {
             "eyebrow": "Účet a domy",
@@ -1077,6 +1104,11 @@
             "description": "Zkontrolujte chráněnou historii změn položek, aktualizací zásob, příloh a hromadných akcí.",
             "encrypted_title": "Záznamy činnosti jsou uchovávány chráněné",
             "encrypted_body": "Nové akce činnosti a podrobnosti jsou uchovávány zašifrované v databázi a jsou dešifrovány pouze pro vaši aktivní relaci."
+        },
+        "install": {
+            "title": "Nainstalovat jako aplikaci",
+            "apple": "V Safari klepněte na Sdílet a pak na Přidat na plochu.",
+            "action": "Instalovat"
         }
     },
     "inventory": {
@@ -1241,7 +1273,20 @@
             "item_label": "Popisek položky"
         },
         "all_boxes": "Všechny schránky",
-        "box_filter_label": "Filtrovat podle schránky"
+        "box_filter_label": "Filtrovat podle schránky",
+        "show_results": "Zobrazit položky: {{count}}",
+        "trash": {
+            "title": "Nedávno smazané",
+            "empty": "Nic nedávno smazaného",
+            "note": "Položky tu zůstanou {{count}} dní, pak se smažou natrvalo.",
+            "empty_action": "Smazat vše",
+            "restore": "Obnovit",
+            "restore_error": "Položku se nepodařilo obnovit",
+            "purge": "Smazat natrvalo",
+            "purge_confirm": "Smažou se i fotografie a přiložené soubory. Tuto akci nelze vrátit.",
+            "deleted_one": "Smazáno: {{name}}",
+            "deleted_many": "Smazané položky: {{count}}"
+        }
     },
     "categories": {
         "title": "Kategorie",
@@ -1286,12 +1331,34 @@
         "deleted": "Kategorie odstraněna",
         "not_found": "Kategorie nenalezena",
         "name_required": "Name required",
-        "load_error": "Error loading",
+        "load_error": "Nepodařilo se načíst",
         "add_error": "Error adding",
         "update_error": "Error updating",
         "color_required": "Barva musí být ve formátu #RRGGBB",
         "empty_description": "Vytvořte několik kategorií, aby nové položky měly stejnou strukturu a bylo je později snazší procházet.",
-        "empty_title": "Žádné kategorie zatím"
+        "empty_title": "Žádné kategorie zatím",
+        "icons": {
+            "general": "Obecné",
+            "kitchen": "Kuchyně",
+            "electronics": "Elektronika",
+            "hobbies": "Koníčky",
+            "furniture": "Nábytek",
+            "clothing": "Oblečení",
+            "books": "Knihy",
+            "tools": "Nářadí",
+            "sports": "Sport",
+            "games": "Hry",
+            "music": "Hudba",
+            "garden": "Zahrada",
+            "lighting": "Osvětlení",
+            "appliances": "Spotřebiče",
+            "cleaning": "Úklid",
+            "repair": "Opravy",
+            "bags": "Tašky",
+            "health": "Zdraví",
+            "kids": "Děti",
+            "gifts": "Dárky"
+        }
     },
     "rooms": {
         "title": "Místnosti",
@@ -1363,7 +1430,7 @@
         "deleted": "Pokoj smazán",
         "not_found": "Místnost nenalezena",
         "name_required": "Name required",
-        "load_error": "Error loading",
+        "load_error": "Nepodařilo se načíst",
         "add_error": "Error adding",
         "update_error": "Error updating",
         "empty_description": "Vytvořte místnosti jako kuchyň, sklad nebo garáž, aby umístění položek zůstalo konzistentní a snazší k vyhledání.",
@@ -1533,7 +1600,11 @@
             "format_hint": "HTML je podporováno. Například: <b>tučný</b>, <i>kurzíva</i>, <a href=\"...\">odkaz</a>",
             "from_label": "Odesílatel",
             "load_failed_title": "Nástroje pro e-maily se nepodařilo načíst",
-            "success_title": "E-mail odeslán"
+            "success_title": "E-mail odeslán",
+            "limit_label": "Limit",
+            "recipient": "Příjemce",
+            "message_label": "Zpráva",
+            "limit_reached": "Dosažen limit odesílání. Zkuste to znovu za minutu."
         },
         "overview": {
             "email_warning_title": "Doručování e-mailů není nastaveno",
@@ -1592,6 +1663,24 @@
                 "system": "Stav systému",
                 "system_body": "{{count}} hodin provozu",
                 "storage_chip": "{{count}} MB nahrávek"
+            },
+            "tab": "Přehled",
+            "facts": {
+                "new_today": "Noví dnes",
+                "new_week": "Noví za 7 dní",
+                "locked": "Zamčené přihlášení",
+                "memberships": "Členství",
+                "join_requests": "Čekající žádosti o připojení",
+                "shared": "Sdílené",
+                "private": "Soukromé",
+                "lent": "Půjčeno",
+                "server": "Server",
+                "memory": "Využití paměti",
+                "uptime": "Doba provozu",
+                "hours": "{{value}} h",
+                "uploads": "Nahrané soubory",
+                "email_ready": "Připraveno",
+                "email_missing": "Nenastaveno"
             }
         },
         "meta": {
@@ -1617,233 +1706,59 @@
         "attempts_reset": "Attempts reset",
         "stats_loaded": "Stats loaded",
         "logs_loaded": "Záznamy načteny",
-        "load_error": "Error loading",
+        "load_error": "Nepodařilo se načíst",
         "action_error": "Action error",
         "load_failed_body": "Administrátorská cesta je otevřená, ale souhrnná data nedorazila. Můžete zkusit znovu bez opuštění stránky.",
         "load_failed_title": "Souhrn administrátora se nepodařilo načíst"
     },
     "landing": {
         "nav": {
-            "login": "Přihlášení",
-            "features": "Funkce",
-            "security": "Bezpečnost",
-            "details": "Detaily"
+            "login": "Přihlášení"
         },
-        "hero": {
-            "title_1": "Spravujte vše",
-            "title_2": "Ve svém domově!",
-            "description": "Zdigitalizujte svůj domácí inventář. Kategorizujte položky, zvažte rodinu a přistupujte odkudkoliv. Moderní, bezpečné a snadné na používání.",
-            "cta_start": "Začněte",
-            "cta_register": "Vytvořit účet",
-            "stat_free": "Zdarma",
-            "stat_access": "Přístup",
-            "free_badge": "Otevřený zdroj",
-            "badge": "HomeInventory verze 2.0 je tady",
-            "cta_explore": "Prozkoumat funkce",
-            "cta_login": "Přihlásit se",
-            "stat_members": "Sdílené domácnosti",
-            "stat_vault": "Soukromý trezor"
+        "title": "Mějte přehled, kde co doma je.",
+        "lead": "Věc vyfoťte a vyberte pokoj. Až budete potřebovat vrtačku, stačí ji vyhledat.",
+        "start": "Vytvořit účet",
+        "search_label": "Hledat v ukázkové domácnosti",
+        "search_placeholder": "Zkuste: věc nebo pokoj",
+        "boxes": {
+            "title": "Nahlédněte do krabice bez otevírání.",
+            "text": "Nalepte štítek a naskenujte ho telefonem. Vyzkoušejte některý z těchto.",
+            "scan": "Naskenovat štítek"
         },
-        "features": {
-            "title": "Proč <1>HomeInventory</1>?",
-            "subtitle": "Všechny funkce pro zjednodušení správy domácnosti na jedné platformě",
-            "items": {
-                "categorize": {
-                    "title": "Kategorizujte položky",
-                    "desc": "Organizujte všechny položky podle místnosti a kategorie, najděte, co potřebujete, během několika sekund."
-                },
-                "family": {
-                    "title": "Pozvěte rodinu s klíčem od domu",
-                    "desc": "Pozvěte členy rodiny s vaším unikátním klíčem od domu, spravujte inventář společně."
-                },
-                "access": {
-                    "title": "Přístup odkudkoli",
-                    "desc": "Doma, v práci nebo na dovolené - bezpečně přistupujte k vašemu inventáři odkudkoli."
-                },
-                "barcode": {
-                    "title": "Rychlé přidání s čárovým kódem",
-                    "desc": "Skenujte čárové kódy produktů, údaje se vyplní automaticky."
-                },
-                "security": {
-                    "title": "Bezpečné a soukromé",
-                    "desc": "Vaše data jsou šifrována a chráněna infrastrukturou v souladu s KVKK."
-                },
-                "backup": {
-                    "title": "Záloha a export",
-                    "desc": "Zálohujte svůj inventář ve formátu JSON, obnovte kdykoli budete chtít."
-                }
-            }
+        "loans": {
+            "title": "Pamatujte, kdo to má.",
+            "text": "Zapište si, kdo si věc půjčil a kdy ji má vrátit. Až termín uplyne, dostanete upozornění."
         },
-        "cta_bottom": {
-            "title": "Začněte používat nyní!",
-            "description": "Vytvořte si bezplatný účet a digitalizujte domácí inventář. Registrace trvá jen pár sekund.",
-            "button": "Přihlásit se"
+        "vault": {
+            "title": "Váš trezor přečtete jen vy.",
+            "text": "Šifruje se přímo ve vašem zařízení. Server vidí jen nesmyslné znaky.",
+            "you": "Vy",
+            "server": "Server",
+            "passport": "Číslo pasu",
+            "door": "Kód ke dveřím",
+            "wifi": "Heslo k Wi-Fi"
         },
-        "footer": {
-            "desc": "Jednoduchá a bezpečná platforma pro digitalizaci domácího inventáře.",
-            "links": "Rychlé odkazy",
-            "contact": "Kontaktujte nás",
-            "copyright": "© {{year}} {{brandName}}. Všechna práva vyhrazena."
+        "own": {
+            "title": "Běží na vašem počítači.",
+            "text": "Záznamy zůstávají u vás. Zdarma, otevřený kód, bez předplatného.",
+            "download": "Stáhnout aplikaci",
+            "server": "Server nebo NAS",
+            "source": "Zdrojový kód"
         },
-        "preview_privacy_notice": "Ukázkový pohled: nejsou zobrazena žádná skutečná uživatelská data.",
-        "sections": {
-            "capabilities": "SCHOPNOSTI PRODUKTU",
-            "capabilities_heading": "Vše, co potřebujete pro dobře spravovaný domov.",
-            "security_eyebrow": "Bezpečnost na úrovni podniku",
-            "security_heading": "Tvůj soukromý život zůstává soukromý.",
-            "recovery_setup": "Nastavení klíče pro obnovení",
-            "updated": "Naposledy aktualizováno před 2 dny",
-            "authenticator_required": "Vyžaduje aplikaci Authenticator",
-            "about": "O NÁS",
-            "workflow": "DOMÁCÍ WORKFLOW",
-            "workflow_heading": "Klidnější způsob, jak spravovat, co váš domov obsahuje.",
-            "ready": "PŘIPRAVEN ZAČÍT",
-            "ready_heading": "Vybudujte klidnější, lépe organizovaný domácí systém.",
-            "hero_vault_caption": "Šifrované a bezpečné",
-            "security_status": "Aktivní"
-        },
-        "about": {
-            "headline": "Open-source, vícejazyčný systém zaměřený na bezpečnost pro správu domácího inventáře.",
-            "description": "HomeInventory není jen vyleštěné rozhraní; je to praktický systém určený pro každodenní použití, od čárových kódů a QR kódů až po sdílení více domů, půjčování, osobní trezor a zálohy."
-        },
-        "homeinventory": {
-            "hero": {
-                "statement": "Vědět, co vlastníte. Najděte to bez tření.",
-                "statementAccent": "Sdílený inventář pro domácnost. Osobní trezor jen pro vás.",
-                "description": "Uložte položky, záruky, důležité dokumenty a sledování vypůjčení na jednom klidném místě. Podívejte se na obsah vašeho domova na první pohled.",
-                "primaryCta": "Začněte zdarma",
-                "secondaryCta": "Zobrazit produkt",
-                "trustSignal": "Navrhovaný tok: účet • domov • místnosti a kategorie • položky • záloha",
-                "searchPlaceholder": "Vyhledat položku, místnost nebo čárový kód"
-            },
-            "heroInventoryRows": [
-                {
-                    "name": "Fritéza",
-                    "meta": "Kuchyňská linka • Záruka 08/2028",
-                    "state": null
-                },
-                {
-                    "name": "Sada vrtáků",
-                    "meta": "Úložná skříň • 14 kusů",
-                    "state": "Půjčeno"
-                },
-                {
-                    "name": "Síťová jednotka",
-                    "meta": "TV konzole • Network node",
-                    "state": null
-                },
-                {
-                    "name": "Náhradní klíč od dveří",
-                    "meta": "Zásuvka u vchodu",
-                    "state": null
-                },
-                {
-                    "name": "Záruka na kotel PDF",
-                    "meta": "Dokumenty • PDF přiloženo",
-                    "state": null
-                },
-                {
-                    "name": "HEPA filtr",
-                    "meta": "Dětský pokoj • Vyměnit 11/2026",
-                    "state": null
-                }
-            ],
-            "features": {
-                "eyebrow": "PROČ HOMEINVENTORY",
-                "heading": "Vědět, co vlastníte, usnadňuje řízení domácího života.",
-                "description": "Sdílený seznam udržuje každodenní inventář přehledný, zatímco Osobní trezor uchovává citlivé záznamy mimo dohled."
-            },
-            "productLanes": [
-                {
-                    "eyebrow": "Sdílený inventář",
-                    "title": "Podívejte se, co váš domov obsahuje, na jednom přehledném místě.",
-                    "description": "Organizujte položky podle místnosti, připojujte záruky a poznámky a najděte, co potřebujete, během několika sekund.",
-                    "signal": "Každodenní použití",
-                    "metric": "Rychlé vyhledávání",
-                    "note": "Místnosti • kategorie • poznámky k záruce"
-                },
-                {
-                    "eyebrow": "Sledování půjčení",
-                    "title": "Vždy víte, kdo má co v domácnosti.",
-                    "description": "Půjčené položky zůstávají zaznamenány, takže se nic neztratí v záměně.",
-                    "signal": "Sdílené použití",
-                    "metric": "Přehledná historie",
-                    "note": "Členové domácnosti • historie půjčování • přehled čištění"
-                },
-                {
-                    "eyebrow": "Osobní trezor",
-                    "title": "Cestovní pasy, listiny a kódy zůstávají mimo sdílené vyhledávání.",
-                    "description": "Citlivé záznamy jsou viditelné pouze pro vás a zůstávají oddělené od běžného seznamu.",
-                    "signal": "Soukromé záznamy",
-                    "metric": "Vidíte je jen vy",
-                    "note": "Dokumenty • přístupové kódy • osobní poznámky"
-                }
-            ],
-            "security": {
-                "eyebrow": "POUŽÍVEJTE S DŮVĚROU",
-                "heading": "Sdílené vyhledávání nikdy nedosáhne soukromých záznamů.",
-                "description": "Osobní trezor zůstává oddělen od sdíleného inventáře a je chráněn vícevrstvým zabezpečením účtu.",
-                "bullets": [
-                    "Citlivá pole jsou zpracovávána odděleně a bezpečně ukládána.",
-                    "Chraňte přístup pomocí 2FA, záložních kódů a důvěryhodných zařízení."
-                ]
-            },
-            "about": {
-                "eyebrow": "USTÁLÁTE NA KONTROLE",
-                "heading": "HomeInventory je navržen tak, aby působil klidně, užitečně a důvěryhodně v každodenním životě.",
-                "description": "Prioritou je pomoci vám vědět, co vlastníte, a rychle získat správné informace. Technická transparentnost zůstává k dispozici, ale nemusí být hlavním tématem.",
-                "pills": [
-                    "Create account",
-                    "Sdílení v domácnosti",
-                    "Rychlé vyhledávání",
-                    "Osobní trezor"
-                ],
-                "strips": [
-                    {
-                        "title": "Create the first account",
-                        "description": "Všechno je momentálně zdarma; všechny funkce HomeInventory můžete používat bez placení.",
-                        "number": "01"
-                    },
-                    {
-                        "title": "Tok sdílení domácnosti",
-                        "description": "Členové rodiny mohou spolu prohlížet a udržovat stejný inventář domácnosti.",
-                        "number": "02"
-                    },
-                    {
-                        "title": "Dokumenty a záruky",
-                        "description": "Uchovávejte účtenky, informace o záruce a servisní poznámky u každé položky.",
-                        "number": "03"
-                    },
-                    {
-                        "title": "Soukromé záznamy zůstávají oddělené",
-                        "description": "Citlivé informace zůstávají mimo sdílený seznam a jsou viditelné pouze pro vás.",
-                        "number": "04"
-                    }
-                ],
-                "advanced": {
-                    "eyebrow": "Technické detaily",
-                    "title": "Transparentní podle návrhu, tiše na pozadí.",
-                    "description": "Pro každého, koho zajímá základní nastavení, HomeInventory stále uchovává své open-source jádro, MIT licenci a flexibilitu vlastního hostování jako podpůrné informace.",
-                    "link": "Zobrazit technické detaily na GitHubu"
-                }
-            },
-            "cta": {
-                "eyebrow": "ZAČNĚTE DNES",
-                "heading": "Vytvořte svou první místnost. Přidejte svou první položku.",
-                "description": "Začátek je zdarma a trvá jen pár klidných minut, než si vytvoříte jasnější domácí systém."
-            },
-            "security_panel": {
-                "eyebrow": "Omezený přístup",
-                "title": "Soukromé záznamy se nikdy neobjevují ve sdíleném seznamu",
-                "description": "Pas, listiny a přístupové kódy zůstávají oddělené od sdíleného inventáře. Data ve sklepení jsou uložena šifrovaně.",
-                "vault_scope": "Rozsah sklepení",
-                "identity_docs": "Doklady totožnosti",
-                "identity_docs_meta": "Pas, občanské průkazy",
-                "property_records": "Záznamy o majetku",
-                "property_records_meta": "Listiny, nájemní smlouvy",
-                "access_codes": "Přístupové kódy",
-                "access_codes_meta": "Hesla, PINy"
-            }
+        "end": "Začněte jedním pokojem.",
+        "demo": {
+            "drill": "Aku vrtačka",
+            "camera": "Fotoaparát",
+            "plant": "Tchynin jazyk",
+            "headphones": "Sluchátka",
+            "kettle": "Konvice",
+            "guitar": "Akustická kytara",
+            "suitcase": "Kufr",
+            "lamp": "Stolní lampa",
+            "radio": "Rádio",
+            "books": "Kuchařky",
+            "mug": "Hrnek",
+            "bottle": "Olivový olej"
         }
     },
     "intro": {
@@ -1939,7 +1854,8 @@
         "local_not_found": "Není ve vašem inventáři",
         "local_not_found_msg": "Můžete použít čárový kód tak, jak je, nebo zvolit online vyhledávání produktů.",
         "search_online": "Hledejte online",
-        "online_search_privacy": "Online vyhledávání zkontroluje tento čárový kód ve veřejných databázích produktů."
+        "online_search_privacy": "Online vyhledávání zkontroluje tento čárový kód ve veřejných databázích produktů.",
+        "torch": "Svítilna"
     },
     "item_qr": {
         "hint_mobile": "📱 Naskenujte tento QR kód svým telefonem pro rychlý přístup k položce",
@@ -2371,7 +2287,7 @@
                 "what": "Jaká data shromažďujeme a zpracováváme",
                 "why": "Vaše práva",
                 "sharing": "Ukládání a přenos",
-                "rights": "Pro dotazy ohledně podmínek, které se vztahují na tuto instalaci:"
+                "rights": "Vaše práva"
             }
         },
         "terms_description": "Podmínky pro tuto instalaci {{brandName}} vysvětlují přijatelné použití, vaše bezpečnostní povinnosti a důsledky smazání účtu v jasnějším, snáze přehledném formátu.",
@@ -2456,7 +2372,7 @@
         "not_found": "Místo nenalezeno",
         "name_required": "Name required",
         "room_required": "Room required",
-        "load_error": "Error loading",
+        "load_error": "Nepodařilo se načíst",
         "add_error": "Error adding",
         "update_error": "Error updating",
         "delete_error": "Error deleting"
@@ -2487,7 +2403,8 @@
         "joined": "Joined house",
         "invalid_key": "Invalid key",
         "members_loaded": "Members loaded",
-        "key_copied": "Key copied"
+        "key_copied": "Key copied",
+        "unplaced": "Zatím bez pokoje"
     },
     "errors": {
         "generic": "Došlo k chybě",
@@ -2667,7 +2584,8 @@
             "has_tasks": "{{count}} Úkoly",
             "new_item_warning_title": "Položka uložení čeká",
             "new_item_warning_desc": "Nejprve musíte tuto položku uložit, abyste mohli přidat plán údržby.",
-            "manage_desc": "Spravujte plány údržby pro tento spotřebič nebo položku."
+            "manage_desc": "Spravujte plány údržby pro tento spotřebič nebo položku.",
+            "frequency_hint": "U jednorázového úkolu nechte prázdné"
         },
         "fields": {
             "task_name": "Název úkolu",
@@ -2687,7 +2605,8 @@
         },
         "detail_card_desc": "Sledování pravidelné nebo jednorázové údržby naplánované pro tuto položku.",
         "no_tasks": "Žádné úkoly údržby přiřazené k této položce.",
-        "confirm_delete": "Tento úkol bude smazán. Jste si jistí?"
+        "confirm_delete": "Tento úkol bude smazán. Jste si jistí?",
+        "group_planned": "Naplánované"
     },
     "error_boundary": {
         "title": "Něco potřebuje osvěžení",
@@ -2719,7 +2638,8 @@
             "box_updated": "Box aktualizován",
             "box_archived": "Box archivován",
             "box_restored": "Box obnoven",
-            "box_deleted": "Box smazán"
+            "box_deleted": "Box smazán",
+            "item_restored": "Položka obnovena"
         },
         "box": "Krabice",
         "box_with_id": "Box č. {{id}}"
@@ -2767,7 +2687,9 @@
             "borrow_close_title": "Vrácení půjčeného bude brzy potřebné",
             "date_body": "{{item}}: {{date}}",
             "remaining_body": "{{item}}: zbývá {{count}} dní ({{date}})"
-        }
+        },
+        "group_urgent": "Naléhavé",
+        "group_next": "Na řadě"
     },
     "service": {
         "title": "Servisní a záruční centrum",
@@ -3051,5 +2973,29 @@
             "unknown_origin": "Přístupové klíče nejsou na této adrese k dispozici.",
             "unsupported_browser": "Tento prohlížeč přístupové klíče nepodporuje."
         }
+    },
+    "home": {
+        "title": "Můj domov",
+        "attention": "Ke kontrole",
+        "running_low": "Dochází"
+    },
+    "palette": {
+        "title": "Hledat",
+        "placeholder": "Hledejte věci, pokoje nebo stránky",
+        "recent": "Nedávno přidané",
+        "show_all": "Zobrazit všechny výsledky",
+        "actions": "Akce",
+        "add_named": "Přidat „{{name}}“",
+        "pages": "Stránky"
+    },
+    "offline": {
+        "title": "Bez připojení",
+        "body": "Server {{brandName}} není dostupný. Po obnovení připojení se otevře sám."
+    },
+    "report": {
+        "title": "Přehled hodnoty",
+        "covered": "Položky s cenou: {{priced}} / {{total}}",
+        "csv": "Tabulka",
+        "unpriced": "Zatím bez ceny"
     }
 }

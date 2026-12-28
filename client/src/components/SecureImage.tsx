@@ -1,70 +1,43 @@
 import * as React from 'react';
-import { useEffect, useState } from 'react';
-import axios from 'axios';
-import { createRequestConfig, isRequestCanceled } from '../utils/httpRequests';
+import { useEffect, useRef, useState } from 'react';
+import { loadImage, peekImage } from '../utils/imageStore';
 
 export interface SecureImageProps {
     src?: string | null;
     alt: string;
     className?: string;
     fallback?: React.ReactNode;
+    /** Ekrana yaklaşınca indirir. Kapsayıcısı konumlu (relative) olmalıdır. */
+    lazy?: boolean;
 }
 
-export default function SecureImage({ src, alt, className = '', fallback = null }: SecureImageProps) {
-    const [objectUrl, setObjectUrl] = useState<string | null>(null);
-    const [failed, setFailed] = useState<boolean>(false);
+export default function SecureImage({ src, alt, className = '', fallback = null, lazy = false }: SecureImageProps) {
+    const [loaded, setLoaded] = useState<{ src: string; url: string | null } | null>(null);
+    const [near, setNear] = useState(!lazy);
+    const sentinelRef = useRef<HTMLSpanElement>(null);
+    const url = loaded && loaded.src === src ? loaded.url : peekImage(src);
+    const failed = Boolean(loaded && loaded.src === src && !loaded.url);
 
     useEffect(() => {
-        const controller = new AbortController();
-        let cancelled = false;
-        let localObjectUrl: string | null = null;
+        const sentinel = sentinelRef.current;
+        if (near || !sentinel) return undefined;
+        const observer = new IntersectionObserver(([entry]) => entry.isIntersecting && setNear(true), { rootMargin: '500px' });
+        observer.observe(sentinel);
+        return () => observer.disconnect();
+    }, [near]);
 
-        async function loadImage() {
-            if (!src) {
-                setObjectUrl(null);
-                setFailed(false);
-                return;
-            }
+    useEffect(() => {
+        if (!src || !near) return undefined;
+        let active = true;
+        loadImage(src).then(
+            (next) => active && setLoaded({ src, url: next }),
+            () => active && setLoaded({ src, url: null })
+        );
+        return () => { active = false; };
+    }, [src, near]);
 
-            try {
-                setFailed(false);
-                const response = await axios.get(src, createRequestConfig({
-                    signal: controller.signal,
-                    timeout: 10000,
-                    responseType: 'blob'
-                }));
-                if (cancelled) {
-                    return;
-                }
-
-                localObjectUrl = URL.createObjectURL(response.data);
-                setObjectUrl(localObjectUrl);
-            } catch (error) {
-                if (isRequestCanceled(error)) {
-                    return;
-                }
-
-                if (!cancelled) {
-                    setFailed(true);
-                    setObjectUrl(null);
-                }
-            }
-        }
-
-        loadImage();
-
-        return () => {
-            cancelled = true;
-            controller.abort();
-            if (localObjectUrl) {
-                URL.revokeObjectURL(localObjectUrl);
-            }
-        };
-    }, [src]);
-
-    if (!src || failed || !objectUrl) {
-        return <>{fallback}</>;
+    if (!src || failed || !url) {
+        return <>{fallback}{!near && <span ref={sentinelRef} className="image-sentinel" aria-hidden="true" />}</>;
     }
-
-    return <img src={objectUrl} alt={alt} className={className} loading="lazy" decoding="async" />;
+    return <img src={url} alt={alt} className={className} decoding="async" draggable={false} />;
 }

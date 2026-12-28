@@ -1,6 +1,6 @@
 import { useEffect, useId, useMemo, useRef, useState } from 'react';
 import axios from 'axios';
-import { Check, ChevronDown, Globe, Loader2, Lock, MapPin, Plus, X } from 'lucide-react';
+import { Check, ChevronDown, Lock, Plus, X } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 
 interface CreatableLocationSelectProps {
@@ -24,7 +24,6 @@ export default function CreatableLocationSelect({
 }: CreatableLocationSelectProps) {
     const { t } = useTranslation();
     const listboxId = useId();
-    const rootRef = useRef<HTMLDivElement>(null);
     const inputRef = useRef<HTMLInputElement>(null);
     const [open, setOpen] = useState(false);
     const [search, setSearch] = useState('');
@@ -69,6 +68,13 @@ export default function CreatableLocationSelect({
         if (restoreSelection) setSearch(selectedName);
     };
 
+    const choose = (location: any) => {
+        onChange(String(location.id));
+        setSearch(location.name);
+        setCreating(false);
+        setOpen(false);
+    };
+
     const createLocation = async () => {
         const nextName = search.trim();
         if (!nextName || !roomId || saving) return;
@@ -93,15 +99,16 @@ export default function CreatableLocationSelect({
 
     if (!roomId) return null;
 
+    const listed = open && !creating && filteredLocations.length > 0;
+
     return (
         <div
-            ref={rootRef}
-            className="box-location-combobox-v26"
+            className="place-select"
             onBlur={(event) => {
                 if (!event.currentTarget.contains(event.relatedTarget as Node | null)) close();
             }}
         >
-            <div className="box-location-combobox-input-v26">
+            <div className="place-input">
                 <input
                     ref={inputRef}
                     type="text"
@@ -114,9 +121,16 @@ export default function CreatableLocationSelect({
                     }}
                     onFocus={() => setOpen(true)}
                     onKeyDown={(event) => {
-                        if (event.key === 'Escape') {
+                        if (event.key === 'Escape' && open) {
                             event.preventDefault();
                             close();
+                        }
+                        if (event.key === 'Enter' && open) {
+                            event.preventDefault();
+                            const match = locations.find((location) => String(location.name || '').trim().toLocaleLowerCase() === normalizedSearch);
+                            if (match) choose(match);
+                            else if (creating) void createLocation();
+                            else if (normalizedSearch) setCreating(true);
                         }
                     }}
                     className="input-field"
@@ -128,142 +142,87 @@ export default function CreatableLocationSelect({
                     aria-controls={listboxId}
                     maxLength={120}
                 />
-                <span className="box-location-combobox-actions-v26">
-                    {search && (
-                        <button
-                            type="button"
-                            onClick={() => {
-                                onChange('');
-                                setSearch('');
-                                setCreating(false);
-                                setOpen(true);
-                                inputRef.current?.focus();
-                            }}
-                            aria-label={t('common.clear')}
-                        >
-                            <X className="h-4 w-4" />
-                        </button>
-                    )}
+                {search && (
                     <button
                         type="button"
                         onClick={() => {
-                            setOpen((current) => !current);
+                            onChange('');
+                            setSearch('');
+                            setCreating(false);
+                            setOpen(true);
                             inputRef.current?.focus();
                         }}
-                        aria-label={t('items.form.location')}
+                        aria-label={t('common.clear')}
                     >
-                        <ChevronDown className={`h-4 w-4 transition-transform ${open ? 'rotate-180' : ''}`} />
+                        <X aria-hidden="true" />
                     </button>
-                </span>
+                )}
+                <button
+                    type="button"
+                    onClick={() => {
+                        setOpen((current) => !current);
+                        inputRef.current?.focus();
+                    }}
+                    aria-label={t('items.form.location')}
+                    aria-expanded={open}
+                >
+                    <ChevronDown className={`transition-transform ${open ? 'rotate-180' : ''}`} aria-hidden="true" />
+                </button>
             </div>
 
             {open && (
                 <div
-                    id={listboxId}
-                    role="listbox"
-                    className="box-location-combobox-menu-v26"
+                    className="place-menu"
                     // WebKit (macOS launcher WebView, Safari) does not focus buttons on click, so
                     // the root onBlur would close the menu before the click lands. Keep focus put.
                     onMouseDown={(event) => event.preventDefault()}
                 >
-                    {!creating && filteredLocations.length > 0 && (
-                        <div className="box-location-options-v26">
-                            {filteredLocations.map((location) => {
-                                const selected = String(location.id) === String(value || '');
-                                const locationPublic = location.is_public === undefined || Boolean(location.is_public);
-                                return (
-                                    <button
-                                        key={location.id}
-                                        type="button"
-                                        role="option"
-                                        aria-selected={selected}
-                                        className={selected ? 'is-selected' : ''}
-                                        onClick={() => {
-                                            onChange(String(location.id));
-                                            setSearch(location.name);
-                                            setCreating(false);
-                                            setOpen(false);
-                                        }}
-                                    >
-                                        <span><MapPin className="h-4 w-4" /> {location.name}</span>
-                                        <span>
-                                            {locationPublic
-                                                ? <Globe className="h-3.5 w-3.5" />
-                                                : <Lock className="h-3.5 w-3.5" />}
-                                            {selected && <Check className="h-4 w-4" />}
-                                        </span>
-                                    </button>
-                                );
-                            })}
-                        </div>
-                    )}
+                    <div id={listboxId} role="listbox" aria-label={t('items.form.location')} hidden={!listed}>
+                        {listed && filteredLocations.map((location) => {
+                            const selected = String(location.id) === String(value || '');
+                            const locationPublic = location.is_public === undefined || Boolean(location.is_public);
+                            return (
+                                <button key={location.id} type="button" role="option" aria-selected={selected} onClick={() => choose(location)}>
+                                    <span className="truncate">{location.name}</span>
+                                    {!locationPublic && <Lock aria-label={t('items.form.location_private')} />}
+                                    {selected && <Check className="ms-auto" aria-hidden="true" />}
+                                </button>
+                            );
+                        })}
+                    </div>
 
                     {!creating && normalizedSearch && !exactMatch && (
-                        <button
-                            type="button"
-                            className="box-location-create-option-v26"
-                            onClick={() => setCreating(true)}
-                        >
-                            <Plus className="h-4 w-4" />
-                            {t('items.form.location_create', { name: search.trim() })}
+                        <button type="button" onClick={() => setCreating(true)}>
+                            <Plus aria-hidden="true" />
+                            <span className="truncate">{t('items.form.location_create', { name: search.trim() })}</span>
                         </button>
                     )}
 
                     {!creating && filteredLocations.length === 0 && !normalizedSearch && (
-                        <p className="box-location-empty-v26">{t('items.form.location_empty')}</p>
+                        <p className="field-hint">{t('items.form.location_empty')}</p>
                     )}
 
                     {creating && (
-                        <div className="box-location-create-panel-v26">
-                            <div className="box-location-create-name-v26">
-                                <MapPin className="h-4 w-4" />
-                                <strong>{search.trim()}</strong>
-                            </div>
-                            <div className="box-location-privacy-v26">
-                                <span className={newLocationPublic ? 'is-shared' : 'is-private'}>
-                                    {newLocationPublic
-                                        ? <Globe className="h-4 w-4" />
-                                        : <Lock className="h-4 w-4" />}
-                                </span>
-                                <span>
-                                    <strong>{t('items.form.location_privacy')}</strong>
-                                    <small>
-                                        {newLocationPublic
-                                            ? t('items.form.location_public')
-                                            : t('items.form.location_private')}
-                                    </small>
-                                </span>
-                                {allowPrivate && (
+                        <div className="place-create">
+                            <strong className="truncate">{search.trim()}</strong>
+                            {allowPrivate && (
+                                <label className="setting-row">
+                                    <span>{t('items.form.location_public')}</span>
                                     <button
                                         type="button"
                                         role="switch"
                                         aria-checked={newLocationPublic}
                                         aria-label={t('items.form.location_privacy')}
-                                        className={`box-location-privacy-switch-v26 ${newLocationPublic ? 'is-shared' : ''}`}
+                                        className="switch"
                                         onClick={() => setNewLocationPublic((current) => !current)}
-                                    >
-                                        <span />
-                                    </button>
-                                )}
-                            </div>
-                            <div className="box-location-create-actions-v26">
-                                <button
-                                    type="button"
-                                    onClick={() => void createLocation()}
-                                    disabled={saving}
-                                    className="btn-primary"
-                                >
-                                    {saving
-                                        ? <Loader2 className="h-4 w-4 animate-spin" />
-                                        : <Plus className="h-4 w-4" />}
+                                    />
+                                </label>
+                            )}
+                            <div className="flex flex-wrap gap-2">
+                                <button type="button" onClick={() => void createLocation()} disabled={saving} className="btn-primary btn-sm">
                                     {saving ? t('items.form.location_saving') : t('items.form.location_save')}
                                 </button>
-                                <button
-                                    type="button"
-                                    onClick={() => setCreating(false)}
-                                    disabled={saving}
-                                    className="btn-secondary"
-                                >
+                                <button type="button" onClick={() => setCreating(false)} disabled={saving} className="btn-secondary btn-sm">
                                     {t('common.cancel')}
                                 </button>
                             </div>

@@ -39,10 +39,10 @@ const CUSTOM_FAVICON_PATHS = {
 const THEME_COLORS = {
     light: typeof __APP_THEME_COLOR_LIGHT__ === 'string' && __APP_THEME_COLOR_LIGHT__.trim()
         ? __APP_THEME_COLOR_LIGHT__.trim()
-        : '#f6f2e9',
+        : '#ffffff',
     dark: typeof __APP_THEME_COLOR_DARK__ === 'string' && __APP_THEME_COLOR_DARK__.trim()
         ? __APP_THEME_COLOR_DARK__.trim()
-        : '#1a1f1c'
+        : '#0a0a0b'
 };
 
 const MANIFEST_PATHS = {
@@ -76,7 +76,8 @@ const PAGE_TITLES: PageTitleRoute[] = [
     { path: '/privacy-policy', label: (t) => t('legal.privacy_policy_title', { defaultValue: 'Privacy policy' }) },
     { path: '/terms-of-service', label: (t) => t('legal.terms_of_service_title', { defaultValue: 'Terms of service' }) },
     { path: '/items/new', label: (t) => t('meta.page_title_new_item', { defaultValue: 'Yeni eşya' }) },
-    { path: '/items/:id/edit', label: (t) => t('meta.page_title_edit_item', { defaultValue: 'Eşyayı düzenle' }) },
+    { path: '/items/:id/form', label: (t) => t('meta.page_title_edit_item', { defaultValue: 'Eşyayı düzenle' }) },
+    { path: '/items/:id', label: (t) => t('items.detail_subtitle', { defaultValue: 'Item details' }) },
     { path: '/items', label: (t) => t('meta.page_title_items', { defaultValue: 'Envanter' }) },
     { path: '/qr-labels', label: (t) => t('inventory.qr_labels.title', { defaultValue: 'QR labels' }) },
     { path: '/storage-labels', label: (t) => t('storage_labels.title', { defaultValue: 'Storage labels' }) },

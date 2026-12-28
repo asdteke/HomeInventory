@@ -1,86 +1,32 @@
-import React, { useEffect, useMemo, useRef, useState } from 'react';
+import { useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
 import axios from 'axios';
 import { useTranslation } from 'react-i18next';
-import { Link } from 'react-router';
-import {
-    ArrowRightLeft,
-    AlertTriangle,
-    CheckCircle2,
-    Clock3,
-    Inbox,
-    Package,
-    RefreshCcw,
-    Send,
-    X
-} from 'lucide-react';
+import { RotateCw, Send } from 'lucide-react';
 import {
     BorrowRequestCreateDialog,
     FulfillBorrowRequestDialog,
     ReturnBorrowRecordDialog,
     RejectBorrowRequestDialog
 } from './BorrowDialogs';
-import { formatBorrowDate, formatBorrowDateTime, isBorrowOverdue } from '../utils/borrowFormatting';
+import FloatingToast from './FloatingToast';
+import ItemThumb from './ItemThumb';
+import PageLink from './PageLink';
+import { EmptyState, LoadingState, NoticeBanner } from './ProductUI';
+import { useItemMap } from '../hooks/useItemMap';
+import { useListMotion } from '../hooks/useListMotion';
+import { fetchWithCache, getCachedData, hasCache, invalidateCache } from '../utils/apiCache';
+import { formatBorrowDate, isBorrowOverdue } from '../utils/borrowFormatting';
 import {
     ACTION_REQUEST_TIMEOUT_MS,
     createRequestConfig,
     getRequestErrorMessage,
     isRequestCanceled
 } from '../utils/httpRequests';
-import { EmptyState, LoadingState, NoticeBanner } from './ProductUI';
+import { formatRelativeDay } from '../utils/relativeDay';
 
-const EMPTY_STATE_BUTTON_CLASS = 'btn-secondary min-w-[170px] justify-center';
-const REQUEST_EMPTY_STATE_CLASS = 'h-68 justify-center';
-const POSITIVE_ACTION_BUTTON_CLASS = 'inline-flex items-center justify-center rounded-xl border border-emerald-500/20 bg-emerald-50 px-4 py-2 text-sm font-medium text-emerald-700 transition-colors hover:bg-emerald-100 focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-emerald-400 focus-visible:ring-offset-2 focus-visible:ring-offset-(--hi-panel-strong) dark:bg-emerald-500/10 dark:text-emerald-300 dark:hover:bg-emerald-500/20';
-const NEGATIVE_ACTION_BUTTON_CLASS = 'inline-flex items-center justify-center rounded-xl border border-rose-500/20 bg-rose-50 px-4 py-2 text-sm font-medium text-rose-700 transition-colors hover:bg-rose-100 focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-rose-400 focus-visible:ring-offset-2 focus-visible:ring-offset-(--hi-panel-strong) dark:bg-rose-500/10 dark:text-rose-300 dark:hover:bg-rose-500/20';
-const MUTED_ACTION_BUTTON_CLASS = 'inline-flex items-center justify-center rounded-[12px] border border-(--hi-border) bg-(--hi-panel-muted) px-4 py-2 text-sm font-medium text-(--hi-text-soft) transition-colors hover:bg-(--hi-panel-strong) hover:text-(--hi-text) focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-(--hi-accent) focus-visible:ring-offset-2 focus-visible:ring-offset-(--hi-panel-strong)';
-
-interface StatCardProps {
-    icon: React.ComponentType<any>;
-    label: string;
-    value: string | number;
-    accent?: string;
-}
-
-function StatCard({ icon: Icon, label, value, accent = 'text-(--hi-accent) bg-(--hi-accent-soft)' }: StatCardProps) {
-    return (
-        <div className="borrow-stat-v25">
-            <div className="flex items-center justify-between gap-4">
-                <div>
-                    <p className="text-sm text-(--hi-text-soft)">{label}</p>
-                    <p className="mt-1 text-2xl font-semibold text-(--hi-text)">{value}</p>
-                </div>
-                <div className={`borrow-stat-icon-v25 ${accent}`}>
-                    <Icon className="w-5 h-5" />
-                </div>
-            </div>
-        </div>
-    );
-}
-
-interface BorrowPanelProps {
-    title: string;
-    description?: string;
-    children: React.ReactNode;
-    className?: string;
-}
-
-function BorrowPanel({ title, description, children, className = '' }: BorrowPanelProps) {
-    return (
-        <section className={`borrow-panel-v25 ${className}`.trim()}>
-            <div className="borrow-panel-heading-v25">
-                <h2 className="section-title text-xl text-(--hi-text)">{title}</h2>
-                {description && (
-                    <p className="mt-1.5 text-sm leading-6 text-(--hi-text-soft)">
-                        {description}
-                    </p>
-                )}
-            </div>
-            <div className="flex-1">
-                {children}
-            </div>
-        </section>
-    );
-}
+const BORROW_REQUESTS_CACHE_URL = '/api/borrow-requests';
+const ITEM_CACHE_PATTERN = /^\/api\/items/;
+const NOTICES_URL = '/api/notifications';
 
 function getTranslatedActionErrorMessage(error: any, t: any) {
     const fallback = t('borrow_requests.messages.action_error');
@@ -101,207 +47,43 @@ function getTranslatedActionErrorMessage(error: any, t: any) {
     return rawMessage || fallback;
 }
 
-interface StatusBadgeProps {
-    status: string;
-    t: any;
+interface BorrowLineProps {
+    item?: any;
+    title: string;
+    who: string;
+    due?: string;
+    overdue?: boolean;
+    status?: string;
+    notes: Array<string | false | null | undefined>;
+    actions?: ReactNode;
 }
 
-function StatusBadge({ status, t }: StatusBadgeProps) {
-    const styles: Record<string, string> = {
-        pending: 'bg-amber-50 text-amber-700 dark:bg-amber-500/10 dark:text-amber-300',
-        accepted: 'bg-emerald-50 text-emerald-700 dark:bg-emerald-500/10 dark:text-emerald-300',
-        rejected: 'bg-rose-50 text-rose-700 dark:bg-rose-500/10 dark:text-rose-300',
-        cancelled: 'bg-slate-100 text-slate-600 dark:bg-slate-800 dark:text-slate-300',
-        expired: 'bg-slate-100 text-slate-600 dark:bg-slate-800 dark:text-slate-300',
-        returned: 'bg-sky-50 text-sky-700 dark:bg-sky-500/10 dark:text-sky-300',
-        return_pending: 'bg-amber-50 text-amber-700 dark:bg-amber-500/10 dark:text-amber-300'
-    };
-
+/** Ödünç kaydı da istek de aynı satırla çizilir; düğmeler metnin altında durur. */
+function BorrowLine({ item, title, who, due, overdue = false, status, notes, actions }: BorrowLineProps) {
+    const { i18n } = useTranslation();
+    const language = i18n.resolvedLanguage || i18n.language;
+    const linked = useItemMap().get(Number(item?.id));
+    const photo = <ItemThumb className="is-small" src={linked?.thumbnail_path} icon={linked?.category_icon || item?.category_icon} heroId={linked?.id} />;
     return (
-        <span className={`inline-flex rounded-full px-2.5 py-1 text-xs font-semibold ${styles[status] || styles.pending}`}>
-            {t(`borrow_requests.status.${status}`)}
-        </span>
-    );
-}
-
-interface RequestCardProps {
-    request: any;
-    t: any;
-    i18n: any;
-    onAccept: (request: any) => void;
-    onReject: (request: any) => void;
-    onCancel: (request: any) => void;
-}
-
-function RequestCard({ request, t, i18n, onAccept, onReject, onCancel }: RequestCardProps) {
-    const effectiveStatus = request.borrow?.returned_at ? 'returned' : request.status;
-
-    return (
-        <article className="borrow-entry-v25 space-y-3.5">
-            <div className="flex flex-wrap items-start justify-between gap-3">
-                <div>
-                    <div className="flex items-center gap-2">
-                        <span className="text-sm font-medium text-(--hi-text-soft)">
-                            {request.direction === 'offer'
-                                ? t('borrow_requests.labels.offer')
-                                : t('borrow_requests.labels.request')}
-                        </span>
-                        <StatusBadge status={effectiveStatus} t={t} />
-                    </div>
-                    <h3 className="mt-2 text-lg font-semibold text-(--hi-text) wrap-anywhere">
-                        {request.item?.name || request.requested_item_label || t('borrow_requests.labels.unspecified_item')}
-                    </h3>
-                    <p className="mt-1 text-sm text-(--hi-text-soft)">
-                        {t('borrow_requests.labels.counterparty', { name: request.counterparty_display_name })}
-                    </p>
-                </div>
-                <div className="text-xs text-(--hi-text-muted)">
-                    {t('borrow_requests.labels.created_at', { date: formatBorrowDateTime(request.created_at, i18n.language) })}
-                </div>
+        <article className="line borrow-line">
+            {linked ? <PageLink to={`/items/${linked.id}`} heroId={linked.id} aria-label={title}>{photo}</PageLink> : photo}
+            <div className="line-copy">
+                <strong>{title}</strong>
+                <small>{who}</small>
             </div>
-
-            {request.note && (
-                <div className="rounded-xl border border-(--hi-border) bg-(--hi-panel-muted) px-4 py-3 text-sm text-(--hi-text-soft)">
-                    {request.note}
-                </div>
-            )}
-
-            <div className="flex flex-wrap gap-3 text-sm text-(--hi-text-soft)">
-                {request.due_date && (
-                    <span className="inline-flex items-center gap-1">
-                        <Clock3 className="w-4 h-4" />
-                        {t('borrow_requests.labels.due_date', { date: formatBorrowDate(request.due_date, i18n.language) })}
-                    </span>
-                )}
-                {request.recipient_hint && request.viewer_role === 'initiator' && request.status === 'pending' && (
-                    <span>{t('borrow_requests.labels.waiting_delivery')}</span>
-                )}
+            <div className="borrow-end">
+                {due && <span className={`line-side ${overdue ? 'is-warn' : ''}`} title={formatBorrowDate(due, language)}>{formatRelativeDay(due, language)}</span>}
+                {status && <span className="line-side">{status}</span>}
             </div>
-
-            {request.borrow && (
-                <div className="rounded-xl border border-(--hi-border) bg-(--hi-panel-muted) px-4 py-3">
-                    <p className="text-sm font-medium text-(--hi-text)">
-                        {request.borrow.returned_at
-                            ? t('borrow_requests.labels.returned_on', { date: formatBorrowDateTime(request.borrow.returned_at, i18n.language) })
-                            : t('borrow_requests.labels.borrow_started', { date: formatBorrowDateTime(request.borrow.borrowed_at, i18n.language) })}
-                    </p>
-                </div>
-            )}
-
-            <div className="flex flex-wrap gap-2">
-                {request.can_accept && (
-                    <button
-                        type="button"
-                        onClick={() => onAccept(request)}
-                        className={POSITIVE_ACTION_BUTTON_CLASS}
-                    >
-                        {request.needs_item_selection
-                            ? t('borrow_requests.actions.fulfill_request')
-                            : t('borrow_requests.actions.accept')}
-                    </button>
-                )}
-                {request.can_reject && (
-                    <button
-                        type="button"
-                        onClick={() => onReject(request)}
-                        className={NEGATIVE_ACTION_BUTTON_CLASS}
-                    >
-                        {t('borrow_requests.actions.reject')}
-                    </button>
-                )}
-                {request.can_cancel && (
-                    <button
-                        type="button"
-                        onClick={() => onCancel(request)}
-                        className={MUTED_ACTION_BUTTON_CLASS}
-                    >
-                        {t('borrow_requests.actions.cancel')}
-                    </button>
-                )}
-            </div>
-        </article>
-    );
-}
-
-interface ActiveBorrowCardProps {
-    borrow: any;
-    t: any;
-    i18n: any;
-    onReturn: (borrow: any) => void;
-}
-
-function ActiveBorrowCard({ borrow, t, i18n, onReturn }: ActiveBorrowCardProps) {
-    const overdue = isBorrowOverdue(borrow);
-    const isReturnPending = Boolean(borrow.return_requested_at);
-    const returnActionLabel = borrow.role === 'borrower'
-        ? t('borrow_requests.actions.mark_delivered')
-        : t('borrow_requests.actions.mark_received');
-
-    return (
-        <article className="borrow-entry-v25 space-y-3.5">
-            <div className="flex items-start justify-between gap-3">
-                <div>
-                    <div className="flex items-center gap-2">
-                        <span className="text-xl">{borrow.item?.category_icon || '📦'}</span>
-                        <h3 className="text-lg font-semibold text-(--hi-text) wrap-anywhere">
-                            {borrow.item?.name || t('borrow_requests.labels.unspecified_item')}
-                        </h3>
-                    </div>
-                    <p className="mt-2 text-sm text-(--hi-text-soft)">
-                        {borrow.role === 'borrower'
-                            ? t('borrow_requests.active.borrowed_from', { name: borrow.counterpart_display_name })
-                            : t('borrow_requests.active.lent_to', { name: borrow.counterpart_display_name })}
-                    </p>
-                </div>
-                <StatusBadge status={isReturnPending ? 'return_pending' : (overdue ? 'expired' : 'accepted')} t={t} />
-            </div>
-
-            <div className="flex flex-wrap gap-3 text-sm text-(--hi-text-soft)">
-                <span className="inline-flex items-center gap-1">
-                    <ArrowRightLeft className="w-4 h-4" />
-                    {t('borrow_requests.labels.borrow_started', { date: formatBorrowDateTime(borrow.borrowed_at, i18n.language) })}
-                </span>
-                {borrow.due_date && (
-                    <span className={`inline-flex items-center gap-1 ${overdue ? 'text-rose-600 dark:text-rose-300' : ''}`}>
-                        <Clock3 className="w-4 h-4" />
-                        {t('borrow_requests.labels.due_date', { date: formatBorrowDate(borrow.due_date, i18n.language) })}
-                    </span>
-                )}
-            </div>
-
-            {borrow.note && (
-                <div className="rounded-xl border border-(--hi-border) bg-(--hi-panel-muted) px-4 py-3 text-sm text-(--hi-text-soft)">
-                    {borrow.note}
-                </div>
-            )}
-
-            {isReturnPending && (
-                <div className="rounded-xl border border-amber-500/20 bg-amber-50 px-4 py-3 text-sm text-amber-800 dark:bg-amber-500/10 dark:text-amber-200">
-                    {borrow.role === 'borrower'
-                        ? t('borrow_requests.active.return_pending_borrower')
-                        : t('borrow_requests.active.return_pending_lender', { name: borrow.borrower_display_name || borrow.counterpart_display_name })}
-                </div>
-            )}
-
-            {borrow.can_mark_returned && (
-                <div className="pt-1">
-                    <button
-                        type="button"
-                        onClick={() => onReturn(borrow)}
-                        className={POSITIVE_ACTION_BUTTON_CLASS}
-                    >
-                        {returnActionLabel}
-                    </button>
+            {(notes.some(Boolean) || actions) && (
+                <div className="borrow-more">
+                    {notes.filter(Boolean).map((note) => <p key={String(note)}>{note}</p>)}
+                    {actions && <div className="borrow-acts">{actions}</div>}
                 </div>
             )}
         </article>
     );
 }
-
-import { fetchWithCache, getCachedData, hasCache, invalidateCache } from '../utils/apiCache';
-
-const BORROW_REQUESTS_CACHE_URL = '/api/borrow-requests';
-const ITEM_CACHE_PATTERN = /^\/api\/items/;
 
 export default function BorrowRequestsPage() {
     const { t, i18n } = useTranslation();
@@ -333,21 +115,9 @@ export default function BorrowRequestsPage() {
         () => requests.filter((request) => request.viewer_role === 'initiator'),
         [requests]
     );
-    const borrowedByMe = useMemo(
-        () => activeBorrows.filter((borrow) => borrow.role === 'borrower'),
+    const orderedBorrows = useMemo(
+        () => [...activeBorrows].sort((left, right) => Number(left.role !== 'borrower') - Number(right.role !== 'borrower')),
         [activeBorrows]
-    );
-    const lentByMe = useMemo(
-        () => activeBorrows.filter((borrow) => borrow.role !== 'borrower'),
-        [activeBorrows]
-    );
-    const sectionCounts = useMemo(
-        () => ({
-            active: activeBorrows.length,
-            incoming: incomingRequests.length,
-            outgoing: outgoingRequests.length
-        }),
-        [activeBorrows.length, incomingRequests.length, outgoingRequests.length]
     );
 
     useEffect(() => {
@@ -414,6 +184,7 @@ export default function BorrowRequestsPage() {
             await task();
             invalidateCache(BORROW_REQUESTS_CACHE_URL);
             invalidateCache(ITEM_CACHE_PATTERN);
+            invalidateCache(NOTICES_URL);
             await fetchOverview({ silent: true });
         } finally {
             if (isMountedRef.current) {
@@ -571,185 +342,101 @@ export default function BorrowRequestsPage() {
         }
     };
 
-    if (loading) {
+    const listRef = useListMotion<HTMLDivElement>([orderedBorrows, incomingRequests, outgoingRequests].map((list) => list.map((entry) => entry.id)).join('|'));
+
+    if (loading) return <LoadingState title={t('common.loading')} />;
+
+    const language = i18n.resolvedLanguage || i18n.language;
+    const requestLine = (request: any) => {
+        const status = request.borrow?.returned_at ? 'returned' : request.status;
+        const actionable = request.can_accept || request.can_reject || request.can_cancel;
         return (
-            <LoadingState
-                title={t('common.loading')}
-                description={t('borrow_requests.loading_description', {
-                    defaultValue: 'İstekler ve aktif ödünç hareketleri hazırlanıyor.'
-                })}
-            />
+            <div key={request.id} data-move={`r${request.id}`}>
+                <BorrowLine
+                    item={request.item}
+                    title={request.item?.name || request.requested_item_label || t('borrow_requests.labels.unspecified_item')}
+                    who={`${t(request.direction === 'offer' ? 'borrow_requests.labels.offer' : 'borrow_requests.labels.request')}, ${request.counterparty_display_name}, ${formatBorrowDate(request.created_at, language)}`}
+                    status={t(`borrow_requests.status.${status}`)}
+                    notes={[
+                        request.note,
+                        request.due_date && t('borrow_requests.labels.due_date', { date: formatBorrowDate(request.due_date, language) }),
+                        request.borrow && (request.borrow.returned_at
+                            ? t('borrow_requests.labels.returned_on', { date: formatBorrowDate(request.borrow.returned_at, language) })
+                            : t('borrow_requests.labels.borrow_started', { date: formatBorrowDate(request.borrow.borrowed_at, language) })),
+                        request.recipient_hint && request.viewer_role === 'initiator' && request.status === 'pending' && t('borrow_requests.labels.waiting_delivery')
+                    ]}
+                    actions={actionable && (
+                        <>
+                            {request.can_accept && <button type="button" className="btn-primary btn-sm" disabled={submitting} onClick={() => handleAccept(request)}>{t(request.needs_item_selection ? 'borrow_requests.actions.fulfill_request' : 'borrow_requests.actions.accept')}</button>}
+                            {request.can_reject && <button type="button" className="btn-secondary btn-sm" disabled={submitting} onClick={() => handleReject(request)}>{t('borrow_requests.actions.reject')}</button>}
+                            {request.can_cancel && <button type="button" className="btn-secondary btn-sm" disabled={submitting} onClick={() => handleCancel(request)}>{t('borrow_requests.actions.cancel')}</button>}
+                        </>
+                    )}
+                />
+            </div>
         );
-    }
+    };
+    const borrowLine = (borrow: any) => {
+        const mine = borrow.role === 'borrower';
+        return (
+            <div key={borrow.id} data-move={`b${borrow.id}`}>
+                <BorrowLine
+                    item={borrow.item}
+                    title={borrow.item?.name || t('borrow_requests.labels.unspecified_item')}
+                    who={`${t(mine ? 'borrow_requests.active.borrowed_from' : 'borrow_requests.active.lent_to', { name: borrow.counterpart_display_name })}, ${formatBorrowDate(borrow.borrowed_at, language)}`}
+                    due={borrow.due_date}
+                    overdue={isBorrowOverdue(borrow)}
+                    status={borrow.return_requested_at ? t('borrow_requests.status.return_pending') : undefined}
+                    notes={[
+                        borrow.note,
+                        borrow.return_requested_at && (mine
+                            ? t('borrow_requests.active.return_pending_borrower')
+                            : t('borrow_requests.active.return_pending_lender', { name: borrow.borrower_display_name || borrow.counterpart_display_name }))
+                    ]}
+                    actions={borrow.can_mark_returned && <button type="button" className="btn-secondary btn-sm" disabled={submitting} onClick={() => setReturnBorrow(borrow)}>{t(mine ? 'borrow_requests.actions.mark_delivered' : 'borrow_requests.actions.mark_received')}</button>}
+                />
+            </div>
+        );
+    };
+    const nothing = activeBorrows.length + requests.length === 0;
 
     return (
-        <div className="borrow-page-v25 animate-fade-in">
-            <header className="workspace-intro workspace-intro-with-action borrow-intro-v25">
-                <div>
-                    <h1>{t('borrow_requests.title')}</h1>
-                    <p>{t('borrow_requests.subtitle_compact', {
-                        defaultValue: 'Track requests you sent, requests waiting on you, and items currently out.'
-                    })}</p>
-                </div>
-                <div className="borrow-header-actions-v25">
-                    <button
-                        type="button"
-                        onClick={() => fetchOverview({ silent: true })}
-                        className="btn-secondary borrow-refresh-v25"
-                        disabled={refreshing}
-                        aria-label={t('common.refresh')}
-                    >
-                        <RefreshCcw className={`w-4 h-4 ${refreshing ? 'animate-spin' : ''}`} />
-                        <span>{t('common.refresh')}</span>
-                    </button>
-                    <button
-                        type="button"
-                        onClick={() => setRequestDialogOpen(true)}
-                        className="btn-primary"
-                        disabled={!backendReady}
-                    >
-                        <Inbox className="w-4 h-4" />
-                        <span>{t('borrow_requests.actions.send_request')}</span>
-                    </button>
+        <div ref={listRef} aria-busy={refreshing}>
+            <header className="title-row clear-top">
+                <h1 className="page-title-lg truncate">{t('navigation.borrow_requests')}</h1>
+                <div className="flex flex-none items-center gap-1">
+                    <button type="button" className="btn-secondary title-act" onClick={() => setRequestDialogOpen(true)} disabled={!backendReady} aria-label={t('borrow_requests.actions.send_request')}><Send /><span>{t('borrow_requests.actions.send_request')}</span></button>
+                    <button type="button" className="icon-btn h-11! w-11!" onClick={() => fetchOverview({ silent: true })} disabled={refreshing} aria-label={t('common.refresh')}><RotateCw className={refreshing ? 'animate-spin' : ''} /></button>
                 </div>
             </header>
 
-            {!backendReady && (
-                <NoticeBanner
-                    icon={AlertTriangle}
-                    tone="warning"
-                    title={t('borrow_requests.preview.title')}
-                    description={t('borrow_requests.preview.body')}
+            {!backendReady && <NoticeBanner className="mt-5" tone="warning" title={t('borrow_requests.messages.load_error')} action={<button type="button" className="btn-ghost btn-sm" onClick={() => fetchOverview({ silent: true })}>{t('common.retry')}</button>} />}
+
+            {backendReady && nothing && (
+                <EmptyState
+                    title={t('borrow_requests.active.empty_title')}
+                    description={t('borrow_requests.active.empty_description')}
+                    actions={<PageLink to="/items" className="btn-secondary">{t('borrow_requests.actions.open_inventory')}</PageLink>}
                 />
             )}
-
-            {actionError && (
-                <NoticeBanner
-                    icon={AlertTriangle}
-                    tone="danger"
-                    title={t('borrow_requests.messages.action_error')}
-                    description={actionError}
-                    action={
-                        <button
-                            type="button"
-                            onClick={() => setActionError('')}
-                            className="inline-flex h-10 w-10 items-center justify-center rounded-xl border border-red-200/70 text-red-500 transition hover:bg-red-100/70 dark:border-red-400/20 dark:text-red-300 dark:hover:bg-red-500/10"
-                            aria-label={t('common.close')}
-                            title={t('common.close')}
-                        >
-                            <X className="h-4 w-4" />
-                        </button>
-                    }
-                />
+            {backendReady && !nothing && (
+                <>
+                    <section aria-labelledby="borrow-active">
+                        <div className="heading-row is-first"><h2 id="borrow-active">{t('borrow_requests.active.title')}</h2></div>
+                        {orderedBorrows.length > 0 ? <div className="lines">{orderedBorrows.map(borrowLine)}</div> : <p className="quiet">{t('borrow_requests.active.empty')}</p>}
+                    </section>
+                    <div className="borrow-requests">
+                        <section aria-labelledby="borrow-incoming">
+                            <div className="heading-row"><h2 id="borrow-incoming">{t('borrow_requests.incoming_title')}</h2></div>
+                            {incomingRequests.length > 0 ? <div className="lines is-single">{incomingRequests.map(requestLine)}</div> : <p className="quiet">{t('borrow_requests.incoming_empty_title')}</p>}
+                        </section>
+                        <section aria-labelledby="borrow-outgoing">
+                            <div className="heading-row"><h2 id="borrow-outgoing">{t('borrow_requests.outgoing_title')}</h2></div>
+                            {outgoingRequests.length > 0 ? <div className="lines is-single">{outgoingRequests.map(requestLine)}</div> : <p className="quiet">{t('borrow_requests.outgoing_empty_title')}</p>}
+                        </section>
+                    </div>
+                </>
             )}
-
-            {refreshing && (
-                <div aria-live="polite" className="flex items-center gap-2 text-sm text-(--hi-text-soft)">
-                    <RefreshCcw className="h-4 w-4 animate-spin text-(--hi-accent)" />
-                    <span>{t('borrow_requests.refreshing', { defaultValue: 'Refreshing requests and active borrows...' })}</span>
-                </div>
-            )}
-
-            <div aria-busy={refreshing} className={`borrow-content-v25 transition-opacity ${refreshing ? 'opacity-80' : 'opacity-100'}`}>
-                <div className={`borrow-stats-v25 ${refreshing ? 'animate-pulse' : ''}`}>
-                    <StatCard icon={Package} label={t('borrow_requests.stats.active')} value={sectionCounts.active} accent="bg-[rgba(111,153,120,0.16)] text-[#6f9978]" />
-                    <StatCard icon={Inbox} label={t('borrow_requests.stats.incoming')} value={sectionCounts.incoming} accent="bg-(--hi-secondary-soft) text-(--hi-secondary-strong)" />
-                    <StatCard icon={Send} label={t('borrow_requests.stats.outgoing')} value={sectionCounts.outgoing} accent="bg-(--hi-panel-muted) text-(--hi-accent)" />
-                </div>
-
-                <BorrowPanel
-                    title={t('borrow_requests.active.title')}
-                    description={t('borrow_requests.active.subtitle')}
-                >
-                    {activeBorrows.length === 0 ? (
-                        <EmptyState
-                            icon={CheckCircle2}
-                            title={t('borrow_requests.active.empty_title', { defaultValue: 'Nothing is currently out' })}
-                            description={t('borrow_requests.active.empty_description', { defaultValue: 'As soon as an item is borrowed or lent, it will appear here with due date and return status details.' })}
-                            className="min-h-70"
-                            actions={(
-                                <Link to="/items" className={EMPTY_STATE_BUTTON_CLASS}>
-                                    <Package className="w-4 h-4" />
-                                    <span>{t('borrow_requests.actions.open_inventory', { defaultValue: 'Open inventory' })}</span>
-                                </Link>
-                            )}
-                        />
-                    ) : (
-                        <div className="grid grid-cols-1 gap-4 xl:grid-cols-2">
-                            {borrowedByMe.map((borrow) => (
-                                <ActiveBorrowCard key={borrow.id} borrow={borrow} t={t} i18n={i18n} onReturn={setReturnBorrow} />
-                            ))}
-                            {lentByMe.map((borrow) => (
-                                <ActiveBorrowCard key={borrow.id} borrow={borrow} t={t} i18n={i18n} onReturn={setReturnBorrow} />
-                            ))}
-                        </div>
-                    )}
-                </BorrowPanel>
-
-                <div className="borrow-requests-columns grid grid-cols-1 items-start gap-6 xl:grid-cols-2">
-                    <BorrowPanel
-                        title={t('borrow_requests.incoming_title')}
-                        description={t('borrow_requests.incoming_subtitle')}
-                    >
-                        {incomingRequests.length === 0 ? (
-                            <EmptyState
-                                icon={Inbox}
-                                title={t('borrow_requests.incoming_empty_title', { defaultValue: 'No requests need your review' })}
-                                description={t('borrow_requests.empty_incoming')}
-                                className={REQUEST_EMPTY_STATE_CLASS}
-                                actions={(
-                                    <Link to="/items" className={EMPTY_STATE_BUTTON_CLASS}>
-                                        <Package className="w-4 h-4" />
-                                        <span>{t('borrow_requests.actions.open_inventory', { defaultValue: 'Review inventory' })}</span>
-                                    </Link>
-                                )}
-                            />
-                        ) : (
-                            <div className="space-y-4">
-                                {incomingRequests.map((request) => (
-                                    <RequestCard
-                                        key={request.id}
-                                        request={request}
-                                        t={t}
-                                        i18n={i18n}
-                                        onAccept={handleAccept}
-                                        onReject={handleReject}
-                                        onCancel={handleCancel}
-                                    />
-                                ))}
-                            </div>
-                        )}
-                    </BorrowPanel>
-
-                    <BorrowPanel
-                        title={t('borrow_requests.outgoing_title')}
-                        description={t('borrow_requests.outgoing_subtitle')}
-                    >
-                        {outgoingRequests.length === 0 ? (
-                            <EmptyState
-                                icon={Send}
-                                title={t('borrow_requests.outgoing_empty_title', { defaultValue: 'No outgoing requests yet' })}
-                                description={t('borrow_requests.empty_outgoing')}
-                                className={REQUEST_EMPTY_STATE_CLASS}
-                            />
-                        ) : (
-                            <div className="space-y-4">
-                                {outgoingRequests.map((request) => (
-                                    <RequestCard
-                                        key={request.id}
-                                        request={request}
-                                        t={t}
-                                        i18n={i18n}
-                                        onAccept={handleAccept}
-                                        onReject={handleReject}
-                                        onCancel={handleCancel}
-                                    />
-                                ))}
-                            </div>
-                        )}
-                    </BorrowPanel>
-                </div>
-            </div>
 
             <BorrowRequestCreateDialog
                 isOpen={requestDialogOpen}
@@ -757,7 +444,6 @@ export default function BorrowRequestsPage() {
                 onClose={() => !submitting && setRequestDialogOpen(false)}
                 onSubmit={handleRequestSubmit}
             />
-
             <FulfillBorrowRequestDialog
                 request={fulfillRequest}
                 items={availableItems}
@@ -765,20 +451,19 @@ export default function BorrowRequestsPage() {
                 onClose={() => !submitting && setFulfillRequest(null)}
                 onSubmit={handleFulfillSubmit}
             />
-
             <ReturnBorrowRecordDialog
                 borrow={returnBorrow}
                 submitting={submitting}
                 onClose={() => !submitting && setReturnBorrow(null)}
                 onSubmit={handleReturnSubmit}
             />
-
             <RejectBorrowRequestDialog
                 request={rejectRequest}
                 submitting={submitting}
                 onClose={() => !submitting && setRejectRequest(null)}
                 onSubmit={handleRejectSubmit}
             />
+            <FloatingToast open={Boolean(actionError)} title={t('borrow_requests.messages.action_error')} description={actionError} tone="danger" duration={0} onClose={() => setActionError('')} />
         </div>
     );
 }

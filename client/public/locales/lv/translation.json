@@ -83,7 +83,16 @@
             "box": "Lodziņš",
             "no_box": "Nav kastes",
             "box_help": "Piesaistiet šo priekšmetu vienam lodziņam. Kamēr tas ir piesaistīts, tas seko lodziņa saglabātajai atrašanās vietai.",
-            "box_location_title": "Tiks izmantota lodziņa atrašanās vieta"
+            "box_location_title": "Tiks izmantota lodziņa atrašanās vieta",
+            "error_date": "Ierakstiet datumu kā diena.mēnesis.gads.",
+            "error_price": "Ierakstiet cenu kā skaitli ar ne vairāk kā divām zīmēm aiz komata.",
+            "error_currency": "Ierakstiet valūtas kodu.",
+            "error_warranty_start": "Pievienojiet garantijas sākumu vai rēķina datumu.",
+            "error_warranty_duration": "Pievienojiet garantijas ilgumu.",
+            "date_format": "DD.MM.GGGG",
+            "pick_date": "izvēlēties kalendārā",
+            "invoice_warranty": "Rēķins un garantija",
+            "file_limit": "PDF, attēls vai teksts, līdz 10 MB"
         },
         "messages": {
             "quick_add_success": "✓ „{{barcode}}” ātra pievienošana - vēlāk var rediģēt",
@@ -149,6 +158,15 @@
             "upload_error": "Failus neizdevās augšupielādēt.",
             "delete_error": "Failu nevarēja dzēst.",
             "delete_confirm": "Dzēst šo failu?"
+        },
+        "quick": {
+            "title": "Ātrā pievienošana",
+            "open": "Vairāki priekšmeti? Pievienojiet tos ātri",
+            "placeholder": "Baterijas x4",
+            "photos": "Fotoattēli",
+            "hint": "Varat ielīmēt visu sarakstu vai izvēlēties daudzus fotoattēlus un nosaukt tos pa vienam.",
+            "added": "Pievienoti: {{count}}",
+            "failed": "Nav saglabāts"
         }
     },
     "common": {
@@ -210,7 +228,9 @@
         "record_count": "{{count}} ieraksti",
         "copied": "Copied",
         "print_copy_link": "Copy link",
-        "print_launcher_hint": "No print dialog opened? The app window may not support printing. Copy this page link and open it in your browser to print or save as PDF."
+        "print_launcher_hint": "No print dialog opened? The app window may not support printing. Copy this page link and open it in your browser to print or save as PDF.",
+        "move": "Pārvietot",
+        "undo": "Atsaukt"
     },
     "auth": {
         "login": {
@@ -490,7 +510,7 @@
             "contains_email": "Parole nedrīkst saturēt jūsu e-pasta informāciju"
         },
         "account_locked": "Pārāk daudz neveiksmīgu pieteikšanās mēģinājumu. Lūdzu, mēģiniet vēlreiz pēc {{minutes}} minūtēm.",
-        "password_guidance_v270": "Parolei jābūt vismaz {{min}} garai · 12+ ★"
+        "password_guidance_v270": "Vismaz {{min}} rakstzīmes. Ieteicamas {{recommended}} vai vairāk; atstarpes ir atļautas."
     },
     "navigation": {
         "home": "Sākums",
@@ -560,7 +580,7 @@
             "title": "Sākums",
             "description_ready": "Meklējiet savu inventāru, pārskatiet nesenos papildinājumus un ātri pārejiet pie nākamā uzdevuma.",
             "description_empty": "Sāciet veidot mierīgu, meklējamu mājas ierakstu no viena skaidra sākumpunkta.",
-            "loading_description": "Tiek gatavots jūsu mājas skats. Pēdējie papildinājumi un ātrā meklēšana parādīsies drīz."
+            "loading_description": "Gatavojam sākuma skatu."
         },
         "top_bar": {
             "beta": "Beta versija",
@@ -646,10 +666,10 @@
         "search_item": "Meklēt preci",
         "alerts": {
             "expired_title": "Preces ir beigušas derīguma termiņu!",
-            "expired_desc": "Jūsu krājumā ir {{count}} beigušās derīguma termiņa preces. Lūdzu, pārbaudiet tās savas drošības labad.",
+            "expired_desc": "Priekšmeti ar beigušos termiņu: {{count}}.",
             "view_items": "Skatīt preces",
             "maintenance_title": "Nokavētie apkopes uzdevumi!",
-            "maintenance_desc": "Ir {{count}} nokavētas apkopes darbības. Veiciet apkopi, lai pagarinātu savas ierīces kalpošanas laiku.",
+            "maintenance_desc": "Nokavētie darbi: {{count}}.",
             "go_to_maintenance": "Dodieties uz Apkopes",
             "low_stock_title": "Zema krājumu brīdinājums",
             "low_stock_desc": "{{count}} preces ir nokritušas zem jūsu minimālā krājumu limita.",
@@ -871,7 +891,12 @@
             "skipped_boxes": "{{count}} esošās kastes izlaistas.",
             "preview_maintenance": "Apkopes uzdevumi",
             "skipped_maintenance": "Izlaisti {{count}} esošie apkopes uzdevumi.",
-            "restored_maintenance": "Atjaunoti {{count}} apkopes uzdevumi."
+            "restored_maintenance": "Atjaunoti {{count}} apkopes uzdevumi.",
+            "restore_row": "Atjaunot no kopijas",
+            "restore_row_detail": "Esošie ieraksti paliek, trūkstošie tiek pievienoti.",
+            "choose_file": "Izvēlēties failu",
+            "open_log": "Atvērt",
+            "unlock_failed": "Nepareiza paroles frāze, vai arī fails ir bojāts."
         },
         "about": {
             "title": "Par lietotni",
@@ -980,7 +1005,8 @@
             "revoke_devices_desc": "Noņemt visas iecerētās ierīces, kurām nepieciešama 2FA nākamajā pieteikšanās reizē",
             "devices_revoked": "{{count}} uzticamās(-ās) ierīces(-es) noņemtas",
             "devices_error": "neizdevās atsaukt ierīces",
-            "preparing_setup": "Tiek sagatavota autentifikatora iestatīšana..."
+            "preparing_setup": "Tiek sagatavota autentifikatora iestatīšana...",
+            "confirm_saved_first": "Pirms aizvēršanas apstipriniet, ka saglabājāt kodus."
         },
         "danger_zone": {
             "title": "Konts",
@@ -1003,7 +1029,8 @@
             "security": "Drošība",
             "data": "Dati",
             "preferences": "Iestatījumi",
-            "about": "Par"
+            "about": "Par",
+            "borrow": "Aizņemšanās pieprasījumi"
         },
         "workspace_section": {
             "eyebrow": "Konts un mājas",
@@ -1077,6 +1104,11 @@
             "description": "Pārskatiet aizsargāto preču izmaiņu, krājumu atjauninājumu, pielikumu un masu darbību vēsturi.",
             "encrypted_title": "Darbību ieraksti tiek glabāti aizsargāti",
             "encrypted_body": "Jaunas darbības darbības un detaļas tiek glabātas šifrētā veidā datubāzē un tiek atšifrētas tikai jūsu aktīvās sesijas laikā."
+        },
+        "install": {
+            "title": "Instalēt kā lietotni",
+            "apple": "Safari pieskarieties Kopīgot, pēc tam Pievienot sākuma ekrānam.",
+            "action": "Instalēt"
         }
     },
     "inventory": {
@@ -1241,7 +1273,20 @@
             "item_label": "Preces etiķete"
         },
         "all_boxes": "Visi lodziņi",
-        "box_filter_label": "Filtrēt pēc lodziņa"
+        "box_filter_label": "Filtrēt pēc lodziņa",
+        "show_results": "Rādīt priekšmetus: {{count}}",
+        "trash": {
+            "title": "Nesen dzēstie",
+            "empty": "Nesen nekas nav dzēsts",
+            "note": "Priekšmeti šeit paliek {{count}} dienas, pēc tam tiek neatgriezeniski dzēsti.",
+            "empty_action": "Dzēst visu",
+            "restore": "Atjaunot",
+            "restore_error": "Priekšmetu neizdevās atjaunot",
+            "purge": "Neatgriezeniski dzēst",
+            "purge_confirm": "Tiks dzēsti arī fotoattēli un pievienotie faili. To nevar atsaukt.",
+            "deleted_one": "Dzēsts: {{name}}",
+            "deleted_many": "Dzēsti priekšmeti: {{count}}"
+        }
     },
     "categories": {
         "title": "Kategorijas",
@@ -1286,12 +1331,34 @@
         "deleted": "Kategorija svītrota",
         "not_found": "Kategorija nav atrasta",
         "name_required": "Name required",
-        "load_error": "Error loading",
+        "load_error": "Neizdevās ielādēt",
         "add_error": "Error adding",
         "update_error": "Error updating",
         "color_required": "Krāsai jābūt #RRGGBB formātā",
         "empty_description": "Izveidojiet dažas kategorijas, lai jauni priekšmeti sekotu tai pašai struktūrai un tos vēlāk būtu vieglāk pārskatīt.",
-        "empty_title": "Vēl nav kategoriju"
+        "empty_title": "Vēl nav kategoriju",
+        "icons": {
+            "general": "Vispārīgi",
+            "kitchen": "Virtuve",
+            "electronics": "Elektronika",
+            "hobbies": "Vaļasprieki",
+            "furniture": "Mēbeles",
+            "clothing": "Apģērbs",
+            "books": "Grāmatas",
+            "tools": "Instrumenti",
+            "sports": "Sports",
+            "games": "Spēles",
+            "music": "Mūzika",
+            "garden": "Dārzs",
+            "lighting": "Apgaismojums",
+            "appliances": "Sadzīves tehnika",
+            "cleaning": "Uzkopšana",
+            "repair": "Remonts",
+            "bags": "Somas",
+            "health": "Veselība",
+            "kids": "Bērni",
+            "gifts": "Dāvanas"
+        }
     },
     "rooms": {
         "title": "Istabas",
@@ -1363,7 +1430,7 @@
         "deleted": "Numurs svītrots",
         "not_found": "Numurs nav atrasts",
         "name_required": "Name required",
-        "load_error": "Error loading",
+        "load_error": "Neizdevās ielādēt",
         "add_error": "Error adding",
         "update_error": "Error updating",
         "empty_description": "Izveidojiet telpas, piemēram, virtuvi, noliktavu vai garāžu, lai priekšmetu atrašanās vietas būtu konsekventas un vieglāk meklējamas.",
@@ -1533,7 +1600,11 @@
             "format_hint": "HTML tiek atbalstīts. Piemēram: <b>treknraksts</b>, <i>kursīvs</i>, <a href=\"...\">saite</a>",
             "from_label": "Sūtītājs",
             "load_failed_title": "E-pasta rīki nevarēja ielādēt",
-            "success_title": "E-pasts nosūtīts"
+            "success_title": "E-pasts nosūtīts",
+            "limit_label": "Ierobežojums",
+            "recipient": "Saņēmējs",
+            "message_label": "Ziņojums",
+            "limit_reached": "Sasniegts sūtīšanas ierobežojums. Mēģiniet vēlreiz pēc minūtes."
         },
         "overview": {
             "email_warning_title": "E-pasta piegāde nav konfigurēta",
@@ -1592,6 +1663,24 @@
                 "system": "Sistēmas veselība",
                 "system_body": "{{count}} stundu darbības laiks",
                 "storage_chip": "{{count}} MB augšupielādes"
+            },
+            "tab": "Pārskats",
+            "facts": {
+                "new_today": "Jauni šodien",
+                "new_week": "Jauni pēdējās 7 dienās",
+                "locked": "Bloķēta pierakstīšanās",
+                "memberships": "Dalības",
+                "join_requests": "Gaidošie pievienošanās pieprasījumi",
+                "shared": "Koplietotie",
+                "private": "Privātie",
+                "lent": "Aizdoti",
+                "server": "Serveris",
+                "memory": "Atmiņas lietojums",
+                "uptime": "Darbības laiks",
+                "hours": "{{value}} st.",
+                "uploads": "Augšupielādētie faili",
+                "email_ready": "Gatavs",
+                "email_missing": "Nav iestatīts"
             }
         },
         "meta": {
@@ -1617,233 +1706,59 @@
         "attempts_reset": "Attempts reset",
         "stats_loaded": "Stats loaded",
         "logs_loaded": "Ielādēti baļķi",
-        "load_error": "Error loading",
+        "load_error": "Neizdevās ielādēt",
         "action_error": "Action error",
         "load_failed_body": "Admina maršruts ir atvērts, bet pārskata dati nav saņemti. Jūs varat mēģināt vēlreiz, neizejot no lapas.",
         "load_failed_title": "Admina pārskats nevarēja ielādēt"
     },
     "landing": {
         "nav": {
-            "login": "Pieslēgties",
-            "features": "Funkcijas",
-            "security": "Drošība",
-            "details": "Detalizēti"
+            "login": "Pieslēgties"
         },
-        "hero": {
-            "title_1": "Pārvaldīt visu",
-            "title_2": "Savās mājās!",
-            "description": "Digitalizējiet sava mājokļa inventāru. Kategorējiet priekšmetus, uzaiciniet ģimenes locekļus un piekļūstiet no jebkuras vietas. Mūsdienīgs, drošs un viegli lietojams.",
-            "cta_start": "Sākt",
-            "cta_register": "Izveidot kontu",
-            "stat_free": "Bezmaksas",
-            "stat_access": "Piekļuve",
-            "free_badge": "Atvērtā koda",
-            "badge": "SākumsInventārs v2.0 ir šeit",
-            "cta_explore": "Izpētīt funkcijas",
-            "cta_login": "Pierakstīties",
-            "stat_members": "Koplietojamas mājas",
-            "stat_vault": "Privātā glabātuve"
+        "title": "Ziniet, kur mājās atrodas katra lieta.",
+        "lead": "Nofotografējiet lietu un izvēlieties telpu. Kad vajag urbi, vienkārši sameklējiet to.",
+        "start": "Izveidot kontu",
+        "search_label": "Meklēt parauga mājā",
+        "search_placeholder": "Izmēģiniet: priekšmets vai telpa",
+        "boxes": {
+            "title": "Ieskatieties kastē, to neatverot.",
+            "text": "Uzlīmējiet uzlīmi un noskenējiet ar tālruni. Izmēģiniet kādu no šīm.",
+            "scan": "Skenēt uzlīmi"
         },
-        "features": {
-            "title": "Kāpēc <1>HomeInventory</1>?",
-            "subtitle": "Visas funkcijas, lai vienkāršotu mājokļa pārvaldību vienā platformā",
-            "items": {
-                "categorize": {
-                    "title": "Kategorēt priekšmetus",
-                    "desc": "Sakārtojiet visus priekšmetus pēc istabas un kategorijas, atradiet vajadzīgo sekundēs."
-                },
-                "family": {
-                    "title": "Uzaicināt ģimeni ar mājas atslēgu",
-                    "desc": "Aiciniet ģimenes locekļus ar savu unikālo mājas atslēgu, pārvaldiet krājumus kopā."
-                },
-                "access": {
-                    "title": "Piekļuve no jebkuras vietas",
-                    "desc": "Mājās, darbā vai brīvdienās – droši piekļūstiet savam krājumam no jebkuras vietas."
-                },
-                "barcode": {
-                    "title": "Ātra pievienošana ar svītrkodu",
-                    "desc": "Skatiet produktu svītrkodus, dati tiek aizpildīti automātiski."
-                },
-                "security": {
-                    "title": "Droši un privāti",
-                    "desc": "Jūsu dati ir šifrēti un aizsargāti ar KVKK atbilstošu infrastruktūru."
-                },
-                "backup": {
-                    "title": "Rezerves kopija un eksportēšana",
-                    "desc": "Veidojiet savu krājumu rezerves kopiju JSON formātā, atjaunojiet kad vien vēlaties."
-                }
-            }
+        "loans": {
+            "title": "Atcerieties, pie kā tā ir.",
+            "text": "Pierakstiet, kas lietu aizņēmās un kad tā jāatdod. Kad diena paiet, saņemat atgādinājumu."
         },
-        "cta_bottom": {
-            "title": "Sāciet lietot tagad!",
-            "description": "Izveidojiet bezmaksas kontu un digitalizējiet savu mājas krājumu. Reģistrācija aizņem tikai dažas sekundes.",
-            "button": "Pieslēgties"
+        "vault": {
+            "title": "Savu seifu varat izlasīt tikai jūs.",
+            "text": "Tas tiek šifrēts jūsu ierīcē. Serveris redz tikai nesakarīgas zīmes.",
+            "you": "Jūs",
+            "server": "Serveris",
+            "passport": "Pases numurs",
+            "door": "Durvju kods",
+            "wifi": "Wi-Fi parole"
         },
-        "footer": {
-            "desc": "Vienkāršā un drošā platforma jūsu mājas krājuma digitalizēšanai.",
-            "links": "Ātrās saites",
-            "contact": "Sazinieties ar mums",
-            "copyright": "© {{year}} {{brandName}}. Visas tiesības aizsargātas."
+        "own": {
+            "title": "Darbojas jūsu datorā.",
+            "text": "Jūsu ieraksti paliek pie jums. Bez maksas, atvērts kods, bez abonementa.",
+            "download": "Lejupielādēt lietotni",
+            "server": "Serveris vai NAS",
+            "source": "Pirmkods"
         },
-        "preview_privacy_notice": "Demonstrācijas skats: netiek rādīti reālie lietotāju dati.",
-        "sections": {
-            "capabilities": "PRODUKTU IESPĒJAS",
-            "capabilities_heading": "Viss, kas nepieciešams labi apsaimniekotai mājai.",
-            "security_eyebrow": "Uzņēmuma līmeņa drošība",
-            "security_heading": "Jūsu privātā dzīve paliek privāta.",
-            "recovery_setup": "Atkopšanas atslēgas iestatīšana",
-            "updated": "Pēdējo reizi atjaunināts pirms 2 dienām",
-            "authenticator_required": "Nepieciešama autentifikācijas lietotne",
-            "about": "PAR",
-            "workflow": "MĀJAS DARBPLŪSMA",
-            "workflow_heading": "Mierīgāks veids, kā pārvaldīt to, kas ir jūsu mājās.",
-            "ready": "GATAVS SĀKT",
-            "ready_heading": "Izveidojiet mierīgāku, labāk organizētu mājas sistēmu.",
-            "hero_vault_caption": "Šifrēts un drošs",
-            "security_status": "Aktīvs"
-        },
-        "about": {
-            "headline": "Atvērtā koda, daudzvalodu sistēma, kas vispirms ir drošība, lai pārvaldītu jūsu mājas inventāru.",
-            "description": "HomeInventory nav tikai slīpēts interfeiss; tā ir praktiska sistēma, kas izveidota ikdienas lietošanai, sākot no svītrkoda un QR plūsmām līdz vairāku māju koplietošanai, aizņemšanās, personīgajam seifam un dublējumiem."
-        },
-        "homeinventory": {
-            "hero": {
-                "statement": "Ziniet, kas jums pieder. Atrodiet to bez berzes.",
-                "statementAccent": "Kopīgais mājsaimniecības inventārs. Personīgais drošības seifs tikai jums.",
-                "description": "Saglabājiet priekšmetus, garantijas, svarīgus dokumentus un aizņemto lietu uzskaiti vienā mierīgā vietā. Uzreiz redziet, kas atrodas jūsu mājās.",
-                "primaryCta": "Sāciet bez maksas",
-                "secondaryCta": "Skatīt produktu",
-                "trustSignal": "Ieteicamā plūsma: konts • māja • istabas un kategorijas • priekšmeti • rezerves kopija",
-                "searchPlaceholder": "Meklēt priekšmetu, istabu vai svītrkodu"
-            },
-            "heroInventoryRows": [
-                {
-                    "name": "Gaisa cepeškrāsns",
-                    "meta": "Virtuves letis • Garantija 08/2028",
-                    "state": null
-                },
-                {
-                    "name": "Urbumu komplekts",
-                    "meta": "Glabāšanas skapis • 14 gabali",
-                    "state": "Aizņemts"
-                },
-                {
-                    "name": "Tīkla ierīce",
-                    "meta": "TV konsoles • Network node",
-                    "state": null
-                },
-                {
-                    "name": "Rezerves durvju atslēga",
-                    "meta": "Ieejas atvilktne",
-                    "state": null
-                },
-                {
-                    "name": "Boileru garantijas PDF",
-                    "meta": "Dokumenti • Pievienots PDF",
-                    "state": null
-                },
-                {
-                    "name": "HEPA filtrs",
-                    "meta": "Bērnu istaba • Aizvietot 11/2026",
-                    "state": null
-                }
-            ],
-            "features": {
-                "eyebrow": "KĀPĒC HOMEINVENTORY",
-                "heading": "Zināt, kas jums pieder, padara mājas dzīvi vieglāk pārvaldāmu.",
-                "description": "Kopīgā sarakstā ikdienas inventārs ir skaidrs, kamēr Personīgais seifs saglabā sensitīvus ierakstus ārpus redzesloka."
-            },
-            "productLanes": [
-                {
-                    "eyebrow": "Kopīgais inventārs",
-                    "title": "Redziet, kas atrodas jūsu mājā, vienā skaidrā vietā.",
-                    "description": "Organizējiet priekšmetus pa istabām, pievienojiet garantijas un piezīmes, un atrodiet nepieciešamo sekundēs.",
-                    "signal": "Ikdienas lietošana",
-                    "metric": "Ātra meklēšana",
-                    "note": "Istabas • kategorijas • garantijas piezīmes"
-                },
-                {
-                    "eyebrow": "Aizņēmumu izsekošana",
-                    "title": "Vienmēr ziniet, kam mājā pieder kas.",
-                    "description": "Aizņemtie priekšmeti paliek ierakstā, tāpēc nekas nepazūd.",
-                    "signal": "Koplietojama lietošana",
-                    "metric": "Skaidra vēsture",
-                    "note": "Mājsaimniecības locekļi • aizņemto vēsture • tīrītāja sekošana"
-                },
-                {
-                    "eyebrow": "Personīgā kamera",
-                    "title": "Pases, dokumenti un kodi netiek iekļauti kopīgajā meklēšanā.",
-                    "description": "Jutīgi ieraksti ir redzami tikai jums un paliek atsevišķi no ikdienas saraksta.",
-                    "signal": "Privātie ieraksti",
-                    "metric": "Tos var redzēt tikai jūs",
-                    "note": "Dokumenti • piekļuves kodi • personiskie pieraksti"
-                }
-            ],
-            "security": {
-                "eyebrow": "LIETO AR PĀRLIECĪBU",
-                "heading": "Kopīgā meklēšana nekad neiedziļinās privātajos ierakstos.",
-                "description": "Personīgais glabātuve paliek atsevišķi no kopīgās inventarizācijas un ir aizsargāts ar vairākslāņu konta drošību.",
-                "bullets": [
-                    "Jutīgās jomas tiek apstrādātas atsevišķi un droši uzglabātas.",
-                    "Aizsargājiet piekļuvi ar 2FA, rezerves kodiem un uzticamām ierīcēm."
-                ]
-            },
-            "about": {
-                "eyebrow": "JŪS PALIEKAT KONTROLĒ",
-                "heading": "HomeInventory ir veidots tā, lai ikdienā liktos mierīgs, noderīgs un uzticams.",
-                "description": "Prioritāte ir palīdzēt jums zināt, kas jums pieder, un ātri iegūt pareizo informāciju. Tehniskā caurspīdība paliek pieejama, bet tai nav jāvada stāsts.",
-                "pills": [
-                    "Create account",
-                    "Koplietojama mājsaimniecības izmantošana",
-                    "Ātra meklēšana",
-                    "Personīgais glabātuve"
-                ],
-                "strips": [
-                    {
-                        "title": "Create the first account",
-                        "description": "Pašlaik viss ir bez maksas; jūs varat izmantot visas HomeInventory funkcijas bez maksas.",
-                        "number": "01"
-                    },
-                    {
-                        "title": "Koplietojama mājsaimniecības plūsma",
-                        "description": "Ģimenes locekļi var skatīt un uzturēt vienu un to pašu mājsaimniecības inventāru kopā.",
-                        "number": "02"
-                    },
-                    {
-                        "title": "Dokumenti un garantijas",
-                        "description": "Glabājiet kvītis, garantijas informāciju un servisa piezīmes pie katra priekšmeta.",
-                        "number": "03"
-                    },
-                    {
-                        "title": "Privātie ieraksti paliek atsevišķi",
-                        "description": "Jutīga informācija paliek ārpus kopīgā saraksta un paliek redzama tikai jums.",
-                        "number": "04"
-                    }
-                ],
-                "advanced": {
-                    "eyebrow": "Tehniskie dati",
-                    "title": "Caurspīdīgs pēc būtības, klusi fonā.",
-                    "description": "Ikvienam, kam rūp pamatā esošā uzstādīšana, HomeInventory joprojām saglabā savu atvērtā koda kodolu, MIT licenci un pašpārvaldīšanas elastību kā papildinformāciju.",
-                    "link": "Skatīt tehniskos datus GitHub"
-                }
-            },
-            "cta": {
-                "eyebrow": "SĀC ŠODIEN",
-                "heading": "Izveido savu pirmo istabu. Pievieno savu pirmo priekšmetu.",
-                "description": "Sākšana ir bez maksas, un tas prasa tikai dažas mierīgas minūtes, lai izveidotu skaidrāku mājas sistēmu."
-            },
-            "security_panel": {
-                "eyebrow": "Ierobežota piekļuve",
-                "title": "Privātie ieraksti nekad neparādās kopīgajā sarakstā",
-                "description": "Pases, īpašuma dokumenti un piekļuves kodi paliek atsevišķi no kopīgās uzskaites. Seifa dati tiek glabāti šifrētā veidā.",
-                "vault_scope": "Seifa darbības joma",
-                "identity_docs": "Identitātes dokumenti",
-                "identity_docs_meta": "Pases, ID",
-                "property_records": "Īpašuma ieraksti",
-                "property_records_meta": "Iegādes, nomas līgumi",
-                "access_codes": "Piekļuves kodi",
-                "access_codes_meta": "Paroles, PIN kodi"
-            }
+        "end": "Sāciet ar vienu telpu.",
+        "demo": {
+            "drill": "Akumulatora urbjmašīna",
+            "camera": "Fotoaparāts",
+            "plant": "Sansevjēra",
+            "headphones": "Austiņas",
+            "kettle": "Tējkanna",
+            "guitar": "Akustiskā ģitāra",
+            "suitcase": "Čemodāns",
+            "lamp": "Galda lampa",
+            "radio": "Radio",
+            "books": "Pavārgrāmatas",
+            "mug": "Krūze",
+            "bottle": "Olīveļļa"
         }
     },
     "intro": {
@@ -1939,7 +1854,8 @@
         "local_not_found": "Nav jūsu krājumos",
         "local_not_found_msg": "Jūs varat izmantot svītrkodu kā tādu vai izvēlēties tiešsaistes produktu meklēšanu.",
         "search_online": "Meklēt tiešsaistē",
-        "online_search_privacy": "Tiešsaistes meklēšana pārbaudīs šo svītrkodu publiskajās produktu datubāzēs."
+        "online_search_privacy": "Tiešsaistes meklēšana pārbaudīs šo svītrkodu publiskajās produktu datubāzēs.",
+        "torch": "Lukturītis"
     },
     "item_qr": {
         "hint_mobile": "📱 Skenējiet šo QR kodu ar savu telefonu, lai ātri piekļūtu precei",
@@ -2456,7 +2372,7 @@
         "not_found": "Atrašanās vieta nav atrasta",
         "name_required": "Name required",
         "room_required": "Room required",
-        "load_error": "Error loading",
+        "load_error": "Neizdevās ielādēt",
         "add_error": "Error adding",
         "update_error": "Error updating",
         "delete_error": "Error deleting"
@@ -2487,7 +2403,8 @@
         "joined": "Joined house",
         "invalid_key": "Invalid key",
         "members_loaded": "Members loaded",
-        "key_copied": "Key copied"
+        "key_copied": "Key copied",
+        "unplaced": "Vēl nav telpas"
     },
     "errors": {
         "generic": "Radās kļūda",
@@ -2667,7 +2584,8 @@
             "has_tasks": "{{count}} uzdevumi",
             "new_item_warning_title": "Vienuma saglabāšana gaida",
             "new_item_warning_desc": "Lai pievienotu apkopes grafiku, vispirms jāielādē šis vienums.",
-            "manage_desc": "Pārvaldīt apkopes grafikus šim ierīcei vai vienumam."
+            "manage_desc": "Pārvaldīt apkopes grafikus šim ierīcei vai vienumam.",
+            "frequency_hint": "Vienreizējam darbam atstājiet tukšu"
         },
         "fields": {
             "task_name": "Uzdevuma nosaukums",
@@ -2687,7 +2605,8 @@
         },
         "detail_card_desc": "Šī vienuma plānotā periodiskā vai vienreizējā apkope.",
         "no_tasks": "Šim vienumam nav piešķirtu apkopes uzdevumu.",
-        "confirm_delete": "Šis uzdevums tiks dzēsts. Vai esat pārliecināts?"
+        "confirm_delete": "Šis uzdevums tiks dzēsts. Vai esat pārliecināts?",
+        "group_planned": "Plānotie"
     },
     "error_boundary": {
         "title": "Kaut kas ir jāatsvaidzina",
@@ -2719,7 +2638,8 @@
             "box_updated": "Kaste atjaunināta",
             "box_archived": "Kaste arhivēta",
             "box_restored": "Kaste atjaunota",
-            "box_deleted": "Kaste dzēsta"
+            "box_deleted": "Kaste dzēsta",
+            "item_restored": "Priekšmets atjaunots"
         },
         "box": "Kaste",
         "box_with_id": "Kaste #{{id}}"
@@ -2767,7 +2687,9 @@
             "borrow_close_title": "Drīzumā jāatdod aizdevums",
             "date_body": "{{item}}: {{date}}",
             "remaining_body": "{{item}}: atlikušas {{count}} dienas ({{date}})"
-        }
+        },
+        "group_urgent": "Steidzami",
+        "group_next": "Nākamie"
     },
     "service": {
         "title": "Servisa un garantijas centrs",
@@ -3051,5 +2973,29 @@
             "unknown_origin": "Piekļuves atslēgas šajā adresē nav pieejamas.",
             "unsupported_browser": "Šī pārlūkprogramma neatbalsta piekļuves atslēgas."
         }
+    },
+    "home": {
+        "title": "Manas mājas",
+        "attention": "Jāpārbauda",
+        "running_low": "Iet uz beigām"
+    },
+    "palette": {
+        "title": "Meklēšana",
+        "placeholder": "Meklējiet priekšmetus, telpas vai lapas",
+        "recent": "Nesen pievienotie",
+        "show_all": "Rādīt visus rezultātus",
+        "actions": "Darbības",
+        "add_named": "Pievienot “{{name}}”",
+        "pages": "Lapas"
+    },
+    "offline": {
+        "title": "Nav savienojuma",
+        "body": "Serveris {{brandName}} nav sasniedzams. Tas atvērsies pats, kad savienojums atjaunosies."
+    },
+    "report": {
+        "title": "Vērtības pārskats",
+        "covered": "Priekšmeti ar cenu: {{priced}} / {{total}}",
+        "csv": "Izklājlapa",
+        "unpriced": "Vēl bez cenas"
     }
 }

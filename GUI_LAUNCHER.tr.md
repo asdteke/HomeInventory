@@ -133,14 +133,14 @@ Sunucunun kendi otomatik yedekleri (**Yönetim paneli → Yedekler**) profil iç
 Launcher, kaynak kod arşivinden ayrı release artifact'ları olarak paylaşılır:
 
 ```text
-GitHub Release v2.7.0
+GitHub Release v3.0.0
 ├── HomeInventory.Launcher-macos.dmg
 ├── HomeInventory.Launcher-macos.app.zip
-├── HomeInventory.Launcher_2.7.0_x64-setup.exe
-├── HomeInventory.Launcher_2.7.0_x64_en-US.msi
-├── HomeInventory.Launcher_2.7.0_amd64.AppImage
-├── HomeInventory.Launcher_2.7.0_amd64.deb
-└── HomeInventory.Launcher-2.7.0-1.x86_64.rpm
+├── HomeInventory.Launcher_3.0.0_x64-setup.exe
+├── HomeInventory.Launcher_3.0.0_x64_en-US.msi
+├── HomeInventory.Launcher_3.0.0_amd64.AppImage
+├── HomeInventory.Launcher_3.0.0_amd64.deb
+└── HomeInventory.Launcher-3.0.0-1.x86_64.rpm
 ```
 
 `Launcher Packages` GitHub Actions workflow'u bu paketleri native macOS, Windows ve Linux runner'larında üretilir. Tag push edildiğinde paketler normal kaynak kod arşivinin yanında eşleşen GitHub Release'e otomatik eklenir. Linux paketleri, Tauri patched GLib zincirine geçene kadar Tauri'nin mevcut GTK3/GLib bağımlılık hattını miras almaya devam eder.

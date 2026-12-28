@@ -8,6 +8,7 @@ import cookieParser from 'cookie-parser';
 import { fileURLToPath } from 'url';
 import { dirname, join } from 'path';
 import fs from 'fs';
+import { createHash } from 'crypto';
 import os from 'os';
 import crypto from 'crypto';
 
@@ -25,6 +26,7 @@ import adminRoutes from './routes/admin.js';
 import housesRoutes from './routes/houses.js';
 import backupRoutes from './routes/backup.js';
 import instanceBackupRoutes, { startInstanceBackupScheduler } from './routes/instanceBackups.js';
+import { startTrashPurge } from './utils/itemTrash.js';
 import vaultRoutes from './routes/vault.js';
 import borrowRequestsRoutes from './routes/borrowRequests.js';
 import maintenanceRoutes from './routes/maintenance.js';
@@ -63,6 +65,12 @@ if (NODE_ENV === 'production' && !fs.existsSync(clientIndexPath)) {
     throw new Error(`Production client build is missing: ${clientIndexPath}. Build the selected brand before starting the server.`);
 }
 const LOCAL_HTTP = process.env.HOMEINVENTORY_LOCAL_HTTP === 'true';
+// The page shell sets the theme before the first paint with a small inline script.
+// Allow exactly the scripts this build ships, by hash, instead of any inline code.
+const shellScriptHashes = NODE_ENV === 'production'
+    ? [...fs.readFileSync(clientIndexPath, 'utf8').matchAll(/<script>([\s\S]*?)<\/script>/g)]
+        .map(([, code]) => `'sha256-${createHash('sha256').update(code.replace(/\r\n?/g, '\n')).digest('base64')}'`)
+    : [];
 const SITE_URL = String(
     process.env.SITE_URL ||
     process.env.INDEXNOW_BASE_URL ||
@@ -166,7 +174,7 @@ app.use(helmet({
             "connect-src": ["'self'", ...siteOrigins],
             "img-src": ["'self'", "data:", "blob:"],
             "style-src": ["'self'", "'unsafe-inline'"],
-            "script-src": LOCAL_HTTP ? ["'self'", "'unsafe-inline'"] : ["'self'"],
+            "script-src": ["'self'", ...shellScriptHashes],
             "font-src": ["'self'", "data:"],
             ...(LOCAL_HTTP ? { "upgrade-insecure-requests": null } : {})
         }
@@ -379,6 +387,10 @@ app.use(express.static(clientDist, {
     }
 }));
 
+// The service worker answers shares from an installed phone app; without one the
+// form still opens, just without the photo.
+app.post('/share-target', (_req, res) => res.redirect(303, '/items/new'));
+
 app.use('/api/backup/import', express.json({ limit: FULL_BACKUP_JSON_LIMIT }));
 app.use(express.json({ limit: '5mb' }));
 app.use(cookieParser());
@@ -584,4 +596,5 @@ app.listen(PORT, HOST, () => {
     }));
 
     startInstanceBackupScheduler();
+    startTrashPurge();
 });

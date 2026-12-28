@@ -83,7 +83,16 @@
             "box": "Kahon",
             "no_box": "Walang kahon",
             "box_help": "Italaga ang item na ito sa isang box. Habang naka-assign, sumusunod ito sa naka-save na lokasyon ng box.",
-            "box_location_title": "Gagamitin ang lokasyon ng box"
+            "box_location_title": "Gagamitin ang lokasyon ng box",
+            "error_date": "Isulat ang petsa bilang araw.buwan.taon.",
+            "error_price": "Isulat ang presyo bilang numero na may hanggang dalawang decimal.",
+            "error_currency": "Isulat ang code ng pera.",
+            "error_warranty_start": "Ilagay ang simula ng warranty o petsa ng invoice.",
+            "error_warranty_duration": "Ilagay ang haba ng warranty.",
+            "date_format": "AA.BB.TTTT",
+            "pick_date": "pumili sa kalendaryo",
+            "invoice_warranty": "Invoice at warranty",
+            "file_limit": "PDF, larawan o teksto, hanggang 10 MB"
         },
         "messages": {
             "quick_add_success": "✓ \"{{barcode}}\" mabilis na idinagdag - maaari mong i-edit mamaya",
@@ -98,14 +107,14 @@
             "photo_too_large": "Ang mga larawan ay maaaring hanggang {{maxSizeMb}} MB lamang."
         },
         "title": "Imbentaryo",
-        "add": "Email Address *",
+        "add": "Magdagdag ng Gamit",
         "edit": "I-edit ang Item",
         "delete": "Tanggalin ang Item",
         "name": "Pangalan ng Item",
         "description": "Paglalarawan",
         "quantity": "Dami",
         "category": "Kategorya",
-        "room": "Email Address *",
+        "room": "Kuwarto",
         "location": "Lokasyon",
         "barcode": "Barcode",
         "photo": "Larawan",
@@ -149,6 +158,15 @@
             "upload_error": "Hindi mai-upload ang mga file.",
             "delete_error": "Hindi mabura ang file.",
             "delete_confirm": "Burahin ang file na ito?"
+        },
+        "quick": {
+            "title": "Mabilis na pagdagdag",
+            "open": "Marami ba? Gamitin ang mabilis na pagdagdag",
+            "placeholder": "Baterya x4",
+            "photos": "Mga larawan",
+            "hint": "Puwede kang mag-paste ng buong listahan, o pumili ng maraming larawan at isa-isang pangalanan.",
+            "added": "Naidagdag: {{count}}",
+            "failed": "Hindi na-save"
         }
     },
     "common": {
@@ -210,7 +228,9 @@
         "record_count": "{{count}} tala",
         "copied": "Copied",
         "print_copy_link": "Copy link",
-        "print_launcher_hint": "No print dialog opened? The app window may not support printing. Copy this page link and open it in your browser to print or save as PDF."
+        "print_launcher_hint": "No print dialog opened? The app window may not support printing. Copy this page link and open it in your browser to print or save as PDF.",
+        "move": "Ilipat",
+        "undo": "I-undo"
     },
     "auth": {
         "login": {
@@ -390,8 +410,8 @@
             "storage_hint": "Itago ito sa iyong password manager o sa ibang ligtas na offline na lokasyon.",
             "copied": "Kinopya"
         },
-        "password_requirements": "Gumamit ng hindi bababa sa {{min}} na karakter na may malalaki at maliliit na titik, numero, at simbolo.",
-        "logout": "Email Address *",
+        "password_requirements": "Gumamit ng hindi bababa sa {{min}} karakter.",
+        "logout": "Mag-log out",
         "logging_in": "Pag-log in...",
         "welcome": "Maligayang pagdating sa {{brandName}}",
         "username_email": "Username o Email",
@@ -413,9 +433,9 @@
             "subtitle": "Ipasok ang 6-digit na code mula sa iyong authenticator app",
             "backup_subtitle": "Ipasok ang isa sa iyong mga backup code",
             "code_label": "Code ng Pag-verify",
-            "backup_code_label": "Email Address *",
+            "backup_code_label": "Backup Code",
             "remember_device": "Tandaan ang aparatong ito sa loob ng 30 araw",
-            "verify": "Email Address *",
+            "verify": "I-verify",
             "back": "Bumalik",
             "use_backup": "Gumamit ng backup code",
             "use_totp": "Gumamit ng authenticator"
@@ -490,7 +510,7 @@
             "contains_email": "Ang password ay hindi dapat maglaman ng iyong impormasyon sa email"
         },
         "account_locked": "Napakaraming nabigong pagsubok sa pag-login. Pakisubukang muli sa loob ng {{minutes}} minuto.",
-        "password_guidance_v270": "Ang password ay dapat na hindi bababa sa {{min}} character ang haba · 12+ ★"
+        "password_guidance_v270": "Hindi bababa sa {{min}} karakter. Inirerekomenda ang {{recommended}} o higit pa; puwede ang espasyo."
     },
     "navigation": {
         "home": "Bahay",
@@ -502,7 +522,7 @@
         "share_house": "Ibahagi ang Bahay",
         "admin_panel": "Panel ng Admin",
         "logout": "Mag-log out",
-        "menu": "Email Address *",
+        "menu": "Menu",
         "personal_vault": "Personal na Vault",
         "borrow_requests": "Sentro ng Pahiram",
         "scan_item_qr": "QR ng Item",
@@ -560,7 +580,7 @@
             "title": "Bahay",
             "description_ready": "Hanapin ang iyong imbentaryo, suriin ang mga kamakailang idinagdag, at mabilis na lumipat sa susunod na gawain.",
             "description_empty": "Magsimula sa pagbuo ng isang maayos at mahanap na talaan ng bahay mula sa isang malinaw na panimulang punto.",
-            "loading_description": "Inihahanda ang iyong view ng bahay. Ang mga kamakailang idinagdag at mabilisang paghahanap ay lilitaw sa isang sandali."
+            "loading_description": "Inihahanda ang view ng iyong bahay."
         },
         "top_bar": {
             "beta": "Beta",
@@ -642,14 +662,14 @@
         "remove_filter": "Alisin ang Filter",
         "no_items_filter": "Walang mga item na tumutugma sa filter na ito",
         "manage": "Pamahalaan",
-        "add_item": "Email Address *",
-        "search_item": "Email Address *",
+        "add_item": "Magdagdag ng Gamit",
+        "search_item": "Maghanap ng Gamit",
         "alerts": {
             "expired_title": "Nag-expire na ang mga Item!",
-            "expired_desc": "Mayroong {{count}} na nag-expire na item sa iyong imbentaryo. Pakisuri ang mga ito para sa iyong kaligtasan.",
+            "expired_desc": "Mga nag-expire na item: {{count}}.",
             "view_items": "Tingnan ang mga Item",
             "maintenance_title": "Mga Nalalapit na Gawain sa Pagpapanatili!",
-            "maintenance_desc": "Mayroong {{count}} nakabinbing gawain sa pagpapanatili. Isagawa ang pagpapanatili upang pahabain ang buhay ng iyong mga kagamitan.",
+            "maintenance_desc": "Mga lampas sa takdang gawain: {{count}}.",
             "go_to_maintenance": "Pumunta sa Pagpapanatili",
             "low_stock_title": "Babala sa Mababang Stock",
             "low_stock_desc": "{{count}} na item ang bumaba sa iyong minimum na limitasyon ng stock.",
@@ -789,7 +809,7 @@
             "kick_title": "Alisin ba ang kasaping ito?",
             "kick_warning": "Agad na matatapos ang kanilang access sa sambahayan at kakailanganin nila ng bagong paanyaya o pahintulot upang makabalik.",
             "kicking": "Inaalis...",
-            "access_section_eyebrow": "Email Address *",
+            "access_section_eyebrow": "Access sa bahay",
             "transfer_owner": "Gumawa ng may-ari",
             "transferring_owner": "Paglipat ...",
             "transfer_owner_title": "Ilipat ang pagmamay-ari ng bahay?",
@@ -871,7 +891,12 @@
             "skipped_boxes": "{{count}} umiiral na kahon ay nilaktawan.",
             "preview_maintenance": "Mga gawain sa pagpapanatili",
             "skipped_maintenance": "{{count}} umiiral na gawain sa pagpapanatili ang nilaktawan.",
-            "restored_maintenance": "{{count}} gawain sa pagpapanatili ang naibalik."
+            "restored_maintenance": "{{count}} gawain sa pagpapanatili ang naibalik.",
+            "restore_row": "Ibalik mula sa backup",
+            "restore_row_detail": "Mananatili ang mga dating record, idadagdag ang mga kulang.",
+            "choose_file": "Pumili ng file",
+            "open_log": "Tingnan",
+            "unlock_failed": "Mali ang passphrase, o sira ang file."
         },
         "about": {
             "title": "Tungkol sa Aplikasyon",
@@ -980,7 +1005,8 @@
             "revoke_devices_desc": "Alisin ang lahat ng naaalala na mga device, kailangan ang 2FA sa susunod na pag-login",
             "devices_revoked": "{{count}} pinagkakatiwalaang device ang tinanggal",
             "devices_error": "Nabigong bawiin ang mga device",
-            "preparing_setup": "Paghahanda ng iyong pag-setup ng authenticator ..."
+            "preparing_setup": "Paghahanda ng iyong pag-setup ng authenticator ...",
+            "confirm_saved_first": "Kumpirmahing na-save mo ang mga code bago isara."
         },
         "danger_zone": {
             "title": "Akawnt",
@@ -1003,7 +1029,8 @@
             "security": "Seguridad",
             "data": "Datos",
             "preferences": "Mga Kagustuhan",
-            "about": "Tungkol"
+            "about": "Tungkol",
+            "borrow": "Mga hiling na hiram"
         },
         "workspace_section": {
             "eyebrow": "Account at mga bahay",
@@ -1043,7 +1070,7 @@
         "share_key": "Ibahagi ang Susi",
         "house_members": "Mga Miyembro ng Kamara",
         "change_password": "Palitan ang Password",
-        "backup": "Email Address *",
+        "backup": "Backup",
         "export_data": "I-export ang Data",
         "import_data": "I-import ang Data",
         "notifications": "Mga abiso",
@@ -1077,6 +1104,11 @@
             "description": "Suriin ang protektadong kasaysayan ng mga pagbabago sa item, mga update sa stock, mga kalakip, at mga bulk na aksyon.",
             "encrypted_title": "Ang mga tala ng aktibidad ay nakaimbak nang protektado",
             "encrypted_body": "Ang mga bagong aksyon at detalye ng aktibidad ay iniimbak nang naka-encrypt sa database at tanging dina-decrypt lamang para sa iyong aktibong session."
+        },
+        "install": {
+            "title": "I-install bilang app",
+            "apple": "Sa Safari, i-tap ang Ibahagi, tapos Idagdag sa Home Screen.",
+            "action": "I-install"
         }
     },
     "inventory": {
@@ -1241,7 +1273,20 @@
             "item_label": "Label ng Item"
         },
         "all_boxes": "Lahat ng box",
-        "box_filter_label": "Salain ayon sa box"
+        "box_filter_label": "Salain ayon sa box",
+        "show_results": "Ipakita ang {{count}} item",
+        "trash": {
+            "title": "Kamakailang nabura",
+            "empty": "Walang nabura kamakailan",
+            "note": "Mananatili rito ang mga item nang {{count}} araw, saka tuluyang mabubura.",
+            "empty_action": "Burahin lahat",
+            "restore": "Ibalik",
+            "restore_error": "Hindi naibalik ang item",
+            "purge": "Tuluyang burahin",
+            "purge_confirm": "Mabubura rin ang mga larawan at nakalakip na file. Hindi na ito mababawi.",
+            "deleted_one": "Nabura ang {{name}}",
+            "deleted_many": "Naburang item: {{count}}"
+        }
     },
     "categories": {
         "title": "Mga Kategorya",
@@ -1291,7 +1336,29 @@
         "update_error": "Error sa pag-update ng kategorya",
         "color_required": "Dapat nasa format na #RRGGBB ang kulay",
         "empty_description": "Gumawa ng ilang kategorya upang ang mga bagong item ay sundin ang parehong istruktura at mas madaling masuri sa hinaharap.",
-        "empty_title": "Wala pang kategorya"
+        "empty_title": "Wala pang kategorya",
+        "icons": {
+            "general": "Pangkalahatan",
+            "kitchen": "Kusina",
+            "electronics": "Elektroniko",
+            "hobbies": "Libangan",
+            "furniture": "Muwebles",
+            "clothing": "Damit",
+            "books": "Mga aklat",
+            "tools": "Mga kasangkapan",
+            "sports": "Palakasan",
+            "games": "Mga laro",
+            "music": "Musika",
+            "garden": "Hardin",
+            "lighting": "Ilaw",
+            "appliances": "Mga appliance",
+            "cleaning": "Paglilinis",
+            "repair": "Pagkukumpuni",
+            "bags": "Mga bag",
+            "health": "Kalusugan",
+            "kids": "Mga bata",
+            "gifts": "Mga regalo"
+        }
     },
     "rooms": {
         "title": "Mga silid",
@@ -1350,7 +1417,7 @@
                 "description": "Pangkalahatang lugar ng imbakan"
             }
         },
-        "add": "Email Address *",
+        "add": "Magdagdag ng Kuwarto",
         "edit": "I-edit ang Silid",
         "delete": "Tanggalin ang Silid",
         "name": "Pangalan ng Kuwarto",
@@ -1358,7 +1425,7 @@
         "item_count": "Bilang ng Item",
         "no_rooms": "Wala pang idinagdag na kuwarto",
         "confirm_delete": "Sigurado ka bang gusto mong tanggalin ang silid na ito?",
-        "added": "Email Address *",
+        "added": "Naidagdag ang kuwarto",
         "updated": "Na-update ang kuwarto",
         "deleted": "Tinanggal ang silid",
         "not_found": "Hindi natagpuan ang silid",
@@ -1533,7 +1600,11 @@
             "format_hint": "Sinusuportahan ang HTML. Halimbawa: <b>bold</b>, <i>italic</i>, <a href=\"...\">link</a>",
             "from_label": "Nagpadala",
             "load_failed_title": "Hindi ma-load ang mga tool sa email",
-            "success_title": "Naipadala ang email"
+            "success_title": "Naipadala ang email",
+            "limit_label": "Limitasyon",
+            "recipient": "Tatanggap",
+            "message_label": "Mensahe",
+            "limit_reached": "Naabot na ang limitasyon ng pagpapadala. Subukan ulit pagkalipas ng isang minuto."
         },
         "overview": {
             "email_warning_title": "Hindi naka-configure ang pagpapadala ng email",
@@ -1592,6 +1663,24 @@
                 "system": "Kalusugan ng sistema",
                 "system_body": "{{count}} oras na uptime",
                 "storage_chip": "{{count}} MB na nai-upload"
+            },
+            "tab": "Buod",
+            "facts": {
+                "new_today": "Bago ngayon",
+                "new_week": "Bago sa huling 7 araw",
+                "locked": "Naka-lock ang pag-login",
+                "memberships": "Mga pagiging miyembro",
+                "join_requests": "Nakabinbing hiling na sumali",
+                "shared": "Nakabahagi",
+                "private": "Pribado",
+                "lent": "Nakapahiram",
+                "server": "Server",
+                "memory": "Gamit ng memorya",
+                "uptime": "Tagal ng pagtakbo",
+                "hours": "{{value}} oras",
+                "uploads": "Mga upload",
+                "email_ready": "Handa",
+                "email_missing": "Hindi pa naka-set up"
             }
         },
         "meta": {
@@ -1610,7 +1699,7 @@
         "total_items": "Kabuuang Mga Item",
         "server_uptime": "Oras ng Pagpapatakbo ng Server",
         "memory_usage": "Paggamit ng Memorya",
-        "users_loaded": "Email Address *",
+        "users_loaded": "Na-load ang mga user",
         "user_banned": "Pinagbawalan ang gumagamit",
         "user_unbanned": "Na-unban ang User",
         "user_deleted": "Tinanggal ang tagagamit",
@@ -1624,226 +1713,52 @@
     },
     "landing": {
         "nav": {
-            "login": "Mag-login",
-            "features": "Mga Tampok",
-            "security": "Seguridad",
-            "details": "Mga Detalye"
+            "login": "Mag-login"
         },
-        "hero": {
-            "title_1": "Pamahalaan ang Lahat",
-            "title_2": "Sa Iyong Bahay!",
-            "description": "I-digitize ang imbentaryo ng iyong bahay. I-kategorya ang mga item, anyayahan ang pamilya, at ma-access mula sa kahit saan. Moderno, ligtas, at madaling gamitin.",
-            "cta_start": "Magsimula",
-            "cta_register": "Lumikha ng Account",
-            "stat_free": "Libre",
-            "stat_access": "Access",
-            "free_badge": "Bukas na Pinagmulan",
-            "badge": "HomeImbentaryo v2.0 ay narito",
-            "cta_explore": "Galugarin ang Mga Tampok",
-            "cta_login": "Mag-sign in",
-            "stat_members": "Ibinahaging bahay",
-            "stat_vault": "Pribadong Silid-Semento"
+        "title": "Alamin kung nasaan ang lahat ng gamit sa bahay.",
+        "lead": "Kumuha ng litrato at pumili ng silid. Kapag kailangan mo ang drill, hanapin mo lang.",
+        "start": "Gumawa ng account",
+        "search_label": "Maghanap sa halimbawang bahay",
+        "search_placeholder": "Subukan: gamit o silid",
+        "boxes": {
+            "title": "Silipin ang laman ng kahon nang hindi binubuksan.",
+            "text": "Dikitan ng label at i-scan gamit ang telepono. Subukan ang isa sa mga ito.",
+            "scan": "I-scan ang label"
         },
-        "features": {
-            "title": "Bakit <1>HomeInventory</1>?",
-            "subtitle": "Lahat ng tampok para gawing simple ang pamamahala ng bahay sa isang plataporma",
-            "items": {
-                "categorize": {
-                    "title": "I-kategorya ang mga Item",
-                    "desc": "Ayusin ang lahat ng item ayon sa silid at kategorya, at hanapin ang kailangan mo sa loob ng ilang segundo."
-                },
-                "family": {
-                    "title": "Anyayahan ang Pamilya gamit ang Susi ng Bahay",
-                    "desc": "Imbitahan ang mga miyembro ng pamilya gamit ang iyong natatanging susi ng bahay, pamahalaan ang imbentaryo nang sama-sama."
-                },
-                "access": {
-                    "title": "Access mula Kahit Saan",
-                    "desc": "Nasa bahay, sa trabaho, o nagbabakasyon - ligtas na ma-access ang iyong imbentaryo mula kahit saan."
-                },
-                "barcode": {
-                    "title": "Mabilisang Pagdagdag gamit ang Barcode",
-                    "desc": "I-scan ang mga barcode ng produkto, awtomatikong napupunan ang mga detalye."
-                },
-                "security": {
-                    "title": "Ligtas at Pribado",
-                    "desc": "Ang iyong datos ay naka-encrypt at protektado gamit ang KVKK compliant na imprastraktura."
-                },
-                "backup": {
-                    "title": "Backup at I-export",
-                    "desc": "I-backup ang iyong imbentaryo sa JSON format, i-restore anumang oras na gusto mo."
-                }
-            }
+        "loans": {
+            "title": "Tandaan kung kanino naroon.",
+            "text": "Itala kung sino ang humiram at kailan ibabalik. Paaalalahanan ka kapag lumampas ang araw."
         },
-        "cta_bottom": {
-            "title": "Magsimulang Gumamit Ngayon!",
-            "description": "Gumawa ng libreng account at i-digitize ang iyong imbentaryo sa bahay. Ilang segundo lamang ang kinakailangan para magparehistro.",
-            "button": "Mag-login"
+        "vault": {
+            "title": "Ikaw lang ang makababasa ng vault mo.",
+            "text": "Naka-encrypt ito sa sarili mong device. Magulong mga karakter lang ang nakikita ng server.",
+            "you": "Ikaw",
+            "server": "Ang server",
+            "passport": "Numero ng pasaporte",
+            "door": "Code ng pinto",
+            "wifi": "Password ng Wi-Fi"
         },
-        "footer": {
-            "desc": "Ang madaling at ligtas na plataporma para i-digitize ang iyong imbentaryo sa bahay.",
-            "links": "Mabilis na Mga Link",
-            "contact": "Makipag-ugnayan sa Amin",
-            "copyright": "© {{year}} {{brandName}}. Lahat ng karapatan ay nakalaan."
+        "own": {
+            "title": "Tumatakbo sa sarili mong computer.",
+            "text": "Nasa iyo ang mga record mo. Libre, open source, walang subscription.",
+            "download": "I-download ang app",
+            "server": "Server o NAS",
+            "source": "Source code"
         },
-        "preview_privacy_notice": "Demo view: walang totoong datos ng gumagamit ang ipinapakita.",
-        "sections": {
-            "capabilities": "MGA KAKAYAHAN NG PRODUKTO",
-            "capabilities_heading": "Lahat ng kailangan mo para sa isang maayos na pamamahala ng bahay.",
-            "security_eyebrow": "Seguridad ng antas ng enterprise",
-            "security_heading": "Ang iyong pribadong buhay ay nananatiling pribado.",
-            "recovery_setup": "Pag-setup ng Key ng Pagbawi",
-            "updated": "Huling na-update 2 araw ang nakalipas",
-            "authenticator_required": "Nangangailangan ng Authenticator App",
-            "about": "TUNGKOL SA",
-            "workflow": "DALOY NG TRABAHO SA BAHAY",
-            "workflow_heading": "Isang mas kalmado na paraan upang pamahalaan kung ano ang nilalaman ng iyong tahanan.",
-            "ready": "HANDA NANG MAGSIMULA",
-            "ready_heading": "Bumuo ng isang mas kalmado at mas organisadong sistema ng tahanan.",
-            "hero_vault_caption": "Naka-encrypt at ligtas",
-            "security_status": "Aktibo"
-        },
-        "about": {
-            "headline": "Isang open-source, multilingual, security-first system para sa pamamahala ng iyong imbentaryo sa bahay.",
-            "description": "Ang HomeInventory ay hindi lamang isang makintab na interface; ito ay isang praktikal na sistema na binuo para sa pang-araw-araw na paggamit, mula sa mga daloy ng barcode at QR hanggang sa pagbabahagi ng multi-house, paghiram, Personal Vault, at mga backup."
-        },
-        "homeinventory": {
-            "hero": {
-                "statement": "Alamin kung ano ang pag-aari mo. Hanapin ito nang walang abala.",
-                "statementAccent": "Pinagsaluhang imbentaryo para sa sambahayan. Personal na Vault para lamang sa iyo.",
-                "description": "Itago ang mga bagay, warranty, mahahalagang dokumento, at pagsubaybay sa hiniram sa isang maayos na lugar. Tingnan kung ano ang laman ng iyong bahay nang isang sulyap.",
-                "primaryCta": "Magsimula Nang Libre",
-                "secondaryCta": "Tingnan ang Produkto",
-                "trustSignal": "Iminungkahing daloy: account • bahay • mga kuwarto at kategorya • mga item • backup",
-                "searchPlaceholder": "Maghanap ng item, silid, o barcode"
-            },
-            "heroInventoryRows": [
-                {
-                    "name": "Air fryer na gamit",
-                    "meta": "Counter sa kusina • Garantiya 08/2028",
-                    "state": null
-                },
-                {
-                    "name": "Set ng drill",
-                    "meta": "Storage cabinet • 14 piraso",
-                    "state": "Hiniram"
-                },
-                {
-                    "name": "Mesh na yunit",
-                    "meta": "Mesa ng TV • Network node",
-                    "state": null
-                },
-                {
-                    "name": "Reserbang susi ng pinto",
-                    "meta": "Drawer sa pasukan",
-                    "state": null
-                },
-                {
-                    "name": "PDF ng garantiya ng boiler",
-                    "meta": "Mga dokumento • PDF naka-attach",
-                    "state": null
-                },
-                {
-                    "name": "Filter na HEPA",
-                    "meta": "Silid ng mga bata • Palitan 11/2026",
-                    "state": null
-                }
-            ],
-            "features": {
-                "eyebrow": "BAKIT HOMEINVENTORY",
-                "heading": "Ang pag-alam kung ano ang pag-aari mo ay nagpapadali ng pamumuhay sa bahay.",
-                "description": "Pinananatiling malinaw ng shared list ang pang-araw-araw na imbentaryo, habang ang Personal Vault ay iniiwas ang sensitibong mga tala sa paningin."
-            },
-            "productLanes": [
-                {
-                    "eyebrow": "Pinagsamang imbentaryo",
-                    "title": "Tingnan kung ano ang laman ng iyong bahay sa isang malinaw na lugar.",
-                    "description": "Ayusin ang mga bagay ayon sa silid, ikabit ang mga warranty at tala, at hanapin ang kailangan mo sa loob ng ilang segundo.",
-                    "signal": "Pang-araw-araw na gamit",
-                    "metric": "Mabilis na paghahanap",
-                    "note": "Mga silid • mga kategorya • tala ng warranty"
-                },
-                {
-                    "eyebrow": "Pagsubaybay sa pagpapahiram",
-                    "title": "Laging alam kung sino ang may hawak ng anong bagay sa bahay.",
-                    "description": "Ang mga hiniram na bagay ay mananatili sa tala, kaya walang mawawala sa kalituhan.",
-                    "signal": "Pinagbabahaging gamit",
-                    "metric": "Malinaw na kasaysayan",
-                    "note": "Mga miyembro ng sambahayan • kasaysayan ng pagpapahiram • follow-up ng tagalinis"
-                },
-                {
-                    "eyebrow": "Personal na Taguan",
-                    "title": "Pasaporte, mga akta, at mga code ay nananatiling hindi kasama sa pinagsamang paghahanap.",
-                    "description": "Tanging sa iyo lamang makikita ang mga sensitibong tala at mananatiling hiwalay sa pang-araw-araw na listahan.",
-                    "signal": "Pribadong tala",
-                    "metric": "Tanging ikaw lamang ang makakakita nito",
-                    "note": "Mga dokumento • mga access code • mga personal na tala"
-                }
-            ],
-            "security": {
-                "eyebrow": "GAMITIN NG MAY KUMPIDENSIYALIDAD",
-                "heading": "Hindi kailanman naaabot ng pinagsamang paghahanap ang mga pribadong tala.",
-                "description": "Nanatiling hiwalay ang Personal Vault mula sa pinagsamang imbentaryo at protektado sa pamamagitan ng maraming patong ng seguridad ng account.",
-                "bullets": [
-                    "Ang mga sensitibong patlang ay hinahandle nang hiwalay at iniimbak nang ligtas.",
-                    "Protektahan ang pag-access gamit ang 2FA, mga backup code, at mga pinagkakatiwalaang device."
-                ]
-            },
-            "about": {
-                "eyebrow": "IKAW ANG MAY KONTROL",
-                "heading": "Ang HomeInventory ay idinisenyo upang maging kalmado, kapaki-pakinabang, at mapagkakatiwalaan sa pang-araw-araw na buhay.",
-                "description": "Ang prayoridad ay tulungan kang malaman kung ano ang pag-aari mo at maabot ang tamang impormasyon nang mabilis. Ang teknikal na transparency ay nananatiling available, ngunit hindi nito kailangang maging sentro ng kwento.",
-                "pills": [
-                    "Create account",
-                    "Pinagbahaging gamit sa sambahayan",
-                    "Mabilis na paghahanap",
-                    "Personal na Vault"
-                ],
-                "strips": [
-                    {
-                        "title": "Create the first account",
-                        "description": "Lahat ay libre sa kasalukuyan; maaari mong gamitin ang lahat ng mga tampok ng HomeInventory nang hindi nagbabayad.",
-                        "number": "01"
-                    },
-                    {
-                        "title": "Pinagbahaging daloy sa sambahayan",
-                        "description": "Maaaring tingnan at pamahalaan ng mga miyembro ng pamilya ang parehong imbentaryo ng sambahayan nang magkasama.",
-                        "number": "02"
-                    },
-                    {
-                        "title": "Mga dokumento at warranty",
-                        "description": "Itago ang mga resibo, detalye ng warranty, at tala ng serbisyo malapit sa bawat item.",
-                        "number": "03"
-                    },
-                    {
-                        "title": "Ang mga pribadong rekord ay nananatiling hiwalay",
-                        "description": "Nanatili sa labas ng ibinahaging listahan ang sensitibong impormasyon at nakikita lamang ito ng iyo.",
-                        "number": "04"
-                    }
-                ],
-                "advanced": {
-                    "eyebrow": "Mga teknikal na detalye",
-                    "title": "Transparent sa disenyo, tahimik sa likod ng eksena.",
-                    "description": "Para sa sinumang interesado sa batayang setup, pinananatili pa rin ng HomeInventory ang open-source core nito, MIT license, at kakayahang i-self-host bilang mga sumusuportang detalye.",
-                    "link": "Tingnan ang mga teknikal na detalye sa GitHub"
-                }
-            },
-            "cta": {
-                "eyebrow": "SIMULAN NGAYON",
-                "heading": "Gumawa ng iyong unang kwarto. Idagdag ang iyong unang item.",
-                "description": "Libre ang pagsisimula, at tumatagal lamang ng ilang payapang minuto upang makabuo ng mas malinaw na sistema sa bahay."
-            },
-            "security_panel": {
-                "eyebrow": "Na-limitang access",
-                "title": "Ang mga pribadong rekord ay hindi lalabas sa nakabahaging listahan",
-                "description": "Ang mga pasaporte, titulo, at mga access code ay nananatiling hiwalay mula sa nakabahaging imbentaryo. Ang data sa vault ay naka-encrypt.",
-                "vault_scope": "Saklaw ng vault",
-                "identity_docs": "Mga dokumento ng pagkakakilanlan",
-                "identity_docs_meta": "Mga pasaporte, ID",
-                "property_records": "Mga rekord ng ari-arian",
-                "property_records_meta": "Mga deed, lease",
-                "access_codes": "Mga access code",
-                "access_codes_meta": "Mga password, PIN"
-            }
+        "end": "Magsimula sa isang silid.",
+        "demo": {
+            "drill": "Cordless na drill",
+            "camera": "Kamera",
+            "plant": "Halamang espada",
+            "headphones": "Headphones",
+            "kettle": "Takure",
+            "guitar": "Acoustic na gitara",
+            "suitcase": "Maleta",
+            "lamp": "Lampara sa mesa",
+            "radio": "Radyo",
+            "books": "Mga aklat sa pagluluto",
+            "mug": "Tasa",
+            "bottle": "Langis ng oliba"
         }
     },
     "intro": {
@@ -1939,7 +1854,8 @@
         "local_not_found": "Hindi nasa iyong imbentaryo",
         "local_not_found_msg": "Maaari mong gamitin ang barcode nang buo o pumili ng paghahanap ng produkto online.",
         "search_online": "Maghanap online",
-        "online_search_privacy": "Susuriin ng online na paghahanap ang mga database ng pampublikong produkto para sa barcode na ito."
+        "online_search_privacy": "Susuriin ng online na paghahanap ang mga database ng pampublikong produkto para sa barcode na ito.",
+        "torch": "Flashlight"
     },
     "item_qr": {
         "hint_mobile": "📱 I-scan ang QR code na ito gamit ang iyong telepono para mabilis na ma-access ang item",
@@ -2420,13 +2336,13 @@
     "nav": {
         "home": "Tahanan",
         "inventory": "Imbentaryo",
-        "rooms": "Email Address *",
+        "rooms": "Mga Kuwarto",
         "categories": "Mga kategorya",
         "settings": "Mga Setting",
         "admin_panel": "Panel ng Admin",
         "share_house": "Ibahagi ang Bahay",
         "new_item": "Bagong Item",
-        "menu": "Email Address *",
+        "menu": "Menu",
         "help": "Tulong at Suporta"
     },
     "theme": {
@@ -2444,14 +2360,14 @@
     },
     "locations": {
         "title": "Mga lokasyon",
-        "add": "Email Address *",
+        "add": "Magdagdag ng Lokasyon",
         "edit": "I-edit ang Lokasyon",
         "delete": "Tanggalin ang Lokasyon",
         "name": "Pangalan ng Lokasyon",
-        "room": "Email Address *",
-        "select_room": "Email Address *",
+        "room": "Kuwarto",
+        "select_room": "Pumili ng Kuwarto",
         "added": "Idinagdag ang lokasyon",
-        "updated": "Email Address *",
+        "updated": "Na-update ang lokasyon",
         "deleted": "Tinanggal ang lokasyon",
         "not_found": "Hindi natagpuan ang lokasyon",
         "name_required": "Kinakailangan ang pangalan ng lokasyon",
@@ -2467,14 +2383,14 @@
         "enter_manually": "Manu-manong Ipasok",
         "search_database": "Database ng Paghahanap",
         "not_found": "Hindi natagpuan ang barcode",
-        "search_google": "Email Address *",
+        "search_google": "Maghanap sa Google",
         "camera_permission": "Kinakailangan ang pahintulot ng camera",
         "search_error": "Error sa paghahanap ng barcode",
         "invalid_code": "Hindi wastong barcode"
     },
     "qr": {
         "scan": "I-scan ang QR",
-        "generate": "Email Address *",
+        "generate": "Gumawa ng QR",
         "share": "Ibahagi ang QR"
     },
     "house": {
@@ -2487,7 +2403,8 @@
         "joined": "Sumali ka na sa bahay",
         "invalid_key": "Hindi wastong susi ng bahay",
         "members_loaded": "Mga miyembro ng Kamara na puno",
-        "key_copied": "Kinopya ang susi ng bahay"
+        "key_copied": "Kinopya ang susi ng bahay",
+        "unplaced": "Wala pang silid"
     },
     "errors": {
         "generic": "Isang error ang naganap",
@@ -2498,7 +2415,7 @@
         "validation": "Error sa pagpapatunay"
     },
     "email": {
-        "sent": "Email Address *",
+        "sent": "Naipadala ang email",
         "send_error": "Error sa pagpapadala ng email",
         "invalid_email": "Hindi wastong email address",
         "subject_required": "Kinakailangan ang paksa",
@@ -2667,7 +2584,8 @@
             "has_tasks": "{{count}} Mga Gawain",
             "new_item_warning_title": "Nakatanggap ng Pag-save ng Item",
             "new_item_warning_desc": "Kailangan mo munang i-save ang item na ito upang makapagdagdag ng iskedyul ng pagpapanatili.",
-            "manage_desc": "Pamahalaan ang mga iskedyul ng pagpapanatili para sa aparatong ito o item."
+            "manage_desc": "Pamahalaan ang mga iskedyul ng pagpapanatili para sa aparatong ito o item.",
+            "frequency_hint": "Iwang blangko kung isang beses lang"
         },
         "fields": {
             "task_name": "Pangalan ng Gawain",
@@ -2687,7 +2605,8 @@
         },
         "detail_card_desc": "Pagpapanatili na pana-panahon o isang beses na naka-iskedyul para sa item na ito.",
         "no_tasks": "Walang mga task sa pagpapanatili na itinalaga sa item na ito.",
-        "confirm_delete": "Ang gawaing ito ay mabubura. Sigurado ka ba?"
+        "confirm_delete": "Ang gawaing ito ay mabubura. Sigurado ka ba?",
+        "group_planned": "Nakaplano"
     },
     "error_boundary": {
         "title": "May isang bagay na nangangailangan ng pag-refresh",
@@ -2719,7 +2638,8 @@
             "box_updated": "Kahon na na-update",
             "box_archived": "Kahon na na-archive",
             "box_restored": "Kahon na naibalik",
-            "box_deleted": "Kahon na tinanggal"
+            "box_deleted": "Kahon na tinanggal",
+            "item_restored": "Naibalik ang item"
         },
         "box": "Kahon",
         "box_with_id": "Kahon #{{id}}"
@@ -2767,7 +2687,9 @@
             "borrow_close_title": "Malapit nang isagawa ang pagbabalik ng hiram",
             "date_body": "{{item}}: {{date}}",
             "remaining_body": "{{item}}: {{count}} na araw na lang ({{date}})"
-        }
+        },
+        "group_urgent": "Apurahan",
+        "group_next": "Kasunod"
     },
     "service": {
         "title": "Sentro ng Serbisyo at Warranty",
@@ -3051,5 +2973,29 @@
             "unknown_origin": "Hindi available ang mga passkey sa address na ito.",
             "unsupported_browser": "Hindi sinusuportahan ng browser na ito ang mga passkey."
         }
+    },
+    "home": {
+        "title": "Bahay ko",
+        "attention": "Dapat tingnan",
+        "running_low": "Paubos na"
+    },
+    "palette": {
+        "title": "Maghanap",
+        "placeholder": "Maghanap ng gamit, silid o pahina",
+        "recent": "Kamakailang idinagdag",
+        "show_all": "Ipakita ang lahat ng resulta",
+        "actions": "Mga aksyon",
+        "add_named": "Idagdag ang “{{name}}”",
+        "pages": "Mga pahina"
+    },
+    "offline": {
+        "title": "Walang koneksiyon",
+        "body": "Hindi maabot ang iyong {{brandName}} server. Kusa itong magbubukas kapag bumalik ang koneksiyon."
+    },
+    "report": {
+        "title": "Ulat ng halaga",
+        "covered": "Mga item na may presyo: {{priced}} / {{total}}",
+        "csv": "Spreadsheet",
+        "unpriced": "Wala pang presyo"
     }
 }

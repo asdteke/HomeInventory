@@ -1,32 +1,6 @@
-import { createContext, useCallback, useContext, useEffect, useMemo, useState, type ReactNode } from 'react';
+import { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
 
 import appLabels from './generated/appLabels.json';
-import { EXTRA_RTL_LOCALES, extraDictionaries } from './locales/extra';
-import { ar } from './locales/ar';
-import { bg } from './locales/bg';
-import { cs } from './locales/cs';
-import { da } from './locales/da';
-import { el } from './locales/el';
-import { fi } from './locales/fi';
-import { he } from './locales/he';
-import { hi } from './locales/hi';
-import { hu } from './locales/hu';
-import { id } from './locales/id';
-import { it } from './locales/it';
-import { ja } from './locales/ja';
-import { ko } from './locales/ko';
-import { ms } from './locales/ms';
-import { nl } from './locales/nl';
-import { no } from './locales/no';
-import { pl } from './locales/pl';
-import { pt } from './locales/pt';
-import { ro } from './locales/ro';
-import { ru } from './locales/ru';
-import { sv } from './locales/sv';
-import { th } from './locales/th';
-import { uk } from './locales/uk';
-import { vi } from './locales/vi';
-import { zh } from './locales/zh';
 
 /** A HomeInventory language code the launcher ships a dictionary for. */
 export type LauncherLocale = string;
@@ -379,7 +353,7 @@ const tr: Dictionary = {
   'running.status': 'Çalışıyor', 'running.localAccess': 'Yerel erişim', 'running.ready': 'Envanteriniz hazır.', 'running.help': 'Bu cihazda açın veya aynı ağdaki başka bir cihazdan kodu tarayın.', 'running.standardLan': 'Standart LAN erişimi · sertifika kurulumu yok', 'running.lanPending': 'LAN durumu servisler ağa bağlandıktan sonra kontrol edilir.', 'running.openBrowser': 'Tarayıcıda aç', 'running.openApp': 'Uygulamayı aç', 'running.port': 'Port {port}', 'running.ports': 'Portlar {backend}/{frontend}', 'running.controls': 'Uygulama kontrolleri', 'running.settings': 'Launcher ayarları', 'running.stop': 'Yerel servisleri durdur', 'running.active': '{name} çalışıyor.',
   'https.setupLabel': 'Güvenli mobil kamera kurulumu', 'https.title': 'Güvenli mobil kamera erişimi', 'https.subtitle': 'İsteğe bağlı · çevrimdışı · alan adı veya harici servis yok', 'https.installTitle': '1 · Sertifikayı kurun', 'https.choosePlatform': 'iPhone / iPad veya Android seçin.', 'https.iosHelp': 'Profili kurun, ardından Ayarlar → Genel → Hakkında → Sertifika Güven Ayarları bölümünden tam güveni etkinleştirin.', 'https.downloadPrefix': 'QR şunu indirir:', 'https.downloadSuffix': 'bu launcher için oluşturulan herkese açık CA sertifikasıdır. Özel anahtar veya HomeInventory verisi içermez.', 'https.phoneBrand': 'Telefon markası', 'https.scanDownload': 'Sertifikayı indirmek için QR kodunu tarayın.', 'https.typicalPath': 'Tipik yol:', 'https.finishInstall': 'İndirilen dosyayı seçip kurulumu tamamlayın, ardından şunu tarayın:', 'https.openSecureApp': '2 · Güvenli uygulamayı açın', 'https.menuVariation': 'Menü adları Android sürümüne göre biraz değişebilir.', 'https.secureHelp': 'Kamera izninin çalışması için tarayıcı bu adresi sertifika uyarısı olmadan açmalıdır.', 'https.linksExpire': 'Kurulum bağlantıları 10 dakika sonra sona erer. CA özel anahtarı bu bilgisayardan ayrılmaz.', 'https.refreshLinks': 'Kurulum bağlantılarını yenile', 'https.disable': 'HTTPS’yi Devre Dışı Bırak', 'https.rotate': 'Güvenliği bozulan CA’yı yenile', 'https.removal': 'HTTPS’yi devre dışı bırakmak telefondaki güvenilir CA’yı kaldırmaz. Artık gerekmediğinde HomeInventory profilini/CA’sını cihaz ayarlarından kaldırın.', 'https.optionalLabel': 'İsteğe bağlı güvenli mobil kamera erişimi', 'https.wantCamera': 'Telefon kamerasıyla taramak ister misiniz?', 'https.oneTimeSetup': 'LAN kamera erişimi her telefonda tek seferlik güvenilir HTTPS kurulumu gerektirir.', 'https.enable': 'Güvenli mobil kamerayı etkinleştir', 'https.normalRemains': 'Normal HTTP erişimi kullanılmaya devam eder ve bu kurulum tamamen isteğe bağlıdır.', 'https.startFirst': 'Güvenli mobil kamera erişimini etkinleştirmeden önce HomeInventory’yi başlatın.', 'https.previewEnabled': 'Güvenli mobil kamera kurulumu tarayıcı önizlemesinde simüle edildi.', 'https.readyNotice': 'Güvenli mobil erişim {url} adresinde hazır. Açmadan önce yerel CA’yı her telefona kurun.', 'https.disabledNotice': 'Güvenli mobil erişim kapatıldı. Normal HTTP erişimi değişmedi.', 'https.rotateConfirm': 'HomeInventory yerel CA’sı yenilensin mi? Kayıtlı tüm telefonlar eski sertifikaya güvenmeyi bırakacak ve yenisini kurmak gerekecek.', 'https.rotatePreview': 'Yerel CA yenilemesi tarayıcı önizlemesinde simüle edildi.',
   'android.pixel': 'Google Pixel / standart Android', 'android.other': 'Diğer Android', 'android.samsungPath': 'Ayarlar → Güvenlik ve gizlilik → Diğer güvenlik ayarları → Cihaz depolama alanından yükle → CA sertifikası', 'android.pixelPath': 'Ayarlar → Güvenlik ve gizlilik → Diğer güvenlik ayarları → Şifreleme ve kimlik bilgileri → Sertifika yükle → CA sertifikası', 'android.otherPath': 'Ayarlar’ı açın, “Sertifika yükle” araması yapın ve CA sertifikasını seçin.',
-  'advanced.title': 'Gelişmiş', 'advanced.configuration': 'Gelişmiş Yapılandırma', 'advanced.whatMatters': 'Burada önemli olanlar', 'advanced.emailLabel': 'E-posta:', 'advanced.emailHelp': 'Resend hem API anahtarı hem de doğrulanmış gönderici adresi gerektirir. Yalnızca anahtar yapılandırılmış görünebilir ama teslimat başarısız olur.', 'advanced.adminLabel': 'Yönetici:', 'advanced.adminHelp': 'Başlangıç Yönetici E-postası ilk güvenilir yöneticiyi öngörülebilir yapar.', 'advanced.networkLabel': 'Ağ:', 'advanced.networkStore': 'HomeInventory Local uygulama ve API için tek yerel port kullanır.', 'advanced.networkDesktop': 'Portlar yerelde boş olmalıdır; LAN erişimi ayrıca güvenlik duvarına ve aynı Wi-Fi ağına bağlıdır.', 'advanced.emailDelivery': 'E-posta Teslimi', 'advanced.resendHelp': 'Davet, doğrulama, yönetici postası ve parola sıfırlama e-postalarını etkinleştirir.', 'advanced.sender': 'Doğrulanmış Gönderici', 'advanced.senderHelp': 'Doğrulanmış bir Resend alan adından gönderici kullanın. Hızlı test için Resend onboarding@resend.dev adresine izin verir.', 'advanced.supportEmail': 'Destek E-postası', 'advanced.supportHelp': 'Yardım bağlantılarında ve giden e-posta altbilgilerinde gösterilir.', 'advanced.instanceAdmin': 'Örnek ve Yönetici', 'advanced.bootstrapAdmin': 'Başlangıç Yönetici E-postası', 'advanced.bootstrapHelp': 'Eşleşen hesap ilk kurulum veya giriş sırasında yönetici yetkisi alır.', 'advanced.envHelp': 'Launcher yalnızca doldurulan değerleri .env dosyasına yazar; mevcut yapılandırma korunur.', 'advanced.localPort': 'Yerel Port', 'advanced.networkPorts': 'Ağ Portları', 'advanced.apiPort': 'API Portu', 'advanced.uiPort': 'Arayüz Portu', 'advanced.storePortHelp': 'Geçerli aralık: 1024-65535. Varsayılan: 3001. Yalnızca başka bir uygulama aynı portu kullanıyorsa değiştirin.', 'advanced.desktopPortHelp': 'Geçerli aralık: 1024-65535. Varsayılanlar: API 3001, arayüz 5173. Yalnızca başka bir uygulama aynı portu kullanıyorsa değiştirin.', 'advanced.randomPort': 'Rastgele Boş Port Bul', 'advanced.randomPorts': 'Rastgele Boş Portlar Bul', 'advanced.usePort': '{port} Kullan', 'advanced.usePorts': '{backend}/{frontend} Kullan', 'advanced.otherDevices': 'Diğer cihazlardan erişim', 'advanced.sameWifiPrefix': 'Cihazları', 'advanced.sameWifi': 'aynı Wi-Fi ağında', 'advanced.firewall': 'İstenirse özel ağlar için Windows Güvenlik Duvarı’nda HomeInventory veya Node.js’e izin verin.', 'advanced.findIp': 'IP adresinizi bulun: Sistem Ayarları → Wi-Fi → Ayrıntılar → IP Adresi',
+  'advanced.title': 'Gelişmiş', 'advanced.configuration': 'Gelişmiş Yapılandırma', 'advanced.whatMatters': 'Burada önemli olanlar', 'advanced.emailLabel': 'E-posta:', 'advanced.emailHelp': 'Resend hem API anahtarı hem de doğrulanmış gönderici adresi gerektirir. Yalnızca anahtar yapılandırılmış görünebilir ama teslimat başarısız olur.', 'advanced.adminLabel': 'Yönetici:', 'advanced.adminHelp': 'Başlangıç Yönetici E-postası ilk güvenilir yöneticiyi öngörülebilir yapar.', 'advanced.networkLabel': 'Ağ:', 'advanced.networkStore': 'HomeInventory Local uygulama ve API için tek yerel port kullanır.', 'advanced.networkDesktop': 'Portlar yerelde boş olmalıdır; LAN erişimi ayrıca güvenlik duvarına ve aynı Wi-Fi ağına bağlıdır.', 'advanced.emailDelivery': 'E-posta Teslimi', 'advanced.resendHelp': 'Davet, doğrulama, yönetici postası ve parola sıfırlama e-postalarını etkinleştirir.', 'advanced.sender': 'Doğrulanmış Gönderici', 'advanced.senderHelp': 'Doğrulanmış bir Resend alan adından gönderici kullanın. Hızlı test için Resend onboarding@resend.dev adresine izin verir.', 'advanced.supportEmail': 'Destek E-postası', 'advanced.supportHelp': 'Yardım bağlantılarında ve giden e-posta altbilgilerinde gösterilir.', 'advanced.instanceAdmin': 'Örnek ve Yönetici', 'advanced.bootstrapAdmin': 'Başlangıç Yönetici E-postası', 'advanced.bootstrapHelp': 'Eşleşen hesap ilk kurulum veya giriş sırasında yönetici yetkisi alır.', 'advanced.envHelp': 'Launcher yalnızca doldurulan değerleri .env dosyasına yazar; mevcut yapılandırma korunur.', 'advanced.localPort': 'Yerel Port', 'advanced.networkPorts': 'Ağ Portları', 'advanced.apiPort': 'API Portu', 'advanced.uiPort': 'Arayüz Portu', 'advanced.storePortHelp': 'Geçerli aralık: 1024-65535. Varsayılan: 3001. Yalnızca başka bir uygulama aynı portu kullanıyorsa değiştirin.', 'advanced.desktopPortHelp': 'Geçerli aralık: 1024-65535. Varsayılanlar: API 3001, arayüz 5173. Yalnızca başka bir uygulama aynı portu kullanıyorsa değiştirin.', 'advanced.randomPort': 'Rastgele Boş Port Bul', 'advanced.randomPorts': 'Rastgele Boş Portlar Bul', 'advanced.usePort': '{port} Kullan', 'advanced.usePorts': '{backend}/{frontend} Kullan', 'advanced.otherDevices': 'Diğer cihazlardan erişim', 'advanced.sameWifiPrefix': 'Cihazları', 'advanced.sameWifi': 'aynı Wi-Fi ağında tutun', 'advanced.firewall': 'İstenirse özel ağlar için Windows Güvenlik Duvarı’nda HomeInventory veya Node.js’e izin verin.', 'advanced.findIp': 'IP adresinizi bulun: Sistem Ayarları → Wi-Fi → Ayrıntılar → IP Adresi',
   'dev.console': 'Geliştirici Konsolu', 'dev.logs': 'Günlükler', 'dev.backups': 'Yedekler', 'dev.settings': 'Ayarlar', 'dev.updates': 'Güncellemeler', 'dev.backupDescription': 'Yerel verilerinizin ve medyanızın tek tıkla yedeği.', 'dev.backingUp': 'Yedekleniyor...', 'dev.backupNow': 'Şimdi Yedekle', 'dev.openBackup': 'Yedeği Aç', 'dev.installFolder': 'Kurulum Klasörü', 'dev.installFolderHelp': 'Yeni kurulum için boş bir klasör veya mevcut HomeInventory klasörü seçin.', 'dev.nodePath': 'Node Yolu', 'dev.npmPath': 'npm Yolu', 'dev.autoDetected': 'Otomatik algılandı', 'dev.nodePathHelp': 'Bunu yalnızca launcher Node kurulumunuzu bulamıyorsa ayarlayın.', 'dev.npmPathHelp': 'Bunu yalnızca masaüstü uygulaması npm’i algılayamıyorsa ayarlayın.', 'dev.openFolder': 'Klasörü Aç', 'dev.openData': 'Veriyi Aç', 'dev.resetDetection': 'Node/npm Algılamasını Sıfırla', 'dev.stopServer': 'Sunucuyu Durdur', 'dev.noLogs': 'Henüz günlük kaydı yok.', 'dev.choosePath': 'Yol seç', 'dev.openLocation': 'Konumu aç', 'dev.useDetectedPath': 'Otomatik algılanan yolu kullan',
   'logs.filterLabel': 'Günlükleri filtrele', 'logs.filterAll': 'Tümü', 'logs.filterErrors': 'Hatalar', 'logs.filterWarnings': 'Uyarılar', 'logs.search': 'Günlüklerde ara', 'logs.noMatches': 'Bu filtreye uyan satır yok.', 'logs.copy': 'Görünen günlükleri kopyala', 'logs.copied': 'Kopyalandı', 'logs.jumpLatest': 'En yeniye git',
   'status.localPortBusy': '{port} portu kullanımda. Önerilen: {suggested}.', 'setup.launchOnPort': '{port} Portunda Başlat', 'setup.warmupHint': 'Kurulum veya güncellemeden sonraki ilk açılış iki dakikaya kadar sürebilir.', 'advanced.networkSingle': 'HomeInventory uygulama ve API için tek yerel port kullanır.',
@@ -469,19 +443,21 @@ const es: Dictionary = { ...en,
   'appMode.title': 'Ventana de aplicación (beta)', 'appMode.toggleHelp': 'Abre HomeInventory en una ventana del launcher con barra lateral en lugar de en el navegador. Es posible que la cámara no funcione ahí; usa Abrir en el navegador para escanear.', 'appMode.open': 'Abrir ventana de aplicación', 'appMode.classicNotice': 'Ventana de aplicación desactivada. HomeInventory vuelve a abrirse en tu navegador.', 'appMode.sidebarLabel': 'Controles de HomeInventory', 'appMode.statusStarting': 'Iniciando…', 'appMode.statusStopped': 'Detenido', 'appMode.start': 'Iniciar', 'appMode.stop': 'Detener', 'appMode.restart': 'Reiniciar', 'appMode.collapse': 'Contraer barra lateral', 'appMode.expand': 'Expandir barra lateral', 'appMode.cameraHint': 'Es posible que la cámara no funcione en esta ventana. Usa Abrir en el navegador para escanear.', 'appMode.backToClassic': 'Volver al launcher clásico', 'appMode.quickLabel': 'Ventana de aplicación', 'appMode.beta': 'Beta',
 };
 
-const fileDictionaries: Record<string, LauncherTranslations> = {
-  ar, bg, cs, da, el, fi, he, hi, hu, id, it, ja, ko, ms, nl, no, pl, pt, ro, ru, sv, th, uk, vi, zh,
-  ...extraDictionaries,
-};
+/** Every other language is its own chunk; a window loads only the one it shows. */
+const localeFiles = import.meta.glob<Record<string, LauncherTranslations>>(['./locales/*.ts']);
+const dictionaries: Record<LauncherLocale, LauncherTranslations> = { en, tr, de, fr, es };
+const localeCodes = [...Object.keys(dictionaries), ...Object.keys(localeFiles).map(path => path.slice('./locales/'.length, -'.ts'.length)), 'zh-Hans'];
 
-const dictionaries: Record<LauncherLocale, Dictionary> = {
-  en, tr, de, fr, es,
-  ...Object.fromEntries(Object.entries(fileDictionaries).map(([code, dictionary]) => [code, { ...en, ...dictionary }])),
-};
-// The app lists Simplified Chinese under both codes.
-dictionaries['zh-Hans'] = dictionaries.zh;
+/** A dictionary that cannot be loaded leaves the launcher in English. */
+export async function loadLocale(locale: LauncherLocale): Promise<void> {
+  if (dictionaries[locale]) return;
+  // The app lists Simplified Chinese under both codes.
+  const load = localeFiles[`./locales/${locale === 'zh-Hans' ? 'zh' : locale}.ts`];
+  const file = await load?.().catch(() => null);
+  if (file) dictionaries[locale] = Object.values(file)[0];
+}
 
-const RTL_LOCALES = new Set<string>(['ar', 'he', ...EXTRA_RTL_LOCALES]);
+const RTL_LOCALES = new Set<string>(['ar', 'he', 'fa', 'ur', 'ps', 'sd', 'yi']);
 
 export function isRtlLocale(locale: string) {
   return RTL_LOCALES.has(locale);
@@ -491,7 +467,7 @@ const STORAGE_KEY = 'homeinventory-launcher-language';
 
 // Same order and native names as HomeInventory's own language list.
 export const LANGUAGE_OPTIONS: ReadonlyArray<{ code: LauncherLocale; label: string }> = appLabels.languages
-  .filter(language => language.code in dictionaries);
+  .filter(language => localeCodes.includes(language.code));
 
 export const APP_LANGUAGE_KEY = 'homeinventory-app-language';
 
@@ -502,11 +478,10 @@ const LOCALE_ALIASES: Record<string, string> = {
 
 export function resolveLocale(value: string | null | undefined): LauncherLocale | null {
   if (!value) return null;
-  const codes = Object.keys(dictionaries);
   const lookup = (candidate: string) => {
     const lower = candidate.toLowerCase();
     const aliased = LOCALE_ALIASES[lower] ?? lower;
-    return codes.find(code => code.toLowerCase() === aliased.toLowerCase()) ?? null;
+    return localeCodes.find(code => code.toLowerCase() === aliased.toLowerCase()) ?? null;
   };
   return lookup(value) ?? lookup(value.split('-')[0]);
 }
@@ -519,7 +494,7 @@ function initialAppLanguage(locale: LauncherLocale): string {
   }
 }
 
-function initialLocale(): LauncherLocale {
+export function initialLocale(): LauncherLocale {
   try {
     const stored = resolveLocale(localStorage.getItem(STORAGE_KEY));
     if (stored) return stored;
@@ -547,19 +522,26 @@ const I18nContext = createContext<I18nValue | null>(null);
 
 export function LauncherI18nProvider({ children }: { children: ReactNode }) {
   const [locale, setLocaleState] = useState<LauncherLocale>(initialLocale);
+  const wanted = useRef(locale);
+  const showLocale = useCallback((next: LauncherLocale) => {
+    wanted.current = next;
+    void loadLocale(next).then(() => {
+      if (wanted.current === next) setLocaleState(next);
+    });
+  }, []);
   const [appLanguage, setAppLanguageState] = useState<string>(() => initialAppLanguage(locale));
   const setAppLanguage = useCallback((language: string) => {
     const next = resolveLocale(language) ?? 'en';
     setAppLanguageState(language);
-    setLocaleState(next);
+    showLocale(next);
     try {
       localStorage.setItem(APP_LANGUAGE_KEY, language);
       localStorage.setItem(STORAGE_KEY, next);
     } catch { /* preference remains in memory */ }
-  }, []);
+  }, [showLocale]);
   const setLocale = useCallback((next: LauncherLocale) => setAppLanguage(next), [setAppLanguage]);
   const t = useCallback<Translate>((key, variables) => {
-    let message = dictionaries[locale][key] || en[key];
+    let message = dictionaries[locale]?.[key] || en[key];
     if (variables) {
       for (const [name, value] of Object.entries(variables)) {
         message = message.split(`{${name}}`).join(String(value));
@@ -578,13 +560,13 @@ export function LauncherI18nProvider({ children }: { children: ReactNode }) {
     const onStorage = (event: StorageEvent) => {
       if (event.key === STORAGE_KEY) {
         const next = resolveLocale(event.newValue);
-        if (next) setLocaleState(next);
+        if (next) showLocale(next);
       }
       if (event.key === APP_LANGUAGE_KEY && event.newValue) setAppLanguageState(event.newValue);
     };
     window.addEventListener('storage', onStorage);
     return () => window.removeEventListener('storage', onStorage);
-  }, []);
+  }, [showLocale]);
 
   const value = useMemo(
     () => ({ locale, setLocale, appLanguage, setAppLanguage, t }),
@@ -598,5 +580,3 @@ export function useLauncherI18n() {
   if (!value) throw new Error('useLauncherI18n must be used inside LauncherI18nProvider');
   return value;
 }
-
-export const launcherDictionaries = dictionaries;

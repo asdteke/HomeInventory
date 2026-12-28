@@ -58,7 +58,9 @@
         "record_count": "{{count}} 件の記録",
         "copied": "コピーしました",
         "print_copy_link": "リンクをコピー",
-        "print_launcher_hint": "印刷ダイアログが開きませんか？アプリのウィンドウは印刷に対応していない場合があります。このページのリンクをコピーし、ブラウザで開いて印刷または PDF として保存してください。"
+        "print_launcher_hint": "印刷ダイアログが開きませんか？アプリのウィンドウは印刷に対応していない場合があります。このページのリンクをコピーし、ブラウザで開いて印刷または PDF として保存してください。",
+        "move": "移動",
+        "undo": "元に戻す"
     },
     "auth": {
         "login": {
@@ -338,7 +340,7 @@
             "contains_email": "パスワードにはあなたのメールアドレスが含まれてはなりません"
         },
         "account_locked": "ログインの失敗回数が多すぎます。{{minutes}}分後に再試行してください。",
-        "password_guidance_v270": "パスワードは少なくとも{{min}}文字でなければなりません · 12+ ★"
+        "password_guidance_v270": "{{min}}文字以上必要です。{{recommended}}文字以上を推奨します。スペースも使えます。"
     },
     "navigation": {
         "home": "ホーム",
@@ -351,7 +353,7 @@
         "admin_panel": "管理パネル",
         "logout": "ログアウト",
         "menu": "メニュー",
-        "personal_vault": "個人ボルト",
+        "personal_vault": "個人金庫",
         "borrow_requests": "貸出センター",
         "scan_item_qr": "アイテムQR",
         "logout_aria": "アカウントからログアウト",
@@ -599,7 +601,16 @@
             "box": "ボックス",
             "no_box": "箱はありません",
             "box_help": "このアイテムを1つのボックスに割り当てます。割り当て中は、ボックスの保存された場所に従います。",
-            "box_location_title": "ボックスの場所が使用されます"
+            "box_location_title": "ボックスの場所が使用されます",
+            "error_date": "日付は「日.月.年」の形式で入力してください。",
+            "error_price": "価格は数字で、小数点以下2桁まで入力してください。",
+            "error_currency": "通貨コードを入力してください。",
+            "error_warranty_start": "保証開始日か請求書の日付を入力してください。",
+            "error_warranty_duration": "保証期間を入力してください。",
+            "date_format": "日.月.年",
+            "pick_date": "カレンダーから選択",
+            "invoice_warranty": "請求書と保証",
+            "file_limit": "PDF・画像・テキスト、10 MBまで"
         },
         "qrcode": {
             "title": "QRコード",
@@ -669,6 +680,15 @@
             "upload_error": "ファイルをアップロードできませんでした。",
             "delete_error": "ファイルを削除できませんでした。",
             "delete_confirm": "このファイルを削除しますか？"
+        },
+        "quick": {
+            "title": "かんたん追加",
+            "open": "まとめて追加するなら、かんたん追加",
+            "placeholder": "電池 x4",
+            "photos": "写真",
+            "hint": "リストをそのまま貼り付けたり、写真をまとめて選んで順に名前を付けたりできます。",
+            "added": "追加済み：{{count}}",
+            "failed": "保存できませんでした"
         }
     },
     "settings": {
@@ -871,7 +891,12 @@
             "skipped_boxes": "{{count}} 既存の箱はスキップされました。",
             "preview_maintenance": "メンテナンス作業",
             "skipped_maintenance": "既存のメンテナンス作業 {{count}} 件をスキップしました。",
-            "restored_maintenance": "メンテナンス作業 {{count}} 件を復元しました。"
+            "restored_maintenance": "メンテナンス作業 {{count}} 件を復元しました。",
+            "restore_row": "バックアップから復元",
+            "restore_row_detail": "既存の記録は残し、足りないものを追加します。",
+            "choose_file": "ファイルを選択",
+            "open_log": "表示",
+            "unlock_failed": "パスフレーズが違うか、ファイルが壊れています。"
         },
         "about": {
             "title": "アプリケーションについて",
@@ -980,7 +1005,8 @@
             "revoke_devices_desc": "削除すべての記憶されたデバイス、次回ログイン時に2段階認証が必要",
             "devices_revoked": "{{count}} 信頼されたデバイスが削除された",
             "devices_error": "デバイスの取り消しに失敗",
-            "preparing_setup": "認証装置の設定準備中..."
+            "preparing_setup": "認証装置の設定準備中...",
+            "confirm_saved_first": "閉じる前に、コードを保存したことを確認してください。"
         },
         "danger_zone": {
             "title": "アカウント",
@@ -1003,7 +1029,8 @@
             "security": "セキュリティ",
             "data": "データ",
             "preferences": "設定",
-            "about": "アバウト"
+            "about": "アバウト",
+            "borrow": "借用リクエスト"
         },
         "workspace_section": {
             "eyebrow": "アカウントとハウス",
@@ -1077,6 +1104,11 @@
             "description": "アイテムの変更、在庫更新、添付ファイル、および一括操作の保護された履歴を確認します。",
             "encrypted_title": "活動記録は保護された状態で保存されます",
             "encrypted_body": "新しいアクティビティのアクションと詳細はデータベースに暗号化されて保存され、アクティブなセッションでのみ復号されます。"
+        },
+        "install": {
+            "title": "アプリとしてインストール",
+            "apple": "Safariで「共有」、次に「ホーム画面に追加」をタップします。",
+            "action": "インストール"
         }
     },
     "inventory": {
@@ -1241,7 +1273,20 @@
             "item_label": "商品ラベル"
         },
         "all_boxes": "すべてのボックス",
-        "box_filter_label": "ボックスでフィルター"
+        "box_filter_label": "ボックスでフィルター",
+        "show_results": "{{count}}件のアイテムを表示",
+        "trash": {
+            "title": "最近削除した項目",
+            "empty": "最近削除したものはありません",
+            "note": "アイテムは{{count}}日間ここに残り、その後完全に削除されます。",
+            "empty_action": "すべて削除",
+            "restore": "復元",
+            "restore_error": "アイテムを復元できませんでした",
+            "purge": "完全に削除",
+            "purge_confirm": "写真と添付ファイルも削除されます。この操作は取り消せません。",
+            "deleted_one": "「{{name}}」を削除しました",
+            "deleted_many": "削除したアイテム：{{count}}"
+        }
     },
     "categories": {
         "title": "カテゴリー",
@@ -1291,7 +1336,29 @@
         "update_error": "カテゴリの更新エラー",
         "color_required": "色は #RRGGBB 形式である必要があります",
         "empty_description": "いくつかのカテゴリを作成して、新しいアイテムが同じ構造に従い、後でスキャンしやすくします。",
-        "empty_title": "まだカテゴリはありません"
+        "empty_title": "まだカテゴリはありません",
+        "icons": {
+            "general": "一般",
+            "kitchen": "キッチン",
+            "electronics": "電子機器",
+            "hobbies": "趣味",
+            "furniture": "家具",
+            "clothing": "衣類",
+            "books": "本",
+            "tools": "工具",
+            "sports": "スポーツ",
+            "games": "ゲーム",
+            "music": "音楽",
+            "garden": "庭",
+            "lighting": "照明",
+            "appliances": "家電",
+            "cleaning": "掃除",
+            "repair": "修理",
+            "bags": "バッグ",
+            "health": "健康",
+            "kids": "子ども",
+            "gifts": "ギフト"
+        }
     },
     "rooms": {
         "title": "部屋",
@@ -1535,7 +1602,11 @@
             "format_hint": "HTMLがサポートされています。例えば: <b>太字</b>, <i>斜体</i>, <a href=\"...\">リンク</a>",
             "from_label": "送信者",
             "load_failed_title": "メールツールを読み込めませんでした",
-            "success_title": "メールが送信されました"
+            "success_title": "メールが送信されました",
+            "limit_label": "上限",
+            "recipient": "宛先",
+            "message_label": "メッセージ",
+            "limit_reached": "送信上限に達しました。1分後にもう一度お試しください。"
         },
         "overview": {
             "email_warning_title": "メール配信は設定されていません",
@@ -1594,6 +1665,24 @@
                 "system": "システムの状態",
                 "system_body": "{{count}} 時間稼働",
                 "storage_chip": "{{count}} MB アップロード"
+            },
+            "tab": "概要",
+            "facts": {
+                "new_today": "今日の新規",
+                "new_week": "過去7日間の新規",
+                "locked": "ログインロック中",
+                "memberships": "メンバー登録",
+                "join_requests": "参加リクエスト待ち",
+                "shared": "共有",
+                "private": "非公開",
+                "lent": "貸出中",
+                "server": "サーバー",
+                "memory": "メモリ使用量",
+                "uptime": "稼働時間",
+                "hours": "{{value}}時間",
+                "uploads": "アップロード",
+                "email_ready": "準備完了",
+                "email_missing": "未設定"
             }
         },
         "meta": {
@@ -1624,226 +1713,52 @@
     },
     "landing": {
         "nav": {
-            "login": "ログイン",
-            "features": "特徴",
-            "security": "セキュリティ",
-            "details": "詳細"
+            "login": "ログイン"
         },
-        "hero": {
-            "title_1": "すべてを管理",
-            "title_2": "自宅で！",
-            "description": "自宅の在庫をデジタル化。アイテムを分類し、家族を招待し、どこからでもアクセス可能。モダンで安全、かつ使いやすい。",
-            "cta_start": "はじめる",
-            "cta_register": "アカウント作成",
-            "stat_free": "無料",
-            "stat_access": "アクセス",
-            "free_badge": "オープンソース",
-            "badge": "HomeInventory v2.0が登場しました",
-            "cta_explore": "機能の探索",
-            "cta_login": "サインイン",
-            "stat_members": "共有ホーム",
-            "stat_vault": "プライベートボールト"
+        "title": "家のどこに何があるか、すぐわかる。",
+        "lead": "写真を撮って、部屋を選ぶだけ。ドリルが必要になったら、検索すれば見つかります。",
+        "start": "アカウントを作成",
+        "search_label": "サンプルの家を検索",
+        "search_placeholder": "お試し：アイテムか部屋",
+        "boxes": {
+            "title": "箱を開けずに中身がわかる。",
+            "text": "ラベルを貼って、スマホで読み取ります。下の箱で試してみてください。",
+            "scan": "ラベルを読み取る"
         },
-        "features": {
-            "title": "なぜ <1>HomeInventory</1> なのか？",
-            "subtitle": "家の管理を簡単にするすべての機能が1つのプラットフォームに",
-            "items": {
-                "categorize": {
-                    "title": "アイテムを分類",
-                    "desc": "すべてのアイテムを部屋とカテゴリ別に整理し、必要なものを数秒で見つける。"
-                },
-                "family": {
-                    "title": "家族をハウスキーで招待",
-                    "desc": "あなたのユニークなハウスキーで家族を招待し、在庫を一緒に管理。"
-                },
-                "access": {
-                    "title": "どこからでもアクセス可能",
-                    "desc": "自宅でも、職場でも、休暇中でも - どこからでも安全に在庫にアクセスできます。"
-                },
-                "barcode": {
-                    "title": "バーコードで素早く追加",
-                    "desc": "製品のバーコードをスキャンすると詳細が自動で入力されます。"
-                },
-                "security": {
-                    "title": "安全でプライベート",
-                    "desc": "データは暗号化されており、KVKK準拠のインフラで保護されています。"
-                },
-                "backup": {
-                    "title": "バックアップ＆エクスポート",
-                    "desc": "在庫をJSON形式でバックアップし、必要なときに復元できます。"
-                }
-            }
+        "loans": {
+            "title": "誰に貸したか、忘れない。",
+            "text": "誰がいつまで借りるかを記録。期限を過ぎるとお知らせします。"
         },
-        "cta_bottom": {
-            "title": "今すぐ利用開始！",
-            "description": "無料アカウントを作成して、家庭の在庫をデジタル化しましょう。登録は数秒で完了します。",
-            "button": "ログイン"
+        "vault": {
+            "title": "ボルトを読めるのはあなただけ。",
+            "text": "あなたの端末で暗号化されます。サーバーに見えるのは意味のない文字列だけです。",
+            "you": "あなた",
+            "server": "サーバー",
+            "passport": "パスポート番号",
+            "door": "ドアの暗証番号",
+            "wifi": "Wi-Fiパスワード"
         },
-        "footer": {
-            "desc": "家の在庫をデジタル化するための簡単で安全なプラットフォーム。",
-            "links": "クイックリンク",
-            "contact": "お問い合わせ",
-            "copyright": "© {{year}} {{brandName}}. 無断転載を禁じます。"
+        "own": {
+            "title": "自分のコンピューターで動きます。",
+            "text": "記録は手元に残ります。無料、オープンソース、月額料金なし。",
+            "download": "アプリをダウンロード",
+            "server": "サーバーまたはNAS",
+            "source": "ソースコード"
         },
-        "preview_privacy_notice": "デモ表示：実際のユーザーデータは表示されません。",
-        "sections": {
-            "capabilities": "製品機能",
-            "capabilities_heading": "よく管理された家に必要なすべて。",
-            "security_eyebrow": "エンタープライズグレードのセキュリティ",
-            "security_heading": "あなたの私生活はプライベートなままです。",
-            "recovery_setup": "リカバリーキーの設定",
-            "updated": "最終更新日は2日前です",
-            "authenticator_required": "認証アプリが必要",
-            "about": "概要",
-            "workflow": "ホームワークフロー",
-            "workflow_heading": "家の中にあるものをより落ち着いて管理する方法。",
-            "ready": "準備はできた",
-            "ready_heading": "より落ち着いた、より整理された家庭システムを作りましょう。",
-            "hero_vault_caption": "暗号化され、安全です",
-            "security_status": "現役"
-        },
-        "about": {
-            "headline": "ホームインベントリを管理するためのオープンソースで多言語対応、セキュリティ最優先のシステム。",
-            "description": "HomeInventoryは単なる洗練されたインターフェースではありません。バーコードやQRフローから複数家の共有、借入、個人の金庫、バックアップまで、日常的に使うための実用的なシステムです。"
-        },
-        "homeinventory": {
-            "hero": {
-                "statement": "自分が持っているものを把握しましょう。摩擦なく見つけましょう。",
-                "statementAccent": "家庭用の共有インベントリ。個人用ボルトはあなただけのもの。",
-                "description": "アイテム、保証書、重要書類、借用記録を一つの落ち着いた場所に保管。家にあるものを一目で確認。",
-                "primaryCta": "無料で始める",
-                "secondaryCta": "製品を見る",
-                "trustSignal": "推奨フロー: アカウント・ホーム・部屋とカテゴリー・アイテム・バックアップ",
-                "searchPlaceholder": "アイテム、部屋、バーコードを検索"
-            },
-            "heroInventoryRows": [
-                {
-                    "name": "エアフライヤー",
-                    "meta": "キッチンカウンター • 保証期限 2028/08",
-                    "state": null
-                },
-                {
-                    "name": "ドリルセット",
-                    "meta": "収納キャビネット • 14点",
-                    "state": "借用中"
-                },
-                {
-                    "name": "メッシュユニット",
-                    "meta": "TVコンソール • Network node",
-                    "state": null
-                },
-                {
-                    "name": "予備のドア鍵",
-                    "meta": "エントリードロワー",
-                    "state": null
-                },
-                {
-                    "name": "ボイラー保証書 PDF",
-                    "meta": "書類 • PDF添付",
-                    "state": null
-                },
-                {
-                    "name": "HEPAフィルター",
-                    "meta": "子供部屋 • 2026年11月に交換",
-                    "state": null
-                }
-            ],
-            "features": {
-                "eyebrow": "なぜHOMEINVENTORYか",
-                "heading": "自分の所有物を知っていると、家庭生活の管理が簡単になります。",
-                "description": "共有リストは日々の在庫を明確に保ち、パーソナルボールトは機密記録を隠しておきます。"
-            },
-            "productLanes": [
-                {
-                    "eyebrow": "共有在庫",
-                    "title": "自宅にあるものを一か所で確認できます。",
-                    "description": "アイテムを部屋ごとに整理し、保証書やメモを添付し、必要なものを数秒で見つけられます。",
-                    "signal": "毎日の使用",
-                    "metric": "クイック検索",
-                    "note": "部屋・カテゴリ・保証メモ"
-                },
-                {
-                    "eyebrow": "借用追跡",
-                    "title": "家の中で誰が何を持っているかを常に把握できます。",
-                    "description": "借りたアイテムは記録に残るため、紛失する心配がありません。",
-                    "signal": "共有使用",
-                    "metric": "履歴の確認",
-                    "note": "家族メンバー・借用履歴・清掃のフォローアップ"
-                },
-                {
-                    "eyebrow": "パーソナルボールト",
-                    "title": "パスポート、権利証、コードは共有検索の対象外です。",
-                    "description": "機密記録はあなただけが表示でき、日常リストとは別に保持されます。",
-                    "signal": "プライベート記録",
-                    "metric": "あなただけが見ることができます",
-                    "note": "書類・アクセスコード・個人的なメモ"
-                }
-            ],
-            "security": {
-                "eyebrow": "安心して使用してください",
-                "heading": "共有検索ではプライベート記録にアクセスされません。",
-                "description": "Personal Vaultは共有インベントリとは別に保持され、層状のアカウントセキュリティで保護されます。",
-                "bullets": [
-                    "機密フィールドは別に扱われ、安全に保管されます。",
-                    "アクセスは2段階認証、バックアップコード、信頼できるデバイスで保護してください。"
-                ]
-            },
-            "about": {
-                "eyebrow": "あなたが管理します",
-                "heading": "HomeInventoryは、日常生活の中で落ち着きがあり、有用で、信頼できると感じられるように設計されています。",
-                "description": "優先事項は、あなたが所有しているものを把握し、適切な情報に素早くアクセスできるようにすることです。技術的な透明性は維持されますが、それが物語の中心になる必要はありません。",
-                "pills": [
-                    "Create account",
-                    "家庭内で共有使用",
-                    "高速検索",
-                    "パーソナルボールト"
-                ],
-                "strips": [
-                    {
-                        "title": "Create the first account",
-                        "description": "現在、すべて無料です。HomeInventoryのすべての機能を支払うことなく使用できます。",
-                        "number": "01"
-                    },
-                    {
-                        "title": "家庭内共有の流れ",
-                        "description": "家族は同じ家庭用在庫を一緒に閲覧・管理できます。",
-                        "number": "02"
-                    },
-                    {
-                        "title": "書類と保証書",
-                        "description": "各アイテムの近くにレシート、保証の詳細、サービスノートを保管します。",
-                        "number": "03"
-                    },
-                    {
-                        "title": "個人的な記録は別に保管されます",
-                        "description": "機密情報は共有リストに入らず、あなただけに見える状態のままです。",
-                        "number": "04"
-                    }
-                ],
-                "advanced": {
-                    "eyebrow": "技術的な詳細",
-                    "title": "設計上透明で、静かにバックグラウンドで動作します。",
-                    "description": "基盤となる設定を気にする人のために、HomeInventoryは依然としてそのオープンソースのコア、MITライセンス、セルフホスティングの柔軟性をサポート情報として提供しています。",
-                    "link": "GitHubで技術的な詳細を見る"
-                }
-            },
-            "cta": {
-                "eyebrow": "今日から始める",
-                "heading": "初めてのルームを作成。最初のアイテムを追加。",
-                "description": "開始は無料で、より明確なホームシステムを構築するのにわずか数分の静かな時間しかかかりません。"
-            },
-            "security_panel": {
-                "eyebrow": "スコープ付きアクセス",
-                "title": "非公開の記録は共有リストには表示されません",
-                "description": "パスポート、権利証、およびアクセスコードは共有インベントリとは別に保管されます。ボールトデータは暗号化されて保存されます。",
-                "vault_scope": "ボールトの範囲",
-                "identity_docs": "身分証明書",
-                "identity_docs_meta": "パスポート、ID",
-                "property_records": "財産記録",
-                "property_records_meta": "権利証、リース",
-                "access_codes": "アクセスコード",
-                "access_codes_meta": "パスワード、PIN"
-            }
+        "end": "まずは一部屋から。",
+        "demo": {
+            "drill": "充電式ドリル",
+            "camera": "カメラ",
+            "plant": "サンスベリア",
+            "headphones": "ヘッドホン",
+            "kettle": "やかん",
+            "guitar": "アコースティックギター",
+            "suitcase": "スーツケース",
+            "lamp": "デスクライト",
+            "radio": "ラジオ",
+            "books": "料理本",
+            "mug": "マグカップ",
+            "bottle": "オリーブオイル"
         }
     },
     "intro": {
@@ -1939,7 +1854,8 @@
         "local_not_found": "在庫にありません",
         "local_not_found_msg": "バーコードをそのまま使用することも、オンライン製品検索を選択することもできます。",
         "search_online": "オンラインで検索",
-        "online_search_privacy": "オンライン検索では、このバーコードの公開製品データベースがチェックされます。"
+        "online_search_privacy": "オンライン検索では、このバーコードの公開製品データベースがチェックされます。",
+        "torch": "ライト"
     },
     "item_qr": {
         "hint_mobile": "📱 このQRコードをスマホでスキャンして、アイテムに素早くアクセス",
@@ -2102,7 +2018,7 @@
         }
     },
     "vault": {
-        "title": "パーソナルボールト",
+        "title": "個人金庫",
         "subtitle": "ブラウザでのみ復号され、サーバーでは平文として読めない個人用エリアです。",
         "status_unlocked": "ボールトがロック解除されました",
         "status_locked": "ボールトがロックされました",
@@ -2487,7 +2403,8 @@
         "joined": "家に参加しました",
         "invalid_key": "無効な家キー",
         "members_loaded": "家のメンバーが読み込まれました",
-        "key_copied": "家キーがコピーされました"
+        "key_copied": "家キーがコピーされました",
+        "unplaced": "部屋未設定"
     },
     "errors": {
         "generic": "エラーが発生しました",
@@ -2667,7 +2584,8 @@
             "has_tasks": "{{count}} 件のタスク",
             "new_item_warning_title": "アイテムの保存が保留中です",
             "new_item_warning_desc": "メンテナンススケジュールを追加するには、まずこのアイテムを保存する必要があります。",
-            "manage_desc": "この家電またはアイテムのメンテナンススケジュールを管理します。"
+            "manage_desc": "この家電またはアイテムのメンテナンススケジュールを管理します。",
+            "frequency_hint": "一回だけの作業は空欄に"
         },
         "fields": {
             "task_name": "タスク名",
@@ -2687,7 +2605,8 @@
         },
         "detail_card_desc": "この項目の定期的または一回限りのメンテナンスの追跡",
         "no_tasks": "この項目には割り当てられたメンテナンス作業はありません",
-        "confirm_delete": "この作業は削除されます。本当によろしいですか？"
+        "confirm_delete": "この作業は削除されます。本当によろしいですか？",
+        "group_planned": "予定"
     },
     "error_boundary": {
         "title": "何かをリフレッシュする必要がある",
@@ -2719,7 +2638,8 @@
             "box_updated": "ボックスを更新しました",
             "box_archived": "ボックスをアーカイブしました",
             "box_restored": "ボックスを復元しました",
-            "box_deleted": "ボックスを削除しました"
+            "box_deleted": "ボックスを削除しました",
+            "item_restored": "アイテムを復元"
         },
         "box": "ボックス",
         "box_with_id": "ボックス #{{id}}"
@@ -2767,7 +2687,9 @@
             "borrow_close_title": "借用返却がまもなく期限",
             "date_body": "{{item}}: {{date}}",
             "remaining_body": "{{item}}: 残り {{count}} 日 ({{date}})"
-        }
+        },
+        "group_urgent": "緊急",
+        "group_next": "次の予定"
     },
     "service": {
         "title": "サービスおよび保証センター",
@@ -3051,5 +2973,29 @@
             "unknown_origin": "このアドレスではパスキーを利用できません。",
             "unsupported_browser": "このブラウザはパスキーに対応していません。"
         }
+    },
+    "home": {
+        "title": "わが家",
+        "attention": "要確認",
+        "running_low": "残りわずか"
+    },
+    "palette": {
+        "title": "検索",
+        "placeholder": "アイテム、部屋、ページを検索",
+        "recent": "最近追加",
+        "show_all": "すべての結果を表示",
+        "actions": "操作",
+        "add_named": "「{{name}}」を追加",
+        "pages": "ページ"
+    },
+    "offline": {
+        "title": "接続なし",
+        "body": "{{brandName}}サーバーに接続できません。接続が戻ると自動的に開きます。"
+    },
+    "report": {
+        "title": "資産価値レポート",
+        "covered": "価格のあるアイテム：{{priced}} / {{total}}",
+        "csv": "表計算ファイル",
+        "unpriced": "価格未入力"
     }
 }

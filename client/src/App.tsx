@@ -1,4 +1,5 @@
-import { Suspense, lazy, useEffect, useState } from 'react';
+import { Suspense, lazy, useEffect, useState, type ComponentType } from 'react';
+import OfflineScreen from './components/OfflineScreen';
 import { BrowserRouter as Router, Routes, Route, Navigate, Outlet, useLocation, useParams } from 'react-router';
 import { AuthProvider, useAuth } from './context/AuthContext';
 import { ThemeProvider } from './context/ThemeContext';
@@ -9,52 +10,60 @@ import BrowserBranding from './components/BrowserBranding';
 import AppErrorBoundary from './components/AppErrorBoundary';
 import { BRAND_NAME } from './constants/branding';
 
+// Giriş yapılınca sayfaların kodu boşta indirilir; tıklama indirmeyi beklemez.
+const pageLoaders: (() => Promise<unknown>)[] = [];
+function page<T extends ComponentType<any>>(load: () => Promise<{ default: T }>) {
+    pageLoaders.push(load);
+    return lazy(load);
+}
+async function preloadPages() {
+    for (const load of pageLoaders) await load().catch(() => undefined);
+}
+
 const CookieBanner = lazy(() => import('./components/CookieBanner'));
-const Dashboard = lazy(() => import('./components/Dashboard'));
+const Dashboard = page(() => import('./components/Dashboard'));
 const Layout = lazy(() => import('./components/Layout'));
 const LandingPage = lazy(() => import('./components/LandingPage'));
 const Login = lazy(() => import('./components/Login'));
 const Register = lazy(() => import('./components/Register'));
 const ForgotPassword = lazy(() => import('./components/ForgotPassword'));
 const ResetPassword = lazy(() => import('./components/ResetPassword'));
-const ItemList = lazy(() => import('./components/ItemList'));
+const ItemList = page(() => import('./components/ItemList'));
 const GoogleHouseSelect = lazy(() => import('./components/GoogleHouseSelect'));
 const HouseAccessPending = lazy(() => import('./components/HouseAccessPending'));
 const PrivacyPolicy = lazy(() => import('./components/PrivacyPolicy'));
 const TermsOfService = lazy(() => import('./components/TermsOfService'));
-const ItemForm = lazy(() => import('./components/ItemForm'));
-const CategoryManager = lazy(() => import('./components/CategoryManager'));
-const RoomManager = lazy(() => import('./components/RoomManager'));
-const BoxManager = lazy(() => import('./components/BoxManager'));
-const OrganizationHub = lazy(() => import('./components/OrganizationHub'));
-const BoxLabelsPage = lazy(() => import('./components/BoxLabelsPage'));
-const Settings = lazy(() => import('./components/Settings'));
-const AdminPanel = lazy(() => import('./components/AdminPanel'));
+const ItemForm = page(() => import('./components/ItemForm'));
+const ItemPage = page(() => import('./components/ItemPage'));
+const QuickAddPage = page(() => import('./components/QuickAddPage'));
+const DeletedItemsPage = page(() => import('./components/DeletedItemsPage'));
+const ValueReportPage = page(() => import('./components/ValueReportPage'));
+const CategoryManager = page(() => import('./components/CategoryManager'));
+const RoomManager = page(() => import('./components/RoomManager'));
+const BoxManager = page(() => import('./components/BoxManager'));
+const OrganizationHub = page(() => import('./components/OrganizationHub'));
+const BoxLabelsPage = page(() => import('./components/BoxLabelsPage'));
+const Settings = page(() => import('./components/Settings'));
+const AdminPanel = page(() => import('./components/AdminPanel'));
 const RecoveryKeySetup = lazy(() => import('./components/RecoveryKeySetup'));
-const PersonalVaultRoute = lazy(() => import('./components/PersonalVaultRoute'));
-const BorrowRequestsPage = lazy(() => import('./components/BorrowRequestsPage'));
+const PersonalVaultRoute = page(() => import('./components/PersonalVaultRoute'));
+const BorrowRequestsPage = page(() => import('./components/BorrowRequestsPage'));
 const LegalConsent = lazy(() => import('./components/LegalConsent'));
-const MaintenancePage = lazy(() => import('./components/MaintenancePage'));
-const ShoppingListPage = lazy(() => import('./components/ShoppingListPage'));
-const QRLabelsPage = lazy(() => import('./components/QRLabelsPage'));
-const ActivityPage = lazy(() => import('./components/ActivityPage'));
-const StorageLabelsPage = lazy(() => import('./components/StorageLabelsPage'));
-const NotificationsPage = lazy(() => import('./components/NotificationsPage'));
-const ServiceCenterPage = lazy(() => import('./components/ServiceCenterPage'));
-const AlertDetailPage = lazy(() => import('./components/AlertDetailPage'));
+const MaintenancePage = page(() => import('./components/MaintenancePage'));
+const ShoppingListPage = page(() => import('./components/ShoppingListPage'));
+const QRLabelsPage = page(() => import('./components/QRLabelsPage'));
+const ActivityPage = page(() => import('./components/ActivityPage'));
+const StorageLabelsPage = page(() => import('./components/StorageLabelsPage'));
+const NotificationsPage = page(() => import('./components/NotificationsPage'));
+const ServiceCenterPage = page(() => import('./components/ServiceCenterPage'));
+const AlertDetailPage = page(() => import('./components/AlertDetailPage'));
 
 
 const FullscreenSpinner = () => {
     const { t } = useTranslation();
     return (
-        <div className="flex min-h-screen items-center justify-center bg-(--hi-bg) px-4 text-(--hi-text)">
-            <div role="status" aria-live="polite" className="w-full max-w-sm rounded-[1.35rem] border border-(--hi-border) bg-(--hi-panel) p-6 text-center shadow-(--hi-shadow-soft)">
-                <span className="mx-auto flex h-12 w-12 items-center justify-center rounded-2xl bg-(--hi-accent-soft) text-(--hi-accent)">
-                    <span className="spinner h-6! w-6! border-2!" />
-                </span>
-                <p className="mt-4 text-sm font-semibold text-(--hi-text)">{t('app.loading', { defaultValue: `Loading ${BRAND_NAME}`, brandName: BRAND_NAME })}</p>
-                <p className="mt-2 text-xs leading-5 text-(--hi-text-soft)">{t('app.preparing_workspace', { defaultValue: 'Preparing your workspace...' })}</p>
-            </div>
+        <div role="status" aria-label={t('app.loading', { defaultValue: `Loading ${BRAND_NAME}`, brandName: BRAND_NAME })} className="grid min-h-dvh place-items-center">
+            <span className="spinner" />
         </div>
     );
 };
@@ -198,7 +207,20 @@ const LegacyBoxRoute = () => {
     return <Navigate to={id ? `/organize/boxes/${id}` : '/organize/boxes'} replace />;
 };
 
+function ItemLabelRoute() {
+    const { id } = useParams();
+    return <Navigate to={`/items/${id}`} replace />;
+}
+
 function AppRoutes() {
+    const { user, unreachable } = useAuth();
+    const signedIn = Boolean(user);
+    useEffect(() => {
+        if (!signedIn) return undefined;
+        const timer = window.setTimeout(() => { void preloadPages(); }, 300);
+        return () => window.clearTimeout(timer);
+    }, [signedIn]);
+    if (unreachable) return <OfflineScreen />;
     return (
         <Suspense fallback={<FullscreenSpinner />}>
             <Routes>
@@ -228,7 +250,13 @@ function AppRoutes() {
                     <Route path="borrow-requests" element={<BorrowRequestsPage />} />
                     <Route path="vault" element={<PersonalVaultRoute />} />
                     <Route path="items/new" element={<ItemForm />} />
-                    <Route path="items/:id/edit" element={<ItemForm />} />
+                    <Route path="items/quick" element={<QuickAddPage />} />
+                    <Route path="items/deleted" element={<DeletedItemsPage />} />
+                    <Route path="report" element={<ValueReportPage />} />
+                    <Route path="items/:id" element={<ItemPage />} />
+                    <Route path="items/:id/form" element={<ItemForm />} />
+                    {/* Basılmış QR etiketleri bu adresi taşır. */}
+                    <Route path="items/:id/edit" element={<ItemLabelRoute />} />
                     <Route path="organize" element={<OrganizationHub />}>
                         <Route index element={<Navigate to="boxes" replace />} />
                         <Route path="boxes" element={<BoxManager />} />

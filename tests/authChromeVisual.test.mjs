@@ -10,17 +10,24 @@ const registerSource = readFileSync(
   new URL('../client/src/components/Register.tsx', import.meta.url),
   'utf8'
 );
-const landingStyles = readFileSync(
-  new URL('../client/src/auth-landing-v25.css', import.meta.url),
+const shellSource = readFileSync(
+  new URL('../client/src/components/AccessShell.tsx', import.meta.url),
+  'utf8'
+);
+const accessStyles = readFileSync(
+  new URL('../client/src/styles/access.css', import.meta.url),
   'utf8'
 );
 
-test('login chrome stays compact without a redundant page label', () => {
-  assert.match(loginSource, /auth-top-tools-v25 auth-top-tools-compact-v25/);
-  assert.doesNotMatch(loginSource, /auth-top-label-v25/);
-  assert.match(registerSource, /auth-top-tools-v25 auth-top-tools-compact-v25/);
-  assert.doesNotMatch(registerSource, /auth-top-label-v25|registerShellLabel/);
-  assert.match(landingStyles, /\.auth-top-tools-compact-v25\s*\{[^}]*width:\s*fit-content;/s);
+test('sign-in screens share one calm single-column shell', () => {
+  for (const source of [loginSource, registerSource]) {
+    assert.match(source, /<AccessShell/);
+    assert.doesNotMatch(source, /kicker|eyebrow|trust_signal|gradient/i);
+  }
+  assert.match(shellSource, /<LanguageSwitcher/);
+  assert.match(shellSource, /toggleTheme/);
+  assert.match(accessStyles, /\.access-main\s*\{[^}]*max-width:\s*416px;/s);
+  assert.doesNotMatch(accessStyles, /gradient/);
 });
 
 test('household mode remains both draggable and directly clickable', () => {

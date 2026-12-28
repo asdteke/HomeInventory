@@ -83,7 +83,16 @@
             "box": "Qutu",
             "no_box": "Qutusu yoxdur",
             "box_help": "Bu elementi bir qutuya təyin edin. Təyin edilərkən qutunun saxlandığı yeri izləyir.",
-            "box_location_title": "Qutunun yeri istifadə olunacaq"
+            "box_location_title": "Qutunun yeri istifadə olunacaq",
+            "error_date": "Tarixi gün.ay.il şəklində yazın.",
+            "error_price": "Qiyməti ən çox iki onluq rəqəmli ədəd kimi yazın.",
+            "error_currency": "Valyuta kodunu yazın.",
+            "error_warranty_start": "Zəmanətin başlama tarixini və ya faktura tarixini əlavə edin.",
+            "error_warranty_duration": "Zəmanətin müddətini əlavə edin.",
+            "date_format": "GG.AA.İİİİ",
+            "pick_date": "təqvimdən seç",
+            "invoice_warranty": "Faktura və zəmanət",
+            "file_limit": "PDF, şəkil və ya mətn, ən çox 10 MB"
         },
         "messages": {
             "quick_add_success": "✓ \"{{barcode}}\" sürətli əlavə edildi - sonra redaktə edə bilərsiniz",
@@ -149,6 +158,15 @@
             "upload_error": "Fayllar yüklənə bilmədi.",
             "delete_error": "Fayl silinə bilmədi.",
             "delete_confirm": "Bu faylı silmək istəyirsiniz?"
+        },
+        "quick": {
+            "title": "Sürətli əlavə",
+            "open": "Bir neçə əşya var? Sürətli əlavə et",
+            "placeholder": "Batareya x4",
+            "photos": "Şəkillər",
+            "hint": "Bütün siyahını yapışdıra və ya çoxlu şəkil seçib onları bir-bir adlandıra bilərsiniz.",
+            "added": "Əlavə edildi: {{count}}",
+            "failed": "Saxlanılmadı"
         }
     },
     "common": {
@@ -210,7 +228,9 @@
         "record_count": "{{count}} qeyd",
         "copied": "Copied",
         "print_copy_link": "Copy link",
-        "print_launcher_hint": "No print dialog opened? The app window may not support printing. Copy this page link and open it in your browser to print or save as PDF."
+        "print_launcher_hint": "No print dialog opened? The app window may not support printing. Copy this page link and open it in your browser to print or save as PDF.",
+        "move": "Köçür",
+        "undo": "Geri al"
     },
     "auth": {
         "login": {
@@ -490,7 +510,7 @@
             "contains_email": "Şifrə e-poçt məlumatınızı içərməməlidir"
         },
         "account_locked": "Həddindən artıq uğursuz giriş cəhdi. {{minutes}} dəqiqə sonra yenidən cəhd edin.",
-        "password_guidance_v270": "Şifrə ən azı {{min}} simvol uzunluğunda olmalıdır · 12+ ★"
+        "password_guidance_v270": "Ən azı {{min}} simvol. {{recommended}} və ya daha çox tövsiyə olunur; boşluqdan istifadə etmək olar."
     },
     "navigation": {
         "home": "Ana Səhifə",
@@ -646,10 +666,10 @@
         "search_item": "Əşyə axtar",
         "alerts": {
             "expired_title": "Maddələr müddəti bitib!",
-            "expired_desc": "Sizin anbarınızda {{count}} müddəti bitmiş maddə var. Zəhmət olmasa təhlükəsizliyiniz üçün onları yoxlayın.",
+            "expired_desc": "Vaxtı keçmiş əşyalar: {{count}}.",
             "view_items": "Maddələrə baxın",
             "maintenance_title": "Vaxtı keçmiş Baxım Tapşırıqları!",
-            "maintenance_desc": "{{count}} vaxtı keçmiş baxım tapşırığınız var. Cihazlarınızın ömrünü uzatmaq üçün baxım aparın.",
+            "maintenance_desc": "Gecikmiş işlər: {{count}}.",
             "go_to_maintenance": "Baxıma keçin",
             "low_stock_title": "Aşağı Stok Xəbəri",
             "low_stock_desc": "{{count}} məhsul minimum stok limitinizin altına düşüb.",
@@ -871,7 +891,12 @@
             "skipped_boxes": "{{count}} mövcud qutular atlandı.",
             "preview_maintenance": "Texniki xidmət tapşırıqları",
             "skipped_maintenance": "{{count}} mövcud texniki xidmət tapşırığı atlandı.",
-            "restored_maintenance": "{{count}} texniki xidmət tapşırığı bərpa edildi."
+            "restored_maintenance": "{{count}} texniki xidmət tapşırığı bərpa edildi.",
+            "restore_row": "Ehtiyat nüsxədən bərpa et",
+            "restore_row_detail": "Mövcud qeydlər saxlanılır, çatışmayanlar əlavə olunur.",
+            "choose_file": "Fayl seç",
+            "open_log": "Bax",
+            "unlock_failed": "Parol səhvdir və ya fayl zədələnib."
         },
         "about": {
             "title": "Tətbiq haqqında",
@@ -980,7 +1005,8 @@
             "revoke_devices_desc": "Bütün yadda saxlanılmış cihazları silin, növbəti girişdə 2FA tələb olunacaq",
             "devices_revoked": "{{count}} etibarlı cihaz silindi",
             "devices_error": "Cihazları ləğv etmək alınmadı",
-            "preparing_setup": "Autentifikator qurğunuzu hazırlayıram..."
+            "preparing_setup": "Autentifikator qurğunuzu hazırlayıram...",
+            "confirm_saved_first": "Bağlamazdan əvvəl kodları saxladığınızı təsdiq edin."
         },
         "danger_zone": {
             "title": "Hesab",
@@ -1003,7 +1029,8 @@
             "security": "Təhlükəsizlik",
             "data": "Məlumat",
             "preferences": "Seçimlər",
-            "about": "Haqqında"
+            "about": "Haqqında",
+            "borrow": "Borc sorğuları"
         },
         "workspace_section": {
             "eyebrow": "Hesab və evlər",
@@ -1077,6 +1104,11 @@
             "description": "Maddə dəyişikliklərinin, stok yeniliklərinin, əlavələrin və kütləvi əməliyyatların qorunan tarixçəsini nəzərdən keçirin.",
             "encrypted_title": "Fəaliyyət qeydləri qorunmuş şəkildə saxlanılır",
             "encrypted_body": "Yeni fəaliyyət hərəkətləri və detalları bazada şifrələnmiş şəkildə saxlanılır və yalnız sizin aktiv sessiyanız üçün deşifrə olunur."
+        },
+        "install": {
+            "title": "Tətbiq kimi quraşdır",
+            "apple": "Safari-də Paylaş düyməsinə, sonra Ana ekrana əlavə et seçiminə toxunun.",
+            "action": "Quraşdır"
         }
     },
     "inventory": {
@@ -1241,7 +1273,20 @@
             "item_label": "Element Etiketi"
         },
         "all_boxes": "Bütün qutular",
-        "box_filter_label": "Qutuya görə süzün"
+        "box_filter_label": "Qutuya görə süzün",
+        "show_results": "{{count}} əşyanı göstər",
+        "trash": {
+            "title": "Son silinənlər",
+            "empty": "Son günlərdə silinən əşya yoxdur",
+            "note": "Əşyalar burada {{count}} gün qalır, sonra həmişəlik silinir.",
+            "empty_action": "Hamısını sil",
+            "restore": "Geri qaytar",
+            "restore_error": "Əşyanı geri qaytarmaq olmadı",
+            "purge": "Həmişəlik sil",
+            "purge_confirm": "Şəkillər və əlavə fayllar da silinir. Bunu geri qaytarmaq olmur.",
+            "deleted_one": "{{name}} silindi",
+            "deleted_many": "Silinən əşyalar: {{count}}"
+        }
     },
     "categories": {
         "title": "Kateqoriyalar",
@@ -1286,12 +1331,34 @@
         "deleted": "Kateqoriya silindi",
         "not_found": "Kateqoriya tapılmadı",
         "name_required": "Name required",
-        "load_error": "Error loading",
+        "load_error": "Yüklənmədi",
         "add_error": "Error adding",
         "update_error": "Error updating",
         "color_required": "Rəng #RRGGBB formatında olmalıdır",
         "empty_description": "Bir neçə kateqoriya yaradın ki, yeni əşyalar eyni strukturu izləsin və sonradan görmək daha asan olsun.",
-        "empty_title": "Hələ kateqoriyalar yoxdur"
+        "empty_title": "Hələ kateqoriyalar yoxdur",
+        "icons": {
+            "general": "Ümumi",
+            "kitchen": "Mətbəx",
+            "electronics": "Elektronika",
+            "hobbies": "Hobbi",
+            "furniture": "Mebel",
+            "clothing": "Geyim",
+            "books": "Kitablar",
+            "tools": "Alətlər",
+            "sports": "İdman",
+            "games": "Oyunlar",
+            "music": "Musiqi",
+            "garden": "Bağ",
+            "lighting": "İşıqlandırma",
+            "appliances": "Məişət texnikası",
+            "cleaning": "Təmizlik",
+            "repair": "Təmir",
+            "bags": "Çantalar",
+            "health": "Sağlamlıq",
+            "kids": "Uşaqlar",
+            "gifts": "Hədiyyələr"
+        }
     },
     "rooms": {
         "title": "Otaqlar",
@@ -1363,7 +1430,7 @@
         "deleted": "Otaq silindi",
         "not_found": "Otaq tapılmadı",
         "name_required": "Name required",
-        "load_error": "Error loading",
+        "load_error": "Yüklənmədi",
         "add_error": "Error adding",
         "update_error": "Error updating",
         "empty_description": "Mətbəx, anbar və ya qaraj kimi otaqlar yaradın ki, əşya yerləri sabit qalsın və tapmaq asan olsun.",
@@ -1533,7 +1600,11 @@
             "format_hint": "HTML dəstəklənir. Məsələn: <b>qalın</b>, <i>kursiv</i>, <a href=\"...\">link</a>",
             "from_label": "Göndərən",
             "load_failed_title": "E-poçt vasitələri yüklənə bilmədi",
-            "success_title": "E-poçt göndərildi"
+            "success_title": "E-poçt göndərildi",
+            "limit_label": "Limit",
+            "recipient": "Alıcı",
+            "message_label": "Mesaj",
+            "limit_reached": "Göndərmə limitinə çatılıb. Bir dəqiqədən sonra yenidən cəhd edin."
         },
         "overview": {
             "email_warning_title": "Email göndərilməsi konfiqurasiya olunmayıb",
@@ -1592,6 +1663,24 @@
                 "system": "Sistem sağlamlığı",
                 "system_body": "{{count}} saat işləmə müddəti",
                 "storage_chip": "{{count}} MB yükləmələr"
+            },
+            "tab": "İcmal",
+            "facts": {
+                "new_today": "Bu gün qoşulan",
+                "new_week": "Son 7 gündə qoşulan",
+                "locked": "Girişi kilidli",
+                "memberships": "Üzvlüklər",
+                "join_requests": "Gözləyən qoşulma sorğuları",
+                "shared": "Paylaşılan",
+                "private": "Şəxsi",
+                "lent": "Borc verilmiş",
+                "server": "Server",
+                "memory": "Yaddaş istifadəsi",
+                "uptime": "İşləmə müddəti",
+                "hours": "{{value}} saat",
+                "uploads": "Yüklənmiş fayllar",
+                "email_ready": "Hazırdır",
+                "email_missing": "Qurulmayıb"
             }
         },
         "meta": {
@@ -1617,233 +1706,59 @@
         "attempts_reset": "Attempts reset",
         "stats_loaded": "Stats loaded",
         "logs_loaded": "Qeydlər yükləndi",
-        "load_error": "Error loading",
+        "load_error": "Yüklənmədi",
         "action_error": "Action error",
         "load_failed_body": "Admin marşrutu açıqdır, lakin ümumi məlumat gəlmədi. Səhifəni tərk etmədən yenidən cəhd edə bilərsiniz.",
         "load_failed_title": "Admin ümumi baxışı yüklənə bilmədi"
     },
     "landing": {
         "nav": {
-            "login": "Daxil ol",
-            "features": "Xüsusiyyətlər",
-            "security": "Təhlükəsizlik",
-            "details": "Təfərrüatlar"
+            "login": "Daxil ol"
         },
-        "hero": {
-            "title_1": "Hər şeyi idarə et",
-            "title_2": "Öz evinizdə!",
-            "description": "Evinizin inventarını rəqəmsallaşdırın. Əşyaları kateqoriyalara ayırın, ailəni dəvət edin və istənilən yerdən giriş əldə edin. Müasir, təhlükəsiz və istifadəsi asandır.",
-            "cta_start": "Başlayın",
-            "cta_register": "Hesab Yarat",
-            "stat_free": "Pulsuz",
-            "stat_access": "Giriş",
-            "free_badge": "Açıq Mənbə",
-            "badge": "HomeInventory v2.0 buradadır",
-            "cta_explore": "Xüsusiyyətləri Araşdırın",
-            "cta_login": "Daxil ol",
-            "stat_members": "Paylaşılan evlər",
-            "stat_vault": "Şəxsi Seyf"
+        "title": "Evdə hər şeyin harada olduğunu bilin.",
+        "lead": "Şəklini çəkin və otağı seçin. Drel lazım olanda sadəcə axtarın.",
+        "start": "Hesab yarat",
+        "search_label": "Nümunə evdə axtar",
+        "search_placeholder": "Sınayın: əşya və ya otaq",
+        "boxes": {
+            "title": "Qutunu açmadan içinə baxın.",
+            "text": "Üzərinə etiket yapışdırın və telefonla skan edin. Bunlardan birini sınayın.",
+            "scan": "Etiketi skan et"
         },
-        "features": {
-            "title": "Niyə <1>HomeInventory</1>?",
-            "subtitle": "Ev idarəsini sadələşdirmək üçün bütün funksiyalar bir platformada",
-            "items": {
-                "categorize": {
-                    "title": "Əşyaları Kateqoriyalaşdırın",
-                    "desc": "Bütün əşyaları otaq və kateqoriya üzrə təşkil edin, ehtiyacınız olanı saniyələr içində tapın."
-                },
-                "family": {
-                    "title": "Ailə üzvlərini Ev Açarı ilə dəvət edin",
-                    "desc": "Ev açarınızla ailə üzvlərini dəvət edin, inventarı birlikdə idarə edin."
-                },
-                "access": {
-                    "title": "Hər Yerdən Giriş",
-                    "desc": "Evdə, işdə və ya istirahətdə - inventarınıza hər yerdən təhlükəsiz giriş əldə edin."
-                },
-                "barcode": {
-                    "title": "Barkodla Tez Əlavə",
-                    "desc": "Məhsul barkodlarını skan edin, detalları avtomatik doldurulur."
-                },
-                "security": {
-                    "title": "Təhlükəsiz və Şəxsi",
-                    "desc": "Məlumatlarınız şifrələnir və KVKK uyğun infrastruktur ilə qorunur."
-                },
-                "backup": {
-                    "title": "Ehtiyat Nüsxə & İxrac",
-                    "desc": "İnventarınızı JSON formatında ehtiyat nüsxə edin, istədiyiniz zaman bərpa edin."
-                }
-            }
+        "loans": {
+            "title": "Kimdə olduğunu unutmayın.",
+            "text": "Kimin borc aldığını və nə vaxt qaytaracağını yazın. Gün keçəndə xatırlatma alacaqsınız."
         },
-        "cta_bottom": {
-            "title": "İndi İstifadəyə Başlayın!",
-            "description": "Pulsuz hesab yaradın və ev inventarınızı rəqəmsallaşdırın. Qeydiyyat yalnız bir neçə saniyə çəkir.",
-            "button": "Giriş"
+        "vault": {
+            "title": "Seyfinizi yalnız siz oxuya bilərsiniz.",
+            "text": "O, öz cihazınızda şifrələnir. Server yalnız mənasız simvollar görür.",
+            "you": "Siz",
+            "server": "Server",
+            "passport": "Pasport nömrəsi",
+            "door": "Qapı kodu",
+            "wifi": "Wi-Fi parolu"
         },
-        "footer": {
-            "desc": "Ev inventarınızı rəqəmsallaşdırmaq üçün asan və təhlükəsiz platforma.",
-            "links": "Tez Əlaqələr",
-            "contact": "Bizimlə Əlaqə",
-            "copyright": "© {{year}} {{brandName}}. Bütün hüquqlar qorunur."
+        "own": {
+            "title": "Öz kompüterinizdə işləyir.",
+            "text": "Qeydləriniz sizdə qalır. Pulsuz, açıq mənbəli, abunəliksiz.",
+            "download": "Tətbiqi endir",
+            "server": "Server və ya NAS",
+            "source": "Mənbə kodu"
         },
-        "preview_privacy_notice": "Demo görünüş: heç bir real istifadəçi məlumatı göstərilmir.",
-        "sections": {
-            "capabilities": "MƏHSUL IMKANLARI",
-            "capabilities_heading": "Yaxşı idarə olunan ev üçün lazım olan hər şey.",
-            "security_eyebrow": "Müəssisə səviyyəli təhlükəsizlik",
-            "security_heading": "Şəxsi həyatınız gizli qalır.",
-            "recovery_setup": "Bərpa Açarının Qurulması",
-            "updated": "Son yeniləmə 2 gün əvvəl",
-            "authenticator_required": "Autentifikator tətbiqi tələb olunur",
-            "about": "HAQQINDA",
-            "workflow": "EV IŞ AXINI",
-            "workflow_heading": "Evinizdə nə olduğunu idarə etməyin daha sakit bir yolu.",
-            "ready": "BAŞLAMAĞA HAZIR",
-            "ready_heading": "Daha sakit, daha yaxşı təşkil olunmuş ev sistemi qurun.",
-            "hero_vault_caption": "Şifrələnmiş və təhlükəsiz",
-            "security_status": "Aktiv"
-        },
-        "about": {
-            "headline": "Ev inventarınızı idarə etmək üçün açıq mənbəli, çoxdilli, təhlükəsizliyə önəmli bir sistem.",
-            "description": "HomeInventory sadəcə cilalanmış interfeys deyil; bu, gündəlik istifadə üçün nəzərdə tutulmuş praktik bir sistemdir – barkod və QR axınlarından tutmuş çoxmənzilli paylaşım, borc götürmə, şəxsi seyf və ehtiyat nüsxələrə qədər."
-        },
-        "homeinventory": {
-            "hero": {
-                "statement": "Nəyi sahibləndiyinizi bilin. Sürtüşmədən tapın.",
-                "statementAccent": "Ev üçün paylaşılmış inventar. Yalnız sizin üçün Şəxsi Qəfəs.",
-                "description": "Əşyaları, zəmanətləri, vacib sənədləri və borc izləməsini bir sakit yerdə saxlayın. Evinizin nələri ehtiva etdiyini bir baxışda görün.",
-                "primaryCta": "Pulsuz Başlayın",
-                "secondaryCta": "Məhsulu Görün",
-                "trustSignal": "Tövsiyə olunan axın: hesab • əsas səhifə • otaqlar və kateqoriyalar • əşyalar • ehtiyat nüsxə",
-                "searchPlaceholder": "Bir əşyanı, otağı və ya barkodu axtarın"
-            },
-            "heroInventoryRows": [
-                {
-                    "name": "Hava fritözü",
-                    "meta": "Mətbəx tezgahı • Zəmanət 08/2028",
-                    "state": null
-                },
-                {
-                    "name": "Matkap dəsti",
-                    "meta": "Saxlama şkafı • 14 ədəd",
-                    "state": "Borc alınmış"
-                },
-                {
-                    "name": "Mesh vahidi",
-                    "meta": "TV konsolu • Network node",
-                    "state": null
-                },
-                {
-                    "name": "Ehtiyat qapı açarı",
-                    "meta": "Giriş çekmecəsi",
-                    "state": null
-                },
-                {
-                    "name": "Qazan zəmanət PDF",
-                    "meta": "Sənədlər • PDF əlavə olunub",
-                    "state": null
-                },
-                {
-                    "name": "HEPA filtr",
-                    "meta": "Uşaqlar otağı • 11/2026 tarixində dəyişdiriləcək",
-                    "state": null
-                }
-            ],
-            "features": {
-                "eyebrow": "NİYƏ VERGİ SİYAHIM",
-                "heading": "Öz əşyalarını bilmək ev həyatını idarə etməyi asanlaşdırır.",
-                "description": "Paylaşılan siyahı gündəlik inventarı aydın saxlayır, Şəxsi Qəfəs isə həssas qeydləri görünməz edir."
-            },
-            "productLanes": [
-                {
-                    "eyebrow": "Paylaşılan inventar",
-                    "title": "Evdə nələrin olduğunu bir aydın məkanda görün.",
-                    "description": "Əşyaları otaq üzrə təşkil edin, zəmanətləri və qeydləri əlavə edin və ehtiyacınız olanı saniyələr içində tapın.",
-                    "signal": "Hər gün istifadə",
-                    "metric": "Sürətli axtarış",
-                    "note": "Otaqlar • kateqoriyalar • zəmanət qeydləri"
-                },
-                {
-                    "eyebrow": "Borc izləmə",
-                    "title": "Həmişə bil ki, evdə kimdə nə var.",
-                    "description": "Borc alınan əşyalar qeyddə qalır, beləliklə heç nə qarışıqda itmir.",
-                    "signal": "Paylaşılan istifadə",
-                    "metric": "Aydın tarixçə",
-                    "note": "Ev üzvləri • borc tarixçəsi • təmizlik izləməsi"
-                },
-                {
-                    "eyebrow": "Şəxsi Qəfəs",
-                    "title": "Pasportlar, sənədlər və kodlar paylaşılmış axtarışdan kənarda qalır.",
-                    "description": "Həssas qeydlər yalnız sizə görünür və gündəlik siyahıdan ayrı qalır.",
-                    "signal": "Şəxsi qeydlər",
-                    "metric": "Onları yalnız siz görə bilərsiniz",
-                    "note": "Sənədlər • giriş kodları • şəxsi qeydlər"
-                }
-            ],
-            "security": {
-                "eyebrow": "ETİBARLA İSTİFADƏ EDİN",
-                "heading": "Paylaşılmış axtarış heç vaxt şəxsi qeydlərə çatmır.",
-                "description": "Şəxsi Qəfəs paylaşılmış inventardan ayrı qalır və hesabın çoxsəviyyəli təhlükəsizliyi ilə qorunur.",
-                "bullets": [
-                    "Həssas sahələr ayrıca işlənir və təhlükəsiz şəkildə saxlanılır.",
-                    "Girişləri 2FA, ehtiyat kodları və etibarlı cihazlarla qoruyun."
-                ]
-            },
-            "about": {
-                "eyebrow": "SİZ NƏZARƏTDƏ QALIRSINIZ",
-                "heading": "HomeInventory gündəlik həyatda sakit, faydalı və etibarlı hiss etdirəcək şəkildə hazırlanmışdır.",
-                "description": "Üstünlük, sizə nəyə sahib olduğunuzu bilməyə və doğru məlumatı tez əldə etməyə kömək etməkdir. Texniki şəffaflıq mövcud qalır, amma bu, hekayəyə rəhbərlik etməyə ehtiyac yoxdur.",
-                "pills": [
-                    "Create account",
-                    "Bölünmüş ev istifadəsi",
-                    "Sürətli axtarış",
-                    "Şəxsi Qəbir"
-                ],
-                "strips": [
-                    {
-                        "title": "Create the first account",
-                        "description": "Hazırda hər şey pulsuzdur; bütün HomeInventory xüsusiyyətlərini ödəmədən istifadə edə bilərsiniz.",
-                        "number": "01"
-                    },
-                    {
-                        "title": "Bölünmüş ev axını",
-                        "description": "Ailə üzvləri eyni ev inventarını birlikdə görə və idarə edə bilirlər.",
-                        "number": "02"
-                    },
-                    {
-                        "title": "Sənədlər və zəmanətlər",
-                        "description": "Qəbzləri, zəmanət detalları və xidmət qeydlərini hər bir əşyanın yanında saxlayın.",
-                        "number": "03"
-                    },
-                    {
-                        "title": "Şəxsi qeydiyatlar ayrı qalır",
-                        "description": "Həssas məlumatlar paylaşılan siyahıdan kənarda qalır və yalnız siz tərəfindən görünə bilir.",
-                        "number": "04"
-                    }
-                ],
-                "advanced": {
-                    "eyebrow": "Texniki detallar",
-                    "title": "Dizayn baxımından şəffaf, arxa planda sakitcə işləyir.",
-                    "description": "Əsas quruluşla maraqlanan hər kəs üçün, HomeInventory hələ də açıq mənbə əsasını, MIT lisenziyasını və öz-özünə hostinq çevikliyini dəstək məlumatları kimi təqdim edir.",
-                    "link": "Texniki detallara GitHub-da baxın"
-                }
-            },
-            "cta": {
-                "eyebrow": "BU GÜNDƏN BAŞLAYIN",
-                "heading": "İlk otağınızı yaradın. İlk əşyanızı əlavə edin.",
-                "description": "Başlamaq pulsuzdur və daha aydın bir ev sistemi qurmaq üçün yalnız bir neçə sakit dəqiqə tələb olunur."
-            },
-            "security_panel": {
-                "eyebrow": "Genişlənmiş giriş",
-                "title": "Şəxsi qeydlər heç vaxt paylaşılan siyahıda görünmür",
-                "description": "Pasportlar, sənədlər və giriş kodları paylaşılan inventardan ayrı qalır. Vault məlumatları şifrələnmiş şəkildə saxlanılır.",
-                "vault_scope": "Vault əhatə dairəsi",
-                "identity_docs": "Şəxsiyyət sənədləri",
-                "identity_docs_meta": "Pasportlar, şəxsiyyət vəsiqəsi",
-                "property_records": "Əmlak qeydləri",
-                "property_records_meta": "Sənədlər, icarələr",
-                "access_codes": "Giriş kodları",
-                "access_codes_meta": "Parollar, PIN-lər"
-            }
+        "end": "Bir otaqdan başlayın.",
+        "demo": {
+            "drill": "Akkumulyatorlu drel",
+            "camera": "Fotoaparat",
+            "plant": "Sanseviyeriya",
+            "headphones": "Qulaqlıq",
+            "kettle": "Çaydan",
+            "guitar": "Akustik gitara",
+            "suitcase": "Çamadan",
+            "lamp": "Stolüstü lampa",
+            "radio": "Radio",
+            "books": "Yemək kitabları",
+            "mug": "Fincan",
+            "bottle": "Zeytun yağı"
         }
     },
     "intro": {
@@ -1939,7 +1854,8 @@
         "local_not_found": "Stokunuzda yoxdur",
         "local_not_found_msg": "Barkodu olduğu kimi istifadə edə bilərsiniz və ya onlayn məhsul axtarışını seçə bilərsiniz.",
         "search_online": "Onlayn axtarın",
-        "online_search_privacy": "Onlayn axtarış bu barkod üçün ictimai məhsul məlumat bazalarını yoxlayacaq."
+        "online_search_privacy": "Onlayn axtarış bu barkod üçün ictimai məhsul məlumat bazalarını yoxlayacaq.",
+        "torch": "Fənər"
     },
     "item_qr": {
         "hint_mobile": "📱 Bu QR kodu telefonunuzla skan edin ki, əşyanı tez bir zamanda əldə edə biləsiniz",
@@ -2456,7 +2372,7 @@
         "not_found": "Yer tapılmadı",
         "name_required": "Name required",
         "room_required": "Room required",
-        "load_error": "Error loading",
+        "load_error": "Yüklənmədi",
         "add_error": "Error adding",
         "update_error": "Error updating",
         "delete_error": "Error deleting"
@@ -2487,7 +2403,8 @@
         "joined": "Joined house",
         "invalid_key": "Invalid key",
         "members_loaded": "Members loaded",
-        "key_copied": "Key copied"
+        "key_copied": "Key copied",
+        "unplaced": "Hələ otağı yoxdur"
     },
     "errors": {
         "generic": "Xəta baş verdi",
@@ -2667,7 +2584,8 @@
             "has_tasks": "{{count}} Tapşırıq",
             "new_item_warning_title": "Maddə Qorunma Gözləyir",
             "new_item_warning_desc": "Baxım cədvəlini əlavə etmək üçün əvvəlcə bu maddəni qorumanız lazımdır.",
-            "manage_desc": "Bu cihaz və ya maddə üçün baxım cədvəllərini idarə edin."
+            "manage_desc": "Bu cihaz və ya maddə üçün baxım cədvəllərini idarə edin.",
+            "frequency_hint": "Birdəfəlik iş üçün boş saxlayın"
         },
         "fields": {
             "task_name": "Tapşırıq Adı",
@@ -2687,7 +2605,8 @@
         },
         "detail_card_desc": "Bu maddə üçün periodik və ya bir dəfəlik baxımın izlənməsi planlaşdırılıb.",
         "no_tasks": "Bu maddəyə heç bir təmir vəzifəsi təyin edilməyib.",
-        "confirm_delete": "Bu vəzifə silinəcək. Əminsiniz?"
+        "confirm_delete": "Bu vəzifə silinəcək. Əminsiniz?",
+        "group_planned": "Planlaşdırılan"
     },
     "error_boundary": {
         "title": "Bir şey yenilənməlidir",
@@ -2719,7 +2638,8 @@
             "box_updated": "Qutu yeniləndi",
             "box_archived": "Qutu arxivləşdi",
             "box_restored": "Qutu bərpa olunub",
-            "box_deleted": "Qutu silindi"
+            "box_deleted": "Qutu silindi",
+            "item_restored": "Əşya geri qaytarıldı"
         },
         "box": "Qutu",
         "box_with_id": "Qutu # {{id}}"
@@ -2767,7 +2687,9 @@
             "borrow_close_title": "Geri qaytarma tezliklə baş tutacaq",
             "date_body": "{{item}}: {{date}}",
             "remaining_body": "{{item}}: {{count}} gün qaldı ({{date}})"
-        }
+        },
+        "group_urgent": "Təcili",
+        "group_next": "Növbədə"
     },
     "service": {
         "title": "Xidmət və Zəmanət Mərkəzi",
@@ -3051,5 +2973,29 @@
             "unknown_origin": "Bu ünvanda giriş açarları mövcud deyil.",
             "unsupported_browser": "Bu brauzer giriş açarlarını dəstəkləmir."
         }
+    },
+    "home": {
+        "title": "Evim",
+        "attention": "Baxılmalı",
+        "running_low": "Tükənməkdə"
+    },
+    "palette": {
+        "title": "Axtar",
+        "placeholder": "Əşya, otaq və ya səhifə axtar",
+        "recent": "Son əlavə edilənlər",
+        "show_all": "Bütün nəticələri göstər",
+        "actions": "Əməliyyatlar",
+        "add_named": "“{{name}}” əlavə et",
+        "pages": "Səhifələr"
+    },
+    "offline": {
+        "title": "Bağlantı yoxdur",
+        "body": "{{brandName}} serverinizə qoşulmaq mümkün deyil. Bağlantı bərpa olunanda özü açılacaq."
+    },
+    "report": {
+        "title": "Dəyər hesabatı",
+        "covered": "Qiyməti olan əşyalar: {{priced}} / {{total}}",
+        "csv": "Cədvəl",
+        "unpriced": "Hələ qiyməti yoxdur"
     }
 }

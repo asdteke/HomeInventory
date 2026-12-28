@@ -83,7 +83,16 @@
             "box": "Caixa",
             "no_box": "Sen caixa",
             "box_help": "Asignar este obxecto a unha caixa. Mentres estea asignado, segue a localización gardada da caixa.",
-            "box_location_title": "A localización da caixa será utilizada"
+            "box_location_title": "A localización da caixa será utilizada",
+            "error_date": "Escribe a data como día.mes.ano.",
+            "error_price": "Escribe o prezo como número con dous decimais como máximo.",
+            "error_currency": "Escribe o código da moeda.",
+            "error_warranty_start": "Engade o inicio da garantía ou a data da factura.",
+            "error_warranty_duration": "Engade a duración da garantía.",
+            "date_format": "DD.MM.AAAA",
+            "pick_date": "escoller no calendario",
+            "invoice_warranty": "Factura e garantía",
+            "file_limit": "PDF, imaxe ou texto, ata 10 MB"
         },
         "messages": {
             "quick_add_success": "✓ \"{{barcode}}\" engadido rapidamente - podes editar máis tarde",
@@ -149,6 +158,15 @@
             "upload_error": "Non se puideron subir os ficheiros.",
             "delete_error": "Non se puido eliminar o ficheiro.",
             "delete_confirm": "Eliminar este ficheiro?"
+        },
+        "quick": {
+            "title": "Engadir rápido",
+            "open": "Son varios? Engádeos rápido",
+            "placeholder": "Pilas x4",
+            "photos": "Fotos",
+            "hint": "Podes pegar unha lista enteira ou escoller moitas fotos e poñerlles nome unha a unha.",
+            "added": "Engadidos: {{count}}",
+            "failed": "Non se gardou"
         }
     },
     "common": {
@@ -191,7 +209,7 @@
         "created_at": "Creado en",
         "updated_at": "Actualizado en",
         "none": "Ningunha",
-        "total": "Total •••••••• Programa de Manteñemento Lista de Compras",
+        "total": "Total",
         "not_found": "Non atopado",
         "unauthorized": "Acceso non autorizado",
         "forbidden": "Non tes permiso para esta acción",
@@ -210,7 +228,9 @@
         "record_count": "{{count}} rexistros",
         "copied": "Copied",
         "print_copy_link": "Copy link",
-        "print_launcher_hint": "No print dialog opened? The app window may not support printing. Copy this page link and open it in your browser to print or save as PDF."
+        "print_launcher_hint": "No print dialog opened? The app window may not support printing. Copy this page link and open it in your browser to print or save as PDF.",
+        "move": "Mover",
+        "undo": "Desfacer"
     },
     "auth": {
         "login": {
@@ -490,7 +510,7 @@
             "contains_email": "O contrasinal non debe conter a información do teu correo electrónico"
         },
         "account_locked": "Demasiados intentos de inicio de sesión fallidos. Por favor, intente de novo en {{minutes}} minutos.",
-        "password_guidance_v270": "O contrasinal debe ter polo menos {{min}} caracteres · 12+ ★"
+        "password_guidance_v270": "Polo menos {{min}} caracteres. Recoméndanse {{recommended}} ou máis; admítense espazos."
     },
     "navigation": {
         "home": "Inicio",
@@ -503,7 +523,7 @@
         "admin_panel": "Panel de administración",
         "logout": "Pechar sesión",
         "menu": "Menú",
-        "personal_vault": "Cadea persoal",
+        "personal_vault": "Caixa forte persoal",
         "borrow_requests": "Centro de Empréstimos",
         "scan_item_qr": "QR do elemento",
         "logout_aria": "Pechar sesión na túa conta",
@@ -560,7 +580,7 @@
             "title": "Inicio",
             "description_ready": "Busca no teu inventario, revisa as últimas incorporacións e pasa rapidamente á seguinte tarefa.",
             "description_empty": "Comeza a construír un rexistro do fogar tranquilo e searchable desde un punto de partida claro.",
-            "loading_description": "Preparando a vista do teu fogar. As incorporacións recentes e a busca rápida aparecerán en breve."
+            "loading_description": "Preparando a túa pantalla de inicio."
         },
         "top_bar": {
             "beta": "Beta",
@@ -646,10 +666,10 @@
         "search_item": "Buscar Íteme",
         "alerts": {
             "expired_title": "¡Os artigos caducaron!",
-            "expired_desc": "Hai {{count}} artigos caducados no teu inventario. Por favor, revísao por seguridade.",
+            "expired_desc": "Obxectos caducados: {{count}}.",
             "view_items": "Ver artigos",
             "maintenance_title": "Tarefas de mantemento retrasadas!",
-            "maintenance_desc": "Hai {{count}} tarefas de mantemento atrasadas. Realiza o mantemento para prolongar a vida útil dos teus aparellos.",
+            "maintenance_desc": "Mantementos atrasados: {{count}}.",
             "go_to_maintenance": "Ir ao Mantemento",
             "low_stock_title": "Alerta de Stock Baixo",
             "low_stock_desc": "{{count}} artigos caeron por debaixo do teu límite mínimo de stock.",
@@ -871,7 +891,12 @@
             "skipped_boxes": "{{count}} caixas existentes omitidas.",
             "preview_maintenance": "Tarefas de mantemento",
             "skipped_maintenance": "{{count}} tarefas de mantemento existentes omitidas.",
-            "restored_maintenance": "{{count}} tarefas de mantemento restauradas."
+            "restored_maintenance": "{{count}} tarefas de mantemento restauradas.",
+            "restore_row": "Restaurar desde unha copia",
+            "restore_row_detail": "Os rexistros actuais consérvanse e engádense os que faltan.",
+            "choose_file": "Escoller ficheiro",
+            "open_log": "Ver",
+            "unlock_failed": "A frase de paso é incorrecta ou o ficheiro está danado."
         },
         "about": {
             "title": "Sobre a aplicación",
@@ -980,7 +1005,8 @@
             "revoke_devices_desc": "Eliminar todos os dispositivos recordados, requirindo 2FA no próximo inicio de sesión",
             "devices_revoked": "{{count}} dispositivo(s) de confianza eliminado(s)",
             "devices_error": "Fallou revogar os dispositivos",
-            "preparing_setup": "Preparando a configuración do teu autenticador..."
+            "preparing_setup": "Preparando a configuración do teu autenticador...",
+            "confirm_saved_first": "Confirma que gardaches os códigos antes de pechar."
         },
         "danger_zone": {
             "title": "Conta",
@@ -1003,7 +1029,8 @@
             "security": "Seguridade",
             "data": "Datos",
             "preferences": "Preferencias",
-            "about": "Acerca de"
+            "about": "Acerca de",
+            "borrow": "Solicitudes de préstamo"
         },
         "workspace_section": {
             "eyebrow": "Conta e casas",
@@ -1077,6 +1104,11 @@
             "description": "Revise a historia protexida dos cambios de elementos, actualizacións de stock, anexos e accións masivas.",
             "encrypted_title": "Os rexistros de actividade almacénanse protexidos",
             "encrypted_body": "As novas accións e detalles de actividade almacénanse cifrados na base de datos e só se descifran para a túa sesión activa."
+        },
+        "install": {
+            "title": "Instalar como aplicación",
+            "apple": "En Safari, toca Compartir e despois Engadir á pantalla de inicio.",
+            "action": "Instalar"
         }
     },
     "inventory": {
@@ -1241,7 +1273,20 @@
             "item_label": "Etiqueta de artigo"
         },
         "all_boxes": "Todas as caixas",
-        "box_filter_label": "Filtrar por caixa"
+        "box_filter_label": "Filtrar por caixa",
+        "show_results": "Mostrar {{count}} obxectos",
+        "trash": {
+            "title": "Eliminados recentemente",
+            "empty": "Non hai nada eliminado recentemente",
+            "note": "Os elementos quedan aquí {{count}} días e despois elimínanse para sempre.",
+            "empty_action": "Eliminar todo",
+            "restore": "Recuperar",
+            "restore_error": "Non se puido recuperar o elemento",
+            "purge": "Eliminar definitivamente",
+            "purge_confirm": "Tamén se eliminan as fotos e os ficheiros anexos. Isto non se pode desfacer.",
+            "deleted_one": "{{name}} eliminado",
+            "deleted_many": "Elementos eliminados: {{count}}"
+        }
     },
     "categories": {
         "title": "Categorías",
@@ -1291,7 +1336,29 @@
         "update_error": "Categoría de actualización de erros",
         "color_required": "A cor debe estar no formato #RRGGBB",
         "empty_description": "Crea algunas categorías para que os novos elementos sigan a mesma estrutura e sexan máis fáciles de escanear despois.",
-        "empty_title": "Aínda non hai categorías"
+        "empty_title": "Aínda non hai categorías",
+        "icons": {
+            "general": "Xeral",
+            "kitchen": "Cociña",
+            "electronics": "Electrónica",
+            "hobbies": "Afeccións",
+            "furniture": "Mobles",
+            "clothing": "Roupa",
+            "books": "Libros",
+            "tools": "Ferramentas",
+            "sports": "Deporte",
+            "games": "Xogos",
+            "music": "Música",
+            "garden": "Xardín",
+            "lighting": "Iluminación",
+            "appliances": "Electrodomésticos",
+            "cleaning": "Limpeza",
+            "repair": "Reparación",
+            "bags": "Bolsas",
+            "health": "Saúde",
+            "kids": "Nenos",
+            "gifts": "Agasallos"
+        }
     },
     "rooms": {
         "title": "Salas",
@@ -1533,7 +1600,11 @@
             "format_hint": "O HTML está soportado. Por exemplo: <b>negrita</b>, <i>cursiva</i>, <a href=\"...\">enlace</a>",
             "from_label": "Remitente",
             "load_failed_title": "As ferramentas de correo electrónico non puideron cargarse",
-            "success_title": "Correo electrónico enviado"
+            "success_title": "Correo electrónico enviado",
+            "limit_label": "Límite",
+            "recipient": "Destinatario",
+            "message_label": "Mensaxe",
+            "limit_reached": "Acadouse o límite de envío. Téntao de novo nun minuto."
         },
         "overview": {
             "email_warning_title": "A entrega de correos electrónicos non está configurada",
@@ -1592,6 +1663,24 @@
                 "system": "Saúde do sistema",
                 "system_body": "{{count}} horas de funcionamento",
                 "storage_chip": "{{count}} MB cargados"
+            },
+            "tab": "Resumo",
+            "facts": {
+                "new_today": "Novos hoxe",
+                "new_week": "Novos nos últimos 7 días",
+                "locked": "Acceso bloqueado",
+                "memberships": "Pertenzas",
+                "join_requests": "Solicitudes de adhesión pendentes",
+                "shared": "Compartido",
+                "private": "Privado",
+                "lent": "Prestado",
+                "server": "Servidor",
+                "memory": "Uso de memoria",
+                "uptime": "Tempo en marcha",
+                "hours": "{{value}} h",
+                "uploads": "Ficheiros subidos",
+                "email_ready": "Listo",
+                "email_missing": "Sen configurar"
             }
         },
         "meta": {
@@ -1624,226 +1713,52 @@
     },
     "landing": {
         "nav": {
-            "login": "Iniciar sesión",
-            "features": "Características",
-            "security": "Seguridade",
-            "details": "Detalles"
+            "login": "Iniciar sesión"
         },
-        "hero": {
-            "title_1": "Xestiona todo",
-            "title_2": "Na túa casa!",
-            "description": "Dixitaliza o inventario da túa casa. Categoriza os artigos, invita á túa familia e accede desde calquera lugar. Moderno, seguro e fácil de usar.",
-            "cta_start": "Comezar",
-            "cta_register": "Crear conta",
-            "stat_free": "Gratis",
-            "stat_access": "Acceso",
-            "free_badge": "Código Aberto",
-            "badge": "HomeInventory v2.0 está aquí",
-            "cta_explore": "Explorar características",
-            "cta_login": "Iniciar sesión",
-            "stat_members": "Casas compartidas",
-            "stat_vault": "Caixa Forte Privada"
+        "title": "Sabe onde está cada cousa da túa casa.",
+        "lead": "Fai unha foto e escolle un cuarto. Cando precises o trade, só tes que buscalo.",
+        "start": "Crear unha conta",
+        "search_label": "Buscar na casa de exemplo",
+        "search_placeholder": "Proba: obxecto ou cuarto",
+        "boxes": {
+            "title": "Mira dentro da caixa sen abrila.",
+            "text": "Pégalle unha etiqueta e escanéaa co móbil. Proba cunha destas.",
+            "scan": "Escanear a etiqueta"
         },
-        "features": {
-            "title": "Por que <1>HomeInventory</1>?",
-            "subtitle": "Todas as funcións para simplificar a xestión do fogar nunha única plataforma",
-            "items": {
-                "categorize": {
-                    "title": "Categorizar artigos",
-                    "desc": "Organiza todos os artigos por habitación e categoría, atopa o que necesitas en segundos."
-                },
-                "family": {
-                    "title": "Invita á familia con clave da casa",
-                    "desc": "Invita aos membros da familia co teu chaveiro único da casa, xestiona o inventario xuntos."
-                },
-                "access": {
-                    "title": "Acceso desde calquera lugar",
-                    "desc": "Na casa, no traballo ou de vacacións: accede de forma segura ao teu inventario desde calquera lugar."
-                },
-                "barcode": {
-                    "title": "Engadir rápido con código de barras",
-                    "desc": "Escanea os códigos de barras dos produtos, os detalles se completan automaticamente."
-                },
-                "security": {
-                    "title": "Seguro e privado",
-                    "desc": "Os teus datos están encriptados e protexidos cunha infraestrutura compatible con KVKK."
-                },
-                "backup": {
-                    "title": "Copia de seguridade e exportación",
-                    "desc": "Fai unha copia de seguridade do teu inventario en formato JSON, restaura cando queiras."
-                }
-            }
+        "loans": {
+            "title": "Lembra quen o ten.",
+            "text": "Anota quen o levou e cando debe devolvelo. Se pasa o día, recibes un aviso."
         },
-        "cta_bottom": {
-            "title": "Comeza a usar agora!",
-            "description": "Crea unha conta gratuíta e dixitaliza o inventario da túa casa. O rexistro leva só uns segundos.",
-            "button": "Iniciar sesión"
+        "vault": {
+            "title": "Só ti podes ler a túa cadea.",
+            "text": "Cífrase no teu propio dispositivo. O servidor só ve caracteres sen sentido.",
+            "you": "Ti",
+            "server": "O servidor",
+            "passport": "Número do pasaporte",
+            "door": "Código da porta",
+            "wifi": "Contrasinal da wifi"
         },
-        "footer": {
-            "desc": "A plataforma sinxela e segura para dixitalizar o inventario da túa casa.",
-            "links": "Enlaces rápidos",
-            "contact": "Contacta connosco",
-            "copyright": "© {{year}} {{brandName}}. Todos os dereitos reservados."
+        "own": {
+            "title": "Funciona no teu propio ordenador.",
+            "text": "Os teus rexistros quedan contigo. De balde, de código aberto e sen subscrición.",
+            "download": "Descargar a aplicación",
+            "server": "Servidor ou NAS",
+            "source": "Código fonte"
         },
-        "preview_privacy_notice": "Vista de demostración: non se amosan datos reais de usuarios.",
-        "sections": {
-            "capabilities": "CAPACIDADES DO PRODUTO",
-            "capabilities_heading": "Todo o que necesitas para un fogar ben xestionado.",
-            "security_eyebrow": "Seguridade de nivel empresarial",
-            "security_heading": "A túa vida privada segue sendo privada.",
-            "recovery_setup": "Configuración da Chave de Recuperación",
-            "updated": "Última actualización hai 2 días",
-            "authenticator_required": "Requírese a aplicación de autenticación",
-            "about": "SOBRE",
-            "workflow": "FLUXO DE TRABALLO DOMÉSTICO",
-            "workflow_heading": "Unha forma máis tranquila de xestionar o que contén a túa casa.",
-            "ready": "LISTO PARA COMEZAR",
-            "ready_heading": "Constrúe un sistema doméstico máis tranquilo e mellor organizado.",
-            "hero_vault_caption": "Cifrado e seguro",
-            "security_status": "Activo"
-        },
-        "about": {
-            "headline": "Un sistema de código aberto, multilingüe e centrado na seguridade para xestionar o inventario do teu fogar.",
-            "description": "HomeInventory non é só unha interface pulida; é un sistema práctico deseñado para o uso diario, desde fluxos de códigos de barras e QR ata compartir multi-casa, préstamos, Caixa Forte Persoal e copias de seguridade."
-        },
-        "homeinventory": {
-            "hero": {
-                "statement": "Sabe o que posúes. Atópao sen fricción.",
-                "statementAccent": "Inventario compartido para o fogar. Cofre persoal só para ti.",
-                "description": "Mantén obxectos, garantías, documentos importantes e seguimento de préstamos nun só lugar tranquilo. Vese de un golpe o que contén a túa casa.",
-                "primaryCta": "Comeza de balde",
-                "secondaryCta": "Ver o produto",
-                "trustSignal": "Fluxo suxerido: conta • inicio • habitacións e categorías • artigos • copia de seguridade",
-                "searchPlaceholder": "Busca un obxecto, unha habitación ou un código de barras"
-            },
-            "heroInventoryRows": [
-                {
-                    "name": "Freidora de aire",
-                    "meta": "Encimera da cociña • Garantía 08/2028",
-                    "state": null
-                },
-                {
-                    "name": "Conxunto de taladro",
-                    "meta": "Armario de almacenamento • 14 pezas",
-                    "state": "Prestado"
-                },
-                {
-                    "name": "Unidade de malha",
-                    "meta": "Consola de TV • Network node",
-                    "state": null
-                },
-                {
-                    "name": "Chave de porta de reposto",
-                    "meta": "Gaveta de entrada",
-                    "state": null
-                },
-                {
-                    "name": "PDF de garantía da caldeira",
-                    "meta": "Documentos • PDF adxunto",
-                    "state": null
-                },
-                {
-                    "name": "Filtro HEPA",
-                    "meta": "Cuarto dos nenos • Substituír 11/2026",
-                    "state": null
-                }
-            ],
-            "features": {
-                "eyebrow": "POR QUE HOMEINVENTORY",
-                "heading": "Coñecer o que posúe fai que a vida no fogar sexa máis fácil de xestionar.",
-                "description": "A lista compartida mantén claro o inventario cotián, mentres que a Cofre persoal mantén os rexistros sensibles fora da vista."
-            },
-            "productLanes": [
-                {
-                    "eyebrow": "Inventario compartido",
-                    "title": "Vexa o que contén o seu fogar nun só lugar claro.",
-                    "description": "Organice os obxectos por habitación, adxunte garantía e notas, e atope o que necesita en segundos.",
-                    "signal": "Uso diario",
-                    "metric": "Busca rápida",
-                    "note": "Habitacións • categorías • notas de garantía"
-                },
-                {
-                    "eyebrow": "Seguimento de préstamos",
-                    "title": "Sempre saiba quen ten que ao redor da casa.",
-                    "description": "Os obxectos prestados permanecen no rexistro, para que nada se perda no movemento.",
-                    "signal": "Uso compartido",
-                    "metric": "Historial claro",
-                    "note": "Membros do fogar • historial de préstamos • seguimento da limpeza"
-                },
-                {
-                    "eyebrow": "Caixa forte persoal",
-                    "title": "Pasaportes, escrituras e códigos permanece fóra da búsqueda compartida.",
-                    "description": "Os rexistros sensibles permanecen visibles só para ti e mantéñense separados da lista diaria.",
-                    "signal": "Rexistros privados",
-                    "metric": "Só ti podes velos",
-                    "note": "Documentos • códigos de acceso • anotacións persoais"
-                }
-            ],
-            "security": {
-                "eyebrow": "USAR CON CONFIANZA",
-                "heading": "A búsqueda compartida nunca alcanza os rexistros privados.",
-                "description": "O Véu Pessoal mantense separado do inventario compartido e está protexido con seguridade en capas da conta.",
-                "bullets": [
-                    "Os campos sensibles trátanse por separado e almacénanse de forma segura.",
-                    "Protexe o acceso con 2FA, códigos de respaldo e dispositivos de confianza."
-                ]
-            },
-            "about": {
-                "eyebrow": "MANTÉN O CONTROL",
-                "heading": "HomeInventory está deseñado para sentirse tranquilo, útil e de confianza na vida diaria.",
-                "description": "A prioridade é axudarche a saber o que posúes e chegar á información correcta rapidamente. A transparencia técnica segue dispoñible, pero non precisa liderar a historia.",
-                "pills": [
-                    "Create account",
-                    "Uso compartido no fogar",
-                    "Busca rápida",
-                    "Caixón persoal"
-                ],
-                "strips": [
-                    {
-                        "title": "Create the first account",
-                        "description": "Actualmente todo é gratis; podes usar todas as funcións de HomeInventory sen pagar.",
-                        "number": "01"
-                    },
-                    {
-                        "title": "Fluxo compartido no fogar",
-                        "description": "Os membros da familia poden ver e manter xuntos o mesmo inventario do fogar.",
-                        "number": "02"
-                    },
-                    {
-                        "title": "Documentos e garantías",
-                        "description": "Mantén recibos, detalles de garantía e notas de servizo próximos a cada artigo.",
-                        "number": "03"
-                    },
-                    {
-                        "title": "Os rexistros privados permanecen separados",
-                        "description": "A información sensible mantense fóra da lista compartida e continúa sendo visible só para ti.",
-                        "number": "04"
-                    }
-                ],
-                "advanced": {
-                    "eyebrow": "Detalles técnicos",
-                    "title": "Transparente por deseño, silenciosamente en segundo plano.",
-                    "description": "Para calquera que se preocupe polo sistema subxacente, HomeInventory segue mantendo o seu núcleo de código aberto, licenza MIT e flexibilidade de autoaloxamento dispoñibles como detalles de apoio.",
-                    "link": "Vexa os detalles técnicos en GitHub"
-                }
-            },
-            "cta": {
-                "eyebrow": "COMEZA HOXE",
-                "heading": "Crea a túa primeira sala. Engade o teu primeiro obxecto.",
-                "description": "Comezar é gratuíto, e só leva uns poucos minutos tranquilos construír un sistema doméstico máis claro."
-            },
-            "security_panel": {
-                "eyebrow": "Acceso limitado",
-                "title": "Os rexistros privados nunca aparecen na lista compartida",
-                "description": "Pasaportes, escrituras e códigos de acceso manteñen separación do inventario compartido. Os datos da caixa forte almacénanse cifrados.",
-                "vault_scope": "Alcance da caixa forte",
-                "identity_docs": "Documentos de identidade",
-                "identity_docs_meta": "Pasaportes, DNIs",
-                "property_records": "Rexistros de propiedades",
-                "property_records_meta": "Escrituras, arrendamentos",
-                "access_codes": "Códigos de acceso",
-                "access_codes_meta": "Contrasinais, PINs"
-            }
+        "end": "Comeza por un cuarto.",
+        "demo": {
+            "drill": "Trade sen fío",
+            "camera": "Cámara",
+            "plant": "Lingua de sogra",
+            "headphones": "Auriculares",
+            "kettle": "Fervedor",
+            "guitar": "Guitarra acústica",
+            "suitcase": "Maleta",
+            "lamp": "Lámpada de mesa",
+            "radio": "Radio",
+            "books": "Libros de cociña",
+            "mug": "Cunca",
+            "bottle": "Aceite de oliva"
         }
     },
     "intro": {
@@ -1939,7 +1854,8 @@
         "local_not_found": "Non está no teu inventario",
         "local_not_found_msg": "Podes usar o código de barras tal como está ou escoller unha busca de produto en liña.",
         "search_online": "Busca en liña",
-        "online_search_privacy": "A busca en liña comprobará as bases de datos públicas de produtos para este código de barras."
+        "online_search_privacy": "A busca en liña comprobará as bases de datos públicas de produtos para este código de barras.",
+        "torch": "Lanterna"
     },
     "item_qr": {
         "hint_mobile": "📱 Escanea este código QR co teu teléfono para acceder ao artigo rapidamente",
@@ -2102,7 +2018,7 @@
         }
     },
     "vault": {
-        "title": "Cadeado persoal",
+        "title": "Caixa forte persoal",
         "subtitle": "Unha área persoal que se descifra só no navegador e non é leíble polo servidor en texto sinxelo.",
         "status_unlocked": "Cadeado desbloqueado",
         "status_locked": "Cadeado bloqueado",
@@ -2487,7 +2403,8 @@
         "joined": "Unícheste á casa",
         "invalid_key": "Chave da casa inválida",
         "members_loaded": "Membros da Cámara cargados",
-        "key_copied": "Chave da casa copiada"
+        "key_copied": "Chave da casa copiada",
+        "unplaced": "Aínda sen cuarto"
     },
     "errors": {
         "generic": "Produciuse un erro",
@@ -2667,7 +2584,8 @@
             "has_tasks": "{{count}} Tarefas",
             "new_item_warning_title": "Elemento Guardar Pendente",
             "new_item_warning_desc": "Debes gardar primeiro este elemento para engadir un programa de mantemento.",
-            "manage_desc": "Xestiona os programas de mantemento deste aparello ou elemento."
+            "manage_desc": "Xestiona os programas de mantemento deste aparello ou elemento.",
+            "frequency_hint": "Déixao baleiro para unha tarefa única"
         },
         "fields": {
             "task_name": "Nome da tarefa",
@@ -2687,7 +2605,8 @@
         },
         "detail_card_desc": "Seguimento de mantemento periódico ou único programado para este elemento.",
         "no_tasks": "Ningún tarefa de mantemento asignada a este elemento.",
-        "confirm_delete": "Esta tarefa será eliminada. Está seguro?"
+        "confirm_delete": "Esta tarefa será eliminada. Está seguro?",
+        "group_planned": "Planificadas"
     },
     "error_boundary": {
         "title": "Algo necesita un refresco",
@@ -2719,7 +2638,8 @@
             "box_updated": "Caixa actualizada",
             "box_archived": "Caixa arquivada",
             "box_restored": "Caixa restaurada",
-            "box_deleted": "Caixa eliminada"
+            "box_deleted": "Caixa eliminada",
+            "item_restored": "Elemento recuperado"
         },
         "box": "Caixa",
         "box_with_id": "Caixa #{{id}}"
@@ -2767,7 +2687,9 @@
             "borrow_close_title": "Devolución de préstamo próxima",
             "date_body": "{{item}}: {{date}}",
             "remaining_body": "{{item}}: {{count}} días restantes ({{date}})"
-        }
+        },
+        "group_urgent": "Urxente",
+        "group_next": "A continuación"
     },
     "service": {
         "title": "Centro de Servizo e Garantía",
@@ -3051,5 +2973,29 @@
             "unknown_origin": "As chaves de acceso non están dispoñibles neste enderezo.",
             "unsupported_browser": "Este navegador non admite chaves de acceso."
         }
+    },
+    "home": {
+        "title": "A miña casa",
+        "attention": "Para revisar",
+        "running_low": "Estanse a esgotar"
+    },
+    "palette": {
+        "title": "Buscar",
+        "placeholder": "Busca obxectos, cuartos ou páxinas",
+        "recent": "Engadidos recentemente",
+        "show_all": "Mostrar todos os resultados",
+        "actions": "Accións",
+        "add_named": "Engadir «{{name}}»",
+        "pages": "Páxinas"
+    },
+    "offline": {
+        "title": "Sen conexión",
+        "body": "Non se pode chegar ao teu servidor de {{brandName}}. Abrirase só cando volva a conexión."
+    },
+    "report": {
+        "title": "Informe de valor",
+        "covered": "Elementos con prezo: {{priced}} / {{total}}",
+        "csv": "Folla de cálculo",
+        "unpriced": "Aínda sen prezo"
     }
 }

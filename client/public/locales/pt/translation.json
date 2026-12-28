@@ -58,7 +58,9 @@
         "record_count": "{{count}} registros",
         "copied": "Copiado",
         "print_copy_link": "Copiar link",
-        "print_launcher_hint": "A caixa de impressão não abriu? A janela do app pode não suportar impressão. Copie o link desta página e abra-o no navegador para imprimir ou salvar como PDF."
+        "print_launcher_hint": "A caixa de impressão não abriu? A janela do app pode não suportar impressão. Copie o link desta página e abra-o no navegador para imprimir ou salvar como PDF.",
+        "move": "Mover",
+        "undo": "Desfazer"
     },
     "auth": {
         "login": {
@@ -338,12 +340,12 @@
             "contains_email": "A senha não deve conter suas informações de e-mail"
         },
         "account_locked": "Muitas tentativas de login falharam. Por favor, tente novamente em {{minutes}} minutos.",
-        "password_guidance_v270": "A senha deve ter pelo menos {{min}} caracteres · 12+ ★"
+        "password_guidance_v270": "Pelo menos {{min}} caracteres. Recomendamos {{recommended}} ou mais; espaços são permitidos."
     },
     "navigation": {
         "home": "Início",
         "inventory": "Inventário",
-        "rooms": "Quartos",
+        "rooms": "Cômodos",
         "categories": "Categorias",
         "settings": "Configurações",
         "new_item": "Novo Item",
@@ -352,7 +354,7 @@
         "logout": "Sair",
         "menu": "Cardápio",
         "personal_vault": "Cofre Pessoal",
-        "borrow_requests": "Solicitações de Empréstimo",
+        "borrow_requests": "Empréstimos",
         "scan_item_qr": "QR do item",
         "logout_aria": "Sair da sua conta",
         "logout_title": "Sair?",
@@ -408,7 +410,7 @@
             "title": "Início",
             "description_ready": "Pesquise seu inventário, revise as adições recentes e avance rapidamente para a próxima tarefa.",
             "description_empty": "Comece a construir um registro doméstico calmo e pesquisável a partir de um ponto de partida claro.",
-            "loading_description": "Preparando sua visualização da casa. Adições recentes e pesquisa rápida aparecerão em um momento."
+            "loading_description": "Preparando sua tela inicial."
         },
         "top_bar": {
             "beta": "Beta",
@@ -494,10 +496,10 @@
         "search_item": "Pesquisar Item",
         "alerts": {
             "expired_title": "Itens Expiraram!",
-            "expired_desc": "Existem {{count}} itens expirados em seu inventário. Por favor, verifique-os para sua segurança.",
+            "expired_desc": "Itens vencidos: {{count}}.",
             "view_items": "Visualizar Itens",
             "maintenance_title": "Tarefas de Manutenção Atrasadas!",
-            "maintenance_desc": "Há {{count}} tarefas de manutenção atrasadas. Realize a manutenção para prolongar a vida útil de seus aparelhos.",
+            "maintenance_desc": "Manutenções atrasadas: {{count}}.",
             "go_to_maintenance": "Ir para Manutenção",
             "low_stock_title": "Alerta de Estoque Baixo",
             "low_stock_desc": "{{count}} itens caíram abaixo do seu limite mínimo de estoque.",
@@ -599,7 +601,16 @@
             "box": "Caixa",
             "no_box": "Sem caixa",
             "box_help": "Atribua este item a uma caixa. Enquanto estiver atribuído, ele segue a localização salva da caixa.",
-            "box_location_title": "A localização da caixa será usada"
+            "box_location_title": "A localização da caixa será usada",
+            "error_date": "Escreva a data como dia.mês.ano.",
+            "error_price": "Escreva o preço como número com no máximo duas casas decimais.",
+            "error_currency": "Escreva o código da moeda.",
+            "error_warranty_start": "Informe o início da garantia ou a data da nota fiscal.",
+            "error_warranty_duration": "Informe a duração da garantia.",
+            "date_format": "DD.MM.AAAA",
+            "pick_date": "escolher no calendário",
+            "invoice_warranty": "Nota fiscal e garantia",
+            "file_limit": "PDF, imagem ou texto, até 10 MB"
         },
         "qrcode": {
             "title": "Código QR",
@@ -669,6 +680,15 @@
             "upload_error": "Os arquivos não puderam ser enviados.",
             "delete_error": "O arquivo não pôde ser excluído.",
             "delete_confirm": "Excluir este arquivo?"
+        },
+        "quick": {
+            "title": "Adição rápida",
+            "open": "São vários? Use a adição rápida",
+            "placeholder": "Pilhas x4",
+            "photos": "Fotos",
+            "hint": "Você pode colar uma lista inteira ou escolher várias fotos e dar nome a uma por uma.",
+            "added": "Adicionados: {{count}}",
+            "failed": "Não foi salvo"
         }
     },
     "settings": {
@@ -856,7 +876,7 @@
             "preview_categories": "Categorias",
             "preview_items": "Itens",
             "preview_locations": "Locais",
-            "preview_rooms": "Quartos",
+            "preview_rooms": "Cômodos",
             "skipped_borrows": "{{count}} registros de empréstimo existentes foram ignorados.",
             "skipped_categories": "{{count}} categorias existentes foram ignoradas.",
             "skipped_items": "{{count}} itens existentes ignorados.",
@@ -871,7 +891,12 @@
             "skipped_boxes": "{{count}} caixas existentes ignoradas.",
             "preview_maintenance": "Tarefas de manutenção",
             "skipped_maintenance": "{{count}} tarefas de manutenção existentes ignoradas.",
-            "restored_maintenance": "{{count}} tarefas de manutenção restauradas."
+            "restored_maintenance": "{{count}} tarefas de manutenção restauradas.",
+            "restore_row": "Restaurar de um backup",
+            "restore_row_detail": "Os registros existentes são mantidos e os que faltam são adicionados.",
+            "choose_file": "Escolher arquivo",
+            "open_log": "Ver",
+            "unlock_failed": "Frase secreta errada ou arquivo danificado."
         },
         "about": {
             "title": "Sobre o aplicativo",
@@ -980,7 +1005,8 @@
             "revoke_devices_desc": "Remover todos os dispositivos lembrados, exigindo 2FA no próximo login",
             "devices_revoked": "{{count}} dispositivo(s) confiável(is) removido(s)",
             "devices_error": "Falha ao revogar dispositivos",
-            "preparing_setup": "Preparando seu setup de autenticador..."
+            "preparing_setup": "Preparando seu setup de autenticador...",
+            "confirm_saved_first": "Confirme que salvou os códigos antes de fechar."
         },
         "danger_zone": {
             "title": "Conta",
@@ -1003,7 +1029,8 @@
             "security": "Segurança",
             "data": "Dados",
             "preferences": "Preferências",
-            "about": "Sobre"
+            "about": "Sobre",
+            "borrow": "Pedidos de empréstimo"
         },
         "workspace_section": {
             "eyebrow": "Conta e casas",
@@ -1077,6 +1104,11 @@
             "description": "Revise o histórico protegido de alterações de itens, atualizações de estoque, anexos e ações em massa.",
             "encrypted_title": "Os registros de atividade são armazenados de forma protegida",
             "encrypted_body": "Novas ações e detalhes de atividades são armazenados criptografados no banco de dados e só são descriptografados para sua sessão ativa."
+        },
+        "install": {
+            "title": "Instalar como aplicativo",
+            "apple": "No Safari, toque em Compartilhar e depois em Adicionar à Tela de Início.",
+            "action": "Instalar"
         }
     },
     "inventory": {
@@ -1241,7 +1273,20 @@
             "item_label": "Etiqueta de Item"
         },
         "all_boxes": "Todas as caixas",
-        "box_filter_label": "Filtrar por caixa"
+        "box_filter_label": "Filtrar por caixa",
+        "show_results": "Mostrar {{count}} itens",
+        "trash": {
+            "title": "Excluídos recentemente",
+            "empty": "Nada excluído recentemente",
+            "note": "Os itens ficam aqui por {{count}} dias e depois são excluídos para sempre.",
+            "empty_action": "Excluir tudo",
+            "restore": "Restaurar",
+            "restore_error": "Não foi possível restaurar o item",
+            "purge": "Excluir definitivamente",
+            "purge_confirm": "As fotos e os arquivos anexados também são excluídos. Isso não pode ser desfeito.",
+            "deleted_one": "{{name}} excluído",
+            "deleted_many": "Itens excluídos: {{count}}"
+        }
     },
     "categories": {
         "title": "Categorias",
@@ -1291,10 +1336,32 @@
         "update_error": "Erro ao atualizar categoria",
         "color_required": "A cor deve estar no formato #RRGGBB",
         "empty_description": "Crie algumas categorias para que novos itens sigam a mesma estrutura e sejam mais fáceis de consultar depois.",
-        "empty_title": "Ainda não há categorias"
+        "empty_title": "Ainda não há categorias",
+        "icons": {
+            "general": "Geral",
+            "kitchen": "Cozinha",
+            "electronics": "Eletrônicos",
+            "hobbies": "Hobbies",
+            "furniture": "Móveis",
+            "clothing": "Roupas",
+            "books": "Livros",
+            "tools": "Ferramentas",
+            "sports": "Esportes",
+            "games": "Jogos",
+            "music": "Música",
+            "garden": "Jardim",
+            "lighting": "Iluminação",
+            "appliances": "Eletrodomésticos",
+            "cleaning": "Limpeza",
+            "repair": "Reparo",
+            "bags": "Bolsas",
+            "health": "Saúde",
+            "kids": "Crianças",
+            "gifts": "Presentes"
+        }
     },
     "rooms": {
-        "title": "Quartos",
+        "title": "Cômodos",
         "subtitle": "{{count}} quartos",
         "new_room": "Novo Quarto",
         "edit_title": "Editar Quarto",
@@ -1535,7 +1602,11 @@
             "format_hint": "HTML é suportado. Por exemplo: <b>negrito</b>, <i>itálico</i>, <a href=\"...\">link</a>",
             "from_label": "Remetente",
             "load_failed_title": "As ferramentas de e-mail não puderam ser carregadas",
-            "success_title": "E-mail enviado"
+            "success_title": "E-mail enviado",
+            "limit_label": "Limite",
+            "recipient": "Destinatário",
+            "message_label": "Mensagem",
+            "limit_reached": "Limite de envio atingido. Tente novamente em um minuto."
         },
         "overview": {
             "email_warning_title": "O envio de e-mails não está configurado",
@@ -1594,6 +1665,24 @@
                 "system": "Saúde do sistema",
                 "system_body": "{{count}} horas de atividade",
                 "storage_chip": "{{count}} MB de uploads"
+            },
+            "tab": "Visão geral",
+            "facts": {
+                "new_today": "Novos hoje",
+                "new_week": "Novos nos últimos 7 dias",
+                "locked": "Login bloqueado",
+                "memberships": "Associações",
+                "join_requests": "Pedidos de entrada pendentes",
+                "shared": "Compartilhado",
+                "private": "Privado",
+                "lent": "Emprestado",
+                "server": "Servidor",
+                "memory": "Uso de memória",
+                "uptime": "Tempo ativo",
+                "hours": "{{value}} h",
+                "uploads": "Arquivos enviados",
+                "email_ready": "Pronto",
+                "email_missing": "Não configurado"
             }
         },
         "meta": {
@@ -1624,226 +1713,52 @@
     },
     "landing": {
         "nav": {
-            "login": "Entrar",
-            "features": "Características",
-            "security": "Segurança",
-            "details": "Detalhes"
+            "login": "Entrar"
         },
-        "hero": {
-            "title_1": "Gerencie Tudo",
-            "title_2": "No Seu Lar!",
-            "description": "Digitalize o inventário da sua casa. Categorize os itens, convide a família e acesse de qualquer lugar. Moderno, seguro e fácil de usar.",
-            "cta_start": "Comece Agora",
-            "cta_register": "Criar Conta",
-            "stat_free": "Grátis",
-            "stat_access": "Acessar",
-            "free_badge": "Código Aberto",
-            "badge": "HomeInventory v2.0 está aqui",
-            "cta_explore": "Explore Recursos",
-            "cta_login": "Entrar",
-            "stat_members": "Casas compartilhadas",
-            "stat_vault": "Cofre Privado"
+        "title": "Saiba onde está cada coisa da sua casa.",
+        "lead": "Tire uma foto e escolha um cômodo. Quando precisar da furadeira, é só pesquisar.",
+        "start": "Criar uma conta",
+        "search_label": "Pesquisar na casa de exemplo",
+        "search_placeholder": "Experimente: item ou cômodo",
+        "boxes": {
+            "title": "Veja dentro da caixa sem abrir.",
+            "text": "Cole uma etiqueta e leia com o celular. Experimente uma destas.",
+            "scan": "Ler a etiqueta"
         },
-        "features": {
-            "title": "Por que <1>HomeInventory</1>?",
-            "subtitle": "Todos os recursos para simplificar a gestão da casa em uma única plataforma",
-            "items": {
-                "categorize": {
-                    "title": "Categorizar Itens",
-                    "desc": "Organize todos os itens por cômodo e categoria, encontre o que você precisa em segundos."
-                },
-                "family": {
-                    "title": "Convide a Família com a Chave da Casa",
-                    "desc": "Convide os membros da família com sua chave única da casa, gerencie o inventário juntos."
-                },
-                "access": {
-                    "title": "Acessar de Qualquer Lugar",
-                    "desc": "Em casa, no trabalho ou de férias - acesse seu inventário com segurança de qualquer lugar."
-                },
-                "barcode": {
-                    "title": "Adição Rápida com Código de Barras",
-                    "desc": "Escaneie os códigos de barras dos produtos, os detalhes são preenchidos automaticamente."
-                },
-                "security": {
-                    "title": "Seguro e Privado",
-                    "desc": "Seus dados são criptografados e protegidos com infraestrutura compatível com a KVKK."
-                },
-                "backup": {
-                    "title": "Backup e Exportação",
-                    "desc": "Faça backup do seu inventário em formato JSON, restaure sempre que desejar."
-                }
-            }
+        "loans": {
+            "title": "Lembre com quem está.",
+            "text": "Anote quem pegou emprestado e quando deve devolver. Se a data passar, você recebe um lembrete."
         },
-        "cta_bottom": {
-            "title": "Comece a Usar Agora!",
-            "description": "Crie uma conta gratuita e digitalize o inventário da sua casa. O cadastro leva apenas alguns segundos.",
-            "button": "Entrar"
+        "vault": {
+            "title": "Só você pode ler o seu cofre.",
+            "text": "Ele é criptografado no seu próprio aparelho. O servidor só vê caracteres sem sentido.",
+            "you": "Você",
+            "server": "O servidor",
+            "passport": "Número do passaporte",
+            "door": "Código da porta",
+            "wifi": "Senha do Wi-Fi"
         },
-        "footer": {
-            "desc": "A plataforma fácil e segura para digitalizar o inventário da sua casa.",
-            "links": "Links Rápidos",
-            "contact": "Contate-Nos",
-            "copyright": "© {{year}} {{brandName}}. Todos os direitos reservados."
+        "own": {
+            "title": "Roda no seu próprio computador.",
+            "text": "Seus registros ficam com você. Grátis, código aberto, sem assinatura.",
+            "download": "Baixar o aplicativo",
+            "server": "Servidor ou NAS",
+            "source": "Código-fonte"
         },
-        "preview_privacy_notice": "Visualização de demonstração: nenhum dado real de usuário é exibido.",
-        "sections": {
-            "capabilities": "CAPACIDADES DO PRODUTO",
-            "capabilities_heading": "Tudo o que você precisa para uma casa bem cuidada.",
-            "security_eyebrow": "Segurança de nível empresarial",
-            "security_heading": "Sua vida privada permanece privada.",
-            "recovery_setup": "Configuração da Chave de Recuperação",
-            "updated": "Última atualização há 2 dias",
-            "authenticator_required": "Exige um aplicativo de autenticação",
-            "about": "SOBRE",
-            "workflow": "FLUXO DE TRABALHO DOMÉSTICO",
-            "workflow_heading": "Uma forma mais calma de gerenciar o que sua casa contém.",
-            "ready": "PRONTO PARA COMEÇAR",
-            "ready_heading": "Construa um sistema doméstico mais calmo e melhor organizado.",
-            "hero_vault_caption": "Criptografado e seguro",
-            "security_status": "Ativo"
-        },
-        "about": {
-            "headline": "Um sistema open-source, multilíngue e com segurança em primeiro lugar para gerenciar o inventário da sua casa.",
-            "description": "HomeInventory não é apenas uma interface polida; é um sistema prático construído para uso cotidiano, desde fluxos de código de barras e QR até compartilhamento multi-casa, empréstimos, Cofre Pessoal e backups."
-        },
-        "homeinventory": {
-            "hero": {
-                "statement": "Saiba o que você possui. Encontre sem fricção.",
-                "statementAccent": "Inventário compartilhado para o lar. Cofre pessoal apenas para você.",
-                "description": "Mantenha itens, garantias, documentos importantes e controle de empréstimos em um só lugar tranquilo. Veja o que sua casa contém de relance.",
-                "primaryCta": "Comece Gratuitamente",
-                "secondaryCta": "Veja o Produto",
-                "trustSignal": "Fluxo sugerido: conta • início • quartos e categorias • itens • backup",
-                "searchPlaceholder": "Pesquise um item, cômodo ou código de barras"
-            },
-            "heroInventoryRows": [
-                {
-                    "name": "Fritadeira elétrica",
-                    "meta": "Balcão da cozinha • Garantia 08/2028",
-                    "state": null
-                },
-                {
-                    "name": "Conjunto de brocas",
-                    "meta": "Armário de armazenamento • 14 peças",
-                    "state": "Emprestado"
-                },
-                {
-                    "name": "Unidade Mesh",
-                    "meta": "Console de TV • Network node",
-                    "state": null
-                },
-                {
-                    "name": "Chave de reserva da porta",
-                    "meta": "Gaveta de entrada",
-                    "state": null
-                },
-                {
-                    "name": "PDF da garantia da caldeira",
-                    "meta": "Documentos • PDF anexado",
-                    "state": null
-                },
-                {
-                    "name": "Filtro HEPA",
-                    "meta": "Quarto das crianças • Substituir 11/2026",
-                    "state": null
-                }
-            ],
-            "features": {
-                "eyebrow": "POR QUE HOMEINVENTORY",
-                "heading": "Saber o que você possui torna a vida doméstica mais fácil de gerenciar.",
-                "description": "A lista compartilhada mantém o inventário diário claro, enquanto o Cofre Pessoal mantém registros sensíveis fora de vista."
-            },
-            "productLanes": [
-                {
-                    "eyebrow": "Inventário compartilhado",
-                    "title": "Veja o que sua casa contém em um só lugar.",
-                    "description": "Organize itens por cômodo, anexe garantias e notas, e encontre o que você precisa em segundos.",
-                    "signal": "Uso diário",
-                    "metric": "Pesquisa rápida",
-                    "note": "Cômodos • categorias • notas de garantia"
-                },
-                {
-                    "eyebrow": "Rastreamento de empréstimos",
-                    "title": "Sempre saiba quem tem o quê em casa.",
-                    "description": "Os itens emprestados permanecem registrados, para que nada se perca no caminho.",
-                    "signal": "Uso compartilhado",
-                    "metric": "Histórico claro",
-                    "note": "Membros da família • histórico de empréstimos • acompanhamento de limpeza"
-                },
-                {
-                    "eyebrow": "Cofre pessoal",
-                    "title": "Passaportes, escrituras e códigos ficam fora da busca compartilhada.",
-                    "description": "Registros sensíveis permanecem visíveis apenas para você e ficam separados da lista cotidiana.",
-                    "signal": "Registros privados",
-                    "metric": "Somente você pode vê-los",
-                    "note": "Documentos • códigos de acesso • anotações pessoais"
-                }
-            ],
-            "security": {
-                "eyebrow": "USE COM CONFIANÇA",
-                "heading": "A busca compartilhada nunca acessa registros privados.",
-                "description": "O Cofre Pessoal permanece separado do inventário compartilhado e é protegido com segurança em camadas da conta.",
-                "bullets": [
-                    "Campos sensíveis são tratados separadamente e armazenados de forma segura.",
-                    "Proteja o acesso com 2FA, códigos de backup e dispositivos confiáveis."
-                ]
-            },
-            "about": {
-                "eyebrow": "VOCÊ MANTÉM O CONTROLE",
-                "heading": "O HomeInventory foi projetado para transmitir calma, utilidade e confiabilidade na vida cotidiana.",
-                "description": "A prioridade é ajudá-lo a saber o que você possui e alcançar rapidamente as informações certas. A transparência técnica permanece disponível, mas não precisa liderar a história.",
-                "pills": [
-                    "Create account",
-                    "Uso compartilhado em domicílio",
-                    "Pesquisa rápida",
-                    "Cofre pessoal"
-                ],
-                "strips": [
-                    {
-                        "title": "Create the first account",
-                        "description": "Tudo está atualmente gratuito; você pode usar todos os recursos do HomeInventory sem pagar.",
-                        "number": "01"
-                    },
-                    {
-                        "title": "Fluxo compartilhado em domicílio",
-                        "description": "Os membros da família podem visualizar e manter o mesmo inventário doméstico juntos.",
-                        "number": "02"
-                    },
-                    {
-                        "title": "Documentos e garantias",
-                        "description": "Mantenha recibos, detalhes de garantia e notas de serviço próximos de cada item.",
-                        "number": "03"
-                    },
-                    {
-                        "title": "Registros privados permanecem separados",
-                        "description": "Informações sensíveis permanecem fora da lista compartilhada e permanecem visíveis apenas para você.",
-                        "number": "04"
-                    }
-                ],
-                "advanced": {
-                    "eyebrow": "Detalhes técnicos",
-                    "title": "Transparente por design, discretamente em segundo plano.",
-                    "description": "Para quem se importa com a configuração subjacente, o HomeInventory ainda mantém seu núcleo de código aberto, licença MIT e flexibilidade de auto-hospedagem disponíveis como detalhes de suporte.",
-                    "link": "Veja os detalhes técnicos no GitHub"
-                }
-            },
-            "cta": {
-                "eyebrow": "COMECE HOJE",
-                "heading": "Crie sua primeira sala. Adicione seu primeiro item.",
-                "description": "Começar é gratuito, e leva apenas alguns minutos tranquilos para construir um sistema doméstico mais claro."
-            },
-            "security_panel": {
-                "eyebrow": "Acesso restrito",
-                "title": "Registros privados nunca aparecem na lista compartilhada",
-                "description": "Passaportes, escrituras e códigos de acesso permanecem separados do inventário compartilhado. Dados do cofre são armazenados criptografados.",
-                "vault_scope": "Escopo do cofre",
-                "identity_docs": "Documentos de identidade",
-                "identity_docs_meta": "Passaportes, IDs",
-                "property_records": "Registros de propriedade",
-                "property_records_meta": "Escrituras, contratos de locação",
-                "access_codes": "Códigos de acesso",
-                "access_codes_meta": "Senhas, PINs"
-            }
+        "end": "Comece por um cômodo.",
+        "demo": {
+            "drill": "Furadeira sem fio",
+            "camera": "Câmera",
+            "plant": "Espada-de-são-jorge",
+            "headphones": "Fones de ouvido",
+            "kettle": "Chaleira",
+            "guitar": "Violão",
+            "suitcase": "Mala",
+            "lamp": "Luminária de mesa",
+            "radio": "Rádio",
+            "books": "Livros de receitas",
+            "mug": "Caneca",
+            "bottle": "Azeite de oliva"
         }
     },
     "intro": {
@@ -1939,7 +1854,8 @@
         "local_not_found": "Não está em seu inventário",
         "local_not_found_msg": "Você pode usar o código de barras como está ou escolher uma pesquisa de produto online.",
         "search_online": "Pesquise on-line",
-        "online_search_privacy": "A pesquisa online verificará os bancos de dados públicos de produtos em busca deste código de barras."
+        "online_search_privacy": "A pesquisa online verificará os bancos de dados públicos de produtos em busca deste código de barras.",
+        "torch": "Lanterna"
     },
     "item_qr": {
         "hint_mobile": "📱 Escaneie este código QR com seu telefone para acessar o item rapidamente",
@@ -2487,7 +2403,8 @@
         "joined": "Você entrou na casa",
         "invalid_key": "Chave da casa inválida",
         "members_loaded": "Membros da casa carregados",
-        "key_copied": "Chave da casa copiada"
+        "key_copied": "Chave da casa copiada",
+        "unplaced": "Ainda sem cômodo"
     },
     "errors": {
         "generic": "Ocorreu um erro",
@@ -2667,7 +2584,8 @@
             "has_tasks": "{{count}} Tarefas",
             "new_item_warning_title": "Item com salvamento pendente",
             "new_item_warning_desc": "Você deve salvar este item primeiro para adicionar um cronograma de manutenção.",
-            "manage_desc": "Gerencie os cronogramas de manutenção deste aparelho ou item."
+            "manage_desc": "Gerencie os cronogramas de manutenção deste aparelho ou item.",
+            "frequency_hint": "Deixe vazio para uma tarefa única"
         },
         "fields": {
             "task_name": "Nome da Tarefa",
@@ -2687,7 +2605,8 @@
         },
         "detail_card_desc": "Acompanhamento de manutenção periódica ou única programada para este item.",
         "no_tasks": "Nenhuma tarefa de manutenção atribuída a este item.",
-        "confirm_delete": "Esta tarefa será excluída. Você tem certeza?"
+        "confirm_delete": "Esta tarefa será excluída. Você tem certeza?",
+        "group_planned": "Planejadas"
     },
     "error_boundary": {
         "title": "Algo precisa de uma atualização",
@@ -2719,7 +2638,8 @@
             "box_updated": "Caixa atualizada",
             "box_archived": "Caixa arquivada",
             "box_restored": "Caixa restaurada",
-            "box_deleted": "Caixa deletada"
+            "box_deleted": "Caixa deletada",
+            "item_restored": "Item restaurado"
         },
         "box": "Caixa",
         "box_with_id": "Caixa #{{id}}"
@@ -2767,7 +2687,9 @@
             "borrow_close_title": "Empréstimo a devolver em breve",
             "date_body": "{{item}}: {{date}}",
             "remaining_body": "{{item}}: {{count}} dias restantes ({{date}})"
-        }
+        },
+        "group_urgent": "Urgente",
+        "group_next": "A seguir"
     },
     "service": {
         "title": "Centro de Serviço e Garantia",
@@ -3051,5 +2973,29 @@
             "unknown_origin": "As chaves de acesso não estão disponíveis neste endereço.",
             "unsupported_browser": "Este navegador não é compatível com chaves de acesso."
         }
+    },
+    "home": {
+        "title": "Minha casa",
+        "attention": "Para conferir",
+        "running_low": "Acabando"
+    },
+    "palette": {
+        "title": "Pesquisar",
+        "placeholder": "Pesquise itens, cômodos ou páginas",
+        "recent": "Adicionados recentemente",
+        "show_all": "Mostrar todos os resultados",
+        "actions": "Ações",
+        "add_named": "Adicionar “{{name}}”",
+        "pages": "Páginas"
+    },
+    "offline": {
+        "title": "Sem conexão",
+        "body": "Não é possível acessar seu servidor {{brandName}}. Ele abrirá sozinho quando a conexão voltar."
+    },
+    "report": {
+        "title": "Relatório de valor",
+        "covered": "Itens com preço: {{priced}} / {{total}}",
+        "csv": "Planilha",
+        "unpriced": "Ainda sem preço"
     }
 }

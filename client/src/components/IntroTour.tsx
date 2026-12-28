@@ -1,16 +1,26 @@
 import { useState, useEffect } from 'react';
-import { Joyride, STATUS, EVENTS, EventData, Step } from 'react-joyride';
+import { ACTIONS, Joyride, STATUS, EVENTS, EventData, Step } from 'react-joyride';
 import { useTranslation } from 'react-i18next';
-import { KeyRound, PackageSearch, Tags } from 'lucide-react';
-import '../vault-settings-v25.css';
 
 const INTRO_TOUR_BOOT_FLAG = '__homeInventoryIntroBooted';
 const INTRO_TOUR_OPT_IN_KEY = 'enableIntroTour';
+
+/** Her adımın gösterebileceği hedefler; ekranda olmayan hedefin adımı tura hiç girmez. */
+const STEP_TARGETS = [
+    { key: 'inventory', selector: '#intro-inventory, [data-shell-link="/items"], .shell-tab[href="/items"]' },
+    { key: 'house_key', selector: '#intro-house-key' },
+    { key: 'categories', selector: '#intro-categories' }
+];
+
+function findVisible(selector: string) {
+    return Array.from(document.querySelectorAll<HTMLElement>(selector)).find((element) => element.getClientRects().length > 0);
+}
 
 export default function IntroTour() {
     const { t } = useTranslation();
     const [run, setRun] = useState(false);
     const [stepIndex, setStepIndex] = useState(0);
+    const [targets, setTargets] = useState<{ key: string; element: HTMLElement }[]>([]);
     const [reduceMotion, setReduceMotion] = useState(() => (
         typeof window !== 'undefined' && window.matchMedia('(prefers-reduced-motion: reduce)').matches
     ));
@@ -34,30 +44,28 @@ export default function IntroTour() {
             (window as any)[INTRO_TOUR_BOOT_FLAG] = true;
             // Longer delay to ensure page fully renders and sidebar is visible
             const timer = setTimeout(() => {
-                // Check if target elements exist before starting
-                const inventoryTarget = document.querySelector('#intro-inventory');
-                if (inventoryTarget) {
-                    setRun(true);
-                } else {
-                    // If sidebar targets don't exist (mobile), use dashboard-based tour
-                    console.log('Sidebar targets not found, tour will use fallback');
-                    setRun(true);
-                }
+                const present = STEP_TARGETS.flatMap(({ key, selector }) => {
+                    const element = findVisible(selector);
+                    return element ? [{ key, element }] : [];
+                });
+                if (!present.length) return;
+                setTargets(present);
+                setRun(true);
             }, 1500);
             return () => clearTimeout(timer);
         }
     }, []);
 
     const handleJoyrideEvent = (data: EventData) => {
-        const { status, type, index } = data;
+        const { action, status, type, index } = data;
 
         // Handle step changes
         if (type === EVENTS.STEP_AFTER) {
-            setStepIndex(index + 1);
+            setStepIndex(action === ACTIONS.PREV ? index - 1 : index + 1);
         }
 
         // Handle tour completion
-        if ([STATUS.FINISHED, STATUS.SKIPPED].includes(status as any)) {
+        if (action === ACTIONS.CLOSE || [STATUS.FINISHED, STATUS.SKIPPED].includes(status as any)) {
             localStorage.setItem('hasSeenIntroTour', 'true');
             setRun(false);
             setStepIndex(0);
@@ -70,94 +78,41 @@ export default function IntroTour() {
         }
     };
 
-    const steps: Step[] = [
-        {
-            target: '#intro-inventory',
-            content: (
-                <div className="intro-tour-v25">
-                    <span className="intro-tour-v25__icon" aria-hidden="true"><PackageSearch /></span>
-                    <div>
-                        <h3>{t('intro.inventory.title')}</h3>
-                        <p>{t('intro.inventory.content')}</p>
-                    </div>
-                </div>
-            ),
-            skipBeacon: true,
-            placement: 'right',
-            blockTargetInteraction: false,
-        },
-        {
-            target: '#intro-house-key',
-            content: (
-                <div className="intro-tour-v25">
-                    <span className="intro-tour-v25__icon" aria-hidden="true"><KeyRound /></span>
-                    <div>
-                        <h3>{t('intro.house_key.title')}</h3>
-                        <p>{t('intro.house_key.content')}</p>
-                    </div>
-                </div>
-            ),
-            placement: 'right',
-            blockTargetInteraction: false,
-        },
-        {
-            target: '#intro-categories',
-            content: (
-                <div className="intro-tour-v25">
-                    <span className="intro-tour-v25__icon" aria-hidden="true"><Tags /></span>
-                    <div>
-                        <h3>{t('intro.categories.title')}</h3>
-                        <p>{t('intro.categories.content')}</p>
-                    </div>
-                </div>
-            ),
-            placement: 'right',
-            blockTargetInteraction: false,
-        },
-    ];
+    const steps: Step[] = targets.map(({ key, element }) => ({
+        target: element,
+        title: t(`intro.${key}.title`),
+        content: t(`intro.${key}.content`),
+        skipBeacon: true,
+        placement: 'auto',
+        blockTargetInteraction: false,
+    }));
 
     const joyrideStyles = {
         tooltip: {
             borderRadius: 24,
-            padding: 0,
-            backgroundColor: 'var(--hi-panel-strong)',
+            padding: 20,
+            backgroundColor: 'var(--hi-bg-elevated)',
             color: 'var(--hi-text)',
-            border: '1px solid var(--hi-border-strong)',
             boxShadow: 'var(--hi-shadow)',
-            overflow: 'hidden',
             transition: reduceMotion ? 'none' : undefined,
         },
-        tooltipContainer: {
-            textAlign: 'left' as const,
-        },
-        tooltipContent: {
-            color: 'var(--hi-text-soft)',
-            padding: 0,
-        },
+        tooltipContainer: { textAlign: 'start' as const },
+        tooltipTitle: { fontSize: 18, fontWeight: 700, margin: 0 },
+        tooltipContent: { padding: '6px 0 0', fontSize: 15, color: 'var(--hi-text-soft)' },
+        tooltipFooter: { marginTop: 18 },
         buttonPrimary: {
-            borderRadius: 999,
-            padding: '11px 20px',
-            backgroundColor: 'var(--hi-accent)',
-            color: '#ffffff',
-            fontWeight: 650,
-            outlineOffset: 3,
-        },
-        buttonBack: {
-            borderRadius: 999,
-            marginRight: 10,
-            color: 'var(--hi-text-soft)',
+            minHeight: 42,
+            padding: '0 18px',
+            borderRadius: 21,
+            backgroundColor: 'var(--hi-ink)',
+            color: 'var(--hi-on-ink)',
+            fontSize: 15,
             fontWeight: 600,
         },
-        buttonSkip: {
-            borderRadius: 999,
-            color: 'var(--hi-text-soft)',
-        },
-        buttonClose: {
-            color: 'var(--hi-text-soft)',
-        },
-        beacon: {
-            display: 'none',
-        },
+        buttonBack: { color: 'var(--hi-text-soft)', fontSize: 15, fontWeight: 600 },
+        buttonSkip: { color: 'var(--hi-text-soft)', fontSize: 15, fontWeight: 600 },
+        buttonClose: { color: 'var(--hi-text-soft)' },
+        beacon: { display: 'none' },
     };
 
     return (
@@ -169,16 +124,16 @@ export default function IntroTour() {
             scrollToFirstStep
             onEvent={handleJoyrideEvent}
             options={{
-                primaryColor: 'var(--hi-accent)',
+                primaryColor: 'var(--hi-ink)',
                 zIndex: 10000,
-                arrowColor: 'var(--hi-panel-strong)',
-                backgroundColor: 'var(--hi-panel-strong)',
+                arrowColor: 'var(--hi-bg-elevated)',
+                backgroundColor: 'var(--hi-bg-elevated)',
                 textColor: 'var(--hi-text)',
-                overlayColor: 'rgba(9, 14, 11, 0.58)',
-                showProgress: true,
+                overlayColor: 'var(--scrim)',
+                showProgress: targets.length > 1,
                 buttons: ['back', 'close', 'primary', 'skip'],
                 skipScroll: false,
-                spotlightRadius: 20,
+                spotlightRadius: 14,
             }}
             styles={joyrideStyles}
             locale={{

@@ -1,15 +1,11 @@
 import React, { useState } from 'react';
-import { Link, useNavigate } from 'react-router';
+import { useNavigate } from 'react-router';
 import { useAuth } from '../context/AuthContext';
-import { useTheme } from '../context/ThemeContext';
 import axios from 'axios';
-import { Sun, Moon, Home, Users, Key, Loader2, AlertCircle, ArrowRight, ShieldCheck } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
-import BrandLogo from './BrandLogo';
+import AccessShell, { AccessField, AccessMessage } from './AccessShell';
 import RecoveryKeyModal from './RecoveryKeyModal';
-import LanguageSwitcher from './LanguageSwitcher';
 import SegmentedToggle from './SegmentedToggle';
-import '../auth-onboarding-v25.css';
 
 export default function GoogleHouseSelect() {
     const { t } = useTranslation();
@@ -20,7 +16,6 @@ export default function GoogleHouseSelect() {
     const [loading, setLoading] = useState(false);
     const [generatedRecoveryKey, setGeneratedRecoveryKey] = useState('');
     const { refreshUser } = useAuth() as any;
-    const { isDark, toggleTheme } = useTheme();
     const navigate = useNavigate();
 
     const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
@@ -52,144 +47,49 @@ export default function GoogleHouseSelect() {
     };
 
     return (
-        <div className="auth-flow-page-v25">
-            <main className="auth-flow-shell-v25 flex min-h-svh flex-col justify-center">
-                <div className="auth-flow-topbar-v25">
-                    <Link to="/" className="auth-flow-brand-v25 focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-(--hi-accent)">
-                        <BrandLogo variant="full" size="md" />
-                    </Link>
-                    <div className="auth-flow-tools-v25">
-                        <div className="auth-flow-language-v25">
-                            <LanguageSwitcher
-                                showTooltip={false}
-                                showCodeBadge={false}
-                                className="h-[2.65rem]! rounded-full! border-(--hi-border)! bg-(--hi-panel-muted)! px-3! py-0! text-(--hi-text)! max-[430px]:h-[2.45rem]!"
-                            />
-                        </div>
-                        <button
-                            type="button"
-                            onClick={toggleTheme}
-                            className="auth-flow-tool-v25"
-                            title={isDark ? t('common.theme.light') : t('common.theme.dark')}
-                            aria-label={isDark ? t('common.theme.light') : t('common.theme.dark')}
-                        >
-                            {isDark ? <Sun className="h-4 w-4" /> : <Moon className="h-4 w-4" />}
-                        </button>
-                    </div>
-                </div>
+        <AccessShell title={t('google_house_select.title')} description={t('google_house_select.subtitle')}>
+            <form onSubmit={handleSubmit}>
+                <SegmentedToggle
+                    options={[
+                        { value: 'create', label: t('auth.register.create_house'), ariaLabel: t('google_house_select.create.title') },
+                        { value: 'join', label: t('auth.register.join_house'), ariaLabel: t('google_house_select.join.title') }
+                    ]}
+                    value={mode}
+                    onChange={(value) => {
+                        setMode(value as 'create' | 'join');
+                        setError('');
+                    }}
+                    ariaLabel={t('google_house_select.welcome_options')}
+                    fullWidth
+                />
 
-                <section className="auth-flow-card-v25" aria-labelledby="google-house-title">
-                    <div className="auth-flow-card-body-v25">
-                        <header className="auth-flow-hero-v25">
-                            <span className="auth-flow-icon-v25"><Home className="h-6 w-6" /></span>
-                            <p className="auth-flow-kicker-v25">{t('google_house_select.welcome_options')}</p>
-                            <h1 id="google-house-title" className="auth-flow-title-v25">{t('google_house_select.title')}</h1>
-                            <p className="auth-flow-subtitle-v25">{t('google_house_select.subtitle')}</p>
-                            <div className="auth-flow-status-v25 mt-4">
-                                <ShieldCheck className="h-4 w-4" />
-                                <span>{mode === 'create' ? t('google_house_select.create.desc') : t('google_house_select.join.desc')}</span>
-                            </div>
-                        </header>
+                {mode === 'join' && (
+                    <AccessField
+                        label={t('google_house_select.house_key')}
+                        value={houseKey}
+                        onChange={(e) => setHouseKey(e.target.value)}
+                        className="access-mono"
+                        hint={t('google_house_select.house_key_hint')}
+                        autoComplete="off"
+                        spellCheck={false}
+                        required
+                    />
+                )}
+                <AccessField
+                    key={mode}
+                    label={mode === 'create' ? t('google_house_select.house_name') : t('google_house_select.house_name_join')}
+                    value={houseName}
+                    onChange={(e) => setHouseName(e.target.value)}
+                    placeholder={t('google_house_select.house_name_placeholder')}
+                    hint={mode === 'create' ? t('google_house_select.house_name_hint') : undefined}
+                    autoComplete="organization"
+                />
 
-                        {error && (
-                            <div className="auth-flow-feedback-v25 is-error" role="alert">
-                                <AlertCircle className="h-4 w-4" />
-                                <span>{error}</span>
-                            </div>
-                        )}
-
-                        <form onSubmit={handleSubmit} className="auth-flow-form-v25">
-                            <div className="auth-flow-field-v25">
-                                <label className="auth-flow-label-v25">
-                                    {t('google_house_select.welcome_options')}
-                                </label>
-                                <SegmentedToggle
-                                    options={[
-                                        { value: 'create', label: t('google_house_select.create.title'), icon: Home },
-                                        { value: 'join', label: t('google_house_select.join.title'), icon: Users }
-                                    ]}
-                                    value={mode}
-                                    onChange={(value) => {
-                                        setMode(value as 'create' | 'join');
-                                        setError('');
-                                    }}
-                                    ariaLabel={t('google_house_select.welcome_options')}
-                                    className="auth-flow-segment-v25"
-                                    fullWidth
-                                    sliding
-                                />
-                            </div>
-
-                            {mode === 'create' && (
-                                <div className="auth-flow-field-v25">
-                                    <label className="auth-flow-label-v25">
-                                        <Home className="h-4 w-4" />
-                                        {t('google_house_select.house_name')}
-                                    </label>
-                                    <input
-                                        type="text"
-                                        value={houseName}
-                                        onChange={(e) => setHouseName(e.target.value)}
-                                        className="auth-flow-input-v25"
-                                        placeholder={t('google_house_select.house_name_placeholder')}
-                                        autoComplete="organization"
-                                    />
-                                    <p className="auth-flow-hint-v25">
-                                        {t('google_house_select.house_name_hint')}
-                                    </p>
-                                </div>
-                            )}
-
-                            {mode === 'join' && (
-                                <>
-                                    <div className="auth-flow-field-v25">
-                                        <label className="auth-flow-label-v25">
-                                            <Key className="h-4 w-4" />
-                                            {t('google_house_select.house_key')}
-                                        </label>
-                                        <input
-                                            type="text"
-                                            value={houseKey}
-                                            onChange={(e) => setHouseKey(e.target.value)}
-                                            className="auth-flow-input-v25 font-mono"
-                                            placeholder={t('google_house_select.house_key_placeholder')}
-                                            autoComplete="off"
-                                            spellCheck={false}
-                                            required
-                                        />
-                                        <p className="auth-flow-hint-v25">
-                                            {t('google_house_select.house_key_hint')}
-                                        </p>
-                                    </div>
-                                    <div className="auth-flow-field-v25">
-                                        <label className="auth-flow-label-v25">
-                                            <Home className="h-4 w-4" />
-                                            {t('google_house_select.house_name_join')}
-                                        </label>
-                                        <input
-                                            type="text"
-                                            value={houseName}
-                                            onChange={(e) => setHouseName(e.target.value)}
-                                            className="auth-flow-input-v25"
-                                            placeholder={t('google_house_select.house_name_placeholder')}
-                                            autoComplete="organization"
-                                        />
-                                    </div>
-                                </>
-                            )}
-
-                            <button
-                                type="submit"
-                                disabled={loading || (mode === 'join' && !houseKey)}
-                                className="auth-flow-primary-v25 w-full"
-                            >
-                                {loading ? <Loader2 className="h-4 w-4 animate-spin" /> : <ArrowRight className="h-4 w-4" />}
-                                {loading ? t('google_house_select.processing') : (mode === 'create' ? t('google_house_select.submit_create') : t('google_house_select.submit_join'))}
-                            </button>
-                        </form>
-                    </div>
-                </section>
-            </main>
+                <AccessMessage>{error}</AccessMessage>
+                <button type="submit" disabled={loading || (mode === 'join' && !houseKey)} className="btn-primary">
+                    {loading ? t('google_house_select.processing') : (mode === 'create' ? t('google_house_select.submit_create') : t('google_house_select.submit_join'))}
+                </button>
+            </form>
 
             {generatedRecoveryKey && (
                 <RecoveryKeyModal
@@ -201,6 +101,6 @@ export default function GoogleHouseSelect() {
                     onConfirm={() => navigate('/')}
                 />
             )}
-        </div>
+        </AccessShell>
     );
 }

@@ -83,7 +83,16 @@
             "box": "Igbe",
             "no_box": "Ọ dịghị igbe",
             "box_help": "Nye ihe a otu igbe. Mgbe enyere ya, ọ ga-eso ebe echekwara nke igbe.",
-            "box_location_title": "A ga-eji ebe igbe mee ihe"
+            "box_location_title": "A ga-eji ebe igbe mee ihe",
+            "error_date": "Dee ụbọchị ahụ dị ka ụbọchị.ọnwa.afọ.",
+            "error_price": "Dee ọnụahịa dị ka ọnụọgụ nwere ọ bụghị karịa ntụpọ abụọ.",
+            "error_currency": "Dee koodu ego ahụ.",
+            "error_warranty_start": "Tinye ụbọchị akwụkwọ nkwa bidoro ma ọ bụ ụbọchị akwụkwọ ọnụahịa.",
+            "error_warranty_duration": "Tinye ogologo oge akwụkwọ nkwa ahụ.",
+            "date_format": "ỤỤ.ỌỌ.AAAA",
+            "pick_date": "họrọ na kalenda",
+            "invoice_warranty": "Akwụkwọ ọnụahịa na nkwa",
+            "file_limit": "PDF, onyonyo ma ọ bụ ederede, ruo 10 MB"
         },
         "messages": {
             "quick_add_success": "✓ \"{{barcode}}\" etinyela ngwa ngwa - ị nwere ike ịgbanwe ya mgbe e mesịrị",
@@ -149,6 +158,15 @@
             "upload_error": "Enweghị ike bulite faịlụ.",
             "delete_error": "Enweghị ike ihichapụ faịlụ.",
             "delete_confirm": "Ị ga-ehichapụ faịlụ a?"
+        },
+        "quick": {
+            "title": "Tinye ngwa ngwa",
+            "open": "Ọ karịrị otu? Tinye ha ngwa ngwa",
+            "placeholder": "Batrị x4",
+            "photos": "Foto",
+            "hint": "Ị nwere ike ịmado ndepụta niile, ma ọ bụ họrọ ọtụtụ foto ma nye ha aha n'otu n'otu.",
+            "added": "Etinyere: {{count}}",
+            "failed": "Echekwaghị"
         }
     },
     "common": {
@@ -210,7 +228,9 @@
         "record_count": "{{count}} ndekọ",
         "copied": "Copied",
         "print_copy_link": "Copy link",
-        "print_launcher_hint": "No print dialog opened? The app window may not support printing. Copy this page link and open it in your browser to print or save as PDF."
+        "print_launcher_hint": "No print dialog opened? The app window may not support printing. Copy this page link and open it in your browser to print or save as PDF.",
+        "move": "Bugharịa",
+        "undo": "Megharịa"
     },
     "auth": {
         "login": {
@@ -490,12 +510,12 @@
             "contains_email": "Paswọọdụ agaghị enwe ozi email gị"
         },
         "account_locked": "Nnwale nbanye zuru oke. Biko gbalịa ọzọ n'ime {{minutes}} nkeji.",
-        "password_guidance_v270": "Paswọọdụ ga-adịkwa ma ọ dịkarịa ala mkpụrụedemede {{min}} ogologo · 12+ ★"
+        "password_guidance_v270": "Opekata mpe mkpụrụedemede {{min}}. A na-atụ aro {{recommended}} ma ọ bụ karịa; enyere ohere ịhapụ oghere."
     },
     "navigation": {
-        "home": "n'ụlọ",
-        "inventory": "na ebe a na-agbazinye ego",
-        "rooms": "Ụlọ",
+        "home": "Ụlọ",
+        "inventory": "Ndepụta Ngwa",
+        "rooms": "Ime Ụlọ",
         "categories": "Ụdị",
         "settings": "Ntọala",
         "new_item": "Ihe Ọhụrụ",
@@ -504,7 +524,7 @@
         "logout": "Pụọ na akaụntụ",
         "menu": "Ọrụ",
         "personal_vault": "Akpa Nke Onye",
-        "borrow_requests": "mgbazinye ego",
+        "borrow_requests": "Mgbazinye",
         "scan_item_qr": "QR Ihe",
         "logout_aria": "Pụọ na akaụntụ gị",
         "logout_title": "Ị chọrọ ịpụ?",
@@ -545,7 +565,7 @@
             "empty": "Enweghị ihe agbakwunye ugbu a"
         },
         "rooms": {
-            "title": "Ụlọ",
+            "title": "Ime Ụlọ",
             "manage": "Jikwaa"
         },
         "quick_actions": {
@@ -560,7 +580,7 @@
             "title": "Ụlọ",
             "description_ready": "Chọọ ihe ị nwere n'ụlọ ahịa gị, nyochaa ihe ọhụụ e tinyere, ma mee ngwa ngwa na ọrụ ọzọ.",
             "description_empty": "Malite ịmepụta ndekọ ụlọ dị jụụ, nke a pụrụ ịchọta site na otu ebe doro anya.",
-            "loading_description": "Na-eme atụmatụ ihe ị ga-ahụ n'ụlọ gị. Ihe ọhụụ na nchọgharị ngwa ga-apụta n’oge na-adịghị anya."
+            "loading_description": "Anyị na-akwado nleba anya ụlọ gị."
         },
         "top_bar": {
             "beta": "Beta",
@@ -646,7 +666,7 @@
         "search_item": "Chọọ ihenhọrọ",
         "alerts": {
             "expired_title": "Ihe Agwụla Oge Ha!",
-            "expired_desc": "Enwere {{count}} ihe agwụla oge na ihe ndị ị nwere. Biko lelee ha maka nchedo gị.",
+            "expired_desc": "Ihe oge ha gafeworo: {{count}}.",
             "view_items": "Lee Ihe",
             "maintenance_title": "Ọrụ Nlekọta Gọrọ Ọgwụ!",
             "maintenance_desc": "Enwere {{count}} ọrụ nlekọta gọrọ ọgwụ. Mee nlekọta iji gbasaa ndụ ngwaọrụ gị.",
@@ -856,7 +876,7 @@
             "preview_categories": "Ụdị",
             "preview_items": "Ihe",
             "preview_locations": "Ebe",
-            "preview_rooms": "Ụlọ",
+            "preview_rooms": "Ime Ụlọ",
             "skipped_borrows": "{{count}} ndekọ ịrịba ego dị adị agaghị ewere.",
             "skipped_categories": "{{count}} ụdị dị adị a gaghị ewere.",
             "skipped_items": "{{count}} ihe ndị dị adị tọgburu.",
@@ -871,7 +891,12 @@
             "skipped_boxes": "Igbe {{count}} dị adị e mechara tufuo.",
             "preview_maintenance": "Ọrụ mmezi",
             "skipped_maintenance": "Ọrụ mmezi {{count}} dị adị ka a wụfere.",
-            "restored_maintenance": "Eweghachiri ọrụ mmezi {{count}}."
+            "restored_maintenance": "Eweghachiri ọrụ mmezi {{count}}.",
+            "restore_row": "Weghachi site na nkwado ndabere",
+            "restore_row_detail": "A na-edebe ndekọ ndị dị ugbu a, a na-agbakwunye ndị na-efu efu.",
+            "choose_file": "Họrọ faịlụ",
+            "open_log": "Lee",
+            "unlock_failed": "Nkebiokwu nzuzo ezighị ezi, ma ọ bụ faịlụ ahụ emebiela."
         },
         "about": {
             "title": "Banyere Ngwaọrụ",
@@ -980,7 +1005,8 @@
             "revoke_devices_desc": "Wepu ngwaọrụ niile e chetara, chọrọ 2FA na nbanye ọzọ",
             "devices_revoked": "{{count}} ngwaọrụ pụrụ ịtụkwasị obi ewepụrụ",
             "devices_error": "Ọ nweghị ihe ịga nke ọma ịlaghachi ngwaọrụ",
-            "preparing_setup": "Ịkwado nhazi nyocha nyocha gị..."
+            "preparing_setup": "Ịkwado nhazi nyocha nyocha gị...",
+            "confirm_saved_first": "Kwenye na ị chekwara koodu ndị ahụ tupu imechie."
         },
         "danger_zone": {
             "title": "Akaụntụ",
@@ -1003,7 +1029,8 @@
             "security": "Nche",
             "data": "Data",
             "preferences": "Nhọrọ",
-            "about": "Banyere"
+            "about": "Banyere",
+            "borrow": "Arịrịọ mbinye"
         },
         "workspace_section": {
             "eyebrow": "Akaụntụ na ụlọ",
@@ -1077,6 +1104,11 @@
             "description": "Lelee akụkọ echekwara nke mgbanwe ihe, mmelite nkwakọba, mgbakwunye, na omume nnukwu.",
             "encrypted_title": "Ejiri nchebe chekwaa ndekọ omume",
             "encrypted_body": "A na-echekwa ihe ọhụrụ nke omume na nkọwa na nke e jikọrọ ọnụ n'ime ndekọ data ma a na-eme decrypt ha naanị maka oge ntọala gị nke na-arụ ọrụ."
+        },
+        "install": {
+            "title": "Wụnye dị ka ngwa",
+            "apple": "Na Safari, pịa Share, wee pịa Add to Home Screen.",
+            "action": "Wụnye"
         }
     },
     "inventory": {
@@ -1241,7 +1273,20 @@
             "item_label": "Nkọwa Ihe"
         },
         "all_boxes": "Igbe niile",
-        "box_filter_label": "Nyochaa site na igbe"
+        "box_filter_label": "Nyochaa site na igbe",
+        "show_results": "Gosi ihe {{count}}",
+        "trash": {
+            "title": "Ndị ehichapụrụ ọhụrụ",
+            "empty": "Enweghị ihe ehichapụrụ ọhụrụ",
+            "note": "Ihe na-anọ ebe a ụbọchị {{count}}, e mesịa ehichapụ ya kpamkpam.",
+            "empty_action": "Hichapụ ha niile",
+            "restore": "Weghachi",
+            "restore_error": "Enweghị ike iweghachi ihe ahụ",
+            "purge": "Hichapụ kpamkpam",
+            "purge_confirm": "A ga-ehichapụkwa foto na faịlụ ndị agbakwunyere. Enweghị ike imegharị nke a.",
+            "deleted_one": "Ehichapụla {{name}}",
+            "deleted_many": "Ihe ehichapụrụ: {{count}}"
+        }
     },
     "categories": {
         "title": "Ụdị",
@@ -1291,10 +1336,32 @@
         "update_error": "Agaghị emebata udi",
         "color_required": "Agba ga-adị n'usoro #RRGGBB",
         "empty_description": "Mepụta ole na ole nke ụdị iji mee ka ihe ọhụrụ soro usoro ahụ ahụ ma dị mfe ileba anya mgbe e mesịrị.",
-        "empty_title": "Enweghị ụdị ọbụla ugbu a"
+        "empty_title": "Enweghị ụdị ọbụla ugbu a",
+        "icons": {
+            "general": "Izugbe",
+            "kitchen": "Usekwu",
+            "electronics": "Elektrọnịk",
+            "hobbies": "Ihe ntụrụndụ",
+            "furniture": "Arịa ụlọ",
+            "clothing": "Uwe",
+            "books": "Akwụkwọ",
+            "tools": "Ngwa ọrụ",
+            "sports": "Egwuregwu ahụ",
+            "games": "Egwuregwu",
+            "music": "Egwu",
+            "garden": "Ubi",
+            "lighting": "Ọkụ",
+            "appliances": "Ngwa ụlọ",
+            "cleaning": "Nhicha",
+            "repair": "Ndozi",
+            "bags": "Akpa",
+            "health": "Ahụ ike",
+            "kids": "Ụmụaka",
+            "gifts": "Onyinye"
+        }
     },
     "rooms": {
-        "title": "Ụlọ",
+        "title": "Ime Ụlọ",
         "subtitle": "{{count}} ụlọ",
         "new_room": "Ụlọ Ọhụrụ",
         "edit_title": "Dezie Ụlọ",
@@ -1533,7 +1600,11 @@
             "format_hint": "A na-akwado HTML. Dịka ọmụmaatụ: <b>bold</b>, <i>italic</i>, <a href=\"...\">njikọ</a>",
             "from_label": "Onye zitere",
             "load_failed_title": "Ngwa ọrụ email enweghị ike ibudata",
-            "success_title": "Email zigara"
+            "success_title": "Email zigara",
+            "limit_label": "Oke",
+            "recipient": "Onye nnata",
+            "message_label": "Ozi",
+            "limit_reached": "E ruola oke izipu ozi. Nwaa ọzọ n'ime otu nkeji."
         },
         "overview": {
             "email_warning_title": "Ezigbo ozi eletrọnịkị anaghị arụ ọrụ",
@@ -1592,6 +1663,24 @@
                 "system": "Ahụike usoro",
                 "system_body": "{{count}} awa nkwụsị",
                 "storage_chip": "{{count}} MB bulite"
+            },
+            "tab": "Nchịkọta",
+            "facts": {
+                "new_today": "Ọhụrụ taa",
+                "new_week": "Ọhụrụ n'ime ụbọchị 7 gara aga",
+                "locked": "Akpọchiri nbanye",
+                "memberships": "Ndị otu",
+                "join_requests": "Arịrịọ isonye na-echere",
+                "shared": "Ekekọrịtara",
+                "private": "Nke onwe",
+                "lent": "Nọ na mbinye",
+                "server": "Sava",
+                "memory": "Ojiji ebe nchekwa",
+                "uptime": "Oge ọrụ",
+                "hours": "Awa {{value}}",
+                "uploads": "Faịlụ ebugoro",
+                "email_ready": "Adịla njikere",
+                "email_missing": "Edobeghị ya"
             }
         },
         "meta": {
@@ -1624,226 +1713,52 @@
     },
     "landing": {
         "nav": {
-            "login": "Banye",
-            "features": "Atụmatụ",
-            "security": "Nchebe",
-            "details": "Nkọwa"
+            "login": "Banye"
         },
-        "hero": {
-            "title_1": "Jikwaa Ihe niile",
-            "title_2": "N'ime Ụlọ Gị!",
-            "description": "Mee ka ndekọ ihe ụlọ gị bụrụ dijitalụ. Kekọrịta ihe, kpọọ ndị ezinụlọ, ma nweta site n'ebe ọ bụla. Nke oge a, dị nchebe, ma dị mfe iji.",
-            "cta_start": "Bido",
-            "cta_register": "Mee Akaụntụ",
-            "stat_free": "N'efu",
-            "stat_access": "Nweta",
-            "free_badge": "Isi mmalite mepere emepe",
-            "badge": "HomeInventory v2.0 bụ ebe a",
-            "cta_explore": "Nyochaa atụmatụ",
-            "cta_login": "banye",
-            "stat_members": "Ụlọ ndị nkekọrịtara",
-            "stat_vault": "Vault nkeonwe"
+        "title": "Mara ebe ihe ọ bụla dị n'ụlọ gị dị.",
+        "lead": "See foto ma họrọ ọnụ ụlọ. Mgbe ịchọrọ igwe igwu oghere, chọọ ya nnọọ.",
+        "start": "Mepụta akaụntụ",
+        "search_label": "Chọọ n'ụlọ nlele ahụ",
+        "search_placeholder": "Nwaa: ihe ma ọ bụ ụlọ",
+        "boxes": {
+            "title": "Lee ihe dị n'ime igbe na-emepeghị ya.",
+            "text": "Mado akara na ya ma jiri ekwentị gị nyochaa ya. Nwaa otu n'ime ndị a.",
+            "scan": "Nyochaa akara ahụ"
         },
-        "features": {
-            "title": "Gịnị mere <1>HomeInventory</1>?",
-            "subtitle": "Ọrụ niile iji mee ka nchịkwa ụlọ dị mfe n'otu ikpo okwu",
-            "items": {
-                "categorize": {
-                    "title": "Kekọrịta Ihe",
-                    "desc": "Hazie ihe niile site n'ụlọ na otu, chọta ihe ịchọrọ n'ime sekọnd ole na ole."
-                },
-                "family": {
-                    "title": "Kpọọ Ezinụlọ na Igodo Ụlọ",
-                    "desc": "Kpọrọ ndị ezinụlọ gị na igodo ụlọ gị pụrụ iche, jikwaa ngwongwo ọnụ."
-                },
-                "access": {
-                    "title": "Ịnweta Site Ebe Ọ bụla",
-                    "desc": "N'ụlọ, n'ọrụ, ma ọ bụ n'ezumike - nweta ngwongwo gị n'ụzọ nchekwa site n'ebe ọ bụla."
-                },
-                "barcode": {
-                    "title": "Tinye Ngwa ngwa na Barcode",
-                    "desc": "Ịkpọ ọkpụkpọ ngwaahịa barọgụ, nkọwa ga-ejikwaghị mechaa."
-                },
-                "security": {
-                    "title": "Nchedo na Nzuzo",
-                    "desc": "Data gị echedoro ma chekwara ya na ntọala nkwa KVKK."
-                },
-                "backup": {
-                    "title": "Nchekwa & Mbupụ",
-                    "desc": "Chekwaa ngwongwo gị na JSON format, weghachite mgbe ọ bụla ịchọrọ."
-                }
-            }
+        "loans": {
+            "title": "Cheta onye ji ya.",
+            "text": "Dee onye biiri ya na mgbe ọ ga-alaghachi. Ị ga-enweta ncheta ma ụbọchị ahụ gafee."
         },
-        "cta_bottom": {
-            "title": "Malite Iji Ugbu a!",
-            "description": "Wepụta akaụntụ efu ma dijitalụ ngwongwo ụlọ gị. Debanye aha na-ewe naanị sekọnd ole na ole.",
-            "button": "Banye"
+        "vault": {
+            "title": "Naanị gị nwere ike ịgụ ụlọ nchekwa gị.",
+            "text": "A na-ezochi ya na ngwaọrụ gị. Ihe naanị sava na-ahụ bụ mkpụrụedemede na-enweghị isi.",
+            "you": "Gị",
+            "server": "Sava ahụ",
+            "passport": "Nọmba paspọtụ",
+            "door": "Koodu ụzọ",
+            "wifi": "Okwuntughe Wi-Fi"
         },
-        "footer": {
-            "desc": "Nyere na nchekwa mfe iji dijitalụ ngwongwo ụlọ gị.",
-            "links": "Njikọ Ngwa Ngwa",
-            "contact": "Kpọtụrụ Anyị",
-            "copyright": "© {{year}} {{brandName}}. Ebe niile echekwala ikike."
+        "own": {
+            "title": "Ọ na-arụ ọrụ na kọmputa nke gị.",
+            "text": "Ndekọ gị na-anọnyere gị. N'efu, koodu mepere emepe, enweghị ndebanye aha a na-akwụ ụgwọ.",
+            "download": "Budata ngwa ahụ",
+            "server": "Sava ma ọ bụ NAS",
+            "source": "Koodu isi mmalite"
         },
-        "preview_privacy_notice": "Nlele ngosi: enwereghị data onye ọrụ n’eziokwu egosipụtara.",
-        "sections": {
-            "capabilities": "IKIKE NGWAAHỊA",
-            "capabilities_heading": "Ihe niile ị chọrọ maka ụlọ a na-edozi ya nke ọma.",
-            "security_eyebrow": "Enterprise-ọkwa nche",
-            "security_heading": "Ndụ onwe gị na-anọgide na-abụ nzuzo.",
-            "recovery_setup": "Iweghachite Key Ntọala",
-            "updated": "Emelitere ikpeazụ 2 days ago",
-            "authenticator_required": "Chọrọ Authenticator App",
-            "about": "BANYERE",
-            "workflow": "ỌRỤ ỤLỌ",
-            "workflow_heading": "Nke a bụ ụzọ dị jụụ iji jikwaa ihe ụlọ gị nwere.",
-            "ready": "DỊ NJIKERE ỊMALITE",
-            "ready_heading": "Wuo usoro ụlọ dị jụụ, nke a haziri ahazi nke ọma.",
-            "hero_vault_caption": "Ezoro ezo na nchebe",
-            "security_status": "Na-arụsi ọrụ ike"
-        },
-        "about": {
-            "headline": "Sistemụ mepere emepe, ọtụtụ asụsụ, usoro nchekwa-mbụ maka ijikwa ngwaahịa ụlọ gị.",
-            "description": "HomeInventory abụghị naanị interface a na-egbuke egbuke; ọ bụ usoro bara uru nke e wuru maka iji ya eme ihe kwa ụbọchị, site na barcode na QR na-aga na ịkekọrịta ọtụtụ ụlọ, mgbazinye, Personal Vault, na ndabere."
-        },
-        "homeinventory": {
-            "hero": {
-                "statement": "Mata ihe ị nwere. Chọta ya na-enweghị mgbochi.",
-                "statementAccent": "Ngwa ndị e kesara n'ụlọ. Ọnụ akụ nkeonwe maka gị naanị.",
-                "description": "Chekwaa ihe, nkwenye, akwụkwọ dị mkpa, na ịtọ ntị na ị were ya n'otu ebe dị jụụ. Lee ihe ụlọ gị nwere n'ihu anya.",
-                "primaryCta": "Malite n'efu",
-                "secondaryCta": "Lee Ngwaahịa",
-                "trustSignal": "Atụ aro eruba: akaụntụ • ụlọ • ụlọ na otu • ihe • ndabere",
-                "searchPlaceholder": "Chọọ ihe, ụlọ, ma ọ bụ koodu akara"
-            },
-            "heroInventoryRows": [
-                {
-                    "name": "Igwe ọkụ ikuku",
-                    "meta": "Ụlọ kichin • Nkwenye 08/2028",
-                    "state": null
-                },
-                {
-                    "name": "Setịpụ mgbawa",
-                    "meta": "Kabineti nchekwa • Ngwa 14",
-                    "state": "Ewere ya"
-                },
-                {
-                    "name": "Ngwaọrụ mesh",
-                    "meta": "Igbe telivishọn • Network node",
-                    "state": null
-                },
-                {
-                    "name": "Igodo ámá nchekwa",
-                    "meta": "Igbe ntinye",
-                    "state": null
-                },
-                {
-                    "name": "PDF nkwenye boiler",
-                    "meta": "Akwụkwọ • PDF etinyere",
-                    "state": null
-                },
-                {
-                    "name": "Nzacha HEPA",
-                    "meta": "Ụlọ ụmụaka • Dochie 11/2026",
-                    "state": null
-                }
-            ],
-            "features": {
-                "eyebrow": "GỊ NNA-ANYỊ HOMEINVENTORY",
-                "heading": "Ịma ihe ị nwere na-eme ka ndụ ụlọ dị mfe ịchịkwa.",
-                "description": "Ndepụta ekerịrị na-eme ka azụmahịa kwa ụbọchị doo anya, ebe Ngwugwu Onwe na-echekwa akwụkwọ nzuzo nke anya."
-            },
-            "productLanes": [
-                {
-                    "eyebrow": "Ngwaahịa ekerịrị",
-                    "title": "Hụ ihe dị na ụlọ gị n'ọnọdụ doro anya.",
-                    "description": "Hazie ihe site na ime ụlọ, tinye nkwa na nkwupụta, ma chọta ihe ịchọrọ n’ime sekọnd ole na ole.",
-                    "signal": "Ojiji kwa ụbọchị",
-                    "metric": "Nchọgharị ngwa ngwa",
-                    "note": "Ụlọ • ụdị ihe • nkwupụta nkwa"
-                },
-                {
-                    "eyebrow": "Nlekọta mbinye",
-                    "title": "Mara mgbe niile onye nwere ihe n'ụlọ.",
-                    "description": "Ihe e bu ụzọ ere ka nọgide na ndekọ, ka ihe ọ bụla ghara ida.",
-                    "signal": "Ojiji nke mmadụ niile",
-                    "metric": "Nkọwa akụkọ doro anya",
-                    "note": "Ndị otu ụlọ • akụkọ mbinye • nlekọta onye nhicha"
-                },
-                {
-                    "eyebrow": "Igwe nchekwa nke onwe",
-                    "title": "Paspọtụ, akwụkwọ ikike, na koodu anaghị apụta na nchọcha nke a na-ekekọrịta.",
-                    "description": "Akwụkwọ ndekọ dị nro na-anọ naanị gị na anaghị etinye ya na ndepụta kwa ụbọchị.",
-                    "signal": "Akwụkwọ ndekọ nke onye nwere onwe",
-                    "metric": "Ọ bụ gị naanị ka ị nwere ike ịhụ ha",
-                    "note": "Akwụkwọ • koodu nbanye • edemede onwe"
-                }
-            ],
-            "security": {
-                "eyebrow": "JIRI YA NA NKWADO",
-                "heading": "Nchọcha a na-ekekọrịta ejighị aka rute akwụkwọ ndekọ nke onye nwere onwe.",
-                "description": "Ụlọ nchekwa onwe na-anọghị na ngwongwo a na-ekekọrịta ma chebe ya site n’ichekwa akaụntụ nwere usoro dị iche iche.",
-                "bullets": [
-                    "Ebe dị nro na-achịkwa iche ma echekwa nke ọma.",
-                    "Chebe nbanye site na 2FA, koodu ndabere, na ngwaọrụ a tụkwasịrị obi."
-                ]
-            },
-            "about": {
-                "eyebrow": "Ị NA-ACHỊ KWURU",
-                "heading": "HomeInventory arụpụtara ka ọ bụrụ nke dị jụụ, bara uru, na nke nwere ntụkwasị obi n’ụbọchị kwa.",
-                "description": "Ihe kacha mkpa bụ inyere gị mara ihe ị nwere ma nweta ozi kwesịrị ekwesị ngwa ngwa. Nchekwa teknụzụ na-adị mgbe niile, ma ọ naghị achọ ịchị akụkọ ahụ.",
-                "pills": [
-                    "Create account",
-                    "Ojiji ezinụlọ kesara",
-                    "Nchọgharị ngwa ngwa",
-                    "Akpaonwe"
-                ],
-                "strips": [
-                    {
-                        "title": "Create the first account",
-                        "description": "Ihe niile bụ n'efu ugbu a; ị nwere ike iji atụmatụ niile nke HomeInventory enweghị ịkwụ ụgwọ.",
-                        "number": "01"
-                    },
-                    {
-                        "title": "Usoro ezinụlọ kesara",
-                        "description": "Ndị ezinụlọ nwere ike ịhụ ma lekọta otu ihe onwunwe ezinụlọ ahụ ọnụ.",
-                        "number": "02"
-                    },
-                    {
-                        "title": "Akwụkwọ na nkwa",
-                        "description": "Debe risiti, nkọwa nkwa, na ihe edepụtara ọrụ nso kwa ihe.",
-                        "number": "03"
-                    },
-                    {
-                        "title": "Ihe ndekọ onwe onye na-adị iche",
-                        "description": "Ozi dị nkenke na-apụ n’azụ ndepụta e kewara ma na-anọ naanị gị ka ị hụ ya.",
-                        "number": "04"
-                    }
-                ],
-                "advanced": {
-                    "eyebrow": "Nkowa teknụzụ",
-                    "title": "O doro anya site na imewe, nwayọọ n’azụ ndabere.",
-                    "description": "Maka onye ọ bụla na-eche banyere nrụpụta dị n'okpuru, HomeInventory ka na-echekwa isi ihe ya dị n'efu, ikikere MIT, na nhazi onwe ya dị ka nkọwa nkwado.",
-                    "link": "Lee nkọwa teknụzụ na GitHub"
-                }
-            },
-            "cta": {
-                "eyebrow": "MALITE TAA",
-                "heading": "Mepụta ụlọ gị mbụ. Tinye ihe gị mbụ.",
-                "description": "Ịmalite bụ n'efu, ọ na-ewe naanị nkeji ole na ole dị jụụ iji wuo usoro ụlọ doro anya karịa."
-            },
-            "security_panel": {
-                "eyebrow": "Nweta n'ime oke",
-                "title": "A naghị egosi ndekọ onwe onye na ndepụta ekeresịrị",
-                "description": "Paspọtụ, akwụkwọ ikike, na koodu nnweta na-anọgide iche na ndenye ekeresịrị. A na-echekwa data ọba akụ na nzuzo.",
-                "vault_scope": "Oke ọba akụ",
-                "identity_docs": "Akwụkwọ njirimara",
-                "identity_docs_meta": "Paspọtụ, IDs",
-                "property_records": "Ndekọ akụ",
-                "property_records_meta": "Akwụkwọ ikike, akwụkwọ nkwekọrịta",
-                "access_codes": "Koodu nnweta",
-                "access_codes_meta": "Okwuntughe, PIN"
-            }
+        "end": "Jiri otu ọnụ ụlọ bido.",
+        "demo": {
+            "drill": "Igwe igwu oghere na-enweghị waya",
+            "camera": "Igwefoto",
+            "plant": "Osisi sansevieria",
+            "headphones": "Ekweisi",
+            "kettle": "Ketulu",
+            "guitar": "Gita akụstik",
+            "suitcase": "Akpati njem",
+            "lamp": "Oriọna tebụl",
+            "radio": "Redio",
+            "books": "Akwụkwọ isi nri",
+            "mug": "Iko",
+            "bottle": "Mmanụ oliv"
         }
     },
     "intro": {
@@ -1939,7 +1854,8 @@
         "local_not_found": "Ọ dịghị na ngwaahịa gị",
         "local_not_found_msg": "Ị nwere ike iji akara koodu ahụ dị ka ọ dị ma ọ bụ họrọ ịchọ ngwaahịa n'ịntanetị.",
         "search_online": "Chọọ n'ịntanetị",
-        "online_search_privacy": "Ọchụchọ ịntanetị ga-elele ọdụ data ngwaahịa ọha maka koodu mkpọchi a."
+        "online_search_privacy": "Ọchụchọ ịntanetị ga-elele ọdụ data ngwaahịa ọha maka koodu mkpọchi a.",
+        "torch": "Ọkụ aka"
     },
     "item_qr": {
         "hint_mobile": "📱 Nyochaa QR koodu a na ekwentị gị iji nweta ihe ahụ ngwa ngwa",
@@ -2487,7 +2403,8 @@
         "joined": "N'ihi ya, ị ga-esonye n'ụlọ ahụ.",
         "invalid_key": "Igodo ụlọ na-abaghị uru",
         "members_loaded": "Ndị otu ụlọ na-ebu ibu",
-        "key_copied": "Igodo ụlọ depụtaghachiri"
+        "key_copied": "Igodo ụlọ depụtaghachiri",
+        "unplaced": "Enwebeghị ụlọ"
     },
     "errors": {
         "generic": "Ndehie mere",
@@ -2667,7 +2584,8 @@
             "has_tasks": "{{count}} Kazi",
             "new_item_warning_title": "Kitu Hifadhi Kinangoja",
             "new_item_warning_desc": "Lazima uweke kitu hiki kwanza ili kuongeza ratiba ya matengenezo.",
-            "manage_desc": "Simamia ratiba za matengenezo kwa kifaa au kitu hiki."
+            "manage_desc": "Simamia ratiba za matengenezo kwa kifaa au kitu hiki.",
+            "frequency_hint": "Hapụ ya efu maka ọrụ a na-eme otu ugboro"
         },
         "fields": {
             "task_name": "Jina la Kazi",
@@ -2687,7 +2605,8 @@
         },
         "detail_card_desc": "Ufuatiliaji wa matengenezo ya mara kwa mara au ya mara moja uliopangwa kwa kipengele hiki.",
         "no_tasks": "Hakuna kazi za matengenezo zilizopangwa kwa kipengele hiki.",
-        "confirm_delete": "Kazi hii itafutwa. Una uhakika?"
+        "confirm_delete": "Kazi hii itafutwa. Una uhakika?",
+        "group_planned": "Akwadoro"
     },
     "error_boundary": {
         "title": "E nwere ihe chọrọ ume ọhụrụ",
@@ -2719,7 +2638,8 @@
             "box_updated": "Igbe emelitere",
             "box_archived": "Igbe echedoro",
             "box_restored": "Igbe weghachiri",
-            "box_deleted": "E wepụrụ igbe"
+            "box_deleted": "E wepụrụ igbe",
+            "item_restored": "Eweghachila ihe ahụ"
         },
         "box": "Igbe",
         "box_with_id": "Igbe #{{id}}"
@@ -2767,7 +2687,9 @@
             "borrow_close_title": "Nloghachi nke e ji akọ ụgwọ ga-adị n'oge na-adịghị anya",
             "date_body": "{{item}}: {{date}}",
             "remaining_body": "{{item}}: ụbọchị {{count}} fọdụrụ ({{date}})"
-        }
+        },
+        "group_urgent": "Ọ dị ngwa",
+        "group_next": "Nke na-esonụ"
     },
     "service": {
         "title": "Ụlọ ọrụ Ọrụ na Nchekwa",
@@ -3051,5 +2973,29 @@
             "unknown_origin": "Passkey adịghị na adreesị a.",
             "unsupported_browser": "Ihe nchọgharị a anaghị akwado passkey."
         }
+    },
+    "home": {
+        "title": "Ụlọ m",
+        "attention": "Chọrọ nlele",
+        "running_low": "Na-agwụ agwụ"
+    },
+    "palette": {
+        "title": "Chọọ",
+        "placeholder": "Chọọ ihe, ụlọ ma ọ bụ peeji",
+        "recent": "Ndị etinyere n'oge na-adịbeghị anya",
+        "show_all": "Gosi nsonaazụ niile",
+        "actions": "Omume",
+        "add_named": "Tinye “{{name}}”",
+        "pages": "Peeji"
+    },
+    "offline": {
+        "title": "Enweghị njikọ",
+        "body": "Enweghị ike iru sava {{brandName}} gị. Ọ ga-emepe n'onwe ya mgbe njikọ lọghachiri."
+    },
+    "report": {
+        "title": "Akụkọ uru",
+        "covered": "Ihe nwere ọnụahịa: {{priced}} / {{total}}",
+        "csv": "Mpempe akwụkwọ",
+        "unpriced": "Enwebeghị ọnụahịa"
     }
 }

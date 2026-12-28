@@ -1,41 +1,48 @@
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useId, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { X } from 'lucide-react';
+import ModalDialog from './ModalDialog';
 
 const EMPTY_OPTIONS: any[] = [];
 
-interface DialogShellProps {
+interface BorrowFormDialogProps {
     title: string;
     subtitle?: string;
+    submitLabel: string;
+    submitting: boolean;
+    submitDisabled?: boolean;
+    danger?: boolean;
     children: React.ReactNode;
     onClose: () => void;
+    onSubmit: (event: React.FormEvent) => void;
 }
 
-function DialogShell({ title, subtitle, children, onClose }: DialogShellProps) {
+function BorrowFormDialog({ title, subtitle, submitLabel, submitting, submitDisabled = false, danger = false, children, onClose, onSubmit }: BorrowFormDialogProps) {
     const { t } = useTranslation();
-
+    const formId = useId();
     return (
-        <div className="fixed inset-0 z-60 flex items-center justify-center bg-black/55 p-4 backdrop-blur-xs" onClick={onClose}>
-            <div
-                className="app-modal-dialog w-full max-w-lg overflow-hidden"
-                onClick={(event) => event.stopPropagation()}
-            >
-                <div className="flex items-start justify-between gap-4 border-b border-(--hi-border) px-6 py-5">
-                    <div>
-                        <h2 className="text-xl font-semibold text-(--hi-text)">{title}</h2>
-                        {subtitle && <p className="mt-1 text-sm text-(--hi-text-soft)">{subtitle}</p>}
-                    </div>
-                    <button
-                        type="button"
-                        onClick={onClose}
-                        aria-label={t('common.close', { defaultValue: 'Kapat' }) || undefined}
-                        className="rounded-xl p-2 text-(--hi-text-soft) transition-colors hover:bg-(--hi-panel-muted) hover:text-(--hi-text)"
-                    >
-                        <X className="w-5 h-5" />
-                    </button>
-                </div>
-                <div className="px-6 py-5">{children}</div>
-            </div>
+        <ModalDialog
+            isOpen
+            title={title}
+            description={subtitle}
+            onClose={onClose}
+            footer={(
+                <>
+                    <button type="button" onClick={onClose} className="btn-secondary" disabled={submitting}>{t('common.cancel')}</button>
+                    <button type="submit" form={formId} className={danger ? 'btn-danger' : 'btn-primary'} disabled={submitting || submitDisabled}>{submitLabel}</button>
+                </>
+            )}
+        >
+            <form id={formId} onSubmit={onSubmit} noValidate className="stack">{children}</form>
+        </ModalDialog>
+    );
+}
+
+function Field({ label, hint, error, children }: { label: string; hint?: string; error?: string; children: React.ReactNode }) {
+    return (
+        <div className="grid gap-1.5">
+            <label className="field"><span className="field-label">{label}</span>{children}</label>
+            {error && <p className="field-error">{error}</p>}
+            {hint && <p className="field-hint">{hint}</p>}
         </div>
     );
 }
@@ -126,157 +133,150 @@ export function BorrowItemDialog({
     };
 
     return (
-        <DialogShell
+        <BorrowFormDialog
             title={t('inventory.borrow.dialog_lend_title')}
             subtitle={t('inventory.borrow.dialog_lend_subtitle', { item: item.name }) || ''}
             onClose={onClose}
+            onSubmit={handleSubmit}
+            submitting={submitting}
+            submitLabel={submitting ? t('inventory.borrow.submitting_lend') : t('inventory.borrow.lend')}
         >
-            <form onSubmit={handleSubmit} noValidate className="flex flex-col gap-y-4">
-                <div className="grid grid-cols-1 gap-3 sm:grid-cols-3">
+            <div role="tablist" aria-label={t('inventory.borrow.borrower_member')} className="segmented w-full">
+                {(['member', 'site_member', 'external'] as const).map((type) => (
                     <button
+                        key={type}
                         type="button"
-                        onClick={() => setFormData((prev) => ({ ...prev, borrower_type: 'member' }))}
-                        className={`rounded-2xl border px-4 py-3 text-sm font-medium transition-colors ${formData.borrower_type === 'member'
-                            ? 'border-(--hi-border-strong) bg-(--hi-accent-soft) text-(--hi-accent)'
-                            : 'border-(--hi-border) text-(--hi-text-soft) hover:bg-(--hi-panel-muted)'
-                            }`}
-                        disabled={selectableMembers.length === 0}
+                        role="tab"
+                        aria-selected={formData.borrower_type === type}
+                        className="disabled:opacity-40"
+                        disabled={type === 'member' && selectableMembers.length === 0}
+                        onClick={() => setFormData((prev) => ({ ...prev, borrower_type: type }))}
                     >
-                        {t('inventory.borrow.member')}
+                        {t(`inventory.borrow.${type}`)}
                     </button>
-                    <button
-                        type="button"
-                        onClick={() => setFormData((prev) => ({ ...prev, borrower_type: 'site_member' }))}
-                        className={`rounded-2xl border px-4 py-3 text-sm font-medium transition-colors ${formData.borrower_type === 'site_member'
-                            ? 'border-(--hi-border-strong) bg-(--hi-accent-soft) text-(--hi-accent)'
-                            : 'border-(--hi-border) text-(--hi-text-soft) hover:bg-(--hi-panel-muted)'
-                            }`}
-                    >
-                        {t('inventory.borrow.site_member')}
-                    </button>
-                    <button
-                        type="button"
-                        onClick={() => setFormData((prev) => ({ ...prev, borrower_type: 'external' }))}
-                        className={`rounded-2xl border px-4 py-3 text-sm font-medium transition-colors ${formData.borrower_type === 'external'
-                            ? 'border-(--hi-border-strong) bg-(--hi-accent-soft) text-(--hi-accent)'
-                            : 'border-(--hi-border) text-(--hi-text-soft) hover:bg-(--hi-panel-muted)'
-                            }`}
-                    >
-                        {t('inventory.borrow.external')}
-                    </button>
-                </div>
+                ))}
+            </div>
 
-                {formData.borrower_type === 'member' ? (
-                    <div>
-                        <label className="block text-sm font-medium text-slate-700 dark:text-slate-300 mb-2">
-                            {t('inventory.borrow.borrower_member')}
-                        </label>
-                        <select
-                            value={formData.borrower_user_id}
-                            onChange={(event) => setFormData((prev) => ({ ...prev, borrower_user_id: event.target.value }))}
-                            className="input-field"
-                            required
-                        >
-                            <option value="">{t('common.select')}</option>
-                            {selectableMembers.map((member) => (
-                                <option key={member.id} value={member.id}>
-                                    {member.username}
-                                </option>
-                            ))}
-                        </select>
-                        {selectableMembers.length === 0 && (
-                            <p className="mt-2 text-xs text-amber-600 dark:text-amber-400">
-                                {t('inventory.borrow.no_members')}
-                            </p>
-                        )}
-                    </div>
-                ) : formData.borrower_type === 'site_member' ? (
-                    <div>
-                        <label className="block text-sm font-medium text-slate-700 dark:text-slate-300 mb-2">
-                            {t('inventory.borrow.site_member_identifier')}
-                        </label>
+            {formData.borrower_type === 'member' ? (
+                <Field label={t('inventory.borrow.borrower_member')} error={selectableMembers.length === 0 ? t('inventory.borrow.no_members') : undefined}>
+                    <select
+                        value={formData.borrower_user_id}
+                        onChange={(event) => setFormData((prev) => ({ ...prev, borrower_user_id: event.target.value }))}
+                        className="input-field"
+                        required
+                    >
+                        <option value="">{t('common.select')}</option>
+                        {selectableMembers.map((member) => (
+                            <option key={member.id} value={member.id}>
+                                {member.username}
+                            </option>
+                        ))}
+                    </select>
+                </Field>
+            ) : formData.borrower_type === 'site_member' ? (
+                <Field label={t('inventory.borrow.site_member_identifier')} hint={t('inventory.borrow.site_member_privacy_hint')}>
+                    <input
+                        type="text"
+                        value={formData.borrower_identifier}
+                        onChange={(event) => setFormData((prev) => ({ ...prev, borrower_identifier: event.target.value }))}
+                        className="input-field"
+                        placeholder={t('inventory.borrow.site_member_identifier_placeholder') || ''}
+                        autoCapitalize="none"
+                        autoComplete="off"
+                        spellCheck={false}
+                        required
+                    />
+                </Field>
+            ) : (
+                <>
+                    <Field label={t('inventory.borrow.borrower_name')}>
                         <input
                             type="text"
-                            value={formData.borrower_identifier}
-                            onChange={(event) => setFormData((prev) => ({ ...prev, borrower_identifier: event.target.value }))}
+                            value={formData.borrower_name}
+                            onChange={(event) => setFormData((prev) => ({ ...prev, borrower_name: event.target.value }))}
                             className="input-field"
-                            placeholder={t('inventory.borrow.site_member_identifier_placeholder') || ''}
-                            autoCapitalize="none"
-                            autoComplete="off"
-                            spellCheck={false}
+                            placeholder={t('inventory.borrow.borrower_name_placeholder') || ''}
                             required
                         />
-                        <p className="mt-2 text-xs text-slate-500 dark:text-slate-400">
-                            {t('inventory.borrow.site_member_privacy_hint')}
-                        </p>
-                    </div>
-                ) : (
-                    <>
-                        <div>
-                            <label className="block text-sm font-medium text-slate-700 dark:text-slate-300 mb-2">
-                                {t('inventory.borrow.borrower_name')}
-                            </label>
-                            <input
-                                type="text"
-                                value={formData.borrower_name}
-                                onChange={(event) => setFormData((prev) => ({ ...prev, borrower_name: event.target.value }))}
-                                className="input-field"
-                                placeholder={t('inventory.borrow.borrower_name_placeholder') || ''}
-                                required
-                            />
-                        </div>
-                        <div>
-                            <label className="block text-sm font-medium text-slate-700 dark:text-slate-300 mb-2">
-                                {t('inventory.borrow.borrower_contact')}
-                            </label>
-                            <input
-                                type="text"
-                                value={formData.borrower_contact}
-                                onChange={(event) => setFormData((prev) => ({ ...prev, borrower_contact: event.target.value }))}
-                                className="input-field"
-                                placeholder={t('inventory.borrow.borrower_contact_placeholder') || ''}
-                            />
-                        </div>
-                        <p className="text-xs text-slate-500 dark:text-slate-400">
-                            {t('inventory.borrow.external_privacy_hint')}
-                        </p>
-                    </>
-                )}
+                    </Field>
+                    <Field label={t('inventory.borrow.borrower_contact')}>
+                        <input
+                            type="text"
+                            value={formData.borrower_contact}
+                            onChange={(event) => setFormData((prev) => ({ ...prev, borrower_contact: event.target.value }))}
+                            className="input-field"
+                            placeholder={t('inventory.borrow.borrower_contact_placeholder') || ''}
+                        />
+                    </Field>
+                    <p className="field-hint">
+                        {t('inventory.borrow.external_privacy_hint')}
+                    </p>
+                </>
+            )}
 
-                <div>
-                    <label className="block text-sm font-medium text-slate-700 dark:text-slate-300 mb-2">
-                        {t('inventory.borrow.due_date')}
-                    </label>
-                    <input
-                        type="date"
-                        value={formData.due_date}
-                        onChange={(event) => setFormData((prev) => ({ ...prev, due_date: event.target.value }))}
-                        className="input-field"
-                    />
-                </div>
+            <Field label={t('inventory.borrow.due_date')}>
+                <input
+                    type="date"
+                    value={formData.due_date}
+                    onChange={(event) => setFormData((prev) => ({ ...prev, due_date: event.target.value }))}
+                    className="input-field"
+                />
+            </Field>
 
-                <div>
-                    <label className="block text-sm font-medium text-slate-700 dark:text-slate-300 mb-2">
-                        {t('inventory.borrow.note')}
-                    </label>
-                    <textarea
-                        value={formData.note}
-                        onChange={(event) => setFormData((prev) => ({ ...prev, note: event.target.value }))}
-                        className="input-field min-h-[110px] resize-none"
-                        placeholder={t('inventory.borrow.note_placeholder') || ''}
-                    />
-                </div>
+            <Field label={t('inventory.borrow.note')}>
+                <textarea
+                    value={formData.note}
+                    onChange={(event) => setFormData((prev) => ({ ...prev, note: event.target.value }))}
+                    className="input-field"
+                    placeholder={t('inventory.borrow.note_placeholder') || ''}
+                />
+            </Field>
+        </BorrowFormDialog>
+    );
+}
 
-                <div className="flex justify-end gap-3 pt-2">
-                    <button type="button" onClick={onClose} className="btn-secondary px-5 py-3" disabled={submitting}>
-                        {t('common.cancel')}
-                    </button>
-                    <button type="submit" className="btn-primary px-5 py-3 disabled:opacity-60" disabled={submitting}>
-                        {submitting ? t('inventory.borrow.submitting_lend') : t('inventory.borrow.lend')}
-                    </button>
-                </div>
-            </form>
-        </DialogShell>
+interface ReturnDialogProps {
+    itemName: string;
+    borrowerReturn: boolean;
+    counterpart: string;
+    submitting: boolean;
+    onClose: () => void;
+    onSubmit: (data: any) => Promise<any> | void;
+}
+
+function ReturnDialog({ itemName, borrowerReturn, counterpart, submitting, onClose, onSubmit }: ReturnDialogProps) {
+    const { t } = useTranslation();
+    const [returnNote, setReturnNote] = useState('');
+    const side = borrowerReturn ? 'borrower' : 'lender';
+
+    const handleSubmit = async (event: React.FormEvent) => {
+        event.preventDefault();
+        try {
+            await onSubmit({ return_note: returnNote });
+        } catch {
+            // Parent already surfaces the error message.
+        }
+    };
+
+    return (
+        <BorrowFormDialog
+            title={t(`borrow_requests.dialogs.return_title_${side}`)}
+            subtitle={t(`borrow_requests.dialogs.return_subtitle_${side}`, { item: itemName })}
+            onClose={onClose}
+            onSubmit={handleSubmit}
+            submitting={submitting}
+            submitLabel={t(submitting ? 'borrow_requests.dialogs.return_submitting' : borrowerReturn ? 'borrow_requests.actions.mark_delivered' : 'borrow_requests.actions.mark_received')}
+        >
+            <p>{t(`borrow_requests.dialogs.return_target_${side}`, { name: counterpart })}</p>
+            <Field label={t(`borrow_requests.dialogs.return_note_${side}`)}>
+            <textarea
+                value={returnNote}
+                onChange={(event) => setReturnNote(event.target.value)}
+                className="input-field"
+                placeholder={t(`borrow_requests.dialogs.return_note_placeholder_${side}`)}
+            />
+            </Field>
+        </BorrowFormDialog>
     );
 }
 
@@ -289,79 +289,20 @@ interface ReturnItemDialogProps {
 
 export function ReturnItemDialog({ item, submitting = false, onClose, onSubmit }: ReturnItemDialogProps) {
     const { t } = useTranslation();
-    const [returnNote, setReturnNote] = useState('');
-
-    useEffect(() => {
-        setReturnNote('');
-    }, [item]);
-
-    if (!item) {
-        return null;
-    }
-
-    const handleSubmit = async (event: React.FormEvent) => {
-        event.preventDefault();
-        try {
-            await onSubmit({ return_note: returnNote });
-        } catch {
-            // Parent already surfaces the error message.
-        }
-    };
-
-    const activeBorrow = item.active_borrow || {};
-    const isBorrowerReturn = activeBorrow.role === 'borrower';
-
+    if (!item) return null;
+    const borrow = item.active_borrow || {};
+    const borrowerReturn = borrow.role === 'borrower';
     return (
-        <DialogShell
-            title={isBorrowerReturn
-                ? t('borrow_requests.dialogs.return_title_borrower')
-                : t('borrow_requests.dialogs.return_title_lender')}
-            subtitle={isBorrowerReturn
-                ? t('borrow_requests.dialogs.return_subtitle_borrower', { item: item.name }) || ''
-                : t('borrow_requests.dialogs.return_subtitle_lender', { item: item.name }) || ''}
+        <ReturnDialog
+            itemName={item.name}
+            borrowerReturn={borrowerReturn}
+            counterpart={(borrowerReturn
+                ? borrow.counterpart_display_name || borrow.lender_display_name
+                : borrow.borrower_display_name || borrow.counterpart_display_name) || t('inventory.borrow.unknown')}
+            submitting={submitting}
             onClose={onClose}
-        >
-            <form onSubmit={handleSubmit} noValidate className="flex flex-col gap-y-4">
-                <div className="rounded-[20px] border border-(--hi-border) bg-(--hi-panel-muted) px-4 py-3">
-                    <p className="text-sm text-(--hi-text-soft)">
-                        {isBorrowerReturn
-                            ? t('borrow_requests.dialogs.return_target_borrower', { name: activeBorrow.counterpart_display_name || activeBorrow.lender_display_name || t('inventory.borrow.unknown') })
-                            : t('borrow_requests.dialogs.return_target_lender', { name: activeBorrow.borrower_display_name || activeBorrow.counterpart_display_name || t('inventory.borrow.unknown') })}
-                    </p>
-                </div>
-
-                <div>
-                    <label className="block text-sm font-medium text-slate-700 dark:text-slate-300 mb-2">
-                        {isBorrowerReturn
-                            ? t('borrow_requests.dialogs.return_note_borrower')
-                            : t('borrow_requests.dialogs.return_note_lender')}
-                    </label>
-                    <textarea
-                        value={returnNote}
-                        onChange={(event) => setReturnNote(event.target.value)}
-                        className="input-field min-h-[110px] resize-none"
-                        placeholder={isBorrowerReturn
-                            ? t('borrow_requests.dialogs.return_note_placeholder_borrower') || ''
-                            : t('borrow_requests.dialogs.return_note_placeholder_lender') || ''}
-                    />
-                </div>
-
-                <div className="flex justify-end gap-3 pt-2">
-                    <button type="button" onClick={onClose} className="btn-secondary px-5 py-3" disabled={submitting}>
-                        {t('common.cancel')}
-                    </button>
-                    <button type="submit" className="btn-primary px-5 py-3 disabled:opacity-60" disabled={submitting}>
-                        {submitting
-                            ? t('borrow_requests.dialogs.return_submitting')
-                            : (
-                                isBorrowerReturn
-                                    ? t('borrow_requests.actions.mark_delivered')
-                                    : t('borrow_requests.actions.mark_received')
-                            )}
-                    </button>
-                </div>
-            </form>
-        </DialogShell>
+            onSubmit={onSubmit}
+        />
     );
 }
 
@@ -417,91 +358,64 @@ export function BorrowOfferDialog({
     };
 
     return (
-        <DialogShell
+        <BorrowFormDialog
             title={t('borrow_requests.dialogs.offer_title')}
             subtitle={item
                 ? t('borrow_requests.dialogs.offer_subtitle_item', { item: item.name }) || ''
                 : t('borrow_requests.dialogs.offer_subtitle_general') || ''}
             onClose={onClose}
+            onSubmit={handleSubmit}
+            submitting={submitting}
+            submitLabel={submitting ? t('borrow_requests.dialogs.offer_submitting') : t('borrow_requests.actions.send_offer')}
+            submitDisabled={!hasSelectableItems}
         >
-            <form onSubmit={handleSubmit} noValidate className="flex flex-col gap-y-4">
-                {!item && (
-                    <div>
-                        <label className="block text-sm font-medium text-slate-700 dark:text-slate-300 mb-2">
-                            {t('borrow_requests.dialogs.item_label')}
-                        </label>
-                        <select
-                            value={formData.item_id}
-                            onChange={(event) => setFormData((prev) => ({ ...prev, item_id: event.target.value }))}
-                            className="input-field"
-                            required={hasSelectableItems}
-                        >
-                            <option value="">{t('borrow_requests.dialogs.item_placeholder')}</option>
-                            {items.map((entry) => (
-                                <option key={entry.id} value={entry.id}>
-                                    {entry.category_icon} {entry.name}
-                                </option>
-                            ))}
-                        </select>
-                        {!hasSelectableItems && (
-                            <div className="mt-3 rounded-[20px] border border-[rgba(184,153,104,0.22)] bg-(--hi-secondary-soft) px-4 py-3 text-sm text-(--hi-secondary-strong)">
-                                {t('borrow_requests.dialogs.no_available_items')}
-                            </div>
-                        )}
-                    </div>
-                )}
-
-                <div>
-                    <label className="block text-sm font-medium text-slate-700 dark:text-slate-300 mb-2">
-                        {t('borrow_requests.dialogs.target_label')}
-                    </label>
-                    <input
-                        type="text"
-                        value={formData.recipient_identifier}
-                        onChange={(event) => setFormData((prev) => ({ ...prev, recipient_identifier: event.target.value }))}
+            {!item && (
+                <Field label={t('borrow_requests.dialogs.item_label')} error={!hasSelectableItems ? t('borrow_requests.dialogs.no_available_items') : undefined}>
+                    <select
+                        value={formData.item_id}
+                        onChange={(event) => setFormData((prev) => ({ ...prev, item_id: event.target.value }))}
                         className="input-field"
-                        placeholder={t('borrow_requests.dialogs.target_placeholder') || ''}
-                        required
-                    />
-                    <p className="mt-2 text-xs text-(--hi-text-soft)">
-                        {t('borrow_requests.dialogs.target_help')}
-                    </p>
-                </div>
+                        required={hasSelectableItems}
+                    >
+                        <option value="">{t('borrow_requests.dialogs.item_placeholder')}</option>
+                        {items.map((entry) => (
+                            <option key={entry.id} value={entry.id}>
+                                {entry.name}
+                            </option>
+                        ))}
+                    </select>
+                </Field>
+            )}
 
-                <div>
-                    <label className="block text-sm font-medium text-slate-700 dark:text-slate-300 mb-2">
-                        {t('inventory.borrow.due_date')}
-                    </label>
-                    <input
-                        type="date"
-                        value={formData.due_date}
-                        onChange={(event) => setFormData((prev) => ({ ...prev, due_date: event.target.value }))}
-                        className="input-field"
-                    />
-                </div>
+            <Field label={t('borrow_requests.dialogs.target_label')} hint={t('borrow_requests.dialogs.target_help')}>
+                <input
+                    type="text"
+                    value={formData.recipient_identifier}
+                    onChange={(event) => setFormData((prev) => ({ ...prev, recipient_identifier: event.target.value }))}
+                    className="input-field"
+                    placeholder={t('borrow_requests.dialogs.target_placeholder') || ''}
+                    required
+                />
+            </Field>
 
-                <div>
-                    <label className="block text-sm font-medium text-slate-700 dark:text-slate-300 mb-2">
-                        {t('inventory.borrow.note')}
-                    </label>
-                    <textarea
-                        value={formData.note}
-                        onChange={(event) => setFormData((prev) => ({ ...prev, note: event.target.value }))}
-                        className="input-field min-h-[110px] resize-none"
-                        placeholder={t('borrow_requests.dialogs.offer_note_placeholder') || ''}
-                    />
-                </div>
+            <Field label={t('inventory.borrow.due_date')}>
+                <input
+                    type="date"
+                    value={formData.due_date}
+                    onChange={(event) => setFormData((prev) => ({ ...prev, due_date: event.target.value }))}
+                    className="input-field"
+                />
+            </Field>
 
-                <div className="flex justify-end gap-3 pt-2">
-                    <button type="button" onClick={onClose} className="btn-secondary px-5 py-3" disabled={submitting}>
-                        {t('common.cancel')}
-                    </button>
-                    <button type="submit" className="btn-primary px-5 py-3 disabled:opacity-60" disabled={submitting || !hasSelectableItems}>
-                        {submitting ? t('borrow_requests.dialogs.offer_submitting') : t('borrow_requests.actions.send_offer')}
-                    </button>
-                </div>
-            </form>
-        </DialogShell>
+            <Field label={t('inventory.borrow.note')}>
+                <textarea
+                    value={formData.note}
+                    onChange={(event) => setFormData((prev) => ({ ...prev, note: event.target.value }))}
+                    className="input-field"
+                    placeholder={t('borrow_requests.dialogs.offer_note_placeholder') || ''}
+                />
+            </Field>
+        </BorrowFormDialog>
     );
 }
 
@@ -556,74 +470,54 @@ export function BorrowRequestCreateDialog({
     };
 
     return (
-        <DialogShell
+        <BorrowFormDialog
             title={t('borrow_requests.dialogs.request_title')}
             subtitle={t('borrow_requests.dialogs.request_subtitle') || ''}
             onClose={onClose}
+            onSubmit={handleSubmit}
+            submitting={submitting}
+            submitLabel={submitting ? t('borrow_requests.dialogs.request_submitting') : t('borrow_requests.actions.send_request')}
         >
-            <form onSubmit={handleSubmit} noValidate className="flex flex-col gap-y-4">
-                <div>
-                    <label className="block text-sm font-medium text-slate-700 dark:text-slate-300 mb-2">
-                        {t('borrow_requests.dialogs.target_label')}
-                    </label>
-                    <input
-                        type="text"
-                        value={formData.recipient_identifier}
-                        onChange={(event) => setFormData((prev) => ({ ...prev, recipient_identifier: event.target.value }))}
-                        className="input-field"
-                        placeholder={t('borrow_requests.dialogs.target_placeholder') || ''}
-                        required
-                    />
-                </div>
+            <Field label={t('borrow_requests.dialogs.target_label')}>
+                <input
+                    type="text"
+                    value={formData.recipient_identifier}
+                    onChange={(event) => setFormData((prev) => ({ ...prev, recipient_identifier: event.target.value }))}
+                    className="input-field"
+                    placeholder={t('borrow_requests.dialogs.target_placeholder') || ''}
+                    required
+                />
+            </Field>
 
-                <div>
-                    <label className="block text-sm font-medium text-slate-700 dark:text-slate-300 mb-2">
-                        {t('borrow_requests.dialogs.requested_item_label')}
-                    </label>
-                    <input
-                        type="text"
-                        value={formData.requested_item_label}
-                        onChange={(event) => setFormData((prev) => ({ ...prev, requested_item_label: event.target.value }))}
-                        className="input-field"
-                        placeholder={t('borrow_requests.dialogs.requested_item_placeholder') || ''}
-                        required
-                    />
-                </div>
+            <Field label={t('borrow_requests.dialogs.requested_item_label')}>
+                <input
+                    type="text"
+                    value={formData.requested_item_label}
+                    onChange={(event) => setFormData((prev) => ({ ...prev, requested_item_label: event.target.value }))}
+                    className="input-field"
+                    placeholder={t('borrow_requests.dialogs.requested_item_placeholder') || ''}
+                    required
+                />
+            </Field>
 
-                <div>
-                    <label className="block text-sm font-medium text-slate-700 dark:text-slate-300 mb-2">
-                        {t('inventory.borrow.due_date')}
-                    </label>
-                    <input
-                        type="date"
-                        value={formData.due_date}
-                        onChange={(event) => setFormData((prev) => ({ ...prev, due_date: event.target.value }))}
-                        className="input-field"
-                    />
-                </div>
+            <Field label={t('inventory.borrow.due_date')}>
+                <input
+                    type="date"
+                    value={formData.due_date}
+                    onChange={(event) => setFormData((prev) => ({ ...prev, due_date: event.target.value }))}
+                    className="input-field"
+                />
+            </Field>
 
-                <div>
-                    <label className="block text-sm font-medium text-slate-700 dark:text-slate-300 mb-2">
-                        {t('inventory.borrow.note')}
-                    </label>
-                    <textarea
-                        value={formData.note}
-                        onChange={(event) => setFormData((prev) => ({ ...prev, note: event.target.value }))}
-                        className="input-field min-h-[110px] resize-none"
-                        placeholder={t('borrow_requests.dialogs.request_note_placeholder') || ''}
-                    />
-                </div>
-
-                <div className="flex justify-end gap-3 pt-2">
-                    <button type="button" onClick={onClose} className="btn-secondary px-5 py-3" disabled={submitting}>
-                        {t('common.cancel')}
-                    </button>
-                    <button type="submit" className="btn-primary px-5 py-3 disabled:opacity-60" disabled={submitting}>
-                        {submitting ? t('borrow_requests.dialogs.request_submitting') : t('borrow_requests.actions.send_request')}
-                    </button>
-                </div>
-            </form>
-        </DialogShell>
+            <Field label={t('inventory.borrow.note')}>
+                <textarea
+                    value={formData.note}
+                    onChange={(event) => setFormData((prev) => ({ ...prev, note: event.target.value }))}
+                    className="input-field"
+                    placeholder={t('borrow_requests.dialogs.request_note_placeholder') || ''}
+                />
+            </Field>
+        </BorrowFormDialog>
     );
 }
 
@@ -668,64 +562,42 @@ export function FulfillBorrowRequestDialog({
     };
 
     return (
-        <DialogShell
+        <BorrowFormDialog
             title={t('borrow_requests.dialogs.fulfill_title')}
             subtitle={t('borrow_requests.dialogs.fulfill_subtitle', { item: request.requested_item_label }) || ''}
             onClose={onClose}
+            onSubmit={handleSubmit}
+            submitting={submitting}
+            submitLabel={submitting ? t('borrow_requests.dialogs.fulfill_submitting') : t('borrow_requests.actions.fulfill_request')}
+            submitDisabled={items.length === 0}
         >
-            <form onSubmit={handleSubmit} noValidate className="flex flex-col gap-y-4">
-                <div className="rounded-[20px] border border-(--hi-border) bg-(--hi-panel-muted) px-4 py-3">
-                    <p className="text-sm text-(--hi-text-soft)">
-                        {t('borrow_requests.dialogs.fulfill_target', { name: request.counterparty_display_name })}
-                    </p>
-                </div>
+            <p>{t('borrow_requests.dialogs.fulfill_target', { name: request.counterparty_display_name })}</p>
 
-                <div>
-                    <label className="block text-sm font-medium text-slate-700 dark:text-slate-300 mb-2">
-                        {t('borrow_requests.dialogs.item_label')}
-                    </label>
-                    <select
-                        value={itemId}
-                        onChange={(event) => setItemId(event.target.value)}
-                        className="input-field"
-                        required
-                    >
-                        <option value="">{t('borrow_requests.dialogs.item_placeholder')}</option>
-                        {items.map((entry) => (
-                            <option key={entry.id} value={entry.id}>
-                                {entry.category_icon} {entry.name}
-                            </option>
-                        ))}
-                    </select>
-                    {items.length === 0 && (
-                        <p className="mt-2 text-xs text-amber-600 dark:text-amber-400">
-                            {t('borrow_requests.dialogs.no_available_items')}
-                        </p>
-                    )}
-                </div>
+            <Field label={t('borrow_requests.dialogs.item_label')} error={items.length === 0 ? t('borrow_requests.dialogs.no_available_items') : undefined}>
+                <select
+                    value={itemId}
+                    onChange={(event) => setItemId(event.target.value)}
+                    className="input-field"
+                    required
+                >
+                    <option value="">{t('borrow_requests.dialogs.item_placeholder')}</option>
+                    {items.map((entry) => (
+                        <option key={entry.id} value={entry.id}>
+                            {entry.name}
+                        </option>
+                    ))}
+                </select>
+            </Field>
 
-                <div>
-                    <label className="block text-sm font-medium text-slate-700 dark:text-slate-300 mb-2">
-                        {t('borrow_requests.dialogs.due_date_label', { defaultValue: 'Planlanan iade tarihi' })}
-                    </label>
-                    <input
-                        type="date"
-                        value={dueDate}
-                        onChange={(event) => setDueDate(event.target.value)}
-                        className="input-field"
-                    />
-                </div>
-
-                <div className="flex justify-end gap-3 pt-2">
-                    <button type="button" onClick={onClose} className="btn-secondary px-5 py-3" disabled={submitting}>
-                        {t('common.cancel')}
-                    </button>
-                    <button type="submit" className="btn-primary px-5 py-3 disabled:opacity-60" disabled={submitting || items.length === 0}>
-                        {submitting ? t('borrow_requests.dialogs.fulfill_submitting') : t('borrow_requests.actions.fulfill_request')}
-                    </button>
-                </div>
-            </form>
-        </DialogShell>
+            <Field label={t('borrow_requests.dialogs.due_date_label')}>
+                <input
+                    type="date"
+                    value={dueDate}
+                    onChange={(event) => setDueDate(event.target.value)}
+                    className="input-field"
+                />
+            </Field>
+        </BorrowFormDialog>
     );
 }
 
@@ -736,85 +608,18 @@ interface ReturnBorrowRecordDialogProps {
     onSubmit: (data: any) => Promise<any> | void;
 }
 
-export function ReturnBorrowRecordDialog({
-    borrow = null,
-    submitting = false,
-    onClose,
-    onSubmit
-}: ReturnBorrowRecordDialogProps) {
-    const { t } = useTranslation();
-    const [returnNote, setReturnNote] = useState('');
-
-    useEffect(() => {
-        setReturnNote('');
-    }, [borrow]);
-
-    if (!borrow) {
-        return null;
-    }
-
-    const handleSubmit = async (event: React.FormEvent) => {
-        event.preventDefault();
-        try {
-            await onSubmit({ return_note: returnNote });
-        } catch {
-            // Parent already handles the error.
-        }
-    };
-
-    const isBorrowerReturn = borrow.role === 'borrower';
-
+export function ReturnBorrowRecordDialog({ borrow = null, submitting = false, onClose, onSubmit }: ReturnBorrowRecordDialogProps) {
+    if (!borrow) return null;
     return (
-        <DialogShell
-            title={isBorrowerReturn
-                ? t('borrow_requests.dialogs.return_title_borrower')
-                : t('borrow_requests.dialogs.return_title_lender')}
-            subtitle={isBorrowerReturn
-                ? t('borrow_requests.dialogs.return_subtitle_borrower', { item: borrow.item?.name || '' }) || ''
-                : t('borrow_requests.dialogs.return_subtitle_lender', { item: borrow.item?.name || '' }) || ''}
+        <ReturnDialog
+            key={borrow.id}
+            itemName={borrow.item?.name || ''}
+            borrowerReturn={borrow.role === 'borrower'}
+            counterpart={borrow.counterpart_display_name}
+            submitting={submitting}
             onClose={onClose}
-        >
-            <form onSubmit={handleSubmit} noValidate className="flex flex-col gap-y-4">
-                <div className="rounded-[20px] border border-(--hi-border) bg-(--hi-panel-muted) px-4 py-3">
-                    <p className="text-sm text-(--hi-text-soft)">
-                        {isBorrowerReturn
-                            ? t('borrow_requests.dialogs.return_target_borrower', { name: borrow.counterpart_display_name })
-                            : t('borrow_requests.dialogs.return_target_lender', { name: borrow.counterpart_display_name })}
-                    </p>
-                </div>
-
-                <div>
-                    <label className="block text-sm font-medium text-slate-700 dark:text-slate-300 mb-2">
-                        {isBorrowerReturn
-                            ? t('borrow_requests.dialogs.return_note_borrower')
-                            : t('borrow_requests.dialogs.return_note_lender')}
-                    </label>
-                    <textarea
-                        value={returnNote}
-                        onChange={(event) => setReturnNote(event.target.value)}
-                        className="input-field min-h-[110px] resize-none"
-                        placeholder={isBorrowerReturn
-                            ? t('borrow_requests.dialogs.return_note_placeholder_borrower') || ''
-                            : t('borrow_requests.dialogs.return_note_placeholder_lender') || ''}
-                    />
-                </div>
-
-                <div className="flex justify-end gap-3 pt-2">
-                    <button type="button" onClick={onClose} className="btn-secondary px-5 py-3" disabled={submitting}>
-                        {t('common.cancel')}
-                    </button>
-                    <button type="submit" className="btn-primary px-5 py-3 disabled:opacity-60" disabled={submitting}>
-                        {submitting
-                            ? t('borrow_requests.dialogs.return_submitting')
-                            : (
-                                isBorrowerReturn
-                                    ? t('borrow_requests.actions.mark_delivered')
-                                    : t('borrow_requests.actions.mark_received')
-                            )}
-                    </button>
-                </div>
-            </form>
-        </DialogShell>
+            onSubmit={onSubmit}
+        />
     );
 }
 
@@ -852,62 +657,29 @@ export function RejectBorrowRequestDialog({
     };
 
     return (
-        <DialogShell
-            title={t('borrow_requests.dialogs.reject_title', { defaultValue: 'İsteği Reddet' })}
+        <BorrowFormDialog
+            title={t('borrow_requests.dialogs.reject_title')}
             subtitle={t('borrow_requests.dialogs.reject_subtitle', {
                 item: request.item?.name || request.requested_item_label || '',
                 defaultValue: '"{{item}}" talebini reddetmek üzeresiniz.'
             }) || ''}
             onClose={onClose}
+            onSubmit={handleSubmit}
+            submitting={submitting}
+            submitLabel={submitting ? t('borrow_requests.dialogs.reject_submitting') : t('borrow_requests.actions.reject')}
+            danger
         >
-            <form onSubmit={handleSubmit} noValidate className="flex flex-col gap-y-4">
-                <div className="rounded-[20px] border border-(--hi-border) bg-(--hi-panel-muted) px-4 py-3">
-                    <p className="text-sm text-(--hi-text-soft)">
-                        {t('borrow_requests.dialogs.reject_target', { name: request.counterparty_display_name, defaultValue: '{{name}} tarafından gönderilen ödünç talebini reddetmek üzeresiniz.' })}
-                    </p>
-                </div>
+            <p>{t('borrow_requests.dialogs.reject_target', { name: request.counterparty_display_name })}</p>
 
-                <div>
-                    <label className="block text-sm font-medium text-slate-700 dark:text-slate-300 mb-2">
-                        {t('borrow_requests.dialogs.reject_reason_label', { defaultValue: 'Reddetme Nedeni' })}
+            <fieldset>
+                <legend className="field-label mb-1">{t('borrow_requests.dialogs.reject_reason_label')}</legend>
+                {['rejected', 'not_available', 'blocked'].map((option) => (
+                    <label key={option} className="reason">
+                        <input type="radio" name="rejectReason" value={option} checked={reason === option} onChange={() => setReason(option)} className="check rounded-full!" />
+                        {t(`borrow_requests.reasons.${option}`)}
                     </label>
-                    <div className="space-y-2">
-                        {[
-                            { value: 'rejected', label: t('borrow_requests.reasons.rejected', { defaultValue: 'Reddet (Normal ret)' }) },
-                            { value: 'not_available', label: t('borrow_requests.reasons.not_available', { defaultValue: 'Eşyam yok / uygun değil' }) },
-                            { value: 'blocked', label: t('borrow_requests.reasons.blocked', { defaultValue: 'Engelle ve reddet (Kullanıcıyı engeller)' }) }
-                        ].map((option) => (
-                            <label
-                                key={option.value}
-                                className={`flex items-center gap-3 p-3 rounded-xl border cursor-pointer transition
-                                    ${reason === option.value
-                                        ? 'bg-(--hi-accent-soft) border-(--hi-accent) text-(--hi-accent) font-semibold'
-                                        : 'bg-(--hi-panel-strong) border-(--hi-border) hover:border-(--hi-border-strong) text-(--hi-text-soft) hover:text-(--hi-text)'
-                                    }`}
-                            >
-                                <input
-                                    type="radio"
-                                    name="rejectReason"
-                                    value={option.value}
-                                    checked={reason === option.value}
-                                    onChange={() => setReason(option.value)}
-                                    className="accent-(--hi-accent)"
-                                />
-                                <span className="text-sm font-medium">{option.label}</span>
-                            </label>
-                        ))}
-                    </div>
-                </div>
-
-                <div className="flex justify-end gap-3 pt-2">
-                    <button type="button" onClick={onClose} className="btn-secondary px-5 py-3" disabled={submitting}>
-                        {t('common.cancel')}
-                    </button>
-                    <button type="submit" className="btn-primary px-5 py-3 disabled:opacity-60 bg-red-600 hover:bg-red-700 border-red-600 hover:border-red-700 text-white animate-fade-in" disabled={submitting}>
-                        {submitting ? t('borrow_requests.dialogs.reject_submitting', { defaultValue: 'Reddediliyor...' }) : t('borrow_requests.actions.reject', { defaultValue: 'Reddet' })}
-                    </button>
-                </div>
-            </form>
-        </DialogShell>
+                ))}
+            </fieldset>
+        </BorrowFormDialog>
     );
 }

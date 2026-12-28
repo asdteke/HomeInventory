@@ -39,7 +39,7 @@
     "created_at": "Creado el",
     "updated_at": "Actualizado el",
     "none": "Ninguno",
-    "total": "Total •••••••• Programa de mantenimiento Lista de compras",
+    "total": "Total",
     "not_found": "No encontrado",
     "unauthorized": "Acceso no autorizado",
     "forbidden": "No tiene permiso para esta acción",
@@ -404,7 +404,7 @@
       "title": "Inicio",
       "description_ready": "Busca en tu inventario, revisa las adiciones recientes y pasa rápidamente a la siguiente tarea.",
       "description_empty": "Comienza a construir un registro del hogar tranquilo y buscable desde un punto de partida claro.",
-      "loading_description": "Preparando la vista de tu hogar. Las adiciones recientes y la búsqueda rápida aparecerán en un momento."
+      "loading_description": "Preparando tu vista de inicio."
     },
     "top_bar": {
       "beta": "Beta",
@@ -490,10 +490,10 @@
     "search_item": "Buscar artículo",
     "alerts": {
       "expired_title": "¡Los artículos han caducado!",
-      "expired_desc": "Hay {{count}} artículos caducados en tu inventario. Por favor, revísalos por tu seguridad.",
+      "expired_desc": "Objetos caducados: {{count}}.",
       "view_items": "Ver artículos",
       "maintenance_title": "¡Tareas de mantenimiento vencidas!",
-      "maintenance_desc": "Hay {{count}} tareas de mantenimiento atrasadas. Realice el mantenimiento para extender la vida útil de sus electrodomésticos.",
+      "maintenance_desc": "Mantenimientos atrasados: {{count}}.",
       "go_to_maintenance": "Ir a Mantenimiento",
       "low_stock_title": "Alerta de Bajo Stock",
       "low_stock_desc": "{{count}} artículos han caído por debajo de su límite mínimo de stock.",
@@ -1598,226 +1598,7 @@
   },
   "landing": {
     "nav": {
-      "login": "Iniciar sesión",
-      "features": "Características",
-      "security": "Seguridad",
-      "details": "Detalles"
-    },
-    "hero": {
-      "title_1": "Administrar todo",
-      "title_2": "¡En tu casa!",
-      "description": "Digitalice el inventario de su hogar. Clasifique artículos, invite a familiares y acceda desde cualquier lugar. Moderno, seguro y fácil de usar.",
-      "cta_start": "Empezar",
-      "cta_register": "Crear una cuenta",
-      "stat_free": "Gratis",
-      "stat_access": "Acceso",
-      "free_badge": "Código abierto",
-      "badge": "HomeInventory v2.0 está aquí",
-      "cta_explore": "Explorar Características",
-      "cta_login": "Iniciar sesión",
-      "stat_members": "Hogares compartidos",
-      "stat_vault": "Bóveda privada"
-    },
-    "features": {
-      "title": "¿Por qué <1>HomeInventory</1>?",
-      "subtitle": "Todas las funciones para simplificar la gestión del hogar en una sola plataforma",
-      "items": {
-        "categorize": {
-          "title": "Categorizar artículos",
-          "desc": "Organiza todos los artículos por habitación y categoría, encuentra lo que necesitas en segundos."
-        },
-        "family": {
-          "title": "Invitar a la familia con la llave de la casa",
-          "desc": "Invite a miembros de la familia con la llave única de su casa y administren el inventario juntos."
-        },
-        "access": {
-          "title": "Acceso desde cualquier lugar",
-          "desc": "En casa, en el trabajo o de vacaciones: acceda de forma segura a su inventario desde cualquier lugar."
-        },
-        "barcode": {
-          "title": "Agregar rápido con código de barras",
-          "desc": "Escanee códigos de barras de productos, los detalles se completan automáticamente."
-        },
-        "security": {
-          "title": "Seguro y Privado",
-          "desc": "Sus datos están cifrados y protegidos con una infraestructura compatible con KVKK."
-        },
-        "backup": {
-          "title": "Copia de seguridad y exportación",
-          "desc": "Haga una copia de seguridad de su inventario en formato JSON, restaure cuando lo desee."
-        }
-      }
-    },
-    "cta_bottom": {
-      "title": "¡Empieza a usarlo ahora!",
-      "description": "Cree una cuenta gratuita y digitalice el inventario de su hogar. El registro sólo lleva unos segundos.",
-      "button": "Iniciar sesión"
-    },
-    "footer": {
-      "desc": "La plataforma fácil y segura para digitalizar el inventario de tu casa.",
-      "links": "Enlaces rápidos",
-      "contact": "Contáctenos",
-      "copyright": "© {{year}} {{brandName}}. Reservados todos los derechos."
-    },
-    "preview_privacy_notice": "Vista de demostración: no se muestran datos reales de usuarios.",
-    "sections": {
-      "capabilities": "CAPACIDADES DEL PRODUCTO",
-      "capabilities_heading": "Todo lo que necesitas para una casa bien gestionada.",
-      "security_eyebrow": "Seguridad de nivel empresarial",
-      "security_heading": "Tu vida privada sigue siendo privada.",
-      "recovery_setup": "Configuración de la clave de recuperación",
-      "updated": "Última actualización hace 2 días",
-      "authenticator_required": "Requiere una aplicación de autenticación",
-      "about": "SOBRE",
-      "workflow": "FLUJO DE TRABAJO DOMÉSTICO",
-      "workflow_heading": "Una forma más tranquila de gestionar lo que contiene tu casa.",
-      "ready": "LISTO PARA EMPEZAR",
-      "ready_heading": "Construye un sistema doméstico más tranquilo y mejor organizado.",
-      "hero_vault_caption": "Cifrado y seguro",
-      "security_status": "Activo"
-    },
-    "about": {
-      "headline": "Un sistema de código abierto, multilingüe y que pone en primer lugar la seguridad para gestionar el inventario de tu hogar.",
-      "description": "HomeInventory no es solo una interfaz pulida; es un sistema práctico diseñado para el uso diario, desde códigos de barras y flujos QR hasta el intercambio multi-casa, préstamos, Bóveda Personal y copias de seguridad."
-    },
-    "homeinventory": {
-      "hero": {
-        "statement": "Conoce lo que posees. Encuéntralo sin fricciones.",
-        "statementAccent": "Inventario compartido para el hogar. Bóveda personal solo para ti.",
-        "description": "Guarda artículos, garantías, documentos importantes y el seguimiento de préstamos en un solo lugar tranquilo. Ve lo que contiene tu hogar de un vistazo.",
-        "primaryCta": "Comenzar gratis",
-        "secondaryCta": "Ver el producto",
-        "trustSignal": "Flujo sugerido: cuenta • hogar • habitaciones y categorías • artículos • copia de seguridad",
-        "searchPlaceholder": "Busca un artículo, habitación o código de barras"
-      },
-      "heroInventoryRows": [
-        {
-          "name": "Freidora de aire",
-          "meta": "Encimera de cocina • Garantía 08/2028",
-          "state": null
-        },
-        {
-          "name": "Juego de taladros",
-          "meta": "Gabinete de almacenamiento • 14 piezas",
-          "state": "Prestado"
-        },
-        {
-          "name": "Unidad de malla",
-          "meta": "Consola de TV • Network node",
-          "state": null
-        },
-        {
-          "name": "Llave de repuesto de la puerta",
-          "meta": "Cajón de entrada",
-          "state": null
-        },
-        {
-          "name": "PDF de garantía del calentador",
-          "meta": "Documentos • PDF adjunto",
-          "state": null
-        },
-        {
-          "name": "Filtro HEPA",
-          "meta": "Habitación de niños • Reemplazar 11/2026",
-          "state": null
-        }
-      ],
-      "features": {
-        "eyebrow": "POR QUÉ HOMEINVENTORY",
-        "heading": "Saber lo que posees hace que la vida en casa sea más fácil de manejar.",
-        "description": "La lista compartida mantiene el inventario diario claro, mientras que la Bóveda Personal mantiene los registros sensibles fuera de la vista."
-      },
-      "productLanes": [
-        {
-          "eyebrow": "Inventario compartido",
-          "title": "Ve lo que contiene tu hogar en un solo lugar claro.",
-          "description": "Organiza los artículos por habitación, adjunta garantías y notas, y encuentra lo que necesitas en segundos.",
-          "signal": "Uso diario",
-          "metric": "Búsqueda rápida",
-          "note": "Habitaciones • categorías • notas de garantía"
-        },
-        {
-          "eyebrow": "Seguimiento de préstamos",
-          "title": "Siempre sabe quién tiene qué en la casa.",
-          "description": "Los artículos prestados permanecen en el registro, para que nada se pierda en el desorden.",
-          "signal": "Uso compartido",
-          "metric": "Historial claro",
-          "note": "Miembros del hogar • historial de préstamos • seguimiento de limpieza"
-        },
-        {
-          "eyebrow": "Bóveda personal",
-          "title": "Pasaportes, escrituras y códigos permanecen fuera de la búsqueda compartida.",
-          "description": "Los registros sensibles permanecen visibles solo para ti y se mantienen separados de la lista diaria.",
-          "signal": "Registros privados",
-          "metric": "Solo tú puedes verlos",
-          "note": "Documentos • códigos de acceso • notas personales"
-        }
-      ],
-      "security": {
-        "eyebrow": "USAR CON CONFIANZA",
-        "heading": "La búsqueda compartida nunca alcanza los registros privados.",
-        "description": "La Bóveda Personal se mantiene separada del inventario compartido y está protegida con seguridad en capas de la cuenta.",
-        "bullets": [
-          "Los campos sensibles se manejan por separado y se almacenan de forma segura.",
-          "Protege el acceso con 2FA, códigos de respaldo y dispositivos de confianza."
-        ]
-      },
-      "about": {
-        "eyebrow": "TÚ MANTIENES EL CONTROL",
-        "heading": "HomeInventory está diseñado para sentirse tranquilo, útil y confiable en la vida diaria.",
-        "description": "La prioridad es ayudarte a saber lo que posees y llegar a la información correcta rápidamente. La transparencia técnica sigue estando disponible, pero no necesita encabezar la historia.",
-        "pills": [
-          "Crear cuenta",
-          "Uso compartido en el hogar",
-          "Búsqueda rápida",
-          "Bóveda personal"
-        ],
-        "strips": [
-          {
-            "title": "Crear la primera cuenta",
-            "description": "Actualmente todo es gratuito; puedes usar todas las funciones de HomeInventory sin pagar.",
-            "number": "01"
-          },
-          {
-            "title": "Flujo compartido en el hogar",
-            "description": "Los miembros de la familia pueden ver y mantener juntos el mismo inventario del hogar.",
-            "number": "02"
-          },
-          {
-            "title": "Documentos y garantías",
-            "description": "Mantén recibos, detalles de garantía y notas de servicio cerca de cada artículo.",
-            "number": "03"
-          },
-          {
-            "title": "Los registros privados permanecen separados",
-            "description": "La información sensible permanece fuera de la lista compartida y solo es visible para ti.",
-            "number": "04"
-          }
-        ],
-        "advanced": {
-          "eyebrow": "Detalles técnicos",
-          "title": "Transparente por diseño, silenciosamente en segundo plano.",
-          "description": "Para cualquiera que se preocupe por la configuración subyacente, HomeInventory aún mantiene su núcleo de código abierto, licencia MIT y flexibilidad de autoalojamiento disponibles como detalles de soporte.",
-          "link": "Ver los detalles técnicos en GitHub"
-        }
-      },
-      "cta": {
-        "eyebrow": "COMIENZA HOY",
-        "heading": "Crea tu primera sala. Agrega tu primer ítem.",
-        "description": "Empezar es gratis, y solo toma unos pocos minutos tranquilos para construir un sistema doméstico más claro."
-      },
-      "security_panel": {
-        "eyebrow": "Acceso limitado",
-        "title": "Los registros privados nunca aparecen en la lista compartida",
-        "description": "Pasaportes, escrituras y códigos de acceso permanecen separados del inventario compartido. Los datos de la bóveda se almacenan cifrados.",
-        "vault_scope": "Alcance de la bóveda",
-        "identity_docs": "Documentos de identidad",
-        "identity_docs_meta": "Pasaportes, identificaciones",
-        "property_records": "Registros de propiedad",
-        "property_records_meta": "Escrituras, arrendamientos",
-        "access_codes": "Códigos de acceso",
-        "access_codes_meta": "Contraseñas, PIN"
-      }
+      "login": "Iniciar sesión"
     }
   },
   "intro": {

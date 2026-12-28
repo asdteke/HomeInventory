@@ -1,28 +1,9 @@
 import * as React from 'react';
-import { useEffect, useId } from 'react';
+import { useEffect, useId, useRef } from 'react';
 import { createPortal } from 'react-dom';
 import { useTranslation } from 'react-i18next';
-import { AlertTriangle, Info, ShieldAlert, X } from 'lucide-react';
-
-interface ToneStyle {
-    className: string;
-    icon: React.ComponentType<{ className?: string }>;
-}
-
-const TONE_STYLES: Record<'default' | 'warning' | 'danger', ToneStyle> = {
-    default: {
-        className: 'app-modal-icon--default',
-        icon: Info
-    },
-    warning: {
-        className: 'app-modal-icon--warning',
-        icon: AlertTriangle
-    },
-    danger: {
-        className: 'app-modal-icon--danger',
-        icon: ShieldAlert
-    }
-};
+import { X } from 'lucide-react';
+import SheetGrip from './SheetGrip';
 
 let bodyScrollLockCount = 0;
 let bodyOverflowBeforeLock = '';
@@ -73,6 +54,8 @@ export default function ModalDialog({
     const { t } = useTranslation();
     const titleId = useId();
     const descriptionId = useId();
+    const dialogRef = useRef<HTMLDivElement>(null);
+    const hasBody = React.Children.toArray(children).length > 0;
     const resolvedCloseLabel = closeLabel || t('common.close', { defaultValue: 'Kapat' });
 
     useEffect(() => {
@@ -95,68 +78,72 @@ export default function ModalDialog({
         };
     }, [isOpen, onClose]);
 
+    // Odak pencereye girer, Tab ile dışarı kaçmaz, kapanınca eski yerine döner.
+    useEffect(() => {
+        if (!isOpen) return undefined;
+        const previous = document.activeElement as HTMLElement | null;
+        const dialog = dialogRef.current;
+        if (dialog && !dialog.contains(document.activeElement)) dialog.focus({ preventScroll: true });
+
+        const trap = (event: KeyboardEvent) => {
+            if (event.key !== 'Tab' || !dialog) return;
+            const focusable = Array.from(dialog.querySelectorAll<HTMLElement>(
+                'a[href],button:not([disabled]),input:not([disabled]),select:not([disabled]),textarea:not([disabled]),[tabindex]:not([tabindex="-1"])'
+            )).filter((element) => element.offsetParent !== null);
+            if (!focusable.length) return;
+            const first = focusable[0];
+            const last = focusable[focusable.length - 1];
+            if (event.shiftKey && (document.activeElement === first || document.activeElement === dialog)) {
+                event.preventDefault();
+                last.focus();
+            } else if (!event.shiftKey && document.activeElement === last) {
+                event.preventDefault();
+                first.focus();
+            }
+        };
+        dialog?.addEventListener('keydown', trap);
+        return () => {
+            dialog?.removeEventListener('keydown', trap);
+            previous?.focus?.({ preventScroll: true });
+        };
+    }, [isOpen]);
+
     if (!isOpen || typeof document === 'undefined') {
         return null;
     }
 
-    const toneStyle = TONE_STYLES[tone] || TONE_STYLES.default;
-    const LeadingIcon = Icon || toneStyle.icon;
-
     return createPortal(
         <div
-            className="app-modal-backdrop fixed inset-0 z-80 flex items-center justify-center p-4"
+            className="dialog-scrim"
             onMouseDown={(event) => {
-                if (event.target === event.currentTarget) {
-                    onClose?.();
-                }
+                if (event.target === event.currentTarget) onClose?.();
             }}
         >
             <div
+                ref={dialogRef}
                 role="dialog"
                 aria-modal="true"
                 aria-labelledby={titleId}
                 aria-describedby={description ? descriptionId : undefined}
-                className={`app-modal-dialog w-full ${widthClassName}`.trim()}
+                tabIndex={-1}
+                className={`dialog ${widthClassName}`.trim()}
                 data-tone={tone}
             >
-                <header className="app-modal-header">
-                    <div className="app-modal-heading">
-                        <span className={`app-modal-icon ${toneStyle.className}`} aria-hidden="true">
-                            <LeadingIcon className="app-modal-icon-svg" />
-                        </span>
-                        <div className="app-modal-copy">
-                            <h2 id={titleId} className="app-modal-title">
-                                {title}
-                            </h2>
-                            {description && (
-                                <p id={descriptionId} className="app-modal-description">
-                                    {description}
-                                </p>
-                            )}
-                        </div>
+                <SheetGrip onClose={onClose} />
+                <header className="dialog-head">
+                    <div>
+                        <h2 id={titleId} className="flex items-center gap-2.5">
+                            {Icon && <Icon className="h-5 w-5 shrink-0 text-(--hi-text-muted)" />}
+                            {title}
+                        </h2>
+                        {description && <p id={descriptionId}>{description}</p>}
                     </div>
-
-                    <button
-                        type="button"
-                        onClick={() => onClose?.()}
-                        aria-label={resolvedCloseLabel}
-                        className="app-modal-close"
-                    >
-                        <X className="app-modal-close-icon" aria-hidden="true" />
+                    <button type="button" onClick={() => onClose?.()} aria-label={resolvedCloseLabel} className="icon-btn">
+                        <X aria-hidden="true" />
                     </button>
                 </header>
-
-                <div className="app-modal-scroll-region">
-                    <div className="app-modal-body">
-                        {children}
-                    </div>
-                </div>
-
-                {footer && (
-                    <footer className="app-modal-footer">
-                        {footer}
-                    </footer>
-                )}
+                {hasBody && <div className="dialog-body">{children}</div>}
+                {footer && <footer className={`dialog-foot ${hasBody ? '' : 'mt-5'}`}>{footer}</footer>}
             </div>
         </div>,
         document.body
@@ -207,13 +194,13 @@ export function ConfirmDialog({
             icon={icon}
             footer={(
                 <>
-                    <button type="button" onClick={onClose} className="btn-secondary px-5 py-3" disabled={confirming}>
+                    <button type="button" onClick={onClose} className="btn-secondary" disabled={confirming}>
                         {resolvedCancelLabel}
                     </button>
                     <button
                         type="button"
                         onClick={onConfirm}
-                        className={`${confirmButtonClassName} px-5 py-3 disabled:opacity-60`}
+                        className={`${confirmButtonClassName}`}
                         disabled={confirming || confirmDisabled}
                     >
                         {confirmLabel}

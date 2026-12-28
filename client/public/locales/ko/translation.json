@@ -83,7 +83,16 @@
             "box": "상자",
             "no_box": "상자 없음",
             "box_help": "이 항목을 하나의 상자에 배정하세요. 배정된 동안에는 상자에 저장된 위치를 따릅니다.",
-            "box_location_title": "상자 위치가 사용됩니다"
+            "box_location_title": "상자 위치가 사용됩니다",
+            "error_date": "날짜는 일.월.년 형식으로 입력하세요.",
+            "error_price": "가격은 소수점 둘째 자리까지의 숫자로 입력하세요.",
+            "error_currency": "통화 코드를 입력하세요.",
+            "error_warranty_start": "보증 시작일이나 송장 날짜를 입력하세요.",
+            "error_warranty_duration": "보증 기간을 입력하세요.",
+            "date_format": "일.월.년",
+            "pick_date": "달력에서 선택",
+            "invoice_warranty": "송장과 보증",
+            "file_limit": "PDF, 이미지, 텍스트 파일, 최대 10MB"
         },
         "messages": {
             "quick_add_success": "✓ \"{{barcode}}\" 빠른 추가 - 나중에 편집할 수 있습니다",
@@ -149,6 +158,15 @@
             "upload_error": "파일을 업로드할 수 없습니다.",
             "delete_error": "파일을 삭제할 수 없습니다.",
             "delete_confirm": "이 파일을 삭제하시겠습니까?"
+        },
+        "quick": {
+            "title": "빠른 추가",
+            "open": "여러 개라면 빠른 추가를 써 보세요",
+            "placeholder": "건전지 x4",
+            "photos": "사진",
+            "hint": "목록을 통째로 붙여 넣거나 사진을 여러 장 골라 하나씩 이름을 붙일 수 있습니다.",
+            "added": "추가됨: {{count}}",
+            "failed": "저장되지 않음"
         }
     },
     "common": {
@@ -210,7 +228,9 @@
         "record_count": "{{count}} 기록",
         "copied": "복사됨",
         "print_copy_link": "링크 복사",
-        "print_launcher_hint": "인쇄 창이 열리지 않았나요? 앱 창이 인쇄를 지원하지 않을 수 있습니다. 이 페이지 링크를 복사해 브라우저에서 열어 인쇄하거나 PDF로 저장하세요."
+        "print_launcher_hint": "인쇄 창이 열리지 않았나요? 앱 창이 인쇄를 지원하지 않을 수 있습니다. 이 페이지 링크를 복사해 브라우저에서 열어 인쇄하거나 PDF로 저장하세요.",
+        "move": "이동",
+        "undo": "실행 취소"
     },
     "auth": {
         "login": {
@@ -490,7 +510,7 @@
             "contains_email": "비밀번호에는 이메일 정보가 포함되어 있어서는 안 됩니다"
         },
         "account_locked": "로그인 시도 실패가 너무 많습니다. {{minutes}}분 후에 다시 시도하세요.",
-        "password_guidance_v270": "비밀번호는 최소 {{min}} 자격이어야 합니다 · 12+ ★"
+        "password_guidance_v270": "최소 {{min}}자가 필요합니다. {{recommended}}자 이상을 권장하며 공백도 쓸 수 있습니다."
     },
     "navigation": {
         "home": "홈",
@@ -504,7 +524,7 @@
         "logout": "로그아웃",
         "menu": "메뉴",
         "personal_vault": "개인 금고",
-        "borrow_requests": "대출 요청",
+        "borrow_requests": "대여",
         "scan_item_qr": "아이템 QR",
         "logout_aria": "계정에서 로그아웃",
         "logout_title": "로그아웃하시겠습니까?",
@@ -871,7 +891,12 @@
             "skipped_boxes": "기존 {{count}}개 상자는 건너뛰었습니다.",
             "preview_maintenance": "정기 점검 작업",
             "skipped_maintenance": "기존 정기 점검 작업 {{count}}개를 건너뛰었습니다.",
-            "restored_maintenance": "정기 점검 작업 {{count}}개를 복원했습니다."
+            "restored_maintenance": "정기 점검 작업 {{count}}개를 복원했습니다.",
+            "restore_row": "백업에서 복원",
+            "restore_row_detail": "기존 기록은 유지하고 없는 기록만 추가합니다.",
+            "choose_file": "파일 선택",
+            "open_log": "보기",
+            "unlock_failed": "암호 문구가 틀렸거나 파일이 손상되었습니다."
         },
         "about": {
             "title": "애플리케이션 정보",
@@ -980,7 +1005,8 @@
             "revoke_devices_desc": "기억하는 모든 기기, 다음 로그인 시 2단계 인증(2FA)",
             "devices_revoked": "{{count}} 신뢰 장치 제거",
             "devices_error": "장치 취소 실패",
-            "preparing_setup": "인증 장치 설정 준비 중..."
+            "preparing_setup": "인증 장치 설정 준비 중...",
+            "confirm_saved_first": "닫기 전에 코드를 저장했는지 확인하세요."
         },
         "danger_zone": {
             "title": "계정",
@@ -1003,7 +1029,8 @@
             "security": "보안",
             "data": "데이터",
             "preferences": "환경설정",
-            "about": "정보"
+            "about": "정보",
+            "borrow": "대여 요청"
         },
         "workspace_section": {
             "eyebrow": "계정 및 주택",
@@ -1077,6 +1104,11 @@
             "description": "항목 변경, 재고 업데이트, 첨부 파일 및 대량 작업의 보호된 기록을 검토합니다.",
             "encrypted_title": "활동 기록은 보호된 상태로 저장됩니다",
             "encrypted_body": "새 활동 동작 및 세부 정보는 데이터베이스에 암호화되어 저장되며, 활성 세션에서만 복호화됩니다."
+        },
+        "install": {
+            "title": "앱으로 설치",
+            "apple": "Safari에서 공유를 누른 다음 홈 화면에 추가를 누르세요.",
+            "action": "설치"
         }
     },
     "inventory": {
@@ -1241,7 +1273,20 @@
             "item_label": "아이템 라벨"
         },
         "all_boxes": "모든 상자",
-        "box_filter_label": "상자로 필터링"
+        "box_filter_label": "상자로 필터링",
+        "show_results": "아이템 {{count}}개 보기",
+        "trash": {
+            "title": "최근 삭제한 항목",
+            "empty": "최근 삭제한 항목이 없습니다",
+            "note": "항목은 {{count}}일 동안 여기에 보관된 뒤 완전히 삭제됩니다.",
+            "empty_action": "모두 삭제",
+            "restore": "복원",
+            "restore_error": "항목을 복원하지 못했습니다",
+            "purge": "완전히 삭제",
+            "purge_confirm": "사진과 첨부 파일도 삭제됩니다. 되돌릴 수 없습니다.",
+            "deleted_one": "{{name}} 삭제됨",
+            "deleted_many": "삭제한 항목: {{count}}"
+        }
     },
     "categories": {
         "title": "카테고리",
@@ -1291,7 +1336,29 @@
         "update_error": "카테고리 업데이트 오류",
         "color_required": "색상은 #RRGGBB 형식이어야 합니다",
         "empty_description": "새 항목이 동일한 구조를 따르고 나중에 스캔하기 쉽도록 몇 가지 카테고리를 만드세요.",
-        "empty_title": "아직 카테고리가 없습니다"
+        "empty_title": "아직 카테고리가 없습니다",
+        "icons": {
+            "general": "일반",
+            "kitchen": "주방",
+            "electronics": "전자기기",
+            "hobbies": "취미",
+            "furniture": "가구",
+            "clothing": "의류",
+            "books": "도서",
+            "tools": "공구",
+            "sports": "스포츠",
+            "games": "게임",
+            "music": "음악",
+            "garden": "정원",
+            "lighting": "조명",
+            "appliances": "가전",
+            "cleaning": "청소",
+            "repair": "수리",
+            "bags": "가방",
+            "health": "건강",
+            "kids": "어린이",
+            "gifts": "선물"
+        }
     },
     "rooms": {
         "title": "방",
@@ -1533,7 +1600,11 @@
             "format_hint": "HTML이 지원됩니다. 예: <b>굵게</b>, <i>기울임</i>, <a href=\"...\">링크</a>",
             "from_label": "발신자",
             "load_failed_title": "이메일 도구를 불러올 수 없습니다",
-            "success_title": "이메일 전송 완료"
+            "success_title": "이메일 전송 완료",
+            "limit_label": "한도",
+            "recipient": "받는 사람",
+            "message_label": "메시지",
+            "limit_reached": "전송 한도에 도달했습니다. 1분 후 다시 시도하세요."
         },
         "overview": {
             "email_warning_title": "이메일 전송이 구성되지 않았습니다",
@@ -1592,6 +1663,24 @@
                 "system": "시스템 상태",
                 "system_body": "{{count}} 시간 가동",
                 "storage_chip": "{{count}} MB 업로드"
+            },
+            "tab": "개요",
+            "facts": {
+                "new_today": "오늘 신규",
+                "new_week": "최근 7일 신규",
+                "locked": "로그인 잠김",
+                "memberships": "멤버십",
+                "join_requests": "대기 중인 참여 요청",
+                "shared": "공유",
+                "private": "비공개",
+                "lent": "대여 중",
+                "server": "서버",
+                "memory": "메모리 사용량",
+                "uptime": "가동 시간",
+                "hours": "{{value}}시간",
+                "uploads": "업로드",
+                "email_ready": "준비됨",
+                "email_missing": "설정 안 됨"
             }
         },
         "meta": {
@@ -1624,226 +1713,52 @@
     },
     "landing": {
         "nav": {
-            "login": "로그인",
-            "features": "특징",
-            "security": "보안",
-            "details": "세부 정보"
+            "login": "로그인"
         },
-        "hero": {
-            "title_1": "모든 것을 관리",
-            "title_2": "당신의 집에서!",
-            "description": "집 안의 물품을 디지털화하세요. 물품을 분류하고, 가족을 초대하며, 어디서나 접근할 수 있습니다. 현대적이고, 안전하며, 사용이 간편합니다.",
-            "cta_start": "시작하기",
-            "cta_register": "계정 만들기",
-            "stat_free": "무료",
-            "stat_access": "접근",
-            "free_badge": "오픈 소스",
-            "badge": "HomeInventory v2.0이 출시되었습니다",
-            "cta_explore": "기능 탐색",
-            "cta_login": "로그인",
-            "stat_members": "공유 홈",
-            "stat_vault": "개인 금고"
+        "title": "집 안 어디에 무엇이 있는지 알 수 있어요.",
+        "lead": "사진을 찍고 방을 고르세요. 드릴이 필요할 때 검색만 하면 됩니다.",
+        "start": "계정 만들기",
+        "search_label": "예시 집에서 검색",
+        "search_placeholder": "검색해 보세요: 아이템 또는 방",
+        "boxes": {
+            "title": "상자를 열지 않고 안을 확인하세요.",
+            "text": "라벨을 붙이고 휴대폰으로 스캔하세요. 아래에서 하나 골라 해 보세요.",
+            "scan": "라벨 스캔"
         },
-        "features": {
-            "title": "왜 <1>HomeInventory</1>인가요?",
-            "subtitle": "한 플랫폼에서 집 관리 기능을 모두 쉽게 사용",
-            "items": {
-                "categorize": {
-                    "title": "물품 분류",
-                    "desc": "모든 물품을 방과 카테고리별로 정리하고, 필요한 것을 몇 초 안에 찾으세요."
-                },
-                "family": {
-                    "title": "가족을 집 열쇠로 초대",
-                    "desc": "고유한 집 열쇠로 가족 구성원을 초대하고 함께 재고를 관리하세요."
-                },
-                "access": {
-                    "title": "어디서든 접근",
-                    "desc": "집에서, 직장에서, 혹은 휴가 중에도 안전하게 재고에 접근하세요."
-                },
-                "barcode": {
-                    "title": "바코드로 빠른 추가",
-                    "desc": "제품 바코드를 스캔하면 세부 정보가 자동으로 채워집니다."
-                },
-                "security": {
-                    "title": "안전하고 개인적",
-                    "desc": "귀하의 데이터는 KVKK 준수 인프라로 암호화되고 보호됩니다."
-                },
-                "backup": {
-                    "title": "백업 및 내보내기",
-                    "desc": "재고를 JSON 형식으로 백업하고 원할 때 언제든 복원하세요."
-                }
-            }
+        "loans": {
+            "title": "누가 가져갔는지 잊지 마세요.",
+            "text": "누가 빌렸고 언제 돌려줄지 적어 두세요. 날짜가 지나면 알려 드립니다."
         },
-        "cta_bottom": {
-            "title": "지금 사용 시작!",
-            "description": "무료 계정을 만들고 집 재고를 디지털화하세요. 등록은 단 몇 초밖에 걸리지 않습니다.",
-            "button": "로그인"
+        "vault": {
+            "title": "금고는 나만 읽을 수 있습니다.",
+            "text": "내 기기에서 암호화됩니다. 서버에는 알 수 없는 문자만 보입니다.",
+            "you": "나",
+            "server": "서버",
+            "passport": "여권 번호",
+            "door": "현관 비밀번호",
+            "wifi": "Wi-Fi 비밀번호"
         },
-        "footer": {
-            "desc": "집 재고를 디지털화하기 위한 쉽고 안전한 플랫폼.",
-            "links": "빠른 링크",
-            "contact": "문의하기",
-            "copyright": "© {{year}} {{brandName}}. 모든 권리 보유."
+        "own": {
+            "title": "내 컴퓨터에서 실행됩니다.",
+            "text": "기록은 내가 보관합니다. 무료, 오픈 소스, 구독 없음.",
+            "download": "앱 다운로드",
+            "server": "서버 또는 NAS",
+            "source": "소스 코드"
         },
-        "preview_privacy_notice": "데모 보기: 실제 사용자 데이터는 표시되지 않습니다.",
-        "sections": {
-            "capabilities": "제품 기능",
-            "capabilities_heading": "잘 관리되는 집을 위해 필요한 모든 것이 준비되어 있습니다.",
-            "security_eyebrow": "엔터프라이즈급 보안",
-            "security_heading": "당신의 사생활은 사적인 것으로 유지됩니다.",
-            "recovery_setup": "복구 키 설정",
-            "updated": "마지막 업데이트: 2일 전",
-            "authenticator_required": "인증 앱 필요",
-            "about": "소개",
-            "workflow": "홈 워크플로우",
-            "workflow_heading": "집 안에 있는 것을 더 차분하게 관리하는 방법입니다.",
-            "ready": "시작할 준비 완료",
-            "ready_heading": "더 차분하고 체계적인 가정 시스템을 구축하세요.",
-            "hero_vault_caption": "암호화 및 보안",
-            "security_status": "활성"
-        },
-        "about": {
-            "headline": "오픈소스, 다국어, 보안 우선 시스템으로, 가정 재고 관리를 위한 시스템입니다.",
-            "description": "HomeInventory는 단순히 다듬어진 인터페이스가 아닙니다; 바코드와 QR 플로우부터 다중 주택 공유, 대출, 개인 금고, 백업 등 일상적인 사용을 위해 설계된 실용적인 시스템입니다."
-        },
-        "homeinventory": {
-            "hero": {
-                "statement": "자신이 소유한 것을 알아두세요. 마찰 없이 찾아보세요.",
-                "statementAccent": "가정용 공유 인벤토리. 개인 금고는 오직 당신만을 위해.",
-                "description": "물품, 보증서, 중요한 문서, 대여 내역을 한 곳에서 정리하세요. 집 안의 내용을 한눈에 확인하세요.",
-                "primaryCta": "무료 시작",
-                "secondaryCta": "제품 보기",
-                "trustSignal": "제안된 흐름: 계정 • 홈 • 방 및 카테고리 • 아이템 • 백업",
-                "searchPlaceholder": "항목, 방, 바코드 검색"
-            },
-            "heroInventoryRows": [
-                {
-                    "name": "에어프라이어",
-                    "meta": "주방 조리대 • 보증 08/2028",
-                    "state": null
-                },
-                {
-                    "name": "드릴 세트",
-                    "meta": "저장 캐비닛 • 14개",
-                    "state": "대여 중"
-                },
-                {
-                    "name": "메시 유닛",
-                    "meta": "TV 콘솔 • Network node",
-                    "state": null
-                },
-                {
-                    "name": "여분 도어 키",
-                    "meta": "입구 서랍",
-                    "state": null
-                },
-                {
-                    "name": "보일러 보증 PDF",
-                    "meta": "문서 • PDF 첨부",
-                    "state": null
-                },
-                {
-                    "name": "HEPA 필터",
-                    "meta": "아이 방 • 11/2026 교체",
-                    "state": null
-                }
-            ],
-            "features": {
-                "eyebrow": "왜 HOMEINVENTORY",
-                "heading": "소유한 것을 아는 것은 집안 생활을 관리하기 쉽게 만듭니다.",
-                "description": "공유 목록은 일상적인 재고를 명확하게 유지하고, 개인 금고는 민감한 기록을 보이지 않게 보관합니다."
-            },
-            "productLanes": [
-                {
-                    "eyebrow": "공유 재고",
-                    "title": "한눈에 집 안을 확인하세요.",
-                    "description": "방별로 물건을 정리하고, 보증서와 메모를 첨부하며, 몇 초 만에 필요한 것을 찾으세요.",
-                    "signal": "일상 사용",
-                    "metric": "빠른 검색",
-                    "note": "방 • 카테고리 • 보증서 메모"
-                },
-                {
-                    "eyebrow": "대여 추적",
-                    "title": "집에서 누가 무엇을 가지고 있는지 항상 확인하세요.",
-                    "description": "대여한 물품은 기록에 남아 있어, 어떤 것도 잃어버리지 않습니다.",
-                    "signal": "공동 사용",
-                    "metric": "기록 삭제",
-                    "note": "가구 구성원 • 대여 기록 • 청소 후속 조치"
-                },
-                {
-                    "eyebrow": "개인 금고",
-                    "title": "여권, 증서, 코드 등은 공유 검색에서 제외됩니다.",
-                    "description": "민감한 기록은 오직 사용자만 볼 수 있으며 일상 목록과 별도로 보관됩니다.",
-                    "signal": "개인 기록",
-                    "metric": "오직 사용자만 볼 수 있습니다",
-                    "note": "문서 • 접근 코드 • 개인 메모"
-                }
-            ],
-            "security": {
-                "eyebrow": "안심하고 사용하세요",
-                "heading": "공유 검색에서는 개인 기록에 접근할 수 없습니다.",
-                "description": "개인 금고는 공유 목록과 분리되어 있으며 계정 보안 계층으로 보호됩니다.",
-                "bullets": [
-                    "민감한 항목은 별도로 처리되고 안전하게 저장됩니다.",
-                    "2단계 인증, 백업 코드, 신뢰할 수 있는 장치로 접근을 보호하세요."
-                ]
-            },
-            "about": {
-                "eyebrow": "사용자가 제어합니다",
-                "heading": "HomeInventory은 일상생활에서 차분하고 유용하며 신뢰할 수 있는 느낌을 주도록 설계되었습니다.",
-                "description": "우선순위는 사용자가 자신이 소유한 것을 알고 필요한 정보를 빠르게 찾도록 돕는 것입니다. 기술적 투명성은 여전히 제공되지만, 이야기를 주도할 필요는 없습니다.",
-                "pills": [
-                    "Create account",
-                    "가정 공유 사용",
-                    "빠른 검색",
-                    "개인 금고"
-                ],
-                "strips": [
-                    {
-                        "title": "Create the first account",
-                        "description": "현재 모든 것이 무료입니다; 요금을 지불하지 않고 모든 HomeInventory 기능을 사용할 수 있습니다.",
-                        "number": "01"
-                    },
-                    {
-                        "title": "가정 공유 흐름",
-                        "description": "가족 구성원이 함께 동일한 가정 재고를 보고 유지할 수 있습니다.",
-                        "number": "02"
-                    },
-                    {
-                        "title": "문서 및 보증",
-                        "description": "각 항목 근처에 영수증, 보증 세부사항, 서비스 기록을 보관합니다.",
-                        "number": "03"
-                    },
-                    {
-                        "title": "개인 기록은 별도로 유지됩니다.",
-                        "description": "민감한 정보는 공유 목록에 포함되지 않으며 오직 사용자만 볼 수 있습니다.",
-                        "number": "04"
-                    }
-                ],
-                "advanced": {
-                    "eyebrow": "기술 세부 사항",
-                    "title": "설계상 투명하며, 조용히 배경에서 작동합니다.",
-                    "description": "기본 설정에 관심이 있는 누구나 HomeInventory은 여전히 오픈 소스 코어, MIT 라이선스, 셀프 호스팅 유연성을 지원 세부 사항으로 제공합니다.",
-                    "link": "GitHub에서 기술 세부 사항 보기"
-                }
-            },
-            "cta": {
-                "eyebrow": "오늘 시작하세요",
-                "heading": "첫 번째 방을 만드세요. 첫 번째 아이템을 추가하세요.",
-                "description": "시작은 무료이며, 명확한 홈 시스템을 구축하는 데 단 몇 분이면 충분합니다."
-            },
-            "security_panel": {
-                "eyebrow": "범위가 지정된 접근",
-                "title": "개인 기록은 공유 목록에 절대 나타나지 않습니다",
-                "description": "여권, 증서 및 접근 코드는 공유 인벤토리와 별도로 보관됩니다. 금고 데이터는 암호화하여 저장됩니다.",
-                "vault_scope": "금고 범위",
-                "identity_docs": "신분 증명 서류",
-                "identity_docs_meta": "여권, 신분증",
-                "property_records": "재산 기록",
-                "property_records_meta": "증서, 임대 계약",
-                "access_codes": "접근 코드",
-                "access_codes_meta": "비밀번호, PIN"
-            }
+        "end": "방 하나부터 시작하세요.",
+        "demo": {
+            "drill": "무선 드릴",
+            "camera": "카메라",
+            "plant": "산세베리아",
+            "headphones": "헤드폰",
+            "kettle": "주전자",
+            "guitar": "통기타",
+            "suitcase": "여행 가방",
+            "lamp": "책상 조명",
+            "radio": "라디오",
+            "books": "요리책",
+            "mug": "머그컵",
+            "bottle": "올리브유"
         }
     },
     "intro": {
@@ -1939,7 +1854,8 @@
         "local_not_found": "재고에 없음",
         "local_not_found_msg": "바코드를 그대로 사용하거나 온라인 제품 검색을 선택할 수 있습니다.",
         "search_online": "온라인으로 검색",
-        "online_search_privacy": "온라인 검색에서는 공개 제품 데이터베이스에서 이 바코드를 확인합니다."
+        "online_search_privacy": "온라인 검색에서는 공개 제품 데이터베이스에서 이 바코드를 확인합니다.",
+        "torch": "손전등"
     },
     "item_qr": {
         "hint_mobile": "📱 이 QR 코드를 휴대폰으로 스캔하여 아이템에 빠르게 접속하세요",
@@ -2487,7 +2403,8 @@
         "joined": "집에 참여했습니다",
         "invalid_key": "유효하지 않은 집 키",
         "members_loaded": "집 구성원이 로드되었습니다",
-        "key_copied": "집 키가 복사되었습니다"
+        "key_copied": "집 키가 복사되었습니다",
+        "unplaced": "방 미지정"
     },
     "errors": {
         "generic": "오류가 발생했습니다",
@@ -2667,7 +2584,8 @@
             "has_tasks": "{{count}} 작업",
             "new_item_warning_title": "항목 저장 보류",
             "new_item_warning_desc": "유지보수 일정을 추가하려면 먼저 이 항목을 저장해야 합니다.",
-            "manage_desc": "이 기기 또는 항목의 유지보수 일정을 관리합니다."
+            "manage_desc": "이 기기 또는 항목의 유지보수 일정을 관리합니다.",
+            "frequency_hint": "한 번만 할 일은 비워 두세요"
         },
         "fields": {
             "task_name": "작업 이름",
@@ -2687,7 +2605,8 @@
         },
         "detail_card_desc": "이 항목에 대해 정기적 또는 일회성 유지보수 추적이 예정되어 있습니다.",
         "no_tasks": "이 항목에 할당된 유지보수 작업이 없습니다.",
-        "confirm_delete": "이 작업은 삭제됩니다. 정말 괜찮습니까?"
+        "confirm_delete": "이 작업은 삭제됩니다. 정말 괜찮습니까?",
+        "group_planned": "예정"
     },
     "error_boundary": {
         "title": "뭔가 새롭게 할 필요가 있어",
@@ -2719,7 +2638,8 @@
             "box_updated": "상자 업데이트됨",
             "box_archived": "상자 보관됨",
             "box_restored": "상자 복원됨",
-            "box_deleted": "상자 삭제됨"
+            "box_deleted": "상자 삭제됨",
+            "item_restored": "항목 복원됨"
         },
         "box": "상자",
         "box_with_id": "상자 #{{id}}"
@@ -2767,7 +2687,9 @@
             "borrow_close_title": "대출 반납 예정",
             "date_body": "{{item}}: {{date}}",
             "remaining_body": "{{item}}: {{count}}일 남음 ({{date}})"
-        }
+        },
+        "group_urgent": "긴급",
+        "group_next": "다음 차례"
     },
     "service": {
         "title": "서비스 및 보증 센터",
@@ -3051,5 +2973,29 @@
             "unknown_origin": "이 주소에서는 패스키를 사용할 수 없습니다.",
             "unsupported_browser": "이 브라우저는 패스키를 지원하지 않습니다."
         }
+    },
+    "home": {
+        "title": "우리 집",
+        "attention": "확인 필요",
+        "running_low": "거의 다 씀"
+    },
+    "palette": {
+        "title": "검색",
+        "placeholder": "아이템, 방, 페이지 검색",
+        "recent": "최근 추가",
+        "show_all": "모든 결과 보기",
+        "actions": "작업",
+        "add_named": "“{{name}}” 추가",
+        "pages": "페이지"
+    },
+    "offline": {
+        "title": "연결 없음",
+        "body": "{{brandName}} 서버에 연결할 수 없습니다. 연결이 돌아오면 자동으로 열립니다."
+    },
+    "report": {
+        "title": "자산 가치 보고서",
+        "covered": "가격이 있는 항목: {{priced}} / {{total}}",
+        "csv": "스프레드시트",
+        "unpriced": "아직 가격 없음"
     }
 }

@@ -83,7 +83,16 @@
             "box": "Kotak",
             "no_box": "Tidak ada kotak",
             "box_help": "Tetapkan item ini ke satu kotak. Saat ditetapkan, item ini mengikuti lokasi yang tersimpan di kotak.",
-            "box_location_title": "Lokasi kotak akan digunakan"
+            "box_location_title": "Lokasi kotak akan digunakan",
+            "error_date": "Tulis tanggal sebagai hari.bulan.tahun.",
+            "error_price": "Tulis harga berupa angka dengan paling banyak dua desimal.",
+            "error_currency": "Tulis kode mata uang.",
+            "error_warranty_start": "Isi tanggal mulai garansi atau tanggal faktur.",
+            "error_warranty_duration": "Isi lama garansi.",
+            "date_format": "HH.BB.TTTT",
+            "pick_date": "pilih dari kalender",
+            "invoice_warranty": "Faktur dan garansi",
+            "file_limit": "PDF, gambar, atau teks, maksimal 10 MB"
         },
         "messages": {
             "quick_add_success": "✓ \"{{barcode}}\" berhasil ditambahkan cepat - Anda bisa mengeditnya nanti",
@@ -149,6 +158,15 @@
             "upload_error": "File tidak dapat diunggah.",
             "delete_error": "File tidak dapat dihapus.",
             "delete_confirm": "Hapus file ini?"
+        },
+        "quick": {
+            "title": "Tambah cepat",
+            "open": "Banyak item? Pakai tambah cepat",
+            "placeholder": "Baterai x4",
+            "photos": "Foto",
+            "hint": "Anda bisa menempelkan seluruh daftar, atau memilih banyak foto dan menamainya satu per satu.",
+            "added": "Ditambahkan: {{count}}",
+            "failed": "Tidak tersimpan"
         }
     },
     "common": {
@@ -210,7 +228,9 @@
         "record_count": "{{count}} catatan",
         "copied": "Disalin",
         "print_copy_link": "Salin tautan",
-        "print_launcher_hint": "Dialog cetak tidak muncul? Jendela aplikasi mungkin tidak mendukung pencetakan. Salin tautan halaman ini dan buka di browser untuk mencetak atau menyimpan sebagai PDF."
+        "print_launcher_hint": "Dialog cetak tidak muncul? Jendela aplikasi mungkin tidak mendukung pencetakan. Salin tautan halaman ini dan buka di browser untuk mencetak atau menyimpan sebagai PDF.",
+        "move": "Pindahkan",
+        "undo": "Urungkan"
     },
     "auth": {
         "login": {
@@ -490,7 +510,7 @@
             "contains_email": "Kata sandi tidak boleh berisi informasi email Anda"
         },
         "account_locked": "Terlalu banyak percobaan masuk yang gagal. Silakan coba lagi dalam {{minutes}} menit.",
-        "password_guidance_v270": "Kata sandi harus memiliki panjang minimal {{min}} karakter · 12+ ★"
+        "password_guidance_v270": "Minimal {{min}} karakter. Disarankan {{recommended}} atau lebih; spasi boleh dipakai."
     },
     "navigation": {
         "home": "Beranda",
@@ -560,7 +580,7 @@
             "title": "Beranda",
             "description_ready": "Cari inventaris Anda, tinjau penambahan terbaru, dan bergerak cepat ke tugas berikutnya.",
             "description_empty": "Mulailah membangun catatan rumah yang tenang dan dapat dicari dari satu titik awal yang jelas.",
-            "loading_description": "Mempersiapkan tampilan rumah Anda. Penambahan terbaru dan pencarian cepat akan muncul sebentar lagi."
+            "loading_description": "Menyiapkan tampilan rumah Anda."
         },
         "top_bar": {
             "beta": "Versi beta",
@@ -646,10 +666,10 @@
         "search_item": "Cari Item",
         "alerts": {
             "expired_title": "Item Telah Kedaluwarsa!",
-            "expired_desc": "Ada {{count}} item kadaluarsa di inventaris Anda. Harap periksa untuk keamanan Anda.",
+            "expired_desc": "Barang kedaluwarsa: {{count}}.",
             "view_items": "Lihat Item",
             "maintenance_title": "Tugas Pemeliharaan Terlambat!",
-            "maintenance_desc": "Ada {{count}} tugas pemeliharaan yang terlambat. Lakukan pemeliharaan untuk memperpanjang umur peralatan Anda.",
+            "maintenance_desc": "Tugas terlambat: {{count}}.",
             "go_to_maintenance": "Pergi ke Pemeliharaan",
             "low_stock_title": "Peringatan Stok Rendah",
             "low_stock_desc": "{{count}} item telah jatuh di bawah batas stok minimum Anda.",
@@ -871,7 +891,12 @@
             "skipped_boxes": "{{count}} kotak yang ada dilewati.",
             "preview_maintenance": "Tugas perawatan",
             "skipped_maintenance": "{{count}} tugas perawatan yang ada dilewati.",
-            "restored_maintenance": "{{count}} tugas perawatan dipulihkan."
+            "restored_maintenance": "{{count}} tugas perawatan dipulihkan.",
+            "restore_row": "Pulihkan dari cadangan",
+            "restore_row_detail": "Data yang ada disimpan, yang belum ada ditambahkan.",
+            "choose_file": "Pilih berkas",
+            "open_log": "Lihat",
+            "unlock_failed": "Frasa sandi salah, atau berkasnya rusak."
         },
         "about": {
             "title": "Tentang Aplikasi",
@@ -980,7 +1005,8 @@
             "revoke_devices_desc": "Hapus semua perangkat yang diingat, memerlukan 2FA pada login berikutnya",
             "devices_revoked": "{{count}} perangkat tepercaya dihapus",
             "devices_error": "Gagal mencabut perangkat",
-            "preparing_setup": "Mempersiapkan penyiapan pengautentikasi Anda..."
+            "preparing_setup": "Mempersiapkan penyiapan pengautentikasi Anda...",
+            "confirm_saved_first": "Pastikan kode sudah disimpan sebelum menutup."
         },
         "danger_zone": {
             "title": "Akun",
@@ -1003,7 +1029,8 @@
             "security": "Keamanan",
             "data": "Data",
             "preferences": "Preferensi",
-            "about": "Tentang"
+            "about": "Tentang",
+            "borrow": "Permintaan pinjam"
         },
         "workspace_section": {
             "eyebrow": "Akun dan rumah",
@@ -1077,6 +1104,11 @@
             "description": "Tinjau sejarah terlindungi dari perubahan item, pembaruan stok, lampiran, dan aksi massal.",
             "encrypted_title": "Catatan aktivitas disimpan terlindungi",
             "encrypted_body": "Tindakan dan detail aktivitas baru disimpan terenkripsi di database dan hanya didekripsi untuk sesi aktif Anda."
+        },
+        "install": {
+            "title": "Pasang sebagai aplikasi",
+            "apple": "Di Safari, ketuk Bagikan, lalu Tambah ke Layar Utama.",
+            "action": "Pasang"
         }
     },
     "inventory": {
@@ -1241,7 +1273,20 @@
             "item_label": "Label Item"
         },
         "all_boxes": "Semua kotak",
-        "box_filter_label": "Saring berdasarkan kotak"
+        "box_filter_label": "Saring berdasarkan kotak",
+        "show_results": "Tampilkan {{count}} barang",
+        "trash": {
+            "title": "Baru dihapus",
+            "empty": "Tidak ada yang baru dihapus",
+            "note": "Item tetap di sini selama {{count}} hari, lalu dihapus selamanya.",
+            "empty_action": "Hapus semua",
+            "restore": "Kembalikan",
+            "restore_error": "Item tidak dapat dikembalikan",
+            "purge": "Hapus permanen",
+            "purge_confirm": "Foto dan file lampiran juga dihapus. Ini tidak dapat diurungkan.",
+            "deleted_one": "{{name}} dihapus",
+            "deleted_many": "Item dihapus: {{count}}"
+        }
     },
     "categories": {
         "title": "Kategori",
@@ -1291,7 +1336,29 @@
         "update_error": "Kesalahan memperbarui kategori",
         "color_required": "Warna harus dalam format #RRGGBB",
         "empty_description": "Buat beberapa kategori sehingga item baru mengikuti struktur yang sama dan lebih mudah dipindai nanti.",
-        "empty_title": "Belum ada kategori"
+        "empty_title": "Belum ada kategori",
+        "icons": {
+            "general": "Umum",
+            "kitchen": "Dapur",
+            "electronics": "Elektronik",
+            "hobbies": "Hobi",
+            "furniture": "Perabot",
+            "clothing": "Pakaian",
+            "books": "Buku",
+            "tools": "Perkakas",
+            "sports": "Olahraga",
+            "games": "Permainan",
+            "music": "Musik",
+            "garden": "Kebun",
+            "lighting": "Penerangan",
+            "appliances": "Peralatan rumah",
+            "cleaning": "Kebersihan",
+            "repair": "Perbaikan",
+            "bags": "Tas",
+            "health": "Kesehatan",
+            "kids": "Anak",
+            "gifts": "Hadiah"
+        }
     },
     "rooms": {
         "title": "Ruangan",
@@ -1533,7 +1600,11 @@
             "format_hint": "HTML didukung. Misalnya: <b>tebal</b>, <i>miring</i>, <a href=\"...\">tautan</a>",
             "from_label": "Pengirim",
             "load_failed_title": "Alat email tidak dapat dimuat",
-            "success_title": "Email terkirim"
+            "success_title": "Email terkirim",
+            "limit_label": "Batas",
+            "recipient": "Penerima",
+            "message_label": "Pesan",
+            "limit_reached": "Batas pengiriman tercapai. Coba lagi dalam satu menit."
         },
         "overview": {
             "email_warning_title": "Pengiriman email belum dikonfigurasi",
@@ -1592,6 +1663,24 @@
                 "system": "Kesehatan sistem",
                 "system_body": "{{count}} jam waktu aktif",
                 "storage_chip": "{{count}} MB unggahan"
+            },
+            "tab": "Ringkasan",
+            "facts": {
+                "new_today": "Baru hari ini",
+                "new_week": "Baru dalam 7 hari terakhir",
+                "locked": "Masuk dikunci",
+                "memberships": "Keanggotaan",
+                "join_requests": "Permintaan bergabung tertunda",
+                "shared": "Dibagikan",
+                "private": "Pribadi",
+                "lent": "Dipinjamkan",
+                "server": "Server",
+                "memory": "Pemakaian memori",
+                "uptime": "Waktu aktif",
+                "hours": "{{value}} jam",
+                "uploads": "Unggahan",
+                "email_ready": "Siap",
+                "email_missing": "Belum diatur"
             }
         },
         "meta": {
@@ -1624,226 +1713,52 @@
     },
     "landing": {
         "nav": {
-            "login": "Masuk",
-            "features": "Fitur",
-            "security": "Keamanan",
-            "details": "Detail"
+            "login": "Masuk"
         },
-        "hero": {
-            "title_1": "Kelola Segalanya",
-            "title_2": "Di Rumah Anda!",
-            "description": "Digitalisasi inventaris rumah Anda. Kategorikan barang, undang keluarga, dan akses dari mana saja. Modern, aman, dan mudah digunakan.",
-            "cta_start": "Mulai",
-            "cta_register": "Buat Akun",
-            "stat_free": "Gratis",
-            "stat_access": "Akses",
-            "free_badge": "Sumber Terbuka",
-            "badge": "BerandaInventaris v2.0 ada di sini",
-            "cta_explore": "Jelajahi Fitur",
-            "cta_login": "Masuk",
-            "stat_members": "Rumah bersama",
-            "stat_vault": "Brankas Pribadi"
+        "title": "Tahu di mana semua barang di rumah.",
+        "lead": "Ambil foto lalu pilih ruangan. Saat butuh bor, tinggal cari saja.",
+        "start": "Buat akun",
+        "search_label": "Cari di rumah contoh",
+        "search_placeholder": "Coba: barang atau ruangan",
+        "boxes": {
+            "title": "Lihat isi kotak tanpa membukanya.",
+            "text": "Tempel label di kotak lalu pindai dengan ponsel. Coba salah satu ini.",
+            "scan": "Pindai label"
         },
-        "features": {
-            "title": "Mengapa <1>HomeInventory</1>?",
-            "subtitle": "Semua fitur untuk menyederhanakan manajemen rumah dalam satu platform",
-            "items": {
-                "categorize": {
-                    "title": "Kategorikan Barang",
-                    "desc": "Atur semua barang berdasarkan ruangan dan kategori, temukan yang Anda butuhkan dalam hitungan detik."
-                },
-                "family": {
-                    "title": "Undang Keluarga dengan Kunci Rumah",
-                    "desc": "Undang anggota keluarga dengan kunci rumah unik Anda, kelola inventaris bersama."
-                },
-                "access": {
-                    "title": "Akses dari Mana Saja",
-                    "desc": "Di rumah, di tempat kerja, atau saat liburan - akses inventaris Anda dengan aman dari mana saja."
-                },
-                "barcode": {
-                    "title": "Tambah Cepat dengan Barcode",
-                    "desc": "Pindai barcode produk, detail akan terisi secara otomatis."
-                },
-                "security": {
-                    "title": "Aman dan Pribadi",
-                    "desc": "Data Anda dienkripsi dan dilindungi dengan infrastruktur yang sesuai dengan KVKK."
-                },
-                "backup": {
-                    "title": "Cadangkan & Ekspor",
-                    "desc": "Cadangkan inventaris Anda dalam format JSON, pulihkan kapan pun Anda mau."
-                }
-            }
+        "loans": {
+            "title": "Ingat siapa yang memegangnya.",
+            "text": "Catat siapa peminjamnya dan kapan harus kembali. Anda diingatkan jika lewat tanggalnya."
         },
-        "cta_bottom": {
-            "title": "Mulai Gunakan Sekarang!",
-            "description": "Buat akun gratis dan digitalisasi inventaris rumah Anda. Pendaftaran hanya memerlukan beberapa detik.",
-            "button": "Masuk"
+        "vault": {
+            "title": "Hanya Anda yang bisa membaca brankas Anda.",
+            "text": "Isinya dienkripsi di perangkat Anda sendiri. Server hanya melihat huruf acak.",
+            "you": "Anda",
+            "server": "Server",
+            "passport": "Nomor paspor",
+            "door": "Kode pintu",
+            "wifi": "Kata sandi Wi-Fi"
         },
-        "footer": {
-            "desc": "Platform yang mudah dan aman untuk mendigitalisasi inventaris rumah Anda.",
-            "links": "Tautan Cepat",
-            "contact": "Hubungi Kami",
-            "copyright": "© {{year}} {{brandName}}. Semua hak dilindungi."
+        "own": {
+            "title": "Berjalan di komputer Anda sendiri.",
+            "text": "Catatan tetap di tangan Anda. Gratis, sumber terbuka, tanpa langganan.",
+            "download": "Unduh aplikasi",
+            "server": "Server atau NAS",
+            "source": "Kode sumber"
         },
-        "preview_privacy_notice": "Tampilan demo: tidak ada data pengguna nyata yang ditampilkan.",
-        "sections": {
-            "capabilities": "KEMAMPUAN PRODUK",
-            "capabilities_heading": "Semua yang Anda butuhkan untuk rumah yang dikelola dengan baik.",
-            "security_eyebrow": "Keamanan tingkat perusahaan",
-            "security_heading": "Kehidupan pribadi Anda tetap pribadi.",
-            "recovery_setup": "Pengaturan Kunci Pemulihan",
-            "updated": "Terakhir diperbarui 2 hari yang lalu",
-            "authenticator_required": "Membutuhkan Aplikasi Authenticator",
-            "about": "TENTANG KAMI",
-            "workflow": "ALUR KERJA RUMAH",
-            "workflow_heading": "Cara yang lebih tenang untuk mengelola apa yang ada di rumah Anda.",
-            "ready": "SIAP UNTUK MEMULAI",
-            "ready_heading": "Bangun sistem rumah yang lebih tenang dan terorganisir dengan lebih baik.",
-            "hero_vault_caption": "Terenkripsi & aman",
-            "security_status": "Aktif"
-        },
-        "about": {
-            "headline": "Sistem sumber terbuka, multibahasa, dan mengutamakan keamanan untuk mengelola inventaris rumah Anda.",
-            "description": "HomeInventory bukan hanya antarmuka yang dipoles; ini adalah sistem praktis yang dibangun untuk penggunaan sehari-hari, mulai dari barcode dan aliran QR hingga berbagi multi-rumah, peminjaman, Brankas Pribadi, dan cadangan."
-        },
-        "homeinventory": {
-            "hero": {
-                "statement": "Ketahui apa yang Anda miliki. Temukan tanpa gesekan.",
-                "statementAccent": "Inventaris bersama untuk rumah tangga. Brankas Pribadi hanya untuk Anda.",
-                "description": "Simpan barang, garansi, dokumen penting, dan catatan pinjaman di satu tempat yang tenang. Lihat apa saja yang ada di rumah Anda sekilas.",
-                "primaryCta": "Mulai Gratis",
-                "secondaryCta": "Lihat Produk",
-                "trustSignal": "Alur yang disarankan: akun • beranda • ruangan dan kategori • item • cadangan",
-                "searchPlaceholder": "Cari barang, ruangan, atau kode batang"
-            },
-            "heroInventoryRows": [
-                {
-                    "name": "Penggoreng udara",
-                    "meta": "Meja dapur • Garansi 08/2028",
-                    "state": null
-                },
-                {
-                    "name": "Set bor",
-                    "meta": "Lemari penyimpanan • 14 buah",
-                    "state": "Dipinjam"
-                },
-                {
-                    "name": "Unit mesh",
-                    "meta": "Konsol TV • Network node",
-                    "state": null
-                },
-                {
-                    "name": "Kunci cadangan pintu",
-                    "meta": "Laci masuk",
-                    "state": null
-                },
-                {
-                    "name": "PDF garansi boiler",
-                    "meta": "Dokumen • PDF terlampir",
-                    "state": null
-                },
-                {
-                    "name": "Filter HEPA",
-                    "meta": "Kamar anak • Ganti 11/2026",
-                    "state": null
-                }
-            ],
-            "features": {
-                "eyebrow": "MENGAPA HOMEINVENTORY",
-                "heading": "Mengetahui apa yang Anda miliki membuat kehidupan rumah lebih mudah diatur.",
-                "description": "Daftar bersama menjaga inventaris sehari-hari tetap jelas, sementara Brankas Pribadi menyimpan catatan sensitif agar tidak terlihat."
-            },
-            "productLanes": [
-                {
-                    "eyebrow": "Inventaris bersama",
-                    "title": "Lihat apa yang ada di rumah Anda dalam satu tempat yang jelas.",
-                    "description": "Atur barang berdasarkan ruangan, lampirkan garansi dan catatan, dan temukan apa yang Anda butuhkan dalam hitungan detik.",
-                    "signal": "Penggunaan sehari-hari",
-                    "metric": "Pencarian cepat",
-                    "note": "Ruangan • kategori • catatan garansi"
-                },
-                {
-                    "eyebrow": "Pelacakan peminjaman",
-                    "title": "Selalu tahu siapa yang memiliki apa di sekitar rumah.",
-                    "description": "Barang yang dipinjam tetap tercatat, sehingga tidak ada yang hilang.",
-                    "signal": "Penggunaan bersama",
-                    "metric": "Riwayat jelas",
-                    "note": "Anggota rumah tangga • riwayat peminjaman • tindak lanjut pembersih"
-                },
-                {
-                    "eyebrow": "Brankas Pribadi",
-                    "title": "Paspor, akta, dan kode tetap tidak muncul di pencarian bersama.",
-                    "description": "Catatan sensitif tetap terlihat hanya oleh Anda dan tetap terpisah dari daftar sehari-hari.",
-                    "signal": "Catatan pribadi",
-                    "metric": "Hanya Anda yang dapat melihatnya",
-                    "note": "Dokumen • kode akses • catatan pribadi"
-                }
-            ],
-            "security": {
-                "eyebrow": "GUNAKAN DENGAN PERCAYA DIRI",
-                "heading": "Pencarian bersama tidak pernah menjangkau catatan pribadi.",
-                "description": "Brankas Pribadi tetap terpisah dari inventaris bersama dan dilindungi dengan keamanan akun bertingkat.",
-                "bullets": [
-                    "Bidang sensitif ditangani secara terpisah dan disimpan dengan aman.",
-                    "Lindungi akses dengan 2FA, kode cadangan, dan perangkat terpercaya."
-                ]
-            },
-            "about": {
-                "eyebrow": "ANDA TETAP MENGENDALI",
-                "heading": "HomeInventory dirancang untuk terasa tenang, berguna, dan dapat dipercaya dalam kehidupan sehari-hari.",
-                "description": "Prioritasnya adalah membantu Anda mengetahui apa yang Anda miliki dan mengakses informasi yang tepat dengan cepat. Transparansi teknis tetap tersedia, tapi tidak perlu menjadi fokus utama cerita.",
-                "pills": [
-                    "Create account",
-                    "Penggunaan bersama di rumah",
-                    "Pencarian cepat",
-                    "Brankas Pribadi"
-                ],
-                "strips": [
-                    {
-                        "title": "Create the first account",
-                        "description": "Saat ini semuanya gratis; Anda dapat menggunakan semua fitur HomeInventory tanpa membayar.",
-                        "number": "01"
-                    },
-                    {
-                        "title": "Alur penggunaan bersama di rumah",
-                        "description": "Anggota keluarga dapat melihat dan memelihara inventaris rumah tangga yang sama bersama-sama.",
-                        "number": "02"
-                    },
-                    {
-                        "title": "Dokumen dan garansi",
-                        "description": "Simpan struk, detail garansi, dan catatan servis dekat dengan setiap barang.",
-                        "number": "03"
-                    },
-                    {
-                        "title": "Catatan pribadi tetap terpisah",
-                        "description": "Informasi sensitif tetap berada di luar daftar bersama dan hanya terlihat oleh Anda.",
-                        "number": "04"
-                    }
-                ],
-                "advanced": {
-                    "eyebrow": "Detail teknis",
-                    "title": "Transparan secara desain, diam-diam di latar belakang.",
-                    "description": "Bagi siapa pun yang peduli tentang pengaturan dasarnya, HomeInventory tetap mempertahankan inti open-source, lisensi MIT, dan fleksibilitas self-hosting sebagai detail pendukung.",
-                    "link": "Lihat detail teknis di GitHub"
-                }
-            },
-            "cta": {
-                "eyebrow": "MULAI HARI INI",
-                "heading": "Buat ruangan pertama Anda. Tambahkan item pertama Anda.",
-                "description": "Memulai gratis, dan hanya membutuhkan beberapa menit tenang untuk membangun sistem rumah yang lebih jelas."
-            },
-            "security_panel": {
-                "eyebrow": "Akses terbatas",
-                "title": "Catatan pribadi tidak pernah muncul dalam daftar bersama",
-                "description": "Paspor, akta, dan kode akses tetap terpisah dari inventaris bersama. Data brankas disimpan secara terenkripsi.",
-                "vault_scope": "Lingkup brankas",
-                "identity_docs": "Dokumen identitas",
-                "identity_docs_meta": "Paspor, KTP",
-                "property_records": "Catatan properti",
-                "property_records_meta": "Akta, sewa",
-                "access_codes": "Kode akses",
-                "access_codes_meta": "Kata sandi, PIN"
-            }
+        "end": "Mulai dari satu ruangan.",
+        "demo": {
+            "drill": "Bor baterai",
+            "camera": "Kamera",
+            "plant": "Lidah mertua",
+            "headphones": "Headphone",
+            "kettle": "Ketel",
+            "guitar": "Gitar akustik",
+            "suitcase": "Koper",
+            "lamp": "Lampu meja",
+            "radio": "Radio",
+            "books": "Buku resep",
+            "mug": "Mug",
+            "bottle": "Minyak zaitun"
         }
     },
     "intro": {
@@ -1939,7 +1854,8 @@
         "local_not_found": "Tidak ada dalam inventaris Anda",
         "local_not_found_msg": "Anda dapat menggunakan barcode apa adanya atau memilih pencarian produk online.",
         "search_online": "Cari daring",
-        "online_search_privacy": "Pencarian online akan memeriksa database produk publik untuk barcode ini."
+        "online_search_privacy": "Pencarian online akan memeriksa database produk publik untuk barcode ini.",
+        "torch": "Senter"
     },
     "item_qr": {
         "hint_mobile": "📱 Pindai kode QR ini dengan ponsel Anda untuk mengakses item dengan cepat",
@@ -2487,7 +2403,8 @@
         "joined": "Anda bergabung dengan rumah",
         "invalid_key": "Kunci rumah tidak valid",
         "members_loaded": "Anggota rumah dimuat",
-        "key_copied": "Kunci rumah disalin"
+        "key_copied": "Kunci rumah disalin",
+        "unplaced": "Belum ada ruangan"
     },
     "errors": {
         "generic": "Terjadi kesalahan",
@@ -2667,7 +2584,8 @@
             "has_tasks": "{{count}} Tugas",
             "new_item_warning_title": "Item Belum Disimpan",
             "new_item_warning_desc": "Anda harus menyimpan item ini terlebih dahulu untuk menambahkan jadwal pemeliharaan.",
-            "manage_desc": "Kelola jadwal pemeliharaan untuk peralatan atau item ini."
+            "manage_desc": "Kelola jadwal pemeliharaan untuk peralatan atau item ini.",
+            "frequency_hint": "Kosongkan untuk tugas sekali saja"
         },
         "fields": {
             "task_name": "Nama Tugas",
@@ -2687,7 +2605,8 @@
         },
         "detail_card_desc": "Pelacakan pemeliharaan berkala atau satu kali dijadwalkan untuk item ini.",
         "no_tasks": "Tidak ada tugas pemeliharaan yang ditugaskan pada item ini.",
-        "confirm_delete": "Tugas ini akan dihapus. Apakah Anda yakin?"
+        "confirm_delete": "Tugas ini akan dihapus. Apakah Anda yakin?",
+        "group_planned": "Direncanakan"
     },
     "error_boundary": {
         "title": "Sesuatu perlu disegarkan",
@@ -2719,7 +2638,8 @@
             "box_updated": "Kotak diperbarui",
             "box_archived": "Kotak diarsipkan",
             "box_restored": "Kotak dipulihkan",
-            "box_deleted": "Kotak dihapus"
+            "box_deleted": "Kotak dihapus",
+            "item_restored": "Item dikembalikan"
         },
         "box": "Kotak",
         "box_with_id": "Kotak #{{id}}"
@@ -2767,7 +2687,9 @@
             "borrow_close_title": "Pengembalian pinjaman akan segera jatuh tempo",
             "date_body": "{{item}}: {{date}}",
             "remaining_body": "{{item}}: {{count}} hari tersisa ({{date}})"
-        }
+        },
+        "group_urgent": "Mendesak",
+        "group_next": "Berikutnya"
     },
     "service": {
         "title": "Pusat Layanan dan Garansi",
@@ -3051,5 +2973,29 @@
             "unknown_origin": "Kunci sandi tidak tersedia di alamat ini.",
             "unsupported_browser": "Browser ini tidak mendukung kunci sandi."
         }
+    },
+    "home": {
+        "title": "Rumah saya",
+        "attention": "Perlu dicek",
+        "running_low": "Hampir habis"
+    },
+    "palette": {
+        "title": "Cari",
+        "placeholder": "Cari barang, ruangan, atau halaman",
+        "recent": "Baru ditambahkan",
+        "show_all": "Tampilkan semua hasil",
+        "actions": "Tindakan",
+        "add_named": "Tambah “{{name}}”",
+        "pages": "Halaman"
+    },
+    "offline": {
+        "title": "Tidak ada koneksi",
+        "body": "Server {{brandName}} Anda tidak bisa dijangkau. Halaman akan terbuka sendiri saat koneksi kembali."
+    },
+    "report": {
+        "title": "Laporan nilai",
+        "covered": "Item dengan harga: {{priced}} / {{total}}",
+        "csv": "Spreadsheet",
+        "unpriced": "Belum ada harga"
     }
 }

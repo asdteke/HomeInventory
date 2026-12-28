@@ -83,7 +83,16 @@
             "box": "Boks",
             "no_box": "Geen boks",
             "box_help": "Ken hierdie item aan een boks toe. Terwyl dit toegewys is, volg dit die boks se gestoor plek.",
-            "box_location_title": "Boks-ligging sal gebruik word"
+            "box_location_title": "Boks-ligging sal gebruik word",
+            "error_date": "Skryf die datum as dag.maand.jaar.",
+            "error_price": "Skryf die prys as ’n getal met hoogstens twee desimale.",
+            "error_currency": "Skryf die geldeenheidkode.",
+            "error_warranty_start": "Voeg die begin van die waarborg of die faktuurdatum by.",
+            "error_warranty_duration": "Voeg die waarborgtydperk by.",
+            "date_format": "DD.MM.JJJJ",
+            "pick_date": "kies uit kalender",
+            "invoice_warranty": "Faktuur en waarborg",
+            "file_limit": "PDF, prent of teks, tot 10 MB"
         },
         "messages": {
             "quick_add_success": "✓ \"{{barcode}}\" vinnig bygevoeg - jy kan later wysig",
@@ -149,6 +158,15 @@
             "upload_error": "Lêers kon nie opgelaai word nie.",
             "delete_error": "Lêer kon nie uitgeskakel word nie.",
             "delete_confirm": "Wil u hierdie lêer uitskakel?"
+        },
+        "quick": {
+            "title": "Voeg vinnig by",
+            "open": "Meer as een? Voeg vinnig by",
+            "placeholder": "Batterye x4",
+            "photos": "Foto's",
+            "hint": "Jy kan 'n hele lys plak, of baie foto's kies en hulle een vir een benoem.",
+            "added": "Bygevoeg: {{count}}",
+            "failed": "Nie gestoor nie"
         }
     },
     "common": {
@@ -201,7 +219,7 @@
         "hide": "Versteek wagwoord",
         "logging_out": "Teken uit...",
         "show": "Wys wagwoord",
-        "saving": "Besig om te stoor... •••••••• Item QR Items het verval!",
+        "saving": "Stoor tans...",
         "disabled": "Gestremd",
         "zoom_in": "Inzoem",
         "zoom_out": "Uitzoem",
@@ -210,7 +228,9 @@
         "record_count": "{{count}} rekords",
         "copied": "Copied",
         "print_copy_link": "Copy link",
-        "print_launcher_hint": "No print dialog opened? The app window may not support printing. Copy this page link and open it in your browser to print or save as PDF."
+        "print_launcher_hint": "No print dialog opened? The app window may not support printing. Copy this page link and open it in your browser to print or save as PDF.",
+        "move": "Skuif",
+        "undo": "Ontdoen"
     },
     "auth": {
         "login": {
@@ -490,7 +510,7 @@
             "contains_email": "Wagwoord mag nie jou e-posinligting bevat nie"
         },
         "account_locked": "Te veel mislukte aanmeldingspogings. Probeer asseblief weer oor {{minutes}} minute.",
-        "password_guidance_v270": "Die wagwoord moet minstens {{min}} karakters lank wees · 12+ ★"
+        "password_guidance_v270": "Minstens {{min}} karakters. {{recommended}} of meer word aanbeveel; spasies word toegelaat."
     },
     "navigation": {
         "home": "Tuis",
@@ -500,11 +520,11 @@
         "settings": "Instellings",
         "new_item": "Nuwe Item",
         "share_house": "Deel Huis",
-        "admin_panel": "Admin Paneel",
+        "admin_panel": "Adminpaneel",
         "logout": "Teken uit",
         "menu": "Kieslys",
         "personal_vault": "Persoonlike Kluis",
-        "borrow_requests": "Lening Sentrum",
+        "borrow_requests": "Leensentrum",
         "scan_item_qr": "item QR",
         "logout_aria": "Teken uit van jou rekening",
         "logout_title": "Teken uit?",
@@ -513,7 +533,7 @@
         "maintenance": "Onderhoudskedule",
         "shopping": "Inkopielys",
         "activity": "aktiwiteit",
-        "notifications": "kennisgewings",
+        "notifications": "Kennisgewings",
         "service": "Diens",
         "boxes": "Boksies",
         "organization": "Inventaris organisasie"
@@ -560,7 +580,7 @@
             "title": "Tuis",
             "description_ready": "Soek jou voorraad, hersien onlangse toevoegings, en beweeg vinnig na die volgende taak.",
             "description_empty": "Begin om 'n rustige, deursoekbare tuisrekord van een duidelike beginpunt te bou.",
-            "loading_description": "Berei jou tuisbladbesigtiging voor. Onlangse toevoegings en vinnige soektog sal binnekort verskyn."
+            "loading_description": "Jou tuisskerm word voorberei."
         },
         "top_bar": {
             "beta": "Bèta",
@@ -646,10 +666,10 @@
         "search_item": "Soekitem",
         "alerts": {
             "expired_title": "Items Het Verstryk!",
-            "expired_desc": "Daar is {{count}} vervalde items in jou voorraad. Kontroleer asseblief vir jou veiligheid.",
+            "expired_desc": "Items wat verval het: {{count}}.",
             "view_items": "Bekyk Items",
             "maintenance_title": "Agterstallige Onderhoudstake!",
-            "maintenance_desc": "Daar is {{count}} agterstallige onderhoudstake. Voer onderhoud uit om die leeftyd van jou toestelle te verleng.",
+            "maintenance_desc": "Agterstallige onderhoud: {{count}}.",
             "go_to_maintenance": "Gaan na Onderhoud",
             "low_stock_title": "Lae Voorraad Waarskuwing",
             "low_stock_desc": "{{count}} items het onder jou minimum voorraadgrens geval.",
@@ -871,7 +891,12 @@
             "skipped_boxes": "{{count}} bestaande bokse oorgeslaan.",
             "preview_maintenance": "Instandhoudingstake",
             "skipped_maintenance": "{{count}} bestaande instandhoudingstake oorgeslaan.",
-            "restored_maintenance": "{{count}} instandhoudingstake herstel."
+            "restored_maintenance": "{{count}} instandhoudingstake herstel.",
+            "restore_row": "Herstel uit ’n rugsteun",
+            "restore_row_detail": "Bestaande rekords bly, ontbrekendes word bygevoeg.",
+            "choose_file": "Kies lêer",
+            "open_log": "Bekyk",
+            "unlock_failed": "Verkeerde wagfrase, of die lêer is beskadig."
         },
         "about": {
             "title": "Oor Aansoek",
@@ -980,7 +1005,8 @@
             "revoke_devices_desc": "Verwyder alle onthoude toestelle, vereis 2FA by volgende aanmelding",
             "devices_revoked": "{{count}} betroubare toestel(e) verwyder",
             "devices_error": "Kon nie toestelleherroep nie",
-            "preparing_setup": "Berei jou verifikasie-opstelling voor..."
+            "preparing_setup": "Berei jou verifikasie-opstelling voor...",
+            "confirm_saved_first": "Bevestig voor jy toemaak dat jy die kodes gestoor het."
         },
         "danger_zone": {
             "title": "Rekening",
@@ -1003,7 +1029,8 @@
             "security": "Sekuriteit",
             "data": "Gegewens",
             "preferences": "Voorkeure",
-            "about": "Oor"
+            "about": "Oor",
+            "borrow": "Leenversoeke"
         },
         "workspace_section": {
             "eyebrow": "Rekening en huise",
@@ -1077,6 +1104,11 @@
             "description": "Hersien die beskermde geskiedenis van itemveranderings, voorraadopdaterings, bylaes, en grootskaalse aksies.",
             "encrypted_title": "Aktiwiteitsrekords word beskerm gestoor",
             "encrypted_body": "Nuwe aktiwiteitsaans en besonderhede word geïnkripteer in die databasis gestoor en word slegs ontsleuteld vir jou aktiewe sessie."
+        },
+        "install": {
+            "title": "Installeer as toepassing",
+            "apple": "Tik in Safari op Deel en dan op Voeg by tuisskerm.",
+            "action": "Installeer"
         }
     },
     "inventory": {
@@ -1241,7 +1273,20 @@
             "item_label": "Item Etiket"
         },
         "all_boxes": "Alle bokse",
-        "box_filter_label": "Filter volgens boks"
+        "box_filter_label": "Filter volgens boks",
+        "show_results": "Wys {{count}} items",
+        "trash": {
+            "title": "Onlangs verwyder",
+            "empty": "Niks onlangs verwyder nie",
+            "note": "Items bly {{count}} dae hier en word dan vir altyd verwyder.",
+            "empty_action": "Verwyder alles",
+            "restore": "Sit terug",
+            "restore_error": "Die item kon nie teruggesit word nie",
+            "purge": "Verwyder permanent",
+            "purge_confirm": "Foto's en aangehegte lêers word ook verwyder. Dit kan nie ongedaan gemaak word nie.",
+            "deleted_one": "{{name}} verwyder",
+            "deleted_many": "Items verwyder: {{count}}"
+        }
     },
     "categories": {
         "title": "Kategorier",
@@ -1291,7 +1336,29 @@
         "update_error": "Foutopdateringskategorie",
         "color_required": "Kleur moet in #RRGGBB-formaat wees",
         "empty_description": "Skep 'n paar kategorieë sodat nuwe items dieselfde struktuur volg en later makliker deurgesoek kan word.",
-        "empty_title": "Nog geen kategorieë nie"
+        "empty_title": "Nog geen kategorieë nie",
+        "icons": {
+            "general": "Algemeen",
+            "kitchen": "Kombuis",
+            "electronics": "Elektronika",
+            "hobbies": "Stokperdjies",
+            "furniture": "Meubels",
+            "clothing": "Klere",
+            "books": "Boeke",
+            "tools": "Gereedskap",
+            "sports": "Sport",
+            "games": "Speletjies",
+            "music": "Musiek",
+            "garden": "Tuin",
+            "lighting": "Beligting",
+            "appliances": "Toestelle",
+            "cleaning": "Skoonmaak",
+            "repair": "Herstelwerk",
+            "bags": "Sakke",
+            "health": "Gesondheid",
+            "kids": "Kinders",
+            "gifts": "Geskenke"
+        }
     },
     "rooms": {
         "title": "Kamers",
@@ -1533,7 +1600,11 @@
             "format_hint": "HTML word ondersteun. Byvoorbeeld: <b>vet</b>, <i>skuins</i>, <a href=\"...\">skakel</a>",
             "from_label": "Afsender",
             "load_failed_title": "E-posgereedskap kon nie gelaai word nie",
-            "success_title": "E-pos gestuur"
+            "success_title": "E-pos gestuur",
+            "limit_label": "Limiet",
+            "recipient": "Ontvanger",
+            "message_label": "Boodskap",
+            "limit_reached": "Die stuurlimiet is bereik. Probeer oor ’n minuut weer."
         },
         "overview": {
             "email_warning_title": "E-pos aflewering is nie opgestel nie",
@@ -1592,6 +1663,24 @@
                 "system": "Stelselgesondheid",
                 "system_body": "{{count}} ure aktiewe tyd",
                 "storage_chip": "{{count}} MB oplaai"
+            },
+            "tab": "Oorsig",
+            "facts": {
+                "new_today": "Vandag nuut",
+                "new_week": "Nuut in die laaste 7 dae",
+                "locked": "Aanmelding gesluit",
+                "memberships": "Lidmaatskappe",
+                "join_requests": "Hangende aansluitversoeke",
+                "shared": "Gedeel",
+                "private": "Privaat",
+                "lent": "Uitgeleen",
+                "server": "Bediener",
+                "memory": "Geheuegebruik",
+                "uptime": "Looptyd",
+                "hours": "{{value}} uur",
+                "uploads": "Opgelaaide lêers",
+                "email_ready": "Gereed",
+                "email_missing": "Nie opgestel nie"
             }
         },
         "meta": {
@@ -1624,226 +1713,52 @@
     },
     "landing": {
         "nav": {
-            "login": "Teken Aan",
-            "features": "Kenmerke",
-            "security": "Sekuriteit",
-            "details": "Besonderhede"
+            "login": "Teken Aan"
         },
-        "hero": {
-            "title_1": "Bestuur Alles",
-            "title_2": "In Jou Huis!",
-            "description": "Digitaliseer jou huis se voorraad. Kategoriseer items, nooi familie uit, en kry toegang van oral. Modern, veilig, en maklik om te gebruik.",
-            "cta_start": "Begin",
-            "cta_register": "Skep Rekening",
-            "stat_free": "Gratis",
-            "stat_access": "Toegang",
-            "free_badge": "Oop Bron",
-            "badge": "HomeInventory v2.0 is hier",
-            "cta_explore": "Verken Kenmerke",
-            "cta_login": "Meld aan",
-            "stat_members": "Gedeelde huise",
-            "stat_vault": "Privaat kluis"
+        "title": "Weet waar alles in jou huis is.",
+        "lead": "Neem ’n foto en kies ’n kamer. Wanneer jy die boor nodig het, soek net daarna.",
+        "start": "Skep ’n rekening",
+        "search_label": "Soek in die voorbeeldhuis",
+        "search_placeholder": "Probeer: item of kamer",
+        "boxes": {
+            "title": "Sien binne-in die boks sonder om dit oop te maak.",
+            "text": "Plak ’n etiket daarop en skandeer dit met jou foon. Probeer een van hierdie.",
+            "scan": "Skandeer die etiket"
         },
-        "features": {
-            "title": "Waarom <1>HomeInventory</1>?",
-            "subtitle": "Alle funksies om huisbestuur in een platform te vereenvoudig",
-            "items": {
-                "categorize": {
-                    "title": "Kategoriseer Items",
-                    "desc": "Organiseer alle items per kamer en kategorie, vind wat jy nodig het binne sekondes."
-                },
-                "family": {
-                    "title": "Nooi Familie uit met Huis Sleutel",
-                    "desc": "Nooi familielede uit met jou unieke huis sleutel, bestuur voorraad saam."
-                },
-                "access": {
-                    "title": "Toegang van Enig Waar",
-                    "desc": "By die huis, by die werk, of op vakansie - kry veilige toegang tot jou voorraad van oral."
-                },
-                "barcode": {
-                    "title": "Vinnige Voeg by met Strepieskode",
-                    "desc": "Scan produkstrepieskodes, besonderhede word outomaties ingevul."
-                },
-                "security": {
-                    "title": "Veilig en Privaat",
-                    "desc": "Jou data is gekodeer en beskerm met KVKK-voldoenende infrastruktuur."
-                },
-                "backup": {
-                    "title": "Rugsteun & Uitvoer",
-                    "desc": "Rugsteun jou voorraad in JSON-formaat, herstel wanneer jy wil."
-                }
-            }
+        "loans": {
+            "title": "Onthou wie dit het.",
+            "text": "Skryf neer wie dit geleen het en wanneer dit terug moet wees. Jy kry ’n herinnering as die dag verbygaan."
         },
-        "cta_bottom": {
-            "title": "Begin Nou Gebruik!",
-            "description": "Skep 'n gratis rekening en digitaliseer jou huisvoorraad. Registrasie neem net 'n paar sekondes.",
-            "button": "Teken In"
+        "vault": {
+            "title": "Net jy kan jou kluis lees.",
+            "text": "Dit word op jou eie toestel geënkripteer. Die bediener sien net onleesbare karakters.",
+            "you": "Jy",
+            "server": "Die bediener",
+            "passport": "Paspoortnommer",
+            "door": "Deurkode",
+            "wifi": "Wi-Fi-wagwoord"
         },
-        "footer": {
-            "desc": "Die maklike en veilige platform om jou huisvoorraad te digitaliseer.",
-            "links": "Vinnige Skakels",
-            "contact": "Kontak Ons",
-            "copyright": "© {{year}} {{brandName}}. Alle regte voorbehou."
+        "own": {
+            "title": "Dit loop op jou eie rekenaar.",
+            "text": "Jou rekords bly by jou. Gratis, oopbron, geen intekening.",
+            "download": "Laai die toepassing af",
+            "server": "Bediener of NAS",
+            "source": "Bronkode"
         },
-        "preview_privacy_notice": "Demo-aansig: geen werklike gebruikersdata word vertoon nie.",
-        "sections": {
-            "capabilities": "PRODUKVERMOËNS",
-            "capabilities_heading": "Alles wat jy nodig het vir 'n goed bestuurde huis.",
-            "security_eyebrow": "Ondernemingsgraad sekuriteit",
-            "security_heading": "Jou privaatlewe bly privaat.",
-            "recovery_setup": "Herstelsleutel-opstelling",
-            "updated": "Laas opgedateer 2 dae gelede",
-            "authenticator_required": "Vereis Authenticator-toepassing",
-            "about": "OOR",
-            "workflow": "TUISWERKVLOEI",
-            "workflow_heading": "'n Kalmer manier om te bestuur wat jou huis bevat.",
-            "ready": "GEREED OM TE BEGIN",
-            "ready_heading": "Bou 'n kalmer, beter georganiseerde huisstelsel.",
-            "hero_vault_caption": "Geïnkripteerd en veilig",
-            "security_status": "Aktief"
-        },
-        "about": {
-            "headline": "'n Oopbron, meertalige, sekuriteit-eerste stelsel om jou huisvoorraad te bestuur.",
-            "description": "HomeInventory is nie net 'n gepoleerde koppelvlak nie; dit is 'n praktiese stelsel wat vir alledaagse gebruik gebou is, van strepieskode- en QR-vloei tot multi-huis deel, leen, Persoonlike Kluis en rugsteun."
-        },
-        "homeinventory": {
-            "hero": {
-                "statement": "Weet wat jy besit. Vind dit sonder wrywing.",
-                "statementAccent": "Gesamentlike inventaris vir die huishouding. Persoonlike Kluis net vir jou.",
-                "description": "Hou items, waarborge, belangrike dokumente, en uitleenopsporing op een rustige plek. Sien wat jou huis bevat in een oogopslag.",
-                "primaryCta": "Begin Gratis",
-                "secondaryCta": "Sien die Produk",
-                "trustSignal": "Gesuggereerde vloei: rekening • huis • kamers en kategorieë • items • rugsteun",
-                "searchPlaceholder": "Soek 'n item, kamer, of strepieskode"
-            },
-            "heroInventoryRows": [
-                {
-                    "name": "Lugbraaier",
-                    "meta": "Kombuistoonbank • Waarborg 08/2028",
-                    "state": null
-                },
-                {
-                    "name": "Boorstel",
-                    "meta": "Bergkasset • 14 stukke",
-                    "state": "Uitgeleen"
-                },
-                {
-                    "name": "Mesk eenheid",
-                    "meta": "TV-konsoles • Network node",
-                    "state": null
-                },
-                {
-                    "name": "Reserwe deur sleutel",
-                    "meta": "Toegang laai",
-                    "state": null
-                },
-                {
-                    "name": "Ketel waarborg PDF",
-                    "meta": "Dokumente • PDF aangeheg",
-                    "state": null
-                },
-                {
-                    "name": "HEPA-filter",
-                    "meta": "Kinderskamer • Vervang 11/2026",
-                    "state": null
-                }
-            ],
-            "features": {
-                "eyebrow": "HOEKOM INVENTARIS",
-                "heading": "Om te weet wat jy besit maak die huis lewe makliker om te bestuur.",
-                "description": "Die gedeelde lys hou alledaagse inventaris duidelik, terwyl Persoonlike Kluis sensitiewe rekords buite sig hou."
-            },
-            "productLanes": [
-                {
-                    "eyebrow": "Gedeelde inventaris",
-                    "title": "Sien wat jou huis in een duidelike plek bevat.",
-                    "description": "Organiseer items per kamer, heg waarborge en notas aan, en vind wat jy nodig het in sekondes.",
-                    "signal": "Alledaagse gebruik",
-                    "metric": "Vinnige soektog",
-                    "note": "Kamers • kategorieë • waarborgnotas"
-                },
-                {
-                    "eyebrow": "Ontleenopsporing",
-                    "title": "Weet altyd wie wat in die huis het.",
-                    "description": "Ontleende items bly op die rekord, sodat niks in die gemors verlore gaan nie.",
-                    "signal": "Gedeelde gebruik",
-                    "metric": "Duidelike geskiedenis",
-                    "note": "Gesinslede • ontleengeeskiedenis • skoonmaker opvolging"
-                },
-                {
-                    "eyebrow": "Persoonlike Kluis",
-                    "title": "Paspoorte, aktes en kodes bly buite die gedeelde soektog.",
-                    "description": "Sensitiewe rekords bly slegs vir jou sigbaar en bly apart van die daaglikse lys.",
-                    "signal": "Privaat rekords",
-                    "metric": "Slegs jy kan dit sien",
-                    "note": "Dokumente • toegangskodes • persoonlike notas"
-                }
-            ],
-            "security": {
-                "eyebrow": "GEBRUIK MET VERTRoue",
-                "heading": "Gedeelde soektog bereik nooit privaat rekords nie.",
-                "description": "Persoonlike Kluis bly apart van die gedeelde voorraad en word beskerm met gelaagde rekeningsekuriteit.",
-                "bullets": [
-                    "Sensitiewe velde word afsonderlik hanteer en veilig gestoor.",
-                    "Beskerm toegang met 2FA, rugsteunkodes en vertroude toestelle."
-                ]
-            },
-            "about": {
-                "eyebrow": "JY BLY IN BEHEER",
-                "heading": "HomeInventory is ontwerp om kalm, nuttig en betroubaar in die daaglikse lewe te voel.",
-                "description": "Die prioriteit is om jou te help om te weet wat jy besit en vinnig by die regte inligting uit te kom. Tegniese deursigtigheid bly beskikbaar, maar dit hoef nie die verhaal te lei nie.",
-                "pills": [
-                    "Create account",
-                    "Gedeelde huishoudelike gebruik",
-                    "Vinnige soektog",
-                    "Persoonlike kluis"
-                ],
-                "strips": [
-                    {
-                        "title": "Create the first account",
-                        "description": "Alles is tans gratis; jy kan al die HomeInventory-funksies gebruik sonder om te betaal.",
-                        "number": "01"
-                    },
-                    {
-                        "title": "Gedeelde huishoudelike vloei",
-                        "description": "Gesinslede kan dieselfde huishoudelike inventaris saam besigtig en onderhou.",
-                        "number": "02"
-                    },
-                    {
-                        "title": "Dokumente en waarborge",
-                        "description": "Hou kwitansies, waarborgbesonderhede, en diensnotas naby elke item.",
-                        "number": "03"
-                    },
-                    {
-                        "title": "Privaat rekords bly afsonderlik",
-                        "description": "Sensitiewe inligting bly uit die gedeelde lys en is slegs vir jou sigbaar.",
-                        "number": "04"
-                    }
-                ],
-                "advanced": {
-                    "eyebrow": "Tegniese besonderhede",
-                    "title": "Deursigtig by ontwerp, stil in die agtergrond.",
-                    "description": "Vir enigiemand wat omgee vir die onderliggende opstelling, hou HomeInventory steeds sy oopbron-kern, MIT-lisensie, en self-hosting buigsaamheid beskikbaar as ondersteunende besonderhede.",
-                    "link": "Kyk na die tegniese besonderhede op GitHub"
-                }
-            },
-            "cta": {
-                "eyebrow": "BEGIN VANDAG",
-                "heading": "Skep jou eerste kamer. Voeg jou eerste item by.",
-                "description": "Begin is gratis, en dit neem net 'n paar rustige minute om 'n duideliker huissisteem te bou."
-            },
-            "security_panel": {
-                "eyebrow": "Omvang toegang",
-                "title": "Privaat rekords verskyn nooit in die gedeelde lys nie",
-                "description": "Paspoorte, aktes en toegangskodes bly apart van die gedeelde voorraad. Vault-data word geïnkripteer gestoor.",
-                "vault_scope": "Kluis omvang",
-                "identity_docs": "Identiteitsdokumente",
-                "identity_docs_meta": "Paspoorte, ID's",
-                "property_records": "Eiendom rekords",
-                "property_records_meta": "Aktes, huurkontrakte",
-                "access_codes": "Toegangskodes",
-                "access_codes_meta": "Wagwoorde, PIN's"
-            }
+        "end": "Begin met een kamer.",
+        "demo": {
+            "drill": "Koordlose boor",
+            "camera": "Kamera",
+            "plant": "Slangplant",
+            "headphones": "Oorfone",
+            "kettle": "Ketel",
+            "guitar": "Akoestiese kitaar",
+            "suitcase": "Tas",
+            "lamp": "Lessenaarlamp",
+            "radio": "Radio",
+            "books": "Kookboeke",
+            "mug": "Beker",
+            "bottle": "Olyfolie"
         }
     },
     "intro": {
@@ -1939,7 +1854,8 @@
         "local_not_found": "Nie in jou voorraad nie",
         "local_not_found_msg": "Jy kan die betaalstreepkode soos dit is gebruik of 'n aanlyn produksoektog kies.",
         "search_online": "Soek aanlyn",
-        "online_search_privacy": "Aanlynsoektog sal publieke produkdatabasisse vir hierdie strepieskode nagaan."
+        "online_search_privacy": "Aanlynsoektog sal publieke produkdatabasisse vir hierdie strepieskode nagaan.",
+        "torch": "Flitslig"
     },
     "item_qr": {
         "hint_mobile": "📱 Skandeer hierdie QR-kode met jou telefoon om vinnig toegang tot die item te kry",
@@ -2487,7 +2403,8 @@
         "joined": "Jy het by die huis aangesluit",
         "invalid_key": "Ongeldige huissleutel",
         "members_loaded": "Huislede gelaai",
-        "key_copied": "Huissleutel gekopieer"
+        "key_copied": "Huissleutel gekopieer",
+        "unplaced": "Nog geen kamer nie"
     },
     "errors": {
         "generic": "'n Fout het voorgekom",
@@ -2667,7 +2584,8 @@
             "has_tasks": "{{count}} Take",
             "new_item_warning_title": "Item Stoor Hangende",
             "new_item_warning_desc": "Jy moet eers hierdie item stoor om 'n onderhoudskedule by te voeg.",
-            "manage_desc": "Bestuur onderhoudskedules vir hierdie toestel of item."
+            "manage_desc": "Bestuur onderhoudskedules vir hierdie toestel of item.",
+            "frequency_hint": "Los leeg vir ’n eenmalige taak"
         },
         "fields": {
             "task_name": "Taak Naam",
@@ -2687,7 +2605,8 @@
         },
         "detail_card_desc": "Periodieke of eenmalige instandhoudingsopsporing vir hierdie item geskeduleer.",
         "no_tasks": "Geen instandhoudings take aan hierdie item toegeken nie.",
-        "confirm_delete": "Hierdie taak sal verwyder word. Is jy seker?"
+        "confirm_delete": "Hierdie taak sal verwyder word. Is jy seker?",
+        "group_planned": "Beplan"
     },
     "error_boundary": {
         "title": "Iets het 'n opknapping nodig",
@@ -2719,7 +2638,8 @@
             "box_updated": "Boks opgedateer",
             "box_archived": "Boks gearchiveer",
             "box_restored": "Boks herstel",
-            "box_deleted": "Boks verwyder"
+            "box_deleted": "Boks verwyder",
+            "item_restored": "Item teruggesit"
         },
         "box": "Boks",
         "box_with_id": "Boks #{{id}}"
@@ -2767,7 +2687,9 @@
             "borrow_close_title": "Terugskryf binnekort te betaal",
             "date_body": "{{item}}: {{date}}",
             "remaining_body": "{{item}}: {{count}} dae oor ({{date}})"
-        }
+        },
+        "group_urgent": "Dringend",
+        "group_next": "Volgende"
     },
     "service": {
         "title": "Diens- en waarborgsentrum",
@@ -3051,5 +2973,29 @@
             "unknown_origin": "Wagwoordsleutels is nie by hierdie adres beskikbaar nie.",
             "unsupported_browser": "Hierdie blaaier ondersteun nie wagwoordsleutels nie."
         }
+    },
+    "home": {
+        "title": "My huis",
+        "attention": "Moet nagegaan word",
+        "running_low": "Raak min"
+    },
+    "palette": {
+        "title": "Soek",
+        "placeholder": "Soek items, kamers of bladsye",
+        "recent": "Onlangs bygevoeg",
+        "show_all": "Wys alle resultate",
+        "actions": "Aksies",
+        "add_named": "Voeg “{{name}}” by",
+        "pages": "Bladsye"
+    },
+    "offline": {
+        "title": "Geen verbinding nie",
+        "body": "Jou {{brandName}}-bediener kan nie bereik word nie. Dit sal vanself oopmaak wanneer die verbinding terugkeer."
+    },
+    "report": {
+        "title": "Waardeverslag",
+        "covered": "Items met prys: {{priced}} / {{total}}",
+        "csv": "Sigblad",
+        "unpriced": "Nog sonder prys"
     }
 }

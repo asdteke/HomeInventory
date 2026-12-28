@@ -5,13 +5,14 @@ import test from 'node:test';
 const read = (path) => readFileSync(new URL(path, import.meta.url), 'utf8');
 
 const appSource = read('../apps/launcher/src/App.tsx');
+const sharedSource = read('../apps/launcher/src/launcher.ts');
 const libSource = read('../apps/launcher/src-tauri/src/lib.rs');
 const appWindowSource = read('../apps/launcher/src-tauri/src/app_window.rs');
 const sidebarCapability = JSON.parse(read('../apps/launcher/src-tauri/capabilities/app-sidebar.json'));
 const defaultCapability = JSON.parse(read('../apps/launcher/src-tauri/capabilities/default.json'));
 
 test('app mode is an opt-in launcher setting', () => {
-  assert.match(appSource, /appMode: false,/);
+  assert.match(sharedSource, /defaultSettings: LauncherSettings = \{[^}]*appMode: false,/);
   assert.match(appSource, /settings\.appMode\s*\?\s*invoke\('open_app_window'/);
 });
 
@@ -24,8 +25,10 @@ test('only the sidebar webview gets IPC in the app window', () => {
 });
 
 test('the content webview is limited to the local app', () => {
-  assert.match(appWindowSource, /\.on_navigation\(content_navigation_allowed\)/);
-  assert.match(appWindowSource, /NewWindowResponse::Deny/);
+  // Every navigation ends in the allow rule; the print request only adds a dialog.
+  assert.match(appWindowSource, /\.on_navigation\(move \|url\| \{[\s\S]*?\n {24}content_navigation_allowed\(url\)\n {20}\}\)/);
+  assert.match(appWindowSource, /\.on_new_window\(\|url, _\| \{\s*if opens_in_browser\(&url\) \{[^}]*\}\s*NewWindowResponse::Deny\s*\}\)/);
+  assert.match(appWindowSource, /matches!\(url\.scheme\(\), "http" \| "https"\)/);
   assert.match(appWindowSource, /validate_local_app_url\(&url\)\?/);
 });
 

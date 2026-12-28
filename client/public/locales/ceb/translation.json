@@ -61,7 +61,7 @@
             "warranty_duration_value": "Gidugayon sa Warranty",
             "warranty_duration_placeholder": "pananglit 24",
             "warranty_duration_unit": "Yunit sa Gidugayon sa Warranty",
-            "warranty_duration_months": "Mga BuwanMga TuigKon wala nimo pun-on ang petsa sa pagsugod sa warranty, ang petsa sa resibo ang gamiton. Kung imo isulod ang gitas-on sa panahon, awtomatiko nga makwenta ang petsa sa pagtapos sa warranty.Petsa sa Pagtapos sa WarrantyBarcode(Opisyal)pananglitan 8690123456789I-scan ang Barcode",
+            "warranty_duration_months": "Mga bulan",
             "warranty_duration_years": "Tuig",
             "warranty_calculation_help": "Kung biyaan nimo nga walay sulod ang pagsugod nga petsa sa warranty, ang petsa sa resibo ang gamiton. Kung imo isulod ang gitas-on sa panahon, awtomatiko nga makwenta ang katapusan nga petsa sa warranty.",
             "vault_hint_title": "Nanginahanglan ba og dugang nga pribasya?",
@@ -83,7 +83,16 @@
             "box": "Kahon",
             "no_box": "Walay kahon",
             "box_help": "I-assign kini nga butang sa usa ka kahon. Samtang naka-assign, mosunod kini sa gitipigan nga lokasyon sa kahon.",
-            "box_location_title": "Ang lokasyon sa kahon gamiton"
+            "box_location_title": "Ang lokasyon sa kahon gamiton",
+            "error_date": "Isulat ang petsa isip adlaw.bulan.tuig.",
+            "error_price": "Isulat ang presyo isip numero nga adunay dili molapas sa duha ka desimal.",
+            "error_currency": "Isulat ang kodigo sa kuwarta.",
+            "error_warranty_start": "Ibutang ang sinugdanan sa warranty o petsa sa resibo.",
+            "error_warranty_duration": "Ibutang ang gidugayon sa warranty.",
+            "date_format": "AA.BB.TTTT",
+            "pick_date": "pilia sa kalendaryo",
+            "invoice_warranty": "Resibo ug warranty",
+            "file_limit": "PDF, hulagway o teksto, hangtod 10 MB"
         },
         "messages": {
             "quick_add_success": "✓ \"{{barcode}}\" dali nga naidugang - mahimo nimo usbon unya",
@@ -149,6 +158,15 @@
             "upload_error": "Dili ma-upload ang mga file.",
             "delete_error": "Dili matangtang ang file.",
             "delete_confirm": "Tangtangon ba kini nga file?"
+        },
+        "quick": {
+            "title": "Paspas nga pagdugang",
+            "open": "Daghan? Gamita ang paspas nga pagdugang",
+            "placeholder": "Baterya x4",
+            "photos": "Mga litrato",
+            "hint": "Mahimo nimong i-paste ang tibuok lista, o mopili og daghang litrato ug nganlan kini tagsa-tagsa.",
+            "added": "Nadugang: {{count}}",
+            "failed": "Wala ma-save"
         }
     },
     "common": {
@@ -210,7 +228,9 @@
         "record_count": "{{count}} ka rekord",
         "copied": "Copied",
         "print_copy_link": "Copy link",
-        "print_launcher_hint": "No print dialog opened? The app window may not support printing. Copy this page link and open it in your browser to print or save as PDF."
+        "print_launcher_hint": "No print dialog opened? The app window may not support printing. Copy this page link and open it in your browser to print or save as PDF.",
+        "move": "Ibalhin",
+        "undo": "I-undo"
     },
     "auth": {
         "login": {
@@ -218,10 +238,10 @@
             "subtitle": "Dumala sa tanang imong inventory sa balay nga maalamon",
             "welcome": "Welcome sa {{brandName}}",
             "username_or_email": "Username o Email",
-            "password": "Password Email Password Admin Panel Menu Beta BETA Beta",
+            "password": "Password",
             "forgot_password": "Nalimot sa Password?",
             "submit": "Sulod",
-            "submitting": "Naga-log in... Padayon gamit ang Google Kontaka ang suporta o Wala kay account? Magparehistro Pinaagi sa padayon, uyon ka sa among Alang sa mga isyu sa pag-login:",
+            "submitting": "Nag-log in...",
             "google_continue": "Padayon gamit ang Google",
             "or": "or",
             "no_account": "Wala kay account?",
@@ -312,12 +332,12 @@
             "join_house_hint": "Gamita ang House Key nga imong nadawat",
             "mode_label": "Access sa panimalay",
             "mode_create_body": "Sugdi ang imong panimalay dinhi, dayon imbitaha ang uban.",
-            "mode_join_body": "Apil gamit ang House Key nga imong nadawat. 🏠 Usa ka bag-ong balay ang paghihimoon ug makadawat ka og talagsaong <strong>House Key</strong>. Ipaambit kini nga yawi sa pamilya aron maka-access sa parehas nga inventory. 👨‍👩‍👧‍👦 Isulod ang <strong>House Key</strong> nga gipangshare kanimo aron makasulod sa existing nga balay. Ang imong hangyo ipadala sa tag-iya sa balay alang sa pagtugot. Paghimo og account Imong account Access sa balay Gamita ang House Key nga gipangshare sa tag-iya sa balay. Pilia ang paghimo o pagsulod",
+            "mode_join_body": "Apil gamit ang Yawe sa Balay nga imong nadawat.",
             "account_section": "Imong account",
             "access_section": "Access sa Balay",
             "access_hint": "Gamita ang House Key nga giambit sa tag-iya sa balay.",
             "step_choose_title": "Pili-a ang paghimo o pagsulod",
-            "step_choose_body": "Sugdi ang bag-o o apil gamit ang House Key. Idagdag ang imong mga detalye. I-set ang imong username, email, ug password. Sugdi ang paggamit niini. Mga giambit nga butang para sa balay, pribadong mga rekord para nimo. Pribado sa disenyo. Angayan sa self-host. Giambit nga sistema sa panimalay",
+            "step_choose_body": "Pagsugod og bag-o o apil gamit ang Yawe sa Balay.",
             "step_account_title": "Idugang ang imong mga detalye",
             "step_account_body": "Iset ang imong username, email, ug password",
             "step_use_title": "Sugdi ang paggamit niini",
@@ -437,7 +457,7 @@
         "username_email": "Username o Email",
         "username": "Ngalan sa tiggamit",
         "email": "Email",
-        "password": "Password e.g.: john •••••••• Two-Factor Authentication",
+        "password": "Password",
         "confirm_password": "Ikompirma ang Password",
         "new_password": "Bag-ong Password",
         "current_password": "Kasamtangang Password",
@@ -446,7 +466,7 @@
         "or": "or",
         "google_login": "Padayon gamit ang Google",
         "login_issues": "Para sa mga isyu sa pag-login",
-        "placeholder_username": "pananglitan: john •••••••• Two-Factor Authentication Menu",
+        "placeholder_username": "pananglitan: john",
         "placeholder_password": "••••••••",
         "login_two_factor": {
             "title": "Duhaka-Faktor sa Pagpamatood",
@@ -481,7 +501,7 @@
             "min_length": "Ang password kinahanglan dili moubos sa {{min}} ka karakter",
             "lowercase_required": "Ang password kinahanglan adunay labing menos usa ka gamay nga letra",
             "uppercase_required": "Ang password kinahanglan adunay labing menos usa ka dagkong letra",
-            "number_required": "Kinahanglan ang password adunay labing menos usa ka numeroKinahanglan ang password adunay labing menos usa ka simboloAyaw gamita ang nag-usab nga mga karakter sa imong passwordAyaw gamita ang dali nga matagna nga mga sunodsunod sa imong password",
+            "number_required": "Ang password kinahanglan adunay labing menos usa ka numero",
             "symbol_required": "Kinahanglan ang password maglakip og usa ka simbolo",
             "repeated_chars": "Ayaw paggamit og balik-balik nga mga karakter sa imong password",
             "predictable_sequence": "Ayaw paggamit og sayon ra matag-an nga mga sunod-sunod nga karakter sa imong password",
@@ -490,7 +510,7 @@
             "contains_email": "Ang password dili angay maglakip sa impormasyon sa imong email"
         },
         "account_locked": "Daghang napakyas nga sulod sa login. Palihug sulayi pag-usab sa sulod sa {{minutes}} ka minuto.",
-        "password_guidance_v270": "Ang password kinahanglan dili moubos sa {{min}} ka karakter · 12+ ★"
+        "password_guidance_v270": "Labing menos {{min}} ka karakter. Girekomenda ang {{recommended}} o labaw pa; puwede ang espasyo."
     },
     "navigation": {
         "home": "Panimalay",
@@ -503,7 +523,7 @@
         "admin_panel": "Panel sa Admin",
         "logout": "Pag-gawas",
         "menu": "Menu Beta Barcode Barcode",
-        "personal_vault": "Personal nga Bangko",
+        "personal_vault": "Personal nga Kaha",
         "borrow_requests": "Sentro sa Pagpahulam",
         "scan_item_qr": "QR sa Butang",
         "logout_aria": "Pag-gawas sa imong account",
@@ -560,7 +580,7 @@
             "title": "Balay",
             "description_ready": "Susihi ang imong imbentaryo, tan-awa ang bag-ong nadugang, ug lihok dayon sa sunod nga tahas.",
             "description_empty": "Sugdi ang paghimo og malinawon, masusi nga rekord sa balay gikan sa usa ka klaro nga punto sa pagsugod.",
-            "loading_description": "Gihikay ang imong tan-aw sa balay. Ang bag-ong nadugang ug dali nga pagpangita magpakita sa pila ka gutlo."
+            "loading_description": "Giandam ang panan-aw sa imong balay."
         },
         "top_bar": {
             "beta": "Beta BETA Beta Barcode",
@@ -615,7 +635,7 @@
         },
         "empty_state": {
             "title": "Idugang ang imong unang butang sa panimalay",
-            "description": "Sugdi sa sayon ra nga mailhan unya, sama sa gamit, dokumento, o ekstrang parte. Sa dihang idugang nimo kini, magsugod ang pagpangita ug metrics sa pagpun-on. Dugangi ang Butang Ablihi ang Personal Vault Sugdi sa usa ka klaro nga butang Dugangi ang mailhang ngalan sa butang aron ang imbentaryo adunay lig-on nga unang rekord. Ibutang kini sa usa ka kwarto Iset ang kwarto ug kantidad aron ang pagpangita ug metrics mahimong kapuslan dayon. Ibulag ang pribadong rekord",
+            "description": "Sugdi sa butang nga sayon mailhan sa ulahi, sama sa appliance, dokumento, o ekstrang piyesa. Kung madugang na, magsugod og sulod ang pagpangita ug mga numero.",
             "primary_cta": "Dugangi ang Butang",
             "secondary_cta": "Ablihi ang Personal Vault",
             "step_one_title": "Pagsugod sa usa ka klaro nga butang",
@@ -646,10 +666,10 @@
         "search_item": "Pangitaa ang Butang",
         "alerts": {
             "expired_title": "Mga butang nga expired",
-            "expired_desc": "Aduna'y {{count}} ka nadaut nga butang sa imong imbentaryo. Palihug susiha kini alang sa imong kaluwasan.",
+            "expired_desc": "Mga butang nga expired na: {{count}}.",
             "view_items": "Tan-awa ang mga Butang",
             "maintenance_title": "Mga Trabaho sa Pagmintinar nga Na-late na!",
-            "maintenance_desc": "Aduna'y {{count}} ka mga trabaho sa pagmintinar nga na-late na. Buhata ang pagmintinar aron mapadugay ang kinabuhi sa imong mga gamit.",
+            "maintenance_desc": "Mga buluhaton nga lapas na: {{count}}.",
             "go_to_maintenance": "Adto sa Pagmintinar",
             "low_stock_title": "Alerto sa Ubos nga Stock",
             "low_stock_desc": "{{count}} ka butang ang nahulog sa ilawom sa imong minimum nga limit sa stock.",
@@ -871,7 +891,12 @@
             "skipped_boxes": "{{count}} ka existing nga kahon gikahimtang.",
             "preview_maintenance": "Mga buluhaton sa maintenance",
             "skipped_maintenance": "{{count}} ka kasamtangang buluhaton sa maintenance ang gilaktawan.",
-            "restored_maintenance": "{{count}} ka buluhaton sa maintenance ang nabalik."
+            "restored_maintenance": "{{count}} ka buluhaton sa maintenance ang nabalik.",
+            "restore_row": "Ibalik gikan sa backup",
+            "restore_row_detail": "Magpabilin ang mga daang rekord, idugang ang mga kulang.",
+            "choose_file": "Pagpili og file",
+            "open_log": "Tan-awa",
+            "unlock_failed": "Sayop ang passphrase, o guba ang file."
         },
         "about": {
             "title": "Mahitungod sa Aplikasyon",
@@ -942,7 +967,7 @@
             "disable_confirm": "Pahunong ang 2FA",
             "disable_error": "Napakyas sa pag-pahunong sa 2FA",
             "disabled_success": "Ang two-factor authentication napahunong na",
-            "password_label": "Napakyas sa pag-update sa mga setting sa hangyo ang Password. Malampusong na-update ang mga setting sa hangyo. Napakyas sa pag-unblock sa tiggamit.",
+            "password_label": "Password",
             "password_placeholder": "Isulod ang imong password",
             "method_totp": "Tagpamatud-an",
             "method_backup": "Kodigo sa Backup",
@@ -980,7 +1005,8 @@
             "revoke_devices_desc": "Tangtanga ang tanan nga natala nga device, kinahanglan og 2FA sa sunod nga pag-login",
             "devices_revoked": "{{count}} kasaligan nga device ang natangtang",
             "devices_error": "Napakyas sa pag-revoke sa mga device",
-            "preparing_setup": "Giandam ang imong authenticator setup..."
+            "preparing_setup": "Giandam ang imong authenticator setup...",
+            "confirm_saved_first": "Kompirmaha nga natipigan nimo ang mga kodigo sa dili pa isira."
         },
         "danger_zone": {
             "title": "Akawnt",
@@ -1003,7 +1029,8 @@
             "security": "Seguridad",
             "data": "Datos",
             "preferences": "Mga Paborito",
-            "about": "Mahitungod"
+            "about": "Mahitungod",
+            "borrow": "Mga hangyo sa paghulam"
         },
         "workspace_section": {
             "eyebrow": "Akun ug mga balay",
@@ -1024,7 +1051,7 @@
             "description": "Paga-host sa workspace nga komportable sa kini nga device ug i-set ang pinulongan nga gamiton sa tibuok navigation ug legal nga teksto."
         },
         "data_section": {
-            "eyebrow": "Datos ug mahitungod sa Datos, legal, ug pagpanag-iya sa account Ibulag pag-ayo ang pag-export, impormasyon sa produkto, ug dili mabalik nga aksyon sa account Two-Factor Authentication Idugang ang dugang nga lebel sa seguridad sa imong account gamit ang TOTP-based 2FA Aktibo I-enable ang 2FA I-disable ang 2FA",
+            "eyebrow": "Datos ug mahitungod",
             "title": "Datos, legal, ug pagpanag-iya sa account",
             "description": "Ibulag og klaro ang mga export, impormasyon sa produkto, ug dili mabalik nga mga aksyon sa account."
         },
@@ -1033,7 +1060,7 @@
         "language_updated_body": "Ang {{language}} karon aktibo na. Kinahanglan ra ang pag-reload kung adunay laing bukas nga tab nga nagpakita pa sa daang teksto.",
         "select_language_tooltip": "Usba ang pinulongan. Karon: {{language}}",
         "select_language_aria": "Pilia ang pinulongan. Karon: {{language}}",
-        "frequently_used": "Kanunay Gigamit Tanang mga Pinulongan Wala’y pinulongan nga mitugma sa maong pagpangita. Seguridad Usba ang Password I-update ang imong password sa account Recovery Key Makahimo ka og bag-ong yawe para sa lokal nga pag-recover sa password.",
+        "frequently_used": "Kanunay gamiton",
         "other_languages": "Tanang mga pinulongan",
         "no_language_found": "Wala’y pinulongan nga nagtugma sa pagpangita.",
         "account": "Akawnt",
@@ -1077,6 +1104,11 @@
             "description": "Tan-awa ang protektadong kasaysayan sa mga kausaban sa item, updates sa stock, attachments, ug dagkong aksyon.",
             "encrypted_title": "Ang mga rekord sa aktibidad giprotektahan",
             "encrypted_body": "Ang bag-ong aksyon sa aktibidad ug detalye gisulod nga naka-encrypt sa database ug gi-decrypt ra alang sa imong aktibo nga sesyon."
+        },
+        "install": {
+            "title": "I-install isip app",
+            "apple": "Sa Safari, i-tap ang Ipaambit, dayon Idugang sa Home Screen.",
+            "action": "I-install"
         }
     },
     "inventory": {
@@ -1241,7 +1273,20 @@
             "item_label": "Label sa Butang"
         },
         "all_boxes": "Tanang kahon",
-        "box_filter_label": "I-filter pinaagi sa kahon"
+        "box_filter_label": "I-filter pinaagi sa kahon",
+        "show_results": "Ipakita ang {{count}} ka butang",
+        "trash": {
+            "title": "Bag-ong natangtang",
+            "empty": "Walay bag-ong natangtang",
+            "note": "Magpabilin ang mga butang dinhi og {{count}} ka adlaw, dayon matangtang na sa dayon.",
+            "empty_action": "I-delete tanan",
+            "restore": "Ibalik",
+            "restore_error": "Wala mabalik ang butang",
+            "purge": "I-delete sa dayon",
+            "purge_confirm": "Matangtang usab ang mga litrato ug gilakip nga file. Dili na kini mabawi.",
+            "deleted_one": "Natangtang ang {{name}}",
+            "deleted_many": "Natangtang nga butang: {{count}}"
+        }
     },
     "categories": {
         "title": "Mga Kategorya",
@@ -1291,7 +1336,29 @@
         "confirm_delete": "Sigurado ka ba nga gusto nimong tangtangon kini nga kategorya?",
         "color_required": "Ang kolor kinahanglan naa sa #RRGGBB nga pormat",
         "empty_description": "Paghimo og pipila ka kategorya aron ang bag-ong mga butang mosunod sa parehas nga estruktura ug mas sayon sila tan-awon unya.",
-        "empty_title": "Wala pay mga kategorya"
+        "empty_title": "Wala pay mga kategorya",
+        "icons": {
+            "general": "Kinatibuk-an",
+            "kitchen": "Kusina",
+            "electronics": "Elektroniks",
+            "hobbies": "Kalingawan",
+            "furniture": "Muwebles",
+            "clothing": "Sinina",
+            "books": "Mga libro",
+            "tools": "Mga himan",
+            "sports": "Dula sa lawas",
+            "games": "Mga dula",
+            "music": "Musika",
+            "garden": "Tanaman",
+            "lighting": "Suga",
+            "appliances": "Mga appliance",
+            "cleaning": "Panglimpiyo",
+            "repair": "Pag-ayo",
+            "bags": "Mga bag",
+            "health": "Panglawas",
+            "kids": "Mga bata",
+            "gifts": "Mga regalo"
+        }
     },
     "rooms": {
         "title": "Mga kwarto",
@@ -1533,7 +1600,11 @@
             "format_hint": "Gisugtan ang HTML. Pananglitan: <b>bold</b>, <i>italic</i>, <a href=\"...\">link</a>",
             "from_label": "Nagpadala",
             "load_failed_title": "Dili maload ang mga himan sa email",
-            "success_title": "Naipadala ang email"
+            "success_title": "Naipadala ang email",
+            "limit_label": "Limitasyon",
+            "recipient": "Makadawat",
+            "message_label": "Mensahe",
+            "limit_reached": "Naabot na ang limitasyon sa pagpadala. Sulayi pag-usab human sa usa ka minuto."
         },
         "overview": {
             "email_warning_title": "Wala pa na-configure ang pagpadala sa email",
@@ -1550,7 +1621,7 @@
                 "recent_users_eyebrow": "Bag-ong mga account",
                 "recent_users_title": "Pinakabag-ong mga pagparehistro",
                 "recent_users_body": "Usa ka dali nga panan-aw kung kinsa ang bag-ohay lang miapil ug kung nakasulod na ba sila.",
-                "recent_users_private_note": "Nagpabilin nga tinago ang pribadong detalye sa kontak. Wala pay mga tiggamit. Kung mo-sign up ang mga tawo, ang pinakabag-ong mga account mopakita dinhi. Protektadong lingkoranan sa admin Mga account nga makasulod sa admin surface. Giban sa account Mga tiggamit nga karon gi-block sa pag-login. Temporaryo nga nakasira",
+                "recent_users_private_note": "Nakatago ang pribadong detalye sa kontak.",
                 "recent_users_empty_title": "Wala pay mga tiggamit",
                 "recent_users_empty_body": "Kung mo-sign up ang mga tawo, ang pinakabag-ong mga account mopakita dinhi."
             },
@@ -1592,6 +1663,24 @@
                 "system": "Kahimsog sa sistema",
                 "system_body": "{{count}} oras nga pagdagan",
                 "storage_chip": "{{count}} MB nga na-upload"
+            },
+            "tab": "Kinatibuk-ang tan-aw",
+            "facts": {
+                "new_today": "Bag-o karong adlawa",
+                "new_week": "Bag-o sa miaging 7 ka adlaw",
+                "locked": "Gi-lock ang pag-log in",
+                "memberships": "Mga pagkamiyembro",
+                "join_requests": "Naghulat nga hangyo sa pag-apil",
+                "shared": "Gipaambit",
+                "private": "Pribado",
+                "lent": "Gipahulam",
+                "server": "Server",
+                "memory": "Gamit sa memorya",
+                "uptime": "Gidugayon sa pagdagan",
+                "hours": "{{value}} ka oras",
+                "uploads": "Mga gi-upload",
+                "email_ready": "Andam na",
+                "email_missing": "Wala pa ma-set up"
             }
         },
         "meta": {
@@ -1624,226 +1713,52 @@
     },
     "landing": {
         "nav": {
-            "login": "Sulod",
-            "features": "Mga Feature",
-            "security": "Kasiguruhan",
-            "details": "Detalye"
+            "login": "Sulod"
         },
-        "hero": {
-            "title_1": "Pagdumala sa Tanang Butang",
-            "title_2": "Sa Imong Balay!",
-            "description": "I-digitize ang imong inventory sa balay. I-kategorya ang mga butang, imbitar ang pamilya, ug ma-access bisan asa. Moderno, segurado, ug sayon gamiton.",
-            "cta_start": "Sugdi",
-            "cta_register": "Paghimo og Account",
-            "stat_free": "Libre",
-            "stat_access": "Access",
-            "free_badge": "Bukas nga Tinubdan",
-            "badge": "Ania na ang HomeInventory v2.0",
-            "cta_explore": "Susiha ang mga Feature",
-            "cta_login": "Pag-sign in",
-            "stat_members": "Gibahin nga mga balay",
-            "stat_vault": "Pribadong Bahandi"
+        "title": "Hibaloi kung asa ang tanang butang sa balay.",
+        "lead": "Pagkuha og litrato ug pilia ang lawak. Kung kinahanglan nimo ang drill, pangitaa lang.",
+        "start": "Paghimo og account",
+        "search_label": "Pangita sa sampol nga balay",
+        "search_placeholder": "Sulayi: butang o lawak",
+        "boxes": {
+            "title": "Tan-awa ang sulod sa kahon nga dili kini ablihan.",
+            "text": "Pilita og label ug i-scan gamit ang telepono. Sulayi ang usa niini.",
+            "scan": "I-scan ang label"
         },
-        "features": {
-            "title": "Nganong <1>HomeInventory</1>?",
-            "subtitle": "Tanang feature aron mapadali ang pagdumala sa balay sa usa ka plataporma",
-            "items": {
-                "categorize": {
-                    "title": "I-kategorya ang Mga Butang",
-                    "desc": "I-organisar ang tanang butang base sa kwarto ug kategorya, pangitaa kung unsay imong gikinahanglan sulod sa pipila ka segundo."
-                },
-                "family": {
-                    "title": "Imbitara ang Pamilya gamit ang Susi sa Balay",
-                    "desc": "Imbitaha ang mga myembro sa pamilya gamit ang imong talagsaong yawe sa balay, pagdumala sa imbentaryo uban."
-                },
-                "access": {
-                    "title": "Maka-access Gikan Bisan Asa",
-                    "desc": "Sa balay, sa trabaho, o sa bakasyon - seguradong maka-access sa imong imbentaryo bisan asa."
-                },
-                "barcode": {
-                    "title": "Pas-pas nga Pagdugang gamit ang Barcode",
-                    "desc": "I-scan ang barcode sa produkto, awtomatikong mapuno ang mga detalye."
-                },
-                "security": {
-                    "title": "Luwas ug Pribado",
-                    "desc": "Ang imong datos gi-encrypt ug protektado sa KVKK nga uyon nga imprastruktura."
-                },
-                "backup": {
-                    "title": "Backup & Pag-export",
-                    "desc": "I-backup ang imong imbentaryo sa JSON nga format, ibalik kini bisan kanus-a."
-                }
-            }
+        "loans": {
+            "title": "Hinumdumi kung kinsa ang nagkupot.",
+            "text": "Isulat kung kinsa ang nanghulam ug kanus-a iuli. Pahinumdoman ka kung molapas ang adlaw."
         },
-        "cta_bottom": {
-            "title": "Sugdi Paggamit Karon!",
-            "description": "Paghimo og libre nga account ug i-digitize ang imong home inventory. Ang pagparehistro moabot lang og pipila ka segundo.",
-            "button": "Sulod"
+        "vault": {
+            "title": "Ikaw lang ang makabasa sa imong vault.",
+            "text": "Gi-encrypt kini sa imong kaugalingong device. Gubot nga mga karakter lang ang makita sa server.",
+            "you": "Ikaw",
+            "server": "Ang server",
+            "passport": "Numero sa pasaporte",
+            "door": "Kodigo sa pultahan",
+            "wifi": "Password sa Wi-Fi"
         },
-        "footer": {
-            "desc": "Ang sayon ug segurado nga plataporma aron i-digitize ang imong home inventory.",
-            "links": "Dali nga mga Link",
-            "contact": "Kontaka Kami",
-            "copyright": "© {{year}} {{brandName}}. Tanang katungod gipreserve."
+        "own": {
+            "title": "Modagan sa imong kaugalingong kompyuter.",
+            "text": "Anaa kanimo ang imong mga rekord. Libre, open source, walay subscription.",
+            "download": "I-download ang app",
+            "server": "Server o NAS",
+            "source": "Source code"
         },
-        "preview_privacy_notice": "Demo view: walay tinuod nga datos sa tiggamit nga gipakita.",
-        "sections": {
-            "capabilities": "KATAWHAN SA PRODUKTO",
-            "capabilities_heading": "Tanan nga imong gikinahanglan alang sa usa ka maayong pagkadumala nga balay.",
-            "security_eyebrow": "Seguridad sa lebel sa negosyo",
-            "security_heading": "Ang imong pribado nga kinabuhi nagpabilin nga pribado.",
-            "recovery_setup": "Pag-setup sa Yawi sa Pagbawi",
-            "updated": "Katapusang gi-update 2 ka adlaw ang milabay",
-            "authenticator_required": "Nagkinahanglan ug Authenticator App",
-            "about": "MAHITUNGOD",
-            "workflow": "PAGDUMALA SA BALAY",
-            "workflow_heading": "Usa ka mas kalma nga paagi sa pagdumala kung unsa ang naa sa imong balay.",
-            "ready": "ANDAM NA SA PAGSUGOD",
-            "ready_heading": "Paghimo og mas kalma, mas maayong pagkahan-ay nga sistema sa balay.",
-            "hero_vault_caption": "Na-encrypt ug luwas",
-            "security_status": "Aktibo"
-        },
-        "about": {
-            "headline": "Usa ka open-source, multilingual, security-first nga sistema sa pagdumala sa imong imbentaryo sa balay.",
-            "description": "Ang HomeInventory dili lang usa ka gipasinaw nga interface; kini usa ka praktikal nga sistema nga gitukod alang sa adlaw-adlaw nga paggamit, gikan sa barcode ug QR flows hangtod sa multi-house sharing, paghulam, Personal Vault, and backups."
-        },
-        "homeinventory": {
-            "hero": {
-                "statement": "Hibaloa unsay imong gitag-iya. Pangitaa kini nga walay kalisud.",
-                "statementAccent": "Gibahin nga imbentaryo para sa panimalay. Personal Vault lang para nimo.",
-                "description": "Hupta ang mga butang, warranty, importanteng dokumento, ug pagrekord sa panghulam sa usa ka malinaw nga lugar. Tan-awa unsay sulod sa imong balay sa usa ka panan-aw.",
-                "primaryCta": "Sugdi Libre",
-                "secondaryCta": "Tan-awa ang Produkto",
-                "trustSignal": "Gisugyot nga daloy: account • panimalay • mga kwarto ug kategorya • mga butang • backup",
-                "searchPlaceholder": "Pangitaa ang usa ka butang, kwarto, o barcode"
-            },
-            "heroInventoryRows": [
-                {
-                    "name": "Air fryer nga gamit",
-                    "meta": "Counter sa kusina • Garantiya 08/2028",
-                    "state": null
-                },
-                {
-                    "name": "Set sa barena",
-                    "meta": "Storage cabinet • 14 ka piraso",
-                    "state": "Gihulam"
-                },
-                {
-                    "name": "Mesh nga yunit",
-                    "meta": "Mesa sa TV • Network node",
-                    "state": null
-                },
-                {
-                    "name": "Susi sa pultahan nga reserve",
-                    "meta": "Drawer sa entrada",
-                    "state": null
-                },
-                {
-                    "name": "PDF sa garantiya sa boiler",
-                    "meta": "Mga dokumento • PDF nga nakadugtong",
-                    "state": null
-                },
-                {
-                    "name": "HEPA nga filter",
-                    "meta": "Kwarto sa mga bata • Ilisan 11/2026",
-                    "state": null
-                }
-            ],
-            "features": {
-                "eyebrow": "NGANONG HOMEINVENTORY",
-                "heading": "Ang pagkahibalo sa imong gipanag-iya nagpahimo nga mas sayon ang pagdumala sa kinabuhi sa balay.",
-                "description": "Ang giambit nga lista nagpabilin nga klaro ang adlaw-adlaw nga imbentaryo, samtang ang Personal Vault nagatago sa sensitibo nga mga rekord."
-            },
-            "productLanes": [
-                {
-                    "eyebrow": "Giambit nga imbentaryo",
-                    "title": "Tan-awa unsay sulod sa imong balay sa usa ka klaro nga lugar.",
-                    "description": "I-organisar ang mga butang base sa kwarto, i-attach ang mga warranty ug nota, ug pangitaa ang imong gikinahanglan sa pipila lang ka segundo.",
-                    "signal": "Adlaw-adlaw nga paggamit",
-                    "metric": "Dali nga pagpangita",
-                    "note": "Mga kwarto • kategorya • nota sa warranty"
-                },
-                {
-                    "eyebrow": "Pagsubay sa pagkahulam",
-                    "title": "Kanunay masayud kung kinsa ang adunay unsay sulod sa balay.",
-                    "description": "Ang mga nahulam nga butang nagpabilin sa rekord, busa walay mawala sa kalibog.",
-                    "signal": "Gibahin nga paggamit",
-                    "metric": "Limpyo nga kasaysayan",
-                    "note": "Mga myembro sa panimalay • kasaysayan sa paghulam • follow-up sa taglimpyo"
-                },
-                {
-                    "eyebrow": "Personal nga Vault",
-                    "title": "Ang pasaporte, titulo, ug mga kodigo nagpabilin nga dili maapil sa gipang-apod nga pagpangita.",
-                    "description": "Ang sensitibong mga rekord makita ra kanimo ug nagpabilin nga bulag gikan sa adlaw-adlaw nga listahan.",
-                    "signal": "Pribadong mga rekord",
-                    "metric": "Ikaw ra ang makakita niini",
-                    "note": "Mga dokumento • access codes • personal nga mga nota"
-                }
-            ],
-            "security": {
-                "eyebrow": "GAMITA NGA MAY KASALIGAN",
-                "heading": "Ang gipang-apod nga pagpangita dili gyud moabot sa pribadong mga rekord.",
-                "description": "Ang Personal Vault nagpabilin nga bulag gikan sa gipang-apod nga imbentaryo ug protektado sa layers sa seguridad sa account.",
-                "bullets": [
-                    "Ang sensitibong mga fields gihandle sa lain ug gitipigan nga luwas.",
-                    "Protektahi ang access gamit ang 2FA, backup codes, ug kasaligan nga mga device."
-                ]
-            },
-            "about": {
-                "eyebrow": "IKAW ANG NAGKONTROL",
-                "heading": "Ang HomeInventory gidisenyo aron mobati nga malinawon, mapuslanon, ug kasaligan sa adlaw-adlaw nga kinabuhi.",
-                "description": "Ang prayoridad mao ang pagtabang kanimo sa paghibalo unsay imong gipanag-iya ug dali nga makakuha sa husto nga impormasyon. Ang teknikal nga transparency magpabiling magamit, apan dili kinahanglan nga kini ang mag-una sa istorya.",
-                "pills": [
-                    "Create account",
-                    "Gigamit sa tibuok panimalay",
-                    "Pas-pas nga pagpangita",
-                    "Personal nga Bangko"
-                ],
-                "strips": [
-                    {
-                        "title": "Create the first account",
-                        "description": "Karon libre ang tanan; mahimo nimong gamiton ang tanang features sa HomeInventory nga walay bayad.",
-                        "number": "01"
-                    },
-                    {
-                        "title": "Shared nga daloy sa panimalay",
-                        "description": "Ang mga miyembro sa pamilya makatan-aw ug makapang-maintain sa parehas nga imbentaryo sa panimalay uban.",
-                        "number": "02"
-                    },
-                    {
-                        "title": "Mga dokumento ug warranty",
-                        "description": "Ibutang duol sa matag item ang resibo, detalye sa warranty, ug mga nota sa serbisyo.",
-                        "number": "03"
-                    },
-                    {
-                        "title": "Ang pribadong rekord magpabiling bulag",
-                        "description": "Ang sensitibong impormasyon nagpabilin nga wala sa gipangbahin nga lista ug makita lang nimo.",
-                        "number": "04"
-                    }
-                ],
-                "advanced": {
-                    "eyebrow": "Teknikal nga mga detalye",
-                    "title": "Transparent pinaagi sa disenyo, hilom sa background.",
-                    "description": "Para sa bisan kinsa nga interesado sa ubos nga setup, ang HomeInventory nagpabilin nga adunay open-source core, MIT license, ug flexible nga self-hosting isip suportadong detalye.",
-                    "link": "Tan-awa ang teknikal nga mga detalye sa GitHub"
-                }
-            },
-            "cta": {
-                "eyebrow": "SUGDI KARON",
-                "heading": "Himua ang imong unang kwarto. Idugang ang imong unang item.",
-                "description": "Ang pagsugod libre, ug nagkinahanglan lang og pipila ka malinaw nga minuto aron makapahimo og mas klarong home system."
-            },
-            "security_panel": {
-                "eyebrow": "Tinagsa nga akses",
-                "title": "Ang pribadong rekord dili magpakita sa gipang-ambit nga lista",
-                "description": "Mga pasaporte, titulo sa yuta, ug mga access code nagpabilin nga bulag gikan sa gipang-ambit nga imbentaryo. Ang datos sa vault gipangtipigan nga naka-encrypt.",
-                "vault_scope": "Sakop sa vault",
-                "identity_docs": "Dokumento sa identidad",
-                "identity_docs_meta": "Mga pasaporte, ID",
-                "property_records": "Rekord sa propriedad",
-                "property_records_meta": "Mga titulo, kontrata sa abang",
-                "access_codes": "Mga code sa pag-access",
-                "access_codes_meta": "Mga password, PIN"
-            }
+        "end": "Sugdi sa usa ka lawak.",
+        "demo": {
+            "drill": "Drill nga walay kable",
+            "camera": "Kamera",
+            "plant": "Tanom nga espada",
+            "headphones": "Headphones",
+            "kettle": "Takuri",
+            "guitar": "Acoustic nga gitara",
+            "suitcase": "Maleta",
+            "lamp": "Lampara sa lamesa",
+            "radio": "Radyo",
+            "books": "Mga libro sa pagluto",
+            "mug": "Tasa",
+            "bottle": "Lana sa oliba"
         }
     },
     "intro": {
@@ -1939,7 +1854,8 @@
         "local_not_found": "Wala sa imong imbentaryo",
         "local_not_found_msg": "Mahimo nimong gamiton ang barcode ingon niini o pagpili og online nga pagpangita sa produkto.",
         "search_online": "Pangita online",
-        "online_search_privacy": "Ang pagpangita sa online magsusi sa mga database sa publiko nga produkto alang niini nga barcode."
+        "online_search_privacy": "Ang pagpangita sa online magsusi sa mga database sa publiko nga produkto alang niini nga barcode.",
+        "torch": "Flashlight"
     },
     "item_qr": {
         "hint_mobile": "📱 I-scan kini nga QR code gamit ang imong telepono aron dali ma-access ang butang",
@@ -1955,7 +1871,7 @@
         "format_badge": "SVG nga export",
         "link_preview_label": "Direkta nga link sa item",
         "link_preview_aria": "Preview sa direkta nga link sa item",
-        "copy_url_safe": "Kopyaha ang link Kopyaha ang link sa butang Ipakigbahin ang mga aksyon Kopyaha ang direkta nga link sa butang o i-save ang klaro nga QR asset para sa pag-imprinta Nakopya ang QR link Andam na ang link sa pag-edit sa butang nga ipaambit kung kinahanglan Dili makopya ang QR link I-download ang QR code",
+        "copy_url_safe": "Kopyaha ang link",
         "copy_url_aria": "Kopyaha ang link sa butang",
         "actions_title": "Pagbahin sa mga aksyon",
         "actions_desc": "Kopyaha ang direkta nga link sa item o i-save ang klaro nga QR asset para sa pag-imprinta.",
@@ -2102,7 +2018,7 @@
         }
     },
     "vault": {
-        "title": "Personal nga Vault",
+        "title": "Personal nga Kaha",
         "subtitle": "Usa ka personal nga lugar nga gi-decrypt lamang sa browser ug dili mabasa sa server isip plaintext.",
         "status_unlocked": "Vault naablihan",
         "status_locked": "Vault nasira",
@@ -2369,7 +2285,7 @@
             },
             "section_titles": {
                 "what": "Unsa nga datos ang among gikolekta",
-                "why": "> Unsa nga datos ang among gikolekta among giproseso kini",
+                "why": "Nganong among giproseso",
                 "sharing": "Pagtipig ug pagbalhin",
                 "rights": "Ang imong mga katungod"
             }
@@ -2462,10 +2378,11 @@
         "join_existing": "Apil sa Kasamtangang Balay",
         "enter_key": "Isulod ang yawe sa balay",
         "key_placeholder": "pananglitan: ABC123XYZ",
-        "select_option": "Pilia ang usa ka opsyon"
+        "select_option": "Pilia ang usa ka opsyon",
+        "unplaced": "Wala pay lawak"
     },
     "app": {
-        "name": "Gibalhin balik sa aktibong lista ang \"{{brandName}}\".",
+        "name": "{{brandName}}",
         "tagline": "Maayong pagdumala sa tanan nimong gamit sa panimalay",
         "loading": "Nag-load {{brandName}}",
         "preparing_workspace": "Gipangandaman ang imong workspace..."
@@ -2627,7 +2544,7 @@
         },
         "alerts": {
             "overdue_title": "Aduna Kay Mga Buluhaton nga Naulahi!",
-            "overdue_desc": "Adunay {{count}} nga nalangay nga buluhaton sa maintenance. Ang pagka-delay makapakunhod sa kinabuhi sa appliance. Walay naka-iskedyul nga buluhaton sa maintenance. Sugdi sa pagdugang og balik-balik nga mga buluhaton sama sa paglimpyo sa AC filter, maintenance sa boiler, o pagsusi sa baterya sa fire detector. Mga Nalangan nga Buluhaton"
+            "overdue_desc": "Adunay {{count}} ka buluhaton sa pagmentinar nga lapas na. Ang paglangan makapamubo sa kinabuhi sa appliance."
         },
         "empty": {
             "title": "Walay naka-iskedyul nga buluhaton sa pagmentinar",
@@ -2667,7 +2584,8 @@
             "has_tasks": "{{count}} ka Buluhaton",
             "new_item_warning_title": "Ang Item Pareserbahan",
             "new_item_warning_desc": "Kinahanglan nimo nga i-save kini nga item una aron makadugang og schedule sa maintenance.",
-            "manage_desc": "Pagdumala sa iskedyul sa pagmentinar alang niini nga gamit o butang."
+            "manage_desc": "Pagdumala sa iskedyul sa pagmentinar alang niini nga gamit o butang.",
+            "frequency_hint": "Biyai nga blangko kung kausa ra"
         },
         "fields": {
             "task_name": "Ngalan sa Buluhaton",
@@ -2687,7 +2605,8 @@
         },
         "detail_card_desc": "Giskedyul ang periodic o usa ka higayong pagsubay sa maintenance alang niini nga butang.",
         "no_tasks": "Wala’y gi-assign nga maintenance nga buluhaton alang niini nga butang.",
-        "confirm_delete": "Kini nga buluhaton kay tangtangon. Sigurado ka ba?"
+        "confirm_delete": "Kini nga buluhaton kay tangtangon. Sigurado ka ba?",
+        "group_planned": "Giplano"
     },
     "error_boundary": {
         "title": "Kinahanglan bag-uhon ang usa ka butang",
@@ -2719,7 +2638,8 @@
             "box_updated": "Box gi-update",
             "box_archived": "Box na-archive",
             "box_restored": "Box na-restore",
-            "box_deleted": "Box gi-delete"
+            "box_deleted": "Box gi-delete",
+            "item_restored": "Nabalik ang butang"
         },
         "box": "Kahon",
         "box_with_id": "Kahon #{{id}}"
@@ -2767,7 +2687,9 @@
             "borrow_close_title": "Hapiti na sa takdang panahon ang pagbalik sa gi-utang",
             "date_body": "{{item}}: {{date}}",
             "remaining_body": "{{item}}: {{count}} ka adlaw na lang ang nabilin ({{date}})"
-        }
+        },
+        "group_urgent": "Dinalian",
+        "group_next": "Sunod"
     },
     "service": {
         "title": "Sentro sa Serbisyo ug Warranty",
@@ -3051,5 +2973,29 @@
             "unknown_origin": "Dili magamit ang mga passkey niini nga address.",
             "unsupported_browser": "Kini nga browser dili mosuporta sa mga passkey."
         }
+    },
+    "home": {
+        "title": "Akong balay",
+        "attention": "Angay tan-awon",
+        "running_low": "Hapit na mahurot"
+    },
+    "palette": {
+        "title": "Pangita",
+        "placeholder": "Pangitag butang, lawak o panid",
+        "recent": "Bag-o lang gidugang",
+        "show_all": "Ipakita ang tanang resulta",
+        "actions": "Mga aksyon",
+        "add_named": "Idugang ang “{{name}}”",
+        "pages": "Mga panid"
+    },
+    "offline": {
+        "title": "Walay koneksiyon",
+        "body": "Dili makontak ang imong {{brandName}} server. Kusa kining moabli kung mobalik ang koneksiyon."
+    },
+    "report": {
+        "title": "Report sa bili",
+        "covered": "Mga butang nga may presyo: {{priced}} / {{total}}",
+        "csv": "Spreadsheet",
+        "unpriced": "Wala pay presyo"
     }
 }

@@ -6,93 +6,21 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <meta name="theme-color" content="__APP_THEME_COLOR_LIGHT__" media="(prefers-color-scheme: light)" />
   <meta name="theme-color" content="__APP_THEME_COLOR_DARK__" media="(prefers-color-scheme: dark)" />
-  <title>__APP_BRAND_NAME__ · Offline</title>
+  <title>__APP_BRAND_NAME__</title>
   <style>
-    :root {
-      color-scheme: light;
-      font-family: Inter, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-      --app-background: __APP_BACKGROUND_COLOR_LIGHT__;
-      --app-theme: __APP_THEME_COLOR_LIGHT__;
-      --app-surface: rgba(255, 255, 255, 0.72);
-      --app-border: rgba(44, 64, 55, 0.18);
-      --app-text: #15261f;
-      --app-muted: #52655a;
-      --app-shadow: rgba(27, 44, 36, 0.12);
-      background: var(--app-background);
-      color: var(--app-text);
-    }
-
-    @media (prefers-color-scheme: dark) {
-      :root {
-        color-scheme: dark;
-        --app-background: __APP_BACKGROUND_COLOR_DARK__;
-        --app-theme: __APP_THEME_COLOR_DARK__;
-        --app-surface: rgba(27, 36, 32, 0.76);
-        --app-border: rgba(221, 232, 226, 0.16);
-        --app-text: #f2f6f3;
-        --app-muted: #c4cec8;
-        --app-shadow: rgba(0, 0, 0, 0.28);
-      }
-    }
-
-    body {
-      margin: 0;
-      min-height: 100vh;
-      display: grid;
-      place-items: center;
-      background:
-        radial-gradient(circle at 18% 8%, color-mix(in srgb, var(--app-theme) 34%, transparent), transparent 44%),
-        linear-gradient(145deg, color-mix(in srgb, var(--app-background) 82%, white), var(--app-background));
-      padding: max(1rem, env(safe-area-inset-top)) max(1rem, env(safe-area-inset-right)) max(1rem, env(safe-area-inset-bottom)) max(1rem, env(safe-area-inset-left));
-      box-sizing: border-box;
-    }
-
-    main {
-      width: min(92vw, 32rem);
-      padding: clamp(1.5rem, 6vw, 2.25rem);
-      border-radius: clamp(1.75rem, 7vw, 2.75rem);
-      background: var(--app-surface);
-      border: 1px solid var(--app-border);
-      box-shadow: 0 20px 60px var(--app-shadow);
-      -webkit-backdrop-filter: blur(18px) saturate(118%);
-      backdrop-filter: blur(18px) saturate(118%);
-    }
-
-    h1 {
-      margin: 0 0 0.75rem;
-      font-size: clamp(1.75rem, 3vw, 2.25rem);
-      line-height: 1.1;
-    }
-
-    p {
-      margin: 0 0 1rem;
-      line-height: 1.6;
-      color: var(--app-muted);
-    }
-
-    a {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      margin-top: 0.5rem;
-      padding: 0.85rem 1.2rem;
-      border-radius: 999px;
-      text-decoration: none;
-      font-weight: 600;
-      color: var(--app-text);
-      background: color-mix(in srgb, var(--app-theme) 78%, var(--app-surface));
-      border: 1px solid var(--app-border);
-    }
+    :root { color-scheme: light; --bg: __APP_BACKGROUND_COLOR_LIGHT__; --text: #0b0b0c; --soft: #636369; --fill: #f3f3f5; }
+    @media (prefers-color-scheme: dark) { :root { color-scheme: dark; --bg: __APP_BACKGROUND_COLOR_DARK__; --text: #f5f5f6; --soft: #a0a0a8; --fill: #19191b; } }
+    body { display: grid; place-content: center; justify-items: center; gap: 10px; min-height: 100dvh; margin: 0; padding: 24px; box-sizing: border-box; background: var(--bg); color: var(--text); font: 15px/1.4 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; text-align: center; }
+    h1 { margin: 0; font-size: 24px; letter-spacing: -.02em; }
+    p { max-width: 34ch; margin: 0; color: var(--soft); }
+    a { margin-top: 10px; padding: 12px 20px; border-radius: 22px; background: var(--fill); color: inherit; font-weight: 600; text-decoration: none; }
   </style>
 </head>
 
 <body>
-  <main>
-    <h1>__APP_BRAND_NAME__ is offline</h1>
-    <p>The app shell is available, but live inventory data stays on the server and needs a connection to refresh securely.</p>
-    <p>Reconnect to continue syncing items, account state, and vault data.</p>
-    <a href="/">Try again</a>
-  </main>
+  <h1>No connection</h1>
+  <p>Your __APP_BRAND_NAME__ server can’t be reached.</p>
+  <a href="/">Try again</a>
 </body>
 
 </html>

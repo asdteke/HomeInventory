@@ -83,7 +83,16 @@
             "box": "Bosca",
             "no_box": "Níl bosca",
             "box_help": "Ceangail an t-earra seo le bosca amháin. Le linn an nasc, leanann sé suíomh sábháilte an bhosca.",
-            "box_location_title": "Úsáidfear suíomh an bhosca"
+            "box_location_title": "Úsáidfear suíomh an bhosca",
+            "error_date": "Scríobh an dáta mar lá.mí.bliain.",
+            "error_price": "Scríobh an praghas mar uimhir le dhá ionad dheachúlacha ar a mhéad.",
+            "error_currency": "Scríobh cód an airgeadra.",
+            "error_warranty_start": "Cuir isteach dáta tosaigh an bharánta nó dáta an tsonraisc.",
+            "error_warranty_duration": "Cuir isteach fad an bharánta.",
+            "date_format": "LL.MM.BBBB",
+            "pick_date": "roghnaigh ón bhféilire",
+            "invoice_warranty": "Sonrasc agus baránta",
+            "file_limit": "PDF, íomhá nó téacs, suas le 10 MB"
         },
         "messages": {
             "quick_add_success": "✓ \"{{barcode}}\" curtha leis go tapa - is féidir leat eagarthóireacht a dhéanamh níos déanaí",
@@ -149,6 +158,15 @@
             "upload_error": "Ní raibh sé indéanta comhaid a uaslódáil.",
             "delete_error": "Níorbh fhéidir an comhad a scriosadh.",
             "delete_confirm": "An scriosfaidh tú an comhad seo?"
+        },
+        "quick": {
+            "title": "Cur leis go tapa",
+            "open": "Roinnt míreanna? Cuir leis go tapa iad",
+            "placeholder": "Cadhnraí x4",
+            "photos": "Grianghraif",
+            "hint": "Is féidir leat liosta iomlán a ghreamú, nó go leor grianghraf a roghnú agus iad a ainmniú ceann ar cheann.",
+            "added": "Curtha leis: {{count}}",
+            "failed": "Níor sábháladh"
         }
     },
     "common": {
@@ -210,7 +228,9 @@
         "record_count": "{{count}} taifid",
         "copied": "Copied",
         "print_copy_link": "Copy link",
-        "print_launcher_hint": "No print dialog opened? The app window may not support printing. Copy this page link and open it in your browser to print or save as PDF."
+        "print_launcher_hint": "No print dialog opened? The app window may not support printing. Copy this page link and open it in your browser to print or save as PDF.",
+        "move": "Bog",
+        "undo": "Cealaigh"
     },
     "auth": {
         "login": {
@@ -312,7 +332,7 @@
             "join_house_hint": "Úsáid Eochair Tí a fuair tú",
             "mode_label": "Rochtain Teaghlaigh",
             "mode_create_body": "Tosaigh do theach anseo, ansin cuireadh cuireadh do dhaoine eile.",
-            "mode_join_body": "Bí páirteach leis an Eochair Tí a fuair tú. 🏠 Cruthófar teach nua agus gheobhaidh tú <strong>Eochair Tí</strong> uathúil. Roinn an eochair seo le do chlann chun rochtain a fháil ar an ábhar céanna. 👨‍👩‍👧‍👦 Cuir isteach an <strong>Eochair Tí</strong> a roinntear leat chun páirt a ghlacadh i dteach atá ann cheana. Seolfar do iarratas chuig úinéir an tí le haghaidh cead. Cruthaigh cuntas Do chuntas Rochtain teach Bain úsáid as an Eochair Tí a roinntear ag úinéir an tí. Roghnaigh cruthaigh nó bí páirteach",
+            "mode_join_body": "Téigh isteach leis an Eochair Tí a fuair tú.",
             "account_section": "Do chuntas",
             "access_section": "Rochtain teach",
             "access_hint": "Úsáid an Eochair Tí a roinntear ag úinéir an tí.",
@@ -490,7 +510,7 @@
             "contains_email": "Níor chóir go mbeadh d'fhaisnéis ríomhphoist sa phasfhocal"
         },
         "account_locked": "Ró-uisce tríd iarraidh logála isteach. Déan iarracht arís i {{minutes}} nóiméad.",
-        "password_guidance_v270": "Caithfidh an focal faire a bheith ar a laghad {{min}} carachtair ar fhad · 12+ ★"
+        "password_guidance_v270": "{{min}} carachtar ar a laghad. Moltar {{recommended}} nó níos mó; ceadaítear spásanna."
     },
     "navigation": {
         "home": "Baile",
@@ -503,7 +523,7 @@
         "admin_panel": "Painéal Riarthóra",
         "logout": "Logáil Amach",
         "menu": "Roghchlár",
-        "personal_vault": "Mhaoin Phearsanta",
+        "personal_vault": "Taisceadán Pearsanta",
         "borrow_requests": "Lárionad Iasachta",
         "scan_item_qr": "QR an Rud",
         "logout_aria": "Logáil amach as do chuntas",
@@ -560,7 +580,7 @@
             "title": "Baile",
             "description_ready": "Déan cuardach ar do stór, athbhreithnigh na breiseanna is déanaí, agus bog go tapa chuig an tasc eile.",
             "description_empty": "Tosaigh ag tógáil taifead baile ciúin, inaistrithe ón bpointe tosaithe soiléir amháin.",
-            "loading_description": "Ag ullmhú do radharc baile. Léireoidh na breiseanna is déanaí agus an cuardach tapa i gceann soicind."
+            "loading_description": "Radharc do bhaile á ullmhú."
         },
         "top_bar": {
             "beta": "Béite",
@@ -646,10 +666,10 @@
         "search_item": "Cuardaigh Mír",
         "alerts": {
             "expired_title": "Tá míreanna imithe in éag!",
-            "expired_desc": "Tá {{count}} mír imithe in éag i do stoc. Seiceáil iad le do shábháilteacht, le do thoil.",
+            "expired_desc": "Earraí as dáta: {{count}}.",
             "view_items": "Amharc Ar Earraí",
             "maintenance_title": "Tascanna Cothabhála Ar Dúl",
-            "maintenance_desc": "Tá {{count}} tasc cothabhála ar dhul thar am. Déan cothabháil chun saolré do ghiuirléidí a leathnú.",
+            "maintenance_desc": "Tascanna thar téarma: {{count}}.",
             "go_to_maintenance": "Téigh go Cothabháil",
             "low_stock_title": "Rabhadh Stoc Íseal",
             "low_stock_desc": "Tá {{count}} míreanna tar éis titim faoi do theorainn stoc íosta.",
@@ -871,7 +891,12 @@
             "skipped_boxes": "Rinneadh scipeáil ar {{count}} boscaí atá ann cheana.",
             "preview_maintenance": "Tascanna cothabhála",
             "skipped_maintenance": "Rinneadh scipeáil ar {{count}} tasc cothabhála atá ann cheana.",
-            "restored_maintenance": "Athchóiríodh {{count}} tasc cothabhála."
+            "restored_maintenance": "Athchóiríodh {{count}} tasc cothabhála.",
+            "restore_row": "Aischuir ó chúltaca",
+            "restore_row_detail": "Coinnítear na taifid atá ann agus cuirtear na cinn atá ar iarraidh leo.",
+            "choose_file": "Roghnaigh comhad",
+            "open_log": "Amharc",
+            "unlock_failed": "Frása faire mícheart, nó tá an comhad damáistithe."
         },
         "about": {
             "title": "Maidir leis an Iarratas",
@@ -980,7 +1005,8 @@
             "revoke_devices_desc": "Bain gach gléas a cuireadh i gcuimhne, ag teastáil 2FA ar an logáil isteach eile",
             "devices_revoked": "Cuireadh {{count}} gléas iontaofa as",
             "devices_error": "Theip ar ghléasanna a chealú",
-            "preparing_setup": "Do shocrú fíordheimhnithe á ullmhú..."
+            "preparing_setup": "Do shocrú fíordheimhnithe á ullmhú...",
+            "confirm_saved_first": "Sula ndúnann tú, deimhnigh gur shábháil tú na cóid."
         },
         "danger_zone": {
             "title": "Cuntas",
@@ -1003,7 +1029,8 @@
             "security": "Slándáil",
             "data": "Sonraí",
             "preferences": "Préifréasanna",
-            "about": "Maidir"
+            "about": "Maidir",
+            "borrow": "Iarratais ar iasacht"
         },
         "workspace_section": {
             "eyebrow": "Cuntas agus tithe",
@@ -1077,6 +1104,11 @@
             "description": "Athbhreithnigh stair chosanta na mball athruithe, nuashonruithe stoc, ceangaltáin, agus gníomhartha sléibhe.",
             "encrypted_title": "Taifid gníomhaíochta stóráilte go cosanta",
             "encrypted_body": "Tá gníomhartha agus sonraí gníomhaíochta nua stóráilte go criptithe sa bhunachar sonraí agus ní dhéantar iad a dhíghlasáil ach don tseisiún gníomhach atá agat."
+        },
+        "install": {
+            "title": "Suiteáil mar aip",
+            "apple": "I Safari, tapáil Comhroinn, ansin Cuir leis an Scáileán Baile.",
+            "action": "Suiteáil"
         }
     },
     "inventory": {
@@ -1241,7 +1273,20 @@
             "item_label": "Lipéad Míre"
         },
         "all_boxes": "Gach bosca",
-        "box_filter_label": "Scag de réir bosca"
+        "box_filter_label": "Scag de réir bosca",
+        "show_results": "Taispeáin earraí ({{count}})",
+        "trash": {
+            "title": "Scriosta le déanaí",
+            "empty": "Níor scriosadh aon rud le déanaí",
+            "note": "Fanann míreanna anseo {{count}} lá, ansin scriostar go deo iad.",
+            "empty_action": "Scrios gach rud",
+            "restore": "Cuir ar ais",
+            "restore_error": "Níorbh fhéidir an mhír a chur ar ais",
+            "purge": "Scrios go deo",
+            "purge_confirm": "Scriostar grianghraif agus comhaid cheangailte freisin. Ní féidir é seo a chealú.",
+            "deleted_one": "Scriosadh {{name}}",
+            "deleted_many": "Míreanna scriosta: {{count}}"
+        }
     },
     "categories": {
         "title": "Catagóirí",
@@ -1286,12 +1331,34 @@
         "deleted": "Catagóir scriosta",
         "not_found": "Catagóir gan aimsiú",
         "name_required": "Name required",
-        "load_error": "Error loading",
+        "load_error": "Níorbh fhéidir lódáil",
         "add_error": "Error adding",
         "update_error": "Error updating",
         "color_required": "Caithfidh an dath a bheith i bhformáid #RRGGBB",
         "empty_description": "Cruthaigh roinnt catagóirí ionas go leanfaidh míreanna nua an struchtúr céanna agus go mbeidh siad níos éasca le scagadh níos déanaí.",
-        "empty_title": "Níl aon chatagóirí fós"
+        "empty_title": "Níl aon chatagóirí fós",
+        "icons": {
+            "general": "Ginearálta",
+            "kitchen": "Cistin",
+            "electronics": "Leictreonaic",
+            "hobbies": "Caitheamh aimsire",
+            "furniture": "Troscán",
+            "clothing": "Éadaí",
+            "books": "Leabhair",
+            "tools": "Uirlisí",
+            "sports": "Spórt",
+            "games": "Cluichí",
+            "music": "Ceol",
+            "garden": "Gairdín",
+            "lighting": "Soilsiú",
+            "appliances": "Fearais tí",
+            "cleaning": "Glantachán",
+            "repair": "Deisiúchán",
+            "bags": "Málaí",
+            "health": "Sláinte",
+            "kids": "Páistí",
+            "gifts": "Bronntanais"
+        }
     },
     "rooms": {
         "title": "Seomraí",
@@ -1307,7 +1374,7 @@
         "delete_error": "Níorbh fhéidir an seomra a scriosadh",
         "edit_action": "Cuir an seomra in eagar",
         "delete_action": "Scrios seomra",
-        "delete_title": "An bhfuil tú cinnte go dteastaíonn uait an seomra seo a scriosadh?",
+        "delete_title": "Scrios an seomra seo?",
         "delete_description": "Is féidir le seomra a scriosadh suíomhanna earraí a dhéanamh níos lú soiléire go dtí go ndéanfar iad a athchur le chéile.",
         "delete_warning": "B’fhéidir go mbeidh earraí a ceapadh anseo de dhíth ar sheomra nua ionas go mbeidh cuardach, comhaireamh, agus stair an áitúcháin inchreidte fós.",
         "delete_success_title": "Seomra scriosta",
@@ -1363,7 +1430,7 @@
         "deleted": "Seomra scriosta",
         "not_found": "Níor aimsíodh an seomra",
         "name_required": "Name required",
-        "load_error": "Error loading",
+        "load_error": "Níorbh fhéidir lódáil",
         "add_error": "Error adding",
         "update_error": "Error updating",
         "empty_description": "Cruthaigh seomraí cosúil le cistin, stóras, nó garáiste ionas go bhfanfaidh suíomhanna na míre comhsheasmhach agus níos éasca le cuardach.",
@@ -1533,7 +1600,11 @@
             "format_hint": "Tacaítear le HTML. Mar shampla: <b>láidir</b>, <i>cúngaithe</i>, <a href=\"...\">nasc</a>",
             "from_label": "Seoltóir",
             "load_failed_title": "Níorbh fhéidir uirlisí ríomhphoist a luchtú",
-            "success_title": "R-phost seolta"
+            "success_title": "R-phost seolta",
+            "limit_label": "Teorainn",
+            "recipient": "Faighteoir",
+            "message_label": "Teachtaireacht",
+            "limit_reached": "Sroicheadh an teorainn seolta. Bain triail eile as i gceann nóiméid."
         },
         "overview": {
             "email_warning_title": "Níl seachadadh ríomhphoist cumraithe",
@@ -1592,6 +1663,24 @@
                 "system": "Sláinte an chórais",
                 "system_body": "{{count}} uair an chloig suas",
                 "storage_chip": "{{count}} MB uaslódálacha"
+            },
+            "tab": "Forbhreathnú",
+            "facts": {
+                "new_today": "Nua inniu",
+                "new_week": "Nua le 7 lá anuas",
+                "locked": "Síniú isteach faoi ghlas",
+                "memberships": "Ballraíochtaí",
+                "join_requests": "Iarratais ar ballraíocht ag feitheamh",
+                "shared": "Comhroinnte",
+                "private": "Príobháideach",
+                "lent": "Ar iasacht",
+                "server": "Freastalaí",
+                "memory": "Úsáid chuimhne",
+                "uptime": "Aga fónaimh",
+                "hours": "{{value}} u",
+                "uploads": "Uaslódálacha",
+                "email_ready": "Réidh",
+                "email_missing": "Gan socrú"
             }
         },
         "meta": {
@@ -1617,233 +1706,59 @@
         "attempts_reset": "Attempts reset",
         "stats_loaded": "Stats loaded",
         "logs_loaded": "Logaí luchtaithe",
-        "load_error": "Error loading",
+        "load_error": "Níorbh fhéidir lódáil",
         "action_error": "Action error",
         "load_failed_body": "Tá bealach an riaracháin oscailte, ach níor shroich an t-ábhar forléargais. Is féidir leat iarracht a dhéanamh arís gan an leathanach a fhágáil.",
         "load_failed_title": "Níorbh fhéidir forléargas an riaracháin a luchtú"
     },
     "landing": {
         "nav": {
-            "login": "Logáil Isteach",
-            "features": "Gnéithe",
-            "security": "Slándáil",
-            "details": "Sonraí"
+            "login": "Logáil Isteach"
         },
-        "hero": {
-            "title_1": "Bainistigh Gach Rud",
-            "title_2": "I do Thí!",
-            "description": "Digitiú do liosta inveistithe teaghlaigh. Catagóirghnigh earraí, cuireadh a thabhairt do theaghlach, agus rochtain a fháil ó áit ar bith. Nua-aimseartha, sábháilte, agus éasca le húsáid.",
-            "cta_start": "Tosaigh",
-            "cta_register": "Cruthaigh Cuntas",
-            "stat_free": "Saor",
-            "stat_access": "Rochtain",
-            "free_badge": "Foinse Oscailte",
-            "badge": "Tá HomeInventory v2.0 anseo",
-            "cta_explore": "Déan iniúchadh ar Ghnéithe",
-            "cta_login": "Sínigh isteach",
-            "stat_members": "Tithe roinnte",
-            "stat_vault": "Fálas Príobháideach"
+        "title": "Bíodh a fhios agat cá bhfuil gach rud sa teach.",
+        "lead": "Tóg grianghraf agus roghnaigh seomra. Nuair a bheidh an druilire uait, cuardaigh é.",
+        "start": "Cruthaigh cuntas",
+        "search_label": "Cuardaigh sa teach samplach",
+        "search_placeholder": "Triail: earra nó seomra",
+        "boxes": {
+            "title": "Féach isteach sa bhosca gan é a oscailt.",
+            "text": "Greamaigh lipéad air agus scan le do ghuthán é. Triail ceann díobh seo.",
+            "scan": "Scan an lipéad"
         },
-        "features": {
-            "title": "Cén fáth <1>HomeInventory</1>?",
-            "subtitle": "Gach gné chun bainistíocht tí a shimpliú ar ardán amháin",
-            "items": {
-                "categorize": {
-                    "title": "Catagóirghnigh Earraí",
-                    "desc": "Eagraigh gach earra de réir seomra agus catagóire, faigh cad is gá duit i gceann soicindí."
-                },
-                "family": {
-                    "title": "Cuireadh a thabhairt do Theaghlach le Eochair an Tí",
-                    "desc": "Tug cuireadh do bhaill teaghlaigh le do eochair tí uathúil, bainistigh an t-inventaire le chéile."
-                },
-                "access": {
-                    "title": "Rochtain Ó Aon Áit",
-                    "desc": "Sa bhaile, ag obair, nó ar laethanta saoire - faigh rochtain shlán ar do inventaire ó áit ar bith."
-                },
-                "barcode": {
-                    "title": "Cuir Go Tapa le Barcód",
-                    "desc": "Scanáil barra códanna an táirge, líonfar na sonraí go huathoibríoch."
-                },
-                "security": {
-                    "title": "Sábháilte agus Príobháideach",
-                    "desc": "Tá do shonraí criptithe agus cosanta le bonneagar comhlíontach KVKK."
-                },
-                "backup": {
-                    "title": "Cúltaca & Easpórtáil",
-                    "desc": "Cuir cúltaca de do inventaire i bhformáid JSON, athshlánú nuair is mian leat."
-                }
-            }
+        "loans": {
+            "title": "Cuimhnigh cé aige a bhfuil sé.",
+            "text": "Breac síos cé a fuair ar iasacht é agus cathain atá sé le teacht ar ais. Gheobhaidh tú meabhrúchán nuair a bheidh an lá thart."
         },
-        "cta_bottom": {
-            "title": "Tosaigh Ag Úsáid Anois!",
-            "description": "Cruthaigh cuntas saor in aisce agus digitigh do inventaire tí. Níl ach cúpla soicind ar fáil don chlárú.",
-            "button": "Logáil Isteach"
+        "vault": {
+            "title": "Níl ach tusa in ann do thaisceadán a léamh.",
+            "text": "Criptítear é ar do ghléas féin. Ní fheiceann an freastalaí ach gliogar gan bhrí.",
+            "you": "Tusa",
+            "server": "An freastalaí",
+            "passport": "Uimhir phas",
+            "door": "Cód an dorais",
+            "wifi": "Pasfhocal Wi-Fi"
         },
-        "footer": {
-            "desc": "An t-ardán éasca agus sábháilte chun do inventaire tí a dhigitigh.",
-            "links": "Naisc Thapa",
-            "contact": "Déan Teagmháil Linn",
-            "copyright": "© {{year}} {{brandName}}. Gach ceart ar cosaint."
+        "own": {
+            "title": "Ritheann sé ar do ríomhaire féin.",
+            "text": "Fanann do thaifid agatsa. Saor in aisce, foinse oscailte, gan síntiús.",
+            "download": "Íoslódáil an aip",
+            "server": "Freastalaí nó NAS",
+            "source": "Cód foinseach"
         },
-        "preview_privacy_notice": "Léamh taispeána: níl sonraí fíor-úsáideora le feiceáil.",
-        "sections": {
-            "capabilities": "CUMAS TÁIRGE",
-            "capabilities_heading": "Gach rud a theastaíonn uait le haghaidh teach dea-bhainistithe.",
-            "security_eyebrow": "Slándáil de ghrád fiontraíochta",
-            "security_heading": "Fanann do shaol príobháideach príobháideach.",
-            "recovery_setup": "Socrú Eochrach Aisghabhála",
-            "updated": "Nuashonraithe an uair dheireanach 2 lá ó shin",
-            "authenticator_required": "Éilíonn Aip Fíordheimhnithe",
-            "about": "MAIDIR",
-            "workflow": "SREABHADH OIBRE BAILE",
-            "workflow_heading": "Bealach níos suaimhní chun an méid atá i do theach a bhainistiú.",
-            "ready": "RÉIDH LE TOSÚ",
-            "ready_heading": "Tóg córas baile níos suaimhne, níos eagraithe.",
-            "hero_vault_caption": "Criptithe & slán",
-            "security_status": "Gníomhach"
-        },
-        "about": {
-            "headline": "Córas foinse oscailte, ilteangach, slándála chun d'fhardal tí a bhainistiú.",
-            "description": "Ní comhéadan snasta amháin é HomeInventor; is córas praiticiúil é a tógadh le húsáid go laethúil, ó shreafaí barrachód agus QR go comhroinnt il-tí, iasachtaí, Cruinneachán Pearsanta, agus cúltaca."
-        },
-        "homeinventory": {
-            "hero": {
-                "statement": "Féach ar a bhfuil agat. Faigh é gan frithchuimilt.",
-                "statementAccent": "Stocail roinnte don teaghlach. Sparán Pearsanta díreach duit.",
-                "description": "Coinnigh earraí, ráthaíochtaí, doiciméid thábhachtacha, agus rianú iasachta i gceann áit chiúin amháin. Féach ar mhéid atá i do theach ag léim amháin.",
-                "primaryCta": "Tosaigh Saor",
-                "secondaryCta": "Féach ar an Táirge",
-                "trustSignal": "Sreabhadh molta: cuntas • baile • seomraí agus catagóirí • earraí • cúltaca",
-                "searchPlaceholder": "Cuardaigh earra, seomra, nó cód barra"
-            },
-            "heroInventoryRows": [
-                {
-                    "name": "Friochtóir aeir",
-                    "meta": "Toird chistin • Ráthaíocht 08/2028",
-                    "state": null
-                },
-                {
-                    "name": "Sraith dreimire",
-                    "meta": "Caibinéad stórála • 14 píosa",
-                    "state": "Iasachtaí"
-                },
-                {
-                    "name": "Aonad mogalra",
-                    "meta": "Consól teilifíse • Network node",
-                    "state": null
-                },
-                {
-                    "name": "Eochair dorais bhreise",
-                    "meta": "Tarraiceán iontrála",
-                    "state": null
-                },
-                {
-                    "name": "PDF ráthaíocht leictreoir",
-                    "meta": "Doiciméid • PDF ceangailte",
-                    "state": null
-                },
-                {
-                    "name": "Scagaire HEPA",
-                    "meta": "Seomra leanaí • Athraigh 11/2026",
-                    "state": null
-                }
-            ],
-            "features": {
-                "eyebrow": "CÉARD IS VERANTERIM",
-                "heading": "Déanann eolas a bheith agat ar do mhaoin saol baile níos éasca a bhainistiú.",
-                "description": "Coinníonn an liosta roinnte stoc laethúil soiléir, fad is a coinníonn Vault Phearsanta taifid íogaire as radharc."
-            },
-            "productLanes": [
-                {
-                    "eyebrow": "Stoc roinnte",
-                    "title": "Féach céard atá i do theach i áit shoiléir amháin.",
-                    "description": "Eagraigh earraí de réir seomra, ceangail bharántais agus nótaí, agus faigh an rud atá uait i soicindí.",
-                    "signal": "Úsáid laethúil",
-                    "metric": "Cuardach tapa",
-                    "note": "Seomraí • catagóirí • nótaí bharánta"
-                },
-                {
-                    "eyebrow": "Rianú iasachta",
-                    "title": "Bí ar an eolas i gcónaí cé atá le cad timpeall an tí.",
-                    "description": "Fanann earraí iasachta ar an taifead, ionas nach n-imeodh aon rud sa meascán.",
-                    "signal": "Úsáid chomhroinnte",
-                    "metric": "Stair shoiléir",
-                    "note": "Baill teaghlaigh • stair iasachta • leanúint suas glantóra"
-                },
-                {
-                    "eyebrow": "Vault Pearsanta",
-                    "title": "Pasanna, gníomhais, agus cóid fanacht amach as cuardach comhroinnte.",
-                    "description": "Fanann taifid íogaire le feiceáil ort féin amháin agus fanann siad leithscartha ón liosta laethúil.",
-                    "signal": "Taifid phríobháideacha",
-                    "metric": "Ní féidir ach leat iad a fheiceáil",
-                    "note": "Doiciméid • cóid rochtana • nótaí pearsanta"
-                }
-            ],
-            "security": {
-                "eyebrow": "ÚSÁID LE CIONTAS",
-                "heading": "Ní shroicheann an cuardach comhroinnte riamh taifid phríobháideacha.",
-                "description": "Fanann Vault Pearsanta leithscartha ón n-inventory comhroinnte agus tá sé cosanta le slándáil cuntas i go leor sraitheanna.",
-                "bullets": [
-                    "Déantar réimsí íogaire a láimhseáil ar leith agus stóráiltear go sábháilte iad.",
-                    "Cosain rochtain le 2FA, cóid cúltaca, agus gléasanna iontaofa."
-                ]
-            },
-            "about": {
-                "eyebrow": "FANANN TÚ I RIALÚ",
-                "heading": "Tá HomeInventory deartha chun mothú socair, úsáideach, agus iontaofa a thabhairt sa saol laethúil.",
-                "description": "Is é an t-uachtár ná cabhrú leat a fháil amach cad atá agat agus an fhaisnéis cheart a bhaint amach go tapa. Tá trédhearcacht theicniúil ar fáil fós, ach ní gá di an scéal a threorú.",
-                "pills": [
-                    "Create account",
-                    "Úsáid bhaile roinnte",
-                    "Cuardach tapa",
-                    "Dúnadh Pearsanta"
-                ],
-                "strips": [
-                    {
-                        "title": "Create the first account",
-                        "description": "Tá gach rud saor in aisce faoi láthair; is féidir leat gach gné de HomeInventory a úsáid gan íoc.",
-                        "number": "01"
-                    },
-                    {
-                        "title": "Sruth baile roinnte",
-                        "description": "Féadann baill teaghlaigh féachaint agus cothabháil a dhéanamh ar an gceannach baile céanna le chéile.",
-                        "number": "02"
-                    },
-                    {
-                        "title": "Doiciméid agus baránta",
-                        "description": "Coinnigh admhálacha, sonraí bharánta, agus nótaí seirbhíse gar do gach earra.",
-                        "number": "03"
-                    },
-                    {
-                        "title": "Fanann taifid phríobháideacha ar leith",
-                        "description": "Fanann faisnéis íogair lasmuigh den liosta roinnte agus níl sí le feiceáil ach duit féin.",
-                        "number": "04"
-                    }
-                ],
-                "advanced": {
-                    "eyebrow": "Sonraí teicniúla",
-                    "title": "Trédhearcach de réir dearadh, go ciúin sa chúlra.",
-                    "description": "Do dhuine ar bith atá cúramach faoi an socrú bunúsach, coinníonn HomeInventory fós a croí foinse oscailte, ceadúnas MIT, agus solúbthacht féin-óstála ar fáil mar shonraí tacaíochta.",
-                    "link": "Féach ar na sonraí teicniúla ar GitHub"
-                }
-            },
-            "cta": {
-                "eyebrow": "TOSAIGH INNEALTÓIR",
-                "heading": "Cruthaigh do seomra chéadair. Cuir do chéad mhír leis.",
-                "description": "Tá tosaigh saor, agus ní thógann sé ach cúpla nóiméad ciúin chun córas baile níos soiléire a thógáil."
-            },
-            "security_panel": {
-                "eyebrow": "Rochtain scóipithe",
-                "title": "Ní thaispeántar taifid phríobháideacha riamh sa liosta roinnte",
-                "description": "Fanann pasanna, conarthaí, agus cóid rochtana scartha ón t-iarmhéid roinnte. Tá sonraí an chaibinéid stóráilte go criptithe.",
-                "vault_scope": "Scóip an chaibinéid",
-                "identity_docs": "Doiciméid aitheantais",
-                "identity_docs_meta": "Pasanna, IDs",
-                "property_records": "Taifid maoine",
-                "property_records_meta": "Gníomhais, cíosa",
-                "access_codes": "Códanna rochtana",
-                "access_codes_meta": "Focail faire, PINanna"
-            }
+        "end": "Tosaigh le seomra amháin.",
+        "demo": {
+            "drill": "Druilire gan chorda",
+            "camera": "Ceamara",
+            "plant": "Planda nathrach",
+            "headphones": "Cluasáin",
+            "kettle": "Citeal",
+            "guitar": "Giotár fuaimiúil",
+            "suitcase": "Mála taistil",
+            "lamp": "Lampa deisce",
+            "radio": "Raidió",
+            "books": "Leabhair chócaireachta",
+            "mug": "Muga",
+            "bottle": "Ola olóige"
         }
     },
     "intro": {
@@ -1939,7 +1854,8 @@
         "local_not_found": "Ní i do stór é",
         "local_not_found_msg": "Is féidir leat an cód barra a úsáid mar atá nó roghnú cuardach táirgí ar líne.",
         "search_online": "Cuardaigh ar líne",
-        "online_search_privacy": "Seiceálfaidh cuardach ar líne bunachair shonraí táirgí poiblí don bharrachóid seo."
+        "online_search_privacy": "Seiceálfaidh cuardach ar líne bunachair shonraí táirgí poiblí don bharrachóid seo.",
+        "torch": "Tóirse"
     },
     "item_qr": {
         "hint_mobile": "📱 Dèan scan ar an gcód QR seo le do ghuthán chun rochtain a fháil ar an mír go tapa",
@@ -2102,7 +2018,7 @@
         }
     },
     "vault": {
-        "title": "Mhalartán Pearsanta",
+        "title": "Taisceadán Pearsanta",
         "subtitle": "Ceantar pearsanta nach féidir a dhíchriptiú ach sa bhrabhsálaí agus nach féidir leis an bhfreastalaí a léamh mar téacs soiléir.",
         "status_unlocked": "Mhalartán unlocked",
         "status_locked": "Mhalartán locked",
@@ -2369,7 +2285,7 @@
             },
             "section_titles": {
                 "what": "Cad iad na sonraí a bhailímid agus a phróiseálaimid",
-                "why": "Le haghaidh ceisteanna faoi na téarmaí a bhaineann leis an tsuiteáil seo:",
+                "why": "Cén fáth a bpróiseálaimid é",
                 "sharing": "Achoimre thapa",
                 "rights": "Cad a chiallaíonn sé seo go praiticiúil"
             }
@@ -2456,7 +2372,7 @@
         "not_found": "Suíomh gan aimsiú",
         "name_required": "Name required",
         "room_required": "Room required",
-        "load_error": "Error loading",
+        "load_error": "Níorbh fhéidir lódáil",
         "add_error": "Error adding",
         "update_error": "Error updating",
         "delete_error": "Error deleting"
@@ -2487,7 +2403,8 @@
         "joined": "Joined house",
         "invalid_key": "Invalid key",
         "members_loaded": "Members loaded",
-        "key_copied": "Key copied"
+        "key_copied": "Key copied",
+        "unplaced": "Gan seomra fós"
     },
     "errors": {
         "generic": "Tharla earráid",
@@ -2667,7 +2584,8 @@
             "has_tasks": "{{count}} Tasc",
             "new_item_warning_title": "Míre a shábháil ar feitheamh",
             "new_item_warning_desc": "Caithfidh tú an mír seo a shábháil ar dtús chun clár cothabhála a chur leis.",
-            "manage_desc": "Bainistigh cláir chothabhála don trealamh nó don mhír seo."
+            "manage_desc": "Bainistigh cláir chothabhála don trealamh nó don mhír seo.",
+            "frequency_hint": "Fág folamh é do thasc aonuaire"
         },
         "fields": {
             "task_name": "Ainm an Tasc",
@@ -2687,7 +2605,8 @@
         },
         "detail_card_desc": "Rianú cothabhála tréimhsiúil nó aon-uaire atá sceidealta don mhír seo.",
         "no_tasks": "Níl aon tascanna cothabhála sainmhínithe don mhír seo.",
-        "confirm_delete": "Scriosfar an tasc seo. An bhfuil tú cinnte?"
+        "confirm_delete": "Scriosfar an tasc seo. An bhfuil tú cinnte?",
+        "group_planned": "Pleanáilte"
     },
     "error_boundary": {
         "title": "Teastaíonn athnuachan ó rud éigin",
@@ -2719,7 +2638,8 @@
             "box_updated": "Bosca nuashonraithe",
             "box_archived": "Bosca cartlannaithe",
             "box_restored": "Bosca a athchóiríodh",
-            "box_deleted": "Bosca scriosta"
+            "box_deleted": "Bosca scriosta",
+            "item_restored": "Mír curtha ar ais"
         },
         "box": "Bosca",
         "box_with_id": "Bosca #{{id}}"
@@ -2767,7 +2687,9 @@
             "borrow_close_title": "Tá filleadh iasachta le déanamh go luath",
             "date_body": "{{item}}: {{date}}",
             "remaining_body": "{{item}}: {{count}} lá fágtha ({{date}})"
-        }
+        },
+        "group_urgent": "Práinneach",
+        "group_next": "Ar na bacáin"
     },
     "service": {
         "title": "Ionad Seirbhís agus Baránta",
@@ -3051,5 +2973,29 @@
             "unknown_origin": "Níl eochracha rochtana ar fáil ag an seoladh seo.",
             "unsupported_browser": "Ní thacaíonn an brabhsálaí seo le heochracha rochtana."
         }
+    },
+    "home": {
+        "title": "Mo theach",
+        "attention": "Le seiceáil",
+        "running_low": "Ag éirí gann"
+    },
+    "palette": {
+        "title": "Cuardaigh",
+        "placeholder": "Cuardaigh earraí, seomraí nó leathanaigh",
+        "recent": "Curtha leis le déanaí",
+        "show_all": "Taispeáin gach toradh",
+        "actions": "Gníomhartha",
+        "add_named": "Cuir “{{name}}” leis",
+        "pages": "Leathanaigh"
+    },
+    "offline": {
+        "title": "Gan nasc",
+        "body": "Ní féidir do fhreastalaí {{brandName}} a shroicheadh. Osclóidh sé as féin nuair a thiocfaidh an nasc ar ais."
+    },
+    "report": {
+        "title": "Tuairisc luacha",
+        "covered": "Míreanna le praghas: {{priced}} / {{total}}",
+        "csv": "Scarbhileog",
+        "unpriced": "Gan phraghas fós"
     }
 }

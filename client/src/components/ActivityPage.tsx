@@ -1,9 +1,13 @@
 import { useEffect, useState } from 'react';
 import axios from 'axios';
 import { useTranslation } from 'react-i18next';
-import { Activity, Box, Clock3, Package } from 'lucide-react';
-import { LoadingState } from './ProductUI';
-import { parseServerTimestamp } from '../utils/appFormatting';
+import ItemThumb from './ItemThumb';
+import PageLink from './PageLink';
+import { EmptyState, LoadingState } from './ProductUI';
+import { useItemMap } from '../hooks/useItemMap';
+import { formatDateForLanguage, parseServerTimestamp } from '../utils/appFormatting';
+import { getRequestErrorMessage } from '../utils/httpRequests';
+import { formatRelativeDay } from '../utils/relativeDay';
 
 interface ActivityRecord {
     id: number;
@@ -20,6 +24,7 @@ function actionLabel(action: string, t: any) {
         'item.created': t('activity.actions.item_created', { defaultValue: 'Eşya eklendi' }),
         'item.updated': t('activity.actions.item_updated', { defaultValue: 'Eşya güncellendi' }),
         'item.deleted': t('activity.actions.item_deleted', { defaultValue: 'Eşya silindi' }),
+        'item.restored': t('activity.actions.item_restored', { defaultValue: 'Item put back' }),
         'item.borrowed': t('activity.actions.item_borrowed', { defaultValue: 'Eşya ödünç verildi' }),
         'item.returned': t('activity.actions.item_returned', { defaultValue: 'Eşya teslim alındı' }),
         'item.bulk_updated': t('activity.actions.item_bulk_updated', { defaultValue: 'Toplu güncellendi' }),
@@ -54,84 +59,75 @@ function activitySubject(entry: ActivityRecord, t: any) {
         : t('activity.item_missing', { defaultValue: 'Eşya kaydı artık mevcut değil' }));
 }
 
+/** Yerel takvim günü; aynı günün kayıtları tek başlık altında toplanır. */
+function dayKey(date: Date) {
+    return [date.getFullYear(), String(date.getMonth() + 1).padStart(2, '0'), String(date.getDate()).padStart(2, '0')].join('-');
+}
+
+function dayLabel(day: string, date: Date, language: string) {
+    const age = (Date.now() - date.getTime()) / 86_400_000;
+    const label = age < 2
+        ? formatRelativeDay(day, language)
+        : formatDateForLanguage(date, language, age < 300 ? { day: 'numeric', month: 'long', weekday: 'long' } : { dateStyle: 'long' });
+    return label.charAt(0).toLocaleUpperCase(language) + label.slice(1);
+}
+
 export default function ActivityPage() {
     const { t, i18n } = useTranslation();
+    const language = i18n.resolvedLanguage || i18n.language || 'en';
+    const items = useItemMap();
     const [activities, setActivities] = useState<ActivityRecord[]>([]);
     const [loading, setLoading] = useState(true);
+    const [failure, setFailure] = useState('');
 
     useEffect(() => {
         let mounted = true;
-        const load = async () => {
-            setLoading(true);
-            try {
-                const response = await axios.get('/api/activity?limit=120');
-                if (mounted) {
-                    setActivities(response.data.activities || []);
-                }
-            } finally {
-                if (mounted) {
-                    setLoading(false);
-                }
-            }
-        };
+        axios.get('/api/activity?limit=120')
+            .then((response) => mounted && setActivities(response.data.activities || []))
+            .catch((error) => mounted && setFailure(getRequestErrorMessage(error, t('common.server_error'))))
+            .finally(() => mounted && setLoading(false));
+        return () => { mounted = false; };
+    }, [t]);
 
-        load();
-        return () => {
-            mounted = false;
-        };
-    }, []);
+    if (loading) return <LoadingState title={t('common.loading')} />;
 
-    if (loading) {
-        return <LoadingState title={t('common.loading')} />;
-    }
+    const days: Array<{ key: string; date: Date; entries: ActivityRecord[] }> = [];
+    activities.forEach((entry) => {
+        const date = parseServerTimestamp(entry.created_at);
+        const key = dayKey(date);
+        const last = days[days.length - 1];
+        if (last?.key === key) last.entries.push(entry);
+        else days.push({ key, date, entries: [entry] });
+    });
 
     return (
-        <div className="activity-page animate-fade-in">
-            <header className="workspace-intro">
-                <p className="workspace-eyebrow">{t('navigation.home')}</p>
-                <h1>{t('activity.title', { defaultValue: 'Aktivite Geçmişi' })}</h1>
-                <p>{t('activity.description', { defaultValue: 'Ev envanterinde yapılan son güvenli işlemler.' })}</p>
-            </header>
-
-            {activities.length === 0 ? (
-                <section className="workspace-empty">
-                    <span className="workspace-empty-icon"><Activity /></span>
-                    <div>
-                        <h2>{t('activity.empty_title', { defaultValue: 'Henüz aktivite yok' })}</h2>
-                        <p>{t('activity.empty_description', { defaultValue: 'Eşya ekleme, güncelleme, ödünç verme ve toplu işlemler burada görünecek.' })}</p>
-                    </div>
-                </section>
-            ) : (
-                <section className="activity-timeline">
-                    <div>
-                        {activities.map((entry) => (
-                            <article key={entry.id} className="activity-entry">
-                                <span className="activity-entry-icon">
-                                    <Activity className="h-4 w-4" />
-                                </span>
-                                <div className="min-w-0 flex-1">
-                                    <div className="flex flex-wrap items-center gap-x-2 gap-y-1">
-                                        <h2 className="font-semibold text-(--hi-text)">{actionLabel(entry.action, t)}</h2>
-                                        <span className="text-sm text-(--hi-text-soft)">
-                                            {entry.actor_name || t('activity.unknown_actor', { defaultValue: 'Bilinmeyen kullanıcı' })}
-                                        </span>
-                                    </div>
-                                    <p className="mt-1 text-sm text-(--hi-text-soft)">
-                                        {activitySubject(entry, t)}
-                                    </p>
-                                    <p className="mt-2 inline-flex items-center gap-1 text-xs font-medium text-(--hi-text-muted)">
-                                        <Clock3 className="h-3.5 w-3.5" />
-                                        {parseServerTimestamp(entry.created_at).toLocaleString(i18n.language)}
-                                    </p>
-                                </div>
-                                {entry.action.startsWith('box.')
-                                    ? <Box className="mt-1 h-4 w-4 shrink-0 text-(--hi-text-muted)" />
-                                    : <Package className="mt-1 h-4 w-4 shrink-0 text-(--hi-text-muted)" />}
-                            </article>
-                        ))}
-                    </div>
-                </section>
-            )}
-        </div>
+        <>
+            <h1 className="page-title-lg clear-top truncate">{t('activity.title', { defaultValue: 'Activity' })}</h1>
+            {activities.length === 0 && <EmptyState title={failure || t('activity.empty_title')} description={failure ? undefined : t('activity.empty_description')} />}
+            <div className="days">
+                {days.map((day) => (
+                    <section key={day.key} aria-labelledby={`day-${day.key}`}>
+                        <h2 id={`day-${day.key}`}>{dayLabel(day.key, day.date, language)}</h2>
+                        {day.entries.map((entry) => {
+                            const item = entry.item_id ? items.get(Number(entry.item_id)) : undefined;
+                            const time = parseServerTimestamp(entry.created_at);
+                            const row = (
+                                <>
+                                    <ItemThumb className="is-small" src={item?.thumbnail_path} icon={entry.action.startsWith('box.') ? '📦' : item?.category_icon} heroId={item?.id} />
+                                    <span className="line-copy">
+                                        <strong>{activitySubject(entry, t)}</strong>
+                                        <small>{actionLabel(entry.action, t)}, {entry.actor_name || t('activity.unknown_actor', { defaultValue: 'Unknown user' })}</small>
+                                    </span>
+                                    <time className="line-side" dateTime={time.toISOString()} title={time.toLocaleString(language)}>{formatDateForLanguage(time, language, { timeStyle: 'short' })}</time>
+                                </>
+                            );
+                            return item
+                                ? <PageLink key={entry.id} className="line" to={`/items/${item.id}`} heroId={item.id}>{row}</PageLink>
+                                : <div key={entry.id} className="line">{row}</div>;
+                        })}
+                    </section>
+                ))}
+            </div>
+        </>
     );
 }

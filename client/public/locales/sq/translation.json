@@ -83,7 +83,16 @@
             "box": "Kuti",
             "no_box": "Asnjë kuti",
             "box_help": "Cakto këtë send në një kuti. Ndërsa është i caktuar, ai ndjek vendndodhjen e ruajtur të kutisë.",
-            "box_location_title": "Do të përdoret vendndodhja e kutisë"
+            "box_location_title": "Do të përdoret vendndodhja e kutisë",
+            "error_date": "Shkruajeni datën si ditë.muaj.vit.",
+            "error_price": "Shkruajeni çmimin si numër me jo më shumë se dy shifra dhjetore.",
+            "error_currency": "Shkruani kodin e monedhës.",
+            "error_warranty_start": "Shtoni datën e fillimit të garancisë ose të faturës.",
+            "error_warranty_duration": "Shtoni kohëzgjatjen e garancisë.",
+            "date_format": "DD.MM.VVVV",
+            "pick_date": "zgjidh nga kalendari",
+            "invoice_warranty": "Fatura dhe garancia",
+            "file_limit": "PDF, figurë ose tekst, deri në 10 MB"
         },
         "messages": {
             "quick_add_success": "✓ \"{{barcode}}\" u shtua shpejt - mund ta redaktoni më vonë",
@@ -149,6 +158,15 @@
             "upload_error": "Skedarët nuk mund të ngarkoheshin.",
             "delete_error": "Skedari nuk mund të fshihej.",
             "delete_confirm": "Të fshihet ky skedar?"
+        },
+        "quick": {
+            "title": "Shtim i shpejtë",
+            "open": "Disa artikuj? Shtoji shpejt",
+            "placeholder": "Bateri x4",
+            "photos": "Fotot",
+            "hint": "Mund të ngjisësh një listë të tërë, ose të zgjedhësh shumë foto dhe t'u vësh emër një nga një.",
+            "added": "Shtuar: {{count}}",
+            "failed": "Nuk u ruajt"
         }
     },
     "common": {
@@ -210,7 +228,9 @@
         "record_count": "{{count}} regjistra",
         "copied": "Copied",
         "print_copy_link": "Copy link",
-        "print_launcher_hint": "No print dialog opened? The app window may not support printing. Copy this page link and open it in your browser to print or save as PDF."
+        "print_launcher_hint": "No print dialog opened? The app window may not support printing. Copy this page link and open it in your browser to print or save as PDF.",
+        "move": "Zhvendos",
+        "undo": "Zhbëj"
     },
     "auth": {
         "login": {
@@ -490,7 +510,7 @@
             "contains_email": "Fjalëkalimi nuk duhet të përmbajë informacionin tuaj të emailit"
         },
         "account_locked": "Shumë tentime të dështuara për hyrje. Ju lutem provoni përsëri pas {{minutes}} minutash.",
-        "password_guidance_v270": "Fjalëkalimi duhet të jetë të paktën {{min}} karaktere · 12+ ★"
+        "password_guidance_v270": "Të paktën {{min}} karaktere. Rekomandohen {{recommended}} ose më shumë; lejohen hapësirat."
     },
     "navigation": {
         "home": "Shtëpia",
@@ -560,7 +580,7 @@
             "title": "Shtëpi",
             "description_ready": "Kërkoni në inventarin tuaj, shqyrtoni shtesat e fundit dhe kaloni shpejt te detyra tjetër.",
             "description_empty": "Filloni të ndërtoni një regjistër të qetë dhe të kërkueshëm të shtëpisë nga një pikë e qartë nisjeje.",
-            "loading_description": "Duke përgatitur pamjen tuaj të shtëpisë. Shtesat e fundit dhe kërkimi i shpejtë do të shfaqen pas pak."
+            "loading_description": "Po përgatitet pamja e shtëpisë."
         },
         "top_bar": {
             "beta": "Beta",
@@ -646,10 +666,10 @@
         "search_item": "Kërko Artikull",
         "alerts": {
             "expired_title": "Artikujt kanë skaduar!",
-            "expired_desc": "Ka {{count}} artikuj të skaduar në inventarin tuaj. Ju lutemi kontrollojini për sigurinë tuaj.",
+            "expired_desc": "Artikuj të skaduar: {{count}}.",
             "view_items": "Shiko Artikujt",
             "maintenance_title": "Detyrat e Mirëmbajtjes së Mbetura Pas Afatit!",
-            "maintenance_desc": "Ka {{count}} detyra mirëmbajtjeje të mbetura pas afatit. Kryeni mirëmbajtje për të zgjatur jetën e pajisjeve tuaja.",
+            "maintenance_desc": "Mirëmbajtje të vonuara: {{count}}.",
             "go_to_maintenance": "Shko te Mirëmbajtja",
             "low_stock_title": "Alarm për Stok të Ulët",
             "low_stock_desc": "{{count}} artikuj kanë rënë nën kufirin tuaj minimal të stokut.",
@@ -871,7 +891,12 @@
             "skipped_boxes": "{{count}} kuti ekzistuese u anashkaluan.",
             "preview_maintenance": "Detyrat e mirëmbajtjes",
             "skipped_maintenance": "{{count}} detyra ekzistuese mirëmbajtjeje u anashkaluan.",
-            "restored_maintenance": "{{count}} detyra mirëmbajtjeje u rikthyen."
+            "restored_maintenance": "{{count}} detyra mirëmbajtjeje u rikthyen.",
+            "restore_row": "Rikthe nga kopja rezervë",
+            "restore_row_detail": "Regjistrimet ekzistuese ruhen, ato që mungojnë shtohen.",
+            "choose_file": "Zgjidh skedar",
+            "open_log": "Shiko",
+            "unlock_failed": "Fraza e kalimit është gabim ose skedari është i dëmtuar."
         },
         "about": {
             "title": "Rreth Aplikacionit",
@@ -980,7 +1005,8 @@
             "revoke_devices_desc": "Hiq të gjitha pajisjet e ruajtura, duke kërkuar 2FA në hyrjen tjetër",
             "devices_revoked": "{{count}} pajisje e besuar u larguan",
             "devices_error": "Dështoi revokimi i pajisjeve",
-            "preparing_setup": "Përgatitja e konfigurimit tuaj të vërtetuesit..."
+            "preparing_setup": "Përgatitja e konfigurimit tuaj të vërtetuesit...",
+            "confirm_saved_first": "Para se ta mbyllni, konfirmoni që i ruajtët kodet."
         },
         "danger_zone": {
             "title": "Llogaria",
@@ -1003,7 +1029,8 @@
             "security": "Siguria",
             "data": "Të dhënat",
             "preferences": "Preferencat",
-            "about": "Rreth"
+            "about": "Rreth",
+            "borrow": "Kërkesat për huazim"
         },
         "workspace_section": {
             "eyebrow": "Llogaria dhe shtëpitë",
@@ -1077,6 +1104,11 @@
             "description": "Rishikoni historinë e mbrojtur të ndryshimeve të artikullit, azhurnimeve të stokut, bashkëngjitjeve dhe veprimeve në masë.",
             "encrypted_title": "Regjistrat e aktivitetit ruhen të mbrojtur",
             "encrypted_body": "Veprimet dhe detajet e reja të aktivitetit ruhen të koduara në bazën e të dhënave dhe deshifrohen vetëm për sesionin tuaj aktiv."
+        },
+        "install": {
+            "title": "Instalo si aplikacion",
+            "apple": "Në Safari, prekni Ndaj, pastaj Shto në ekranin bazë.",
+            "action": "Instalo"
         }
     },
     "inventory": {
@@ -1241,7 +1273,20 @@
             "item_label": "Etiketa e Artikullit"
         },
         "all_boxes": "Të gjitha kutitë",
-        "box_filter_label": "Filtroni sipas kutisë"
+        "box_filter_label": "Filtroni sipas kutisë",
+        "show_results": "Shfaq artikujt ({{count}})",
+        "trash": {
+            "title": "Fshirë së fundi",
+            "empty": "Asgjë e fshirë së fundi",
+            "note": "Artikujt qëndrojnë këtu {{count}} ditë, pastaj fshihen përgjithmonë.",
+            "empty_action": "Fshi të gjitha",
+            "restore": "Rikthe",
+            "restore_error": "Artikulli nuk mund të rikthehej",
+            "purge": "Fshi përgjithmonë",
+            "purge_confirm": "Fshihen edhe fotot dhe skedarët e bashkëngjitur. Kjo nuk mund të zhbëhet.",
+            "deleted_one": "{{name}} u fshi",
+            "deleted_many": "Artikuj të fshirë: {{count}}"
+        }
     },
     "categories": {
         "title": "Kategoritë",
@@ -1286,12 +1331,34 @@
         "deleted": "Kategoria e fshirë",
         "not_found": "Kategoria nuk u gjet",
         "name_required": "Name required",
-        "load_error": "Error loading",
+        "load_error": "Ngarkimi dështoi",
         "add_error": "Error adding",
         "update_error": "Error updating",
         "color_required": "Ngjyra duhet të jetë në formatin #RRGGBB",
         "empty_description": "Krijoni disa kategori në mënyrë që artikujt e rinj të ndjekin të njëjtën strukturë dhe të jenë më të lehtë për t'u skanuar më vonë.",
-        "empty_title": "Asnjë kategori ende"
+        "empty_title": "Asnjë kategori ende",
+        "icons": {
+            "general": "Të përgjithshme",
+            "kitchen": "Kuzhina",
+            "electronics": "Elektronikë",
+            "hobbies": "Hobi",
+            "furniture": "Mobilie",
+            "clothing": "Veshje",
+            "books": "Libra",
+            "tools": "Vegla",
+            "sports": "Sport",
+            "games": "Lojëra",
+            "music": "Muzikë",
+            "garden": "Kopsht",
+            "lighting": "Ndriçim",
+            "appliances": "Pajisje shtëpiake",
+            "cleaning": "Pastrim",
+            "repair": "Riparime",
+            "bags": "Çanta",
+            "health": "Shëndet",
+            "kids": "Fëmijë",
+            "gifts": "Dhurata"
+        }
     },
     "rooms": {
         "title": "Dhomat",
@@ -1363,7 +1430,7 @@
         "deleted": "Dhoma e fshirë",
         "not_found": "Dhoma nuk u gjet",
         "name_required": "Name required",
-        "load_error": "Error loading",
+        "load_error": "Ngarkimi dështoi",
         "add_error": "Error adding",
         "update_error": "Error updating",
         "empty_description": "Krijoni dhoma si kuzhinë, depo ose garazh që vendndodhja e artikujve të mbetet e qëndrueshme dhe më e lehtë për t'u kërkuar.",
@@ -1533,7 +1600,11 @@
             "format_hint": "HTML mbështetet. Për shembull: <b>bold</b>, <i>italic</i>, <a href=\"...\">lidhje</a>",
             "from_label": "Dërguesi",
             "load_failed_title": "Mjete email-i nuk mund të ngarkohen",
-            "success_title": "Email-i është dërguar"
+            "success_title": "Email-i është dërguar",
+            "limit_label": "Kufiri",
+            "recipient": "Marrësi",
+            "message_label": "Mesazhi",
+            "limit_reached": "U arrit kufiri i dërgimit. Provoni përsëri pas një minute."
         },
         "overview": {
             "email_warning_title": "Dërgimi i postës elektronike nuk është konfiguruar",
@@ -1592,6 +1663,24 @@
                 "system": "Shëndeti i sistemit",
                 "system_body": "{{count}} orë kohë pune",
                 "storage_chip": "{{count}} MB ngarkime"
+            },
+            "tab": "Përmbledhje",
+            "facts": {
+                "new_today": "Të rinj sot",
+                "new_week": "Të rinj në 7 ditët e fundit",
+                "locked": "Hyrja e bllokuar",
+                "memberships": "Anëtarësime",
+                "join_requests": "Kërkesa për bashkim në pritje",
+                "shared": "Të ndara",
+                "private": "Private",
+                "lent": "Të huazuara",
+                "server": "Serveri",
+                "memory": "Përdorimi i memories",
+                "uptime": "Koha në punë",
+                "hours": "{{value}} orë",
+                "uploads": "Ngarkimet",
+                "email_ready": "Gati",
+                "email_missing": "I pakonfiguruar"
             }
         },
         "meta": {
@@ -1617,233 +1706,59 @@
         "attempts_reset": "Attempts reset",
         "stats_loaded": "Stats loaded",
         "logs_loaded": "Regjistrat e ngarkuar",
-        "load_error": "Error loading",
+        "load_error": "Ngarkimi dështoi",
         "action_error": "Action error",
         "load_failed_body": "Rruga e administratorit është hapur, por të dhënat e përmbledhjes nuk mbërritën. Mund të provoni përsëri pa u larguar nga faqja.",
         "load_failed_title": "Përmbledhja e administratorit nuk mund të ngarkohet"
     },
     "landing": {
         "nav": {
-            "login": "Hyr",
-            "features": "Karakteristikat",
-            "security": "Siguria",
-            "details": "Detaje"
+            "login": "Hyr"
         },
-        "hero": {
-            "title_1": "Menaxho Gjithçka",
-            "title_2": "Në Shtëpinë Tënde!",
-            "description": "Digitalizo inventarin e shtëpisë tënde. Kategorizo artikujt, fto familjen, dhe qasje nga kudo. Modern, i sigurt, dhe i lehtë për t'u përdorur.",
-            "cta_start": "Filloni",
-            "cta_register": "Krijo Llogari",
-            "stat_free": "Falas",
-            "stat_access": "Qasje",
-            "free_badge": "Burim i Hapur",
-            "badge": "HomeInventory v2.0 është këtu",
-            "cta_explore": "Eksploroni veçoritë",
-            "cta_login": "Hyr",
-            "stat_members": "Shtëpi të përbashkëta",
-            "stat_vault": "Kasafortë private"
+        "title": "Dijeni ku ndodhet çdo gjë në shtëpi.",
+        "lead": "Bëni një foto dhe zgjidhni dhomën. Kur t'ju duhet trapani, thjesht kërkojeni.",
+        "start": "Krijo llogari",
+        "search_label": "Kërko në shtëpinë shembull",
+        "search_placeholder": "Provo: artikull ose dhomë",
+        "boxes": {
+            "title": "Shihni brenda kutisë pa e hapur.",
+            "text": "Ngjitni një etiketë dhe skanojeni me telefon. Provoni njërën nga këto.",
+            "scan": "Skano etiketën"
         },
-        "features": {
-            "title": "Pse <1>HomeInventory</1>?",
-            "subtitle": "Të gjitha veçoritë për të thjeshtuar menaxhimin e shtëpisë në një platformë",
-            "items": {
-                "categorize": {
-                    "title": "Kategorizo Artikujt",
-                    "desc": "Organizoni të gjithë artikujt sipas dhomës dhe kategorisë, gjeni atë që ju nevojitet brenda sekondave."
-                },
-                "family": {
-                    "title": "Fto Familjen me Çelës Shtëpie",
-                    "desc": "Ftoni anëtarët e familjes me çelësin tuaj të veçantë të shtëpisë, menaxhoni inventarin së bashku."
-                },
-                "access": {
-                    "title": "Qasje nga Kudo",
-                    "desc": "Në shtëpi, në punë, ose në pushime - qasuni në mënyrë të sigurt në inventarin tuaj nga kudo."
-                },
-                "barcode": {
-                    "title": "Shtim i Shpejtë me Barkod",
-                    "desc": "Skano barkodet e produkteve, detajet plotësohen automatikisht."
-                },
-                "security": {
-                    "title": "I Sigurt dhe Privat",
-                    "desc": "Të dhënat tuaja janë të koduara dhe të mbrojtura me infrastrukturë në përputhje me KVKK."
-                },
-                "backup": {
-                    "title": "BackUp & Eksport",
-                    "desc": "Bëni backup të inventarit tuaj në format JSON, rikthejeni kur të doni."
-                }
-            }
+        "loans": {
+            "title": "Mbani mend kush e ka.",
+            "text": "Shënoni kush e mori hua dhe kur duhet kthyer. Kur të kalojë dita, merrni një kujtesë."
         },
-        "cta_bottom": {
-            "title": "Filloni të Përdorni Tani!",
-            "description": "Krijoni një llogari falas dhe dixhitalizoni inventarin e shtëpisë tuaj. Regjistrimi zgjat vetëm disa sekonda.",
-            "button": "Hyrje"
+        "vault": {
+            "title": "Vetëm ju mund ta lexoni kasafortën tuaj.",
+            "text": "Ajo enkriptohet në pajisjen tuaj. Serveri sheh vetëm shenja pa kuptim.",
+            "you": "Ju",
+            "server": "Serveri",
+            "passport": "Numri i pasaportës",
+            "door": "Kodi i derës",
+            "wifi": "Fjalëkalimi i Wi-Fi"
         },
-        "footer": {
-            "desc": "Platforma e lehtë dhe e sigurt për të dixhitalizuar inventarin e shtëpisë tuaj.",
-            "links": "Lidhje të Shpejta",
-            "contact": "Na Kontaktoni",
-            "copyright": "© {{year}} {{brandName}}. Të gjitha të drejtat e rezervuara."
+        "own": {
+            "title": "Punon në kompjuterin tuaj.",
+            "text": "Të dhënat mbeten te ju. Falas, me kod të hapur, pa abonim.",
+            "download": "Shkarko aplikacionin",
+            "server": "Server ose NAS",
+            "source": "Kodi burimor"
         },
-        "preview_privacy_notice": "Pamje demo: nuk shfaqen të dhëna reale të përdoruesve.",
-        "sections": {
-            "capabilities": "AFTËSITË E PRODUKTIT",
-            "capabilities_heading": "Gjithçka që ju nevojitet për një shtëpi të mirëmenaxhuar.",
-            "security_eyebrow": "Siguria e nivelit të ndërmarrjes",
-            "security_heading": "Jeta juaj private mbetet private.",
-            "recovery_setup": "Konfigurimi i çelësit të rikuperimit",
-            "updated": "Përditësimi i fundit 2 ditë më parë",
-            "authenticator_required": "Kërkon aplikacionin Authenticator",
-            "about": "RRETH",
-            "workflow": "RRJEDHA E PUNËS NË SHTËPI",
-            "workflow_heading": "Një mënyrë më e qetë për të menaxhuar atë që përmban shtëpia juaj.",
-            "ready": "GATI PËR TË FILLUAR",
-            "ready_heading": "Ndërtoni një sistem shtëpie më të qetë dhe më të organizuar.",
-            "hero_vault_caption": "E koduar dhe e sigurt",
-            "security_status": "Aktive"
-        },
-        "about": {
-            "headline": "Një sistem me burim të hapur, shumëgjuhësh, i parë i sigurisë për menaxhimin e inventarit të shtëpisë tuaj.",
-            "description": "HomeInventory nuk është vetëm një ndërfaqe e lëmuar; është një sistem praktik i ndërtuar për përdorim të përditshëm, nga barkodet dhe rrjedhat QR deri te ndarja me shumë shtëpi, huazimi, kasaforta personale dhe kopjet rezervë."
-        },
-        "homeinventory": {
-            "hero": {
-                "statement": "Dije çfarë zotëron. Gjeje pa friksion.",
-                "statementAccent": "Inventar i përbashkët për familjen. Dhoma personale thesar vetëm për ty.",
-                "description": "Mbaj artikuj, garanci, dokumente të rëndësishme dhe ndjek borxhet në një vend të qetë. Shiko çfarë përmban shtëpia jote me një sy.",
-                "primaryCta": "Filloni Falas",
-                "secondaryCta": "Shiko Produktin",
-                "trustSignal": "Rrjedha e sugjeruar: llogari • shtëpi • dhoma dhe kategori • sende • rezervë",
-                "searchPlaceholder": "Kërko një artikull, dhomë, ose kod-bar"
-            },
-            "heroInventoryRows": [
-                {
-                    "name": "Fritez ajri",
-                    "meta": "Banaku i kuzhinës • Garancia 08/2028",
-                    "state": null
-                },
-                {
-                    "name": "Set shpuesesh",
-                    "meta": "Kabinet ruajtjeje • 14 copë",
-                    "state": "Huazuar"
-                },
-                {
-                    "name": "Njësia Mesh",
-                    "meta": "Konsola TV • Network node",
-                    "state": null
-                },
-                {
-                    "name": "Çelës rezervë i derës",
-                    "meta": "Drawer hyrje",
-                    "state": null
-                },
-                {
-                    "name": "Garancia e bojlerit PDF",
-                    "meta": "Dokumentet • PDF i bashkangjitur",
-                    "state": null
-                },
-                {
-                    "name": "Filtr HEPA",
-                    "meta": "Dhoma e fëmijëve • Zëvendëso 11/2026",
-                    "state": null
-                }
-            ],
-            "features": {
-                "eyebrow": "PSE INVENTARIZOJ",
-                "heading": "Të qenit i vetëdijshëm për atë që zotëron e bën jetën në shtëpi më të lehtë për t'u menaxhuar.",
-                "description": "Lista e përbashkët mban inventarin e përditshëm të qartë, ndërsa Personal Vault mban regjistrat e ndjeshëm jashtë shikimit."
-            },
-            "productLanes": [
-                {
-                    "eyebrow": "Inventari i përbashkët",
-                    "title": "Shiko se çfarë përmban shtëpia jote në një vend të qartë.",
-                    "description": "Organizoni artikujt sipas dhomës, bashkangjitni garanci dhe shënime, dhe gjeni atë që ju nevojitet në sekonda.",
-                    "signal": "Përdorim i përditshëm",
-                    "metric": "Kërkim i shpejtë",
-                    "note": "Dhomat • kategoritë • shënimet e garancisë"
-                },
-                {
-                    "eyebrow": "Ndjekja e huazimeve",
-                    "title": "Gjithmonë dije se kush ka çfarë në shtëpi.",
-                    "description": "Artikujt e huazuar mbeten në regjistër, kështu që asgjë nuk humbet gjatë rrëmujës.",
-                    "signal": "Përdorim i përbashkët",
-                    "metric": "Historik i qartë",
-                    "note": "Anëtarët e shtëpisë • historiku i huazimeve • ndjekja e pastruesit"
-                },
-                {
-                    "eyebrow": "Thesari Personal",
-                    "title": "Pasaportat, dokumentet dhe kodet qëndrojnë jashtë kërkimit të përbashkët.",
-                    "description": "Regjistrimet e ndjeshme mbeten të dukshme vetëm për ju dhe qëndrojnë të ndara nga lista e përditshme.",
-                    "signal": "Regjistrime private",
-                    "metric": "Vetëm ju mund t'i shihni ato",
-                    "note": "Dokumente • kode hyrjeje • shënime personale"
-                }
-            ],
-            "security": {
-                "eyebrow": "PËRDORNI ME BESIM",
-                "heading": "Kërkimi i përbashkët kurrë nuk arrin tek regjistrimet private.",
-                "description": "Thesari Personal qëndron i ndarë nga inventari i përbashkët dhe mbrohet me siguri shtresore të llogarisë.",
-                "bullets": [
-                    "Fushat e ndjeshme trajtohen veçmas dhe ruhen në mënyrë të sigurt.",
-                    "Mbroni qasjen me 2FA, kode backup dhe pajisje të besuara."
-                ]
-            },
-            "about": {
-                "eyebrow": "JU QËNDRONI NË KONTROLL",
-                "heading": "HomeInventoryi është dizajnuar për të ndjerë qetësi, dobishmëri dhe besueshmëri në jetën e përditshme.",
-                "description": "Prioriteti është të ndihmojmë që të dish çfarë zotëron dhe të arrish informacionin e duhur shpejt. Transparenca teknike mbetet e disponueshme, por nuk është e nevojshme të udhëheqë tregimin.",
-                "pills": [
-                    "Create account",
-                    "Përdorim i përbashkët në familje",
-                    "Kërkim i shpejtë",
-                    "Thesari personal"
-                ],
-                "strips": [
-                    {
-                        "title": "Create the first account",
-                        "description": "Të gjitha janë aktualisht falas; mund të përdorni të gjitha veçoritë e HomeInventory pa paguar.",
-                        "number": "01"
-                    },
-                    {
-                        "title": "Rrjedha e përbashkët në familje",
-                        "description": "Anëtarët e familjes mund të shohin dhe të mirëmbajnë së bashku të njëjtin inventar shtëpiak.",
-                        "number": "02"
-                    },
-                    {
-                        "title": "Dokumentet dhe garancitë",
-                        "description": "Mbaj fatura, detaje garancie dhe shënime shërbimi afër çdo artikulli.",
-                        "number": "03"
-                    },
-                    {
-                        "title": "Regjistrimet private mbeten të veçuara",
-                        "description": "Informacioni i ndjeshëm mbetet jashtë listës së përbashkët dhe mbetet i dukshëm vetëm për ju.",
-                        "number": "04"
-                    }
-                ],
-                "advanced": {
-                    "eyebrow": "Detaje teknike",
-                    "title": "Transparent nga dizajni, në sfond në mënyrë të qetë.",
-                    "description": "Për këdo që i intereson konfigurimi bazë, HomeInventory ende mban bërthamën e saj me kod të hapur, licencën MIT, dhe fleksibilitetin e vetë-pronësimit si detaje mbështetëse.",
-                    "link": "Shikoni detajet teknike në GitHub"
-                }
-            },
-            "cta": {
-                "eyebrow": "FILLONI SOT",
-                "heading": "Krijoni dhomën tuaj të parë. Shtoni artikullin tuaj të parë.",
-                "description": "Fillimi është falas, dhe nevojiten vetëm disa minuta të qeta për të ndërtuar një sistem më të qartë në shtëpi."
-            },
-            "security_panel": {
-                "eyebrow": "Qasje e kufizuar",
-                "title": "Regjistrimet private nuk shfaqen kurrë në listën e përbashkët",
-                "description": "Pasaportat, dokumentet e pronës dhe kodet e qasjes mbeten të ndara nga inventari i përbashkët. Të dhënat e dhomës së sigurisë ruhen të koduara.",
-                "vault_scope": "Fusha e dhomës së sigurisë",
-                "identity_docs": "Dokumente identiteti",
-                "identity_docs_meta": "Pasaporta, ID",
-                "property_records": "Regjistrimet e pronës",
-                "property_records_meta": "Aktet, qirat",
-                "access_codes": "Kodi i qasjes",
-                "access_codes_meta": "Fjalëkalimet, PIN-et"
-            }
+        "end": "Filloni me një dhomë.",
+        "demo": {
+            "drill": "Trapan me bateri",
+            "camera": "Aparat fotografik",
+            "plant": "Sansevierë",
+            "headphones": "Kufje",
+            "kettle": "Çajnik",
+            "guitar": "Kitarë akustike",
+            "suitcase": "Valixhe",
+            "lamp": "Llambë tavoline",
+            "radio": "Radio",
+            "books": "Libra gatimi",
+            "mug": "Filxhan",
+            "bottle": "Vaj ulliri"
         }
     },
     "intro": {
@@ -1939,7 +1854,8 @@
         "local_not_found": "Nuk është në inventarin tuaj",
         "local_not_found_msg": "Mund të përdorni barkodin ashtu si është ose të zgjidhni një kërkim produkti në internet.",
         "search_online": "Kërkoni në internet",
-        "online_search_privacy": "Kërkimi në internet do të kontrollojë bazat e të dhënave të produkteve publike për këtë barkod."
+        "online_search_privacy": "Kërkimi në internet do të kontrollojë bazat e të dhënave të produkteve publike për këtë barkod.",
+        "torch": "Elektrik dore"
     },
     "item_qr": {
         "hint_mobile": "📱 Skano këtë kod QR me telefonin tënd për të hyrë në artikull shpejt",
@@ -2456,7 +2372,7 @@
         "not_found": "Vendndodhja nuk u gjet",
         "name_required": "Name required",
         "room_required": "Room required",
-        "load_error": "Error loading",
+        "load_error": "Ngarkimi dështoi",
         "add_error": "Error adding",
         "update_error": "Error updating",
         "delete_error": "Error deleting"
@@ -2487,7 +2403,8 @@
         "joined": "Joined house",
         "invalid_key": "Invalid key",
         "members_loaded": "Members loaded",
-        "key_copied": "Key copied"
+        "key_copied": "Key copied",
+        "unplaced": "Ende pa dhomë"
     },
     "errors": {
         "generic": "Ndodhi një gabim",
@@ -2667,7 +2584,8 @@
             "has_tasks": "{{count}} Detyra",
             "new_item_warning_title": "Ruajtja e Artikullit në Pritje",
             "new_item_warning_desc": "Ju duhet ta ruani këtë artikull më parë për të shtuar një orar mirëmbajtjeje.",
-            "manage_desc": "Menaxhoni oraret e mirëmbajtjes për këtë pajisje ose artikull."
+            "manage_desc": "Menaxhoni oraret e mirëmbajtjes për këtë pajisje ose artikull.",
+            "frequency_hint": "Lëreni bosh për punë që bëhet një herë"
         },
         "fields": {
             "task_name": "Emri i Detyrës",
@@ -2687,7 +2605,8 @@
         },
         "detail_card_desc": "Gjurmimi i mirëmbajtjes periodike ose një herë e caktuar për këtë artikull.",
         "no_tasks": "Nuk ka detyra mirëmbajtjeje të caktuara për këtë artikull.",
-        "confirm_delete": "Kjo detyrë do të fshihet. A jeni të sigurt?"
+        "confirm_delete": "Kjo detyrë do të fshihet. A jeni të sigurt?",
+        "group_planned": "Të planifikuara"
     },
     "error_boundary": {
         "title": "Diçka ka nevojë për një rifreskim",
@@ -2719,7 +2638,8 @@
             "box_updated": "Kutia u përditësua",
             "box_archived": "Kutia është arkivuar",
             "box_restored": "Kutia u rindertua",
-            "box_deleted": "Kutia u fshi"
+            "box_deleted": "Kutia u fshi",
+            "item_restored": "Artikulli u rikthye"
         },
         "box": "Kuti",
         "box_with_id": "Kuti #{{id}}"
@@ -2767,7 +2687,9 @@
             "borrow_close_title": "Kthimi i huazimit i afërt",
             "date_body": "{{item}}: {{date}}",
             "remaining_body": "{{item}}: {{count}} ditë të mbetura ({{date}})"
-        }
+        },
+        "group_urgent": "Urgjente",
+        "group_next": "Në radhë"
     },
     "service": {
         "title": "Qendra e Shërbimit dhe Garancisë",
@@ -3051,5 +2973,29 @@
             "unknown_origin": "Çelësat e kalimit nuk janë të disponueshëm në këtë adresë.",
             "unsupported_browser": "Ky shfletues nuk i mbështet çelësat e kalimit."
         }
+    },
+    "home": {
+        "title": "Shtëpia ime",
+        "attention": "Për t'u parë",
+        "running_low": "Drejt mbarimit"
+    },
+    "palette": {
+        "title": "Kërko",
+        "placeholder": "Kërko artikuj, dhoma ose faqe",
+        "recent": "Shtuar së fundi",
+        "show_all": "Shfaq të gjitha rezultatet",
+        "actions": "Veprime",
+        "add_named": "Shto “{{name}}”",
+        "pages": "Faqet"
+    },
+    "offline": {
+        "title": "Pa lidhje",
+        "body": "Serveri juaj {{brandName}} nuk mund të arrihet. Do të hapet vetë kur të kthehet lidhja."
+    },
+    "report": {
+        "title": "Raporti i vlerës",
+        "covered": "Artikuj me çmim: {{priced}} / {{total}}",
+        "csv": "Fletë llogaritëse",
+        "unpriced": "Ende pa çmim"
     }
 }

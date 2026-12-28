@@ -83,7 +83,16 @@
             "box": "箱子",
             "no_box": "没有盒子",
             "box_help": "将此物品分配到一个箱子。分配后，它将跟随箱子保存的位置。",
-            "box_location_title": "将使用箱子位置"
+            "box_location_title": "将使用箱子位置",
+            "error_date": "请按“日.月.年”格式填写日期。",
+            "error_price": "请用数字填写价格，最多两位小数。",
+            "error_currency": "请填写货币代码。",
+            "error_warranty_start": "请填写保修开始日期或发票日期。",
+            "error_warranty_duration": "请填写保修期限。",
+            "date_format": "日.月.年",
+            "pick_date": "从日历中选择",
+            "invoice_warranty": "发票和保修",
+            "file_limit": "PDF、图片或文本文件，最大 10 MB"
         },
         "messages": {
             "quick_add_success": "✓ \"{{barcode}}\" 快速添加 - 你以后可以编辑",
@@ -149,6 +158,15 @@
             "upload_error": "文件无法上传。",
             "delete_error": "文件无法删除。",
             "delete_confirm": "删除这个文件？"
+        },
+        "quick": {
+            "title": "快速添加",
+            "open": "要添加多件？试试快速添加",
+            "placeholder": "电池 x4",
+            "photos": "照片",
+            "hint": "可以直接粘贴整份清单，也可以一次选多张照片，再逐个命名。",
+            "added": "已添加：{{count}}",
+            "failed": "未保存"
         }
     },
     "common": {
@@ -210,7 +228,9 @@
         "record_count": "{{count}} 记录",
         "copied": "已复制",
         "print_copy_link": "复制链接",
-        "print_launcher_hint": "没有弹出打印对话框？应用窗口可能不支持打印。请复制此页面链接，在浏览器中打开后打印或另存为 PDF。"
+        "print_launcher_hint": "没有弹出打印对话框？应用窗口可能不支持打印。请复制此页面链接，在浏览器中打开后打印或另存为 PDF。",
+        "move": "移动",
+        "undo": "撤销"
     },
     "auth": {
         "login": {
@@ -490,7 +510,7 @@
             "contains_email": "密码不得包含您的电子邮件信息"
         },
         "account_locked": "登录失败次数过多。请在 {{minutes}} 分钟后重试。",
-        "password_guidance_v270": "密码必须至少为 {{min}} 字符 · 12+ ★"
+        "password_guidance_v270": "至少 {{min}} 个字符，建议 {{recommended}} 个或更多，可以使用空格。"
     },
     "navigation": {
         "home": "主页",
@@ -504,7 +524,7 @@
         "logout": "登出",
         "menu": "菜单",
         "personal_vault": "个人保险库",
-        "borrow_requests": "借阅请求",
+        "borrow_requests": "借用管理",
         "scan_item_qr": "商品二维码",
         "logout_aria": "退出您的账户",
         "logout_title": "退出？",
@@ -871,7 +891,12 @@
             "skipped_boxes": "已跳过 {{count}} 个已有盒子。",
             "preview_maintenance": "维护任务",
             "skipped_maintenance": "已跳过 {{count}} 个已有维护任务。",
-            "restored_maintenance": "已恢复 {{count}} 个维护任务。"
+            "restored_maintenance": "已恢复 {{count}} 个维护任务。",
+            "restore_row": "从备份恢复",
+            "restore_row_detail": "保留现有记录，补充缺少的记录。",
+            "choose_file": "选择文件",
+            "open_log": "查看",
+            "unlock_failed": "密码短语错误，或文件已损坏。"
         },
         "about": {
             "title": "关于应用程序",
@@ -980,7 +1005,8 @@
             "revoke_devices_desc": "删除所有记住的设备，下次登录需要二次验证",
             "devices_revoked": "已删除 {{count}} 个受信任设备",
             "devices_error": "无法撤销设备",
-            "preparing_setup": "正在准备你的认证器设置......"
+            "preparing_setup": "正在准备你的认证器设置......",
+            "confirm_saved_first": "关闭前请确认已保存验证码。"
         },
         "danger_zone": {
             "title": "帐号",
@@ -1003,7 +1029,8 @@
             "security": "安全",
             "data": "数据",
             "preferences": "偏好设置",
-            "about": "关于"
+            "about": "关于",
+            "borrow": "借用请求"
         },
         "workspace_section": {
             "eyebrow": "账户和房屋",
@@ -1077,6 +1104,11 @@
             "description": "审查受保护的商品变更、库存更新、附件和批量操作的历史记录。",
             "encrypted_title": "活动记录会被保护保存",
             "encrypted_body": "新的活动操作和详情会加密存储在数据库中，只有在你的活动会话中才会解密。"
+        },
+        "install": {
+            "title": "安装为应用",
+            "apple": "在 Safari 中点按“分享”，再点“添加到主屏幕”。",
+            "action": "安装"
         }
     },
     "inventory": {
@@ -1241,7 +1273,20 @@
             "item_label": "物品标签"
         },
         "all_boxes": "所有箱子",
-        "box_filter_label": "按箱子过滤"
+        "box_filter_label": "按箱子过滤",
+        "show_results": "显示 {{count}} 件物品",
+        "trash": {
+            "title": "最近删除",
+            "empty": "最近没有删除物品",
+            "note": "物品会在这里保留 {{count}} 天，之后永久删除。",
+            "empty_action": "全部删除",
+            "restore": "恢复",
+            "restore_error": "无法恢复该物品",
+            "purge": "永久删除",
+            "purge_confirm": "照片和附件也会一并删除，且无法撤销。",
+            "deleted_one": "已删除“{{name}}”",
+            "deleted_many": "已删除物品：{{count}}"
+        }
     },
     "categories": {
         "title": "类别",
@@ -1291,7 +1336,29 @@
         "update_error": "错误更新类别",
         "color_required": "颜色必须采用 #RRGGBB 格式",
         "empty_description": "创建几个类别，以便新物品遵循相同的结构，并且以后更容易扫描。",
-        "empty_title": "还没有类别"
+        "empty_title": "还没有类别",
+        "icons": {
+            "general": "常规",
+            "kitchen": "厨房",
+            "electronics": "电子产品",
+            "hobbies": "爱好",
+            "furniture": "家具",
+            "clothing": "衣物",
+            "books": "书籍",
+            "tools": "工具",
+            "sports": "运动",
+            "games": "游戏",
+            "music": "音乐",
+            "garden": "花园",
+            "lighting": "照明",
+            "appliances": "家电",
+            "cleaning": "清洁",
+            "repair": "维修",
+            "bags": "包袋",
+            "health": "健康",
+            "kids": "儿童",
+            "gifts": "礼物"
+        }
     },
     "rooms": {
         "title": "房间",
@@ -1535,7 +1602,11 @@
             "format_hint": "支持 HTML。例如：<b>加粗</b>，<i>斜体</i>，<a href=\"...\">链接</a>",
             "from_label": "发件人",
             "load_failed_title": "无法加载电子邮件工具",
-            "success_title": "电子邮件已发送"
+            "success_title": "电子邮件已发送",
+            "limit_label": "上限",
+            "recipient": "收件人",
+            "message_label": "消息",
+            "limit_reached": "已达发送上限，请一分钟后重试。"
         },
         "overview": {
             "email_warning_title": "电子邮件投递尚未配置",
@@ -1594,6 +1665,24 @@
                 "system": "系统健康",
                 "system_body": "{{count}} 小时正常运行",
                 "storage_chip": "{{count}} MB 上传"
+            },
+            "tab": "概览",
+            "facts": {
+                "new_today": "今日新增",
+                "new_week": "近 7 天新增",
+                "locked": "登录已锁定",
+                "memberships": "成员关系",
+                "join_requests": "待处理的加入请求",
+                "shared": "共享",
+                "private": "私密",
+                "lent": "借出中",
+                "server": "服务器",
+                "memory": "内存使用",
+                "uptime": "运行时间",
+                "hours": "{{value}} 小时",
+                "uploads": "上传文件",
+                "email_ready": "已就绪",
+                "email_missing": "未设置"
             }
         },
         "meta": {
@@ -1624,226 +1713,52 @@
     },
     "landing": {
         "nav": {
-            "login": "登录",
-            "features": "特色",
-            "security": "安全性",
-            "details": "详情"
+            "login": "登录"
         },
-        "hero": {
-            "title_1": "管理一切",
-            "title_2": "在您家中！",
-            "description": "数字化您的家庭库存。分类物品，邀请家人，并可随时访问。现代、安全且易于使用。",
-            "cta_start": "开始使用",
-            "cta_register": "创建账户",
-            "stat_free": "免费",
-            "stat_access": "访问",
-            "free_badge": "开源",
-            "badge": "HomeInventory v2.0 来了",
-            "cta_explore": "探索功能",
-            "cta_login": "登录",
-            "stat_members": "共享家庭",
-            "stat_vault": "私人保险库"
+        "title": "家里什么东西在哪儿，一清二楚。",
+        "lead": "拍张照，选个房间。要用电钻时，搜一下就找到了。",
+        "start": "创建账户",
+        "search_label": "在示例家中搜索",
+        "search_placeholder": "试试看：物品或房间",
+        "boxes": {
+            "title": "不开盒子，也能看到里面。",
+            "text": "贴上标签，用手机扫一扫。试试下面这几个。",
+            "scan": "扫描标签"
         },
-        "features": {
-            "title": "为什么选择<1>家居库存</1>？",
-            "subtitle": "所有功能集中在一个平台上简化家庭管理",
-            "items": {
-                "categorize": {
-                    "title": "分类物品",
-                    "desc": "按房间和类别整理所有物品，数秒内找到所需物品。"
-                },
-                "family": {
-                    "title": "使用房屋钥匙邀请家人",
-                    "desc": "使用您独特的房屋钥匙邀请家庭成员，共同管理库存。"
-                },
-                "access": {
-                    "title": "随时随地访问",
-                    "desc": "在家、在工作或度假时——安全地从任何地方访问您的库存。"
-                },
-                "barcode": {
-                    "title": "条码快速添加",
-                    "desc": "扫描产品条码，信息会自动填写。"
-                },
-                "security": {
-                    "title": "安全与隐私",
-                    "desc": "您的数据经过加密，并使用符合KVKK的基础设施保护。"
-                },
-                "backup": {
-                    "title": "备份与导出",
-                    "desc": "以JSON格式备份您的库存，随时恢复。"
-                }
-            }
+        "loans": {
+            "title": "东西在谁那里，记得住。",
+            "text": "记下借给了谁、何时归还。过期了会提醒你。"
         },
-        "cta_bottom": {
-            "title": "立即开始使用！",
-            "description": "创建免费账户并数字化您的家庭库存。注册只需几秒钟。",
-            "button": "登录"
+        "vault": {
+            "title": "你的保险库只有你能看。",
+            "text": "内容在你自己的设备上加密。服务器看到的只是一堆乱码。",
+            "you": "你",
+            "server": "服务器",
+            "passport": "护照号码",
+            "door": "门锁密码",
+            "wifi": "Wi-Fi 密码"
         },
-        "footer": {
-            "desc": "轻松安全的平台，用于数字化您的家庭库存。",
-            "links": "快速链接",
-            "contact": "联系我们",
-            "copyright": "© {{year}} {{brandName}}。保留所有权利。"
+        "own": {
+            "title": "在你自己的电脑上运行。",
+            "text": "记录由你自己保管。免费、开源、无需订阅。",
+            "download": "下载应用",
+            "server": "服务器或 NAS",
+            "source": "源代码"
         },
-        "preview_privacy_notice": "演示视图：未显示真实用户数据。",
-        "sections": {
-            "capabilities": "产品功能",
-            "capabilities_heading": "拥有管理良好的家所需的一切。",
-            "security_eyebrow": "企业级安全",
-            "security_heading": "你的私生活依然是私密的。",
-            "recovery_setup": "恢复密钥设置",
-            "updated": "最后更新于2天前",
-            "authenticator_required": "需要认证器应用",
-            "about": "关于",
-            "workflow": "家庭工作流程",
-            "workflow_heading": "一种更平静的方式来管理家中的物品。",
-            "ready": "准备开始了",
-            "ready_heading": "建立一个更平静、更有条理的家庭系统。",
-            "hero_vault_caption": "加密且安全",
-            "security_status": "活跃"
-        },
-        "about": {
-            "headline": "一个开源、多语言、以安全为先的系统，用于管理您的家庭库存。",
-            "description": "HomeInventory 不仅仅是一个精致的界面;这是一个实用的日常使用系统，涵盖条形码和二维码流、多户共享、借款、个人金库和备份。"
-        },
-        "homeinventory": {
-            "hero": {
-                "statement": "了解你所拥有的。无需摩擦即可找到它。",
-                "statementAccent": "家庭共享库存。个人保险柜只属于你。",
-                "description": "将物品、保修、重要文件和借用记录集中在一个安静的地方。一眼就能看到你家里有什么。",
-                "primaryCta": "免费开始",
-                "secondaryCta": "查看产品",
-                "trustSignal": "建议的流程：账户 • 首页 • 房间和分类 • 物品 • 备份",
-                "searchPlaceholder": "搜索物品、房间或条形码"
-            },
-            "heroInventoryRows": [
-                {
-                    "name": "空气炸锅",
-                    "meta": "厨房台面 • 保修至2028年08月",
-                    "state": null
-                },
-                {
-                    "name": "电钻套装",
-                    "meta": "储物柜 • 14件",
-                    "state": "已借出"
-                },
-                {
-                    "name": "网格单元",
-                    "meta": "电视柜 • Network node",
-                    "state": null
-                },
-                {
-                    "name": "备用门钥匙",
-                    "meta": "入门抽屉",
-                    "state": null
-                },
-                {
-                    "name": "锅炉保修 PDF",
-                    "meta": "文件 • 附加 PDF",
-                    "state": null
-                },
-                {
-                    "name": "HEPA 过滤器",
-                    "meta": "儿童房 • 2026 年 11 月更换",
-                    "state": null
-                }
-            ],
-            "features": {
-                "eyebrow": "为什么选择 HOMEINVENTORY",
-                "heading": "了解自己的资产能让家庭生活更容易管理。",
-                "description": "共享清单保持日常库存清晰，而个人保险库则将敏感记录隐藏起来。"
-            },
-            "productLanes": [
-                {
-                    "eyebrow": "共享库存",
-                    "title": "在一个清晰的地方查看您家的物品。",
-                    "description": "按房间整理物品，附上保修和备注，并在几秒钟内找到所需物品。",
-                    "signal": "日常使用",
-                    "metric": "快速搜索",
-                    "note": "房间 • 类别 • 保修备注"
-                },
-                {
-                    "eyebrow": "借用追踪",
-                    "title": "随时知道家里谁拥有何物。",
-                    "description": "借出的物品会保留记录，因此不会丢失。",
-                    "signal": "共享使用",
-                    "metric": "清除历史记录",
-                    "note": "家庭成员 • 借用记录 • 清洁员跟进"
-                },
-                {
-                    "eyebrow": "个人保险库",
-                    "title": "护照、契约和代码不会出现在共享搜索中。",
-                    "description": "敏感记录仅你可见，并与日常列表分开。",
-                    "signal": "私人记录",
-                    "metric": "只有你能看到它们",
-                    "note": "文件 • 访问代码 • 个人笔记"
-                }
-            ],
-            "security": {
-                "eyebrow": "请放心使用",
-                "heading": "共享搜索永远无法访问私人记录。",
-                "description": "个人保险库与共享清单分开，并通过多层账户安全保护。",
-                "bullets": [
-                    "敏感字段将单独处理并安全存储。",
-                    "使用双因素认证、备份代码和可信设备保护访问。"
-                ]
-            },
-            "about": {
-                "eyebrow": "你保持掌控",
-                "heading": "HomeInventory 旨在让日常生活中感到安心、实用和值得信赖。",
-                "description": "优先事项是帮助您了解自己拥有的物品并快速获取正确的信息。技术透明性仍然可用，但不需要成为故事的主线。",
-                "pills": [
-                    "Create account",
-                    "家庭共享使用",
-                    "快速搜索",
-                    "个人保险库"
-                ],
-                "strips": [
-                    {
-                        "title": "Create the first account",
-                        "description": "目前一切都是免费的；您可以在不付费的情况下使用 HomeInventory 的所有功能。",
-                        "number": "01"
-                    },
-                    {
-                        "title": "家庭共享流程",
-                        "description": "家庭成员可以共同查看和维护相同的家庭库存。",
-                        "number": "02"
-                    },
-                    {
-                        "title": "文件和保修信息",
-                        "description": "将收据、保修详情和服务记录与每个物品保持在一起。",
-                        "number": "03"
-                    },
-                    {
-                        "title": "私人记录保持分开",
-                        "description": "敏感信息不会出现在共享列表中，只对您可见。",
-                        "number": "04"
-                    }
-                ],
-                "advanced": {
-                    "eyebrow": "技术细节",
-                    "title": "天生透明，默默运行在后台。",
-                    "description": "对于关心底层设置的人来说，Envnaterim 仍然保留其开源核心、MIT 许可证及自托管的灵活性，作为支持性信息提供。",
-                    "link": "在 GitHub 上查看技术细节"
-                }
-            },
-            "cta": {
-                "eyebrow": "今天开始",
-                "heading": "创建您的第一个房间。添加您的第一个物品。",
-                "description": "开始免费，只需几分钟即可构建更清晰的家庭系统。"
-            },
-            "security_panel": {
-                "eyebrow": "受限访问",
-                "title": "私人记录不会出现在共享列表中",
-                "description": "护照、契约和访问代码保持与共享库存分开。保险库数据以加密方式存储。",
-                "vault_scope": "保险库范围",
-                "identity_docs": "身份文件",
-                "identity_docs_meta": "护照、身份证",
-                "property_records": "财产记录",
-                "property_records_meta": "契约、租约",
-                "access_codes": "访问代码",
-                "access_codes_meta": "密码、PIN码"
-            }
+        "end": "从一个房间开始吧。",
+        "demo": {
+            "drill": "充电电钻",
+            "camera": "相机",
+            "plant": "虎尾兰",
+            "headphones": "耳机",
+            "kettle": "水壶",
+            "guitar": "原声吉他",
+            "suitcase": "行李箱",
+            "lamp": "台灯",
+            "radio": "收音机",
+            "books": "菜谱书",
+            "mug": "马克杯",
+            "bottle": "橄榄油"
         }
     },
     "intro": {
@@ -1939,7 +1854,8 @@
         "local_not_found": "您的库存中没有该产品",
         "local_not_found_msg": "您可以直接使用条形码或选择在线产品搜索。",
         "search_online": "网上搜索",
-        "online_search_privacy": "在线搜索将检查公共产品数据库中是否有此条形码。"
+        "online_search_privacy": "在线搜索将检查公共产品数据库中是否有此条形码。",
+        "torch": "手电筒"
     },
     "item_qr": {
         "hint_mobile": "📱 使用手机扫描此二维码以快速访问该物品",
@@ -2487,7 +2403,8 @@
         "joined": "你已经加入了学院",
         "invalid_key": "无效的房屋钥匙",
         "members_loaded": "众议员满载",
-        "key_copied": "房屋钥匙复制"
+        "key_copied": "房屋钥匙复制",
+        "unplaced": "尚未分配房间"
     },
     "errors": {
         "generic": "发生了错误",
@@ -2667,7 +2584,8 @@
             "has_tasks": "{{count}} 个任务",
             "new_item_warning_title": "项目保存待处理",
             "new_item_warning_desc": "您必须先保存此项目，才能添加维护计划。",
-            "manage_desc": "管理此设备或项目的维护计划。"
+            "manage_desc": "管理此设备或项目的维护计划。",
+            "frequency_hint": "一次性任务请留空"
         },
         "fields": {
             "task_name": "任务名称",
@@ -2687,7 +2605,8 @@
         },
         "detail_card_desc": "此项目计划进行定期或一次性维护跟踪。",
         "no_tasks": "未分配此项目的维护任务。",
-        "confirm_delete": "此任务将被删除。您确定吗？"
+        "confirm_delete": "此任务将被删除。您确定吗？",
+        "group_planned": "已计划"
     },
     "error_boundary": {
         "title": "有些东西需要刷新",
@@ -2719,7 +2638,8 @@
             "box_updated": "盒子已更新",
             "box_archived": "盒子已存档",
             "box_restored": "盒子已恢复",
-            "box_deleted": "盒子已删除"
+            "box_deleted": "盒子已删除",
+            "item_restored": "物品已恢复"
         },
         "box": "盒子",
         "box_with_id": "盒子 #{{id}}"
@@ -2767,7 +2687,9 @@
             "borrow_close_title": "借款，快到期了",
             "date_body": "{{item}}: {{date}}",
             "remaining_body": "{{item}}：{{count}}剩余天数（{{date}}）"
-        }
+        },
+        "group_urgent": "紧急",
+        "group_next": "接下来"
     },
     "service": {
         "title": "服务与保修中心",
@@ -3051,5 +2973,29 @@
             "unknown_origin": "此地址无法使用通行密钥。",
             "unsupported_browser": "此浏览器不支持通行密钥。"
         }
+    },
+    "home": {
+        "title": "我的家",
+        "attention": "需要查看",
+        "running_low": "快用完了"
+    },
+    "palette": {
+        "title": "搜索",
+        "placeholder": "搜索物品、房间或页面",
+        "recent": "最近添加",
+        "show_all": "显示全部结果",
+        "actions": "操作",
+        "add_named": "添加“{{name}}”",
+        "pages": "页面"
+    },
+    "offline": {
+        "title": "无网络连接",
+        "body": "无法连接到你的 {{brandName}} 服务器。连接恢复后会自动打开。"
+    },
+    "report": {
+        "title": "价值报告",
+        "covered": "有价格的物品：{{priced}} / {{total}}",
+        "csv": "电子表格",
+        "unpriced": "尚无价格"
     }
 }

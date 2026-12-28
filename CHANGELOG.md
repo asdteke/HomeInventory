@@ -2,6 +2,46 @@
 
 All notable changes to HomeInventory are documented here.
 
+## v3.0.0 - A New HomeInventory
+
+The interface is new from the ground up, on the web, on phones and in the desktop app. Existing homes, accounts, photos and backups carry over.
+
+### New
+
+- **Recently deleted:** deleted items wait 30 days and come back with their photos, attachments, maintenance tasks and borrow history. An Undo button appears right after deleting.
+- **Quick add:** type a line such as `Batteries x4`, paste a whole list, or pick many photos and name them one by one.
+- **Value report:** the recorded prices of your items by room, ready to print or download as a spreadsheet. Totals are kept per currency and are not converted.
+- **Share to HomeInventory:** on phones that support it, send a photo from the gallery straight into a new item.
+
+### Interface
+
+- New home page, inventory, item, box, borrowing, maintenance, vault, settings and sign-in screens in light and dark, with a new landing page.
+- Phone app redesigned: swipe down to close sheets, a filter sheet, new icons and a clear screen when the server cannot be reached.
+- Moving between pages no longer freezes the screen; a page change took about 400 ms before and about 30 ms now.
+- Missing, broken and wrong texts were corrected across all 103 languages.
+
+### Desktop app
+
+- New launcher and app window. Translations load only when needed, which lowers memory use.
+- Downloads, printing and links that open in a new tab now work inside the app window. Before, they did nothing.
+- The macOS app now declares camera access, which barcode and QR scanning need in the app window.
+- The launcher no longer reports its own running server as a busy port.
+- The Dock icon follows the macOS icon shape. The logo is unchanged.
+
+### Security
+
+- Signing out ends that session on the server, and changing the password ends every other session.
+- Photos and attachments are removed from disk when an account or home is deleted.
+- Opening links on Windows no longer goes through the command shell.
+- Production pages allow only their own inline startup script instead of every inline script.
+- Malformed requests are answered with a clear error instead of a server error.
+
+### Upgrading
+
+- New tables are created on first start; no manual migration is needed. Make a backup before upgrading, as with every release.
+- Node.js 22.24.0 or newer is required for source installations.
+- Server, web client and desktop launcher are all at 3.0.0.
+
 ## v2.10.2 - Security Maintenance Release
 
 - Updated `axios` to 1.23.0 in the server and web client to fix high-severity [CVE-2026-139876 / GHSA-6746-99mh-37fc](https://github.com/advisories/GHSA-6746-99mh-37fc) and moderate-severity [GHSA-26pv-57r2-4g6r](https://github.com/advisories/GHSA-26pv-57r2-4g6r).

@@ -83,7 +83,16 @@
             "box": "Dėžutė",
             "no_box": "Nėra dėžutės",
             "box_help": "Priskirkite šį daiktą vienai dėžutei. Būdamas priskirtas, jis seka dėžutės įrašytą vietą.",
-            "box_location_title": "Bus naudojama dėžutės vieta"
+            "box_location_title": "Bus naudojama dėžutės vieta",
+            "error_date": "Datą rašykite kaip diena.mėnuo.metai.",
+            "error_price": "Kainą rašykite skaičiumi, ne daugiau kaip du skaitmenys po kablelio.",
+            "error_currency": "Įrašykite valiutos kodą.",
+            "error_warranty_start": "Nurodykite garantijos pradžios arba sąskaitos datą.",
+            "error_warranty_duration": "Nurodykite garantijos trukmę.",
+            "date_format": "DD.MM.MMMM",
+            "pick_date": "pasirinkti kalendoriuje",
+            "invoice_warranty": "Sąskaita ir garantija",
+            "file_limit": "PDF, vaizdas ar tekstas, iki 10 MB"
         },
         "messages": {
             "quick_add_success": "✓ „{{barcode}}“ greitai pridėta - vėliau galite redaguoti",
@@ -149,6 +158,15 @@
             "upload_error": "Failų įkelti nepavyko.",
             "delete_error": "Failo nepavyko ištrinti.",
             "delete_confirm": "Ištrinti šį failą?"
+        },
+        "quick": {
+            "title": "Greitas pridėjimas",
+            "open": "Keli daiktai? Pridėkite juos greitai",
+            "placeholder": "Baterijos x4",
+            "photos": "Nuotraukos",
+            "hint": "Galite įklijuoti visą sąrašą arba pasirinkti daug nuotraukų ir jas pavadinti po vieną.",
+            "added": "Pridėta: {{count}}",
+            "failed": "Neišsaugota"
         }
     },
     "common": {
@@ -210,7 +228,9 @@
         "record_count": "{{count}} įrašai",
         "copied": "Copied",
         "print_copy_link": "Copy link",
-        "print_launcher_hint": "No print dialog opened? The app window may not support printing. Copy this page link and open it in your browser to print or save as PDF."
+        "print_launcher_hint": "No print dialog opened? The app window may not support printing. Copy this page link and open it in your browser to print or save as PDF.",
+        "move": "Perkelti",
+        "undo": "Anuliuoti"
     },
     "auth": {
         "login": {
@@ -490,7 +510,7 @@
             "contains_email": "Slaptažodyje neturi būti jūsų el. pašto informacijos"
         },
         "account_locked": "Pernelyg daug nesėkmingų prisijungimo bandymų. Bandykite dar kartą po {{minutes}} minučių.",
-        "password_guidance_v270": "Slaptažodis turi būti ne trumpesnis kaip {{min}} simbolių · 12+ ★"
+        "password_guidance_v270": "Bent {{min}} simbolių. Rekomenduojama {{recommended}} ar daugiau; tarpai leidžiami."
     },
     "navigation": {
         "home": "Namai",
@@ -560,7 +580,7 @@
             "title": "Pagrindinis",
             "description_ready": "Ieškokite savo inventoriaus, peržiūrėkite naujausius papildymus ir greitai pereikite prie kito uždavinio.",
             "description_empty": "Pradėkite kurti ramų, ieškomą namų įrašą nuo aiškios pradžios taško.",
-            "loading_description": "Ruošiame jūsų namų peržiūrą. Neseniai pridėti ir greita paieška pasirodys netrukus."
+            "loading_description": "Ruošiamas namų vaizdas."
         },
         "top_bar": {
             "beta": "Beta versija",
@@ -646,10 +666,10 @@
         "search_item": "Ieškoti elemento",
         "alerts": {
             "expired_title": "Prekės pasibaigė!",
-            "expired_desc": "Jūsų inventoriuje yra {{count}} pasibaigusių prekių. Prašome jas patikrinti dėl jūsų saugumo.",
+            "expired_desc": "Pasibaigusio galiojimo daiktai: {{count}}.",
             "view_items": "Peržiūrėti prekes",
             "maintenance_title": "Praėjusios priežiūros užduotys!",
-            "maintenance_desc": "Yra {{count}} vėluojančių priežiūros užduočių. Atlikite priežiūrą, kad pailgintumėte savo įrenginių tarnavimo laiką.",
+            "maintenance_desc": "Pavėluoti priežiūros darbai: {{count}}.",
             "go_to_maintenance": "Eiti į Priežiūrą",
             "low_stock_title": "Mažo atsargų įspėjimas",
             "low_stock_desc": "{{count}} prekių kiekis nukrito žemiau jūsų minimalaus atsargų limito.",
@@ -871,7 +891,12 @@
             "skipped_boxes": "{{count}} esamų dėžučių praleista.",
             "preview_maintenance": "Priežiūros užduotys",
             "skipped_maintenance": "Praleista {{count}} esamų priežiūros užduočių.",
-            "restored_maintenance": "Atkurta {{count}} priežiūros užduočių."
+            "restored_maintenance": "Atkurta {{count}} priežiūros užduočių.",
+            "restore_row": "Atkurti iš atsarginės kopijos",
+            "restore_row_detail": "Esami įrašai išlieka, trūkstami pridedami.",
+            "choose_file": "Pasirinkti failą",
+            "open_log": "Rodyti",
+            "unlock_failed": "Neteisinga slaptafrazė arba failas sugadintas."
         },
         "about": {
             "title": "Apie programą",
@@ -980,7 +1005,8 @@
             "revoke_devices_desc": "Pašalinti visi įsimenami įrenginiai, kuriems reikia 2FA kitą kartą prisijungiant",
             "devices_revoked": "{{count}} patikimas (-i) įrenginys (-ai) pašalintas",
             "devices_error": "Nepavyko atšaukti įrenginių",
-            "preparing_setup": "Ruošiama autentifikavimo priemonės sąranka..."
+            "preparing_setup": "Ruošiama autentifikavimo priemonės sąranka...",
+            "confirm_saved_first": "Prieš uždarydami patvirtinkite, kad išsaugojote kodus."
         },
         "danger_zone": {
             "title": "Paskyra",
@@ -1003,7 +1029,8 @@
             "security": "Saugumas",
             "data": "Duomenys",
             "preferences": "Nustatymai",
-            "about": "Apie"
+            "about": "Apie",
+            "borrow": "Skolinimosi užklausos"
         },
         "workspace_section": {
             "eyebrow": "Paskyra ir namai",
@@ -1077,6 +1104,11 @@
             "description": "Peržiūrėkite apsaugotą prekių pakeitimų, atsargų atnaujinimų, prisegtukų ir masinių veiksmų istoriją.",
             "encrypted_title": "Veiklos įrašai saugomi apsaugoti",
             "encrypted_body": "Naujos veiklos veiksmai ir detalės yra saugomos šifruotai duomenų bazėje ir atšifruojamos tik jūsų aktyvios sesijos metu."
+        },
+        "install": {
+            "title": "Įdiegti kaip programėlę",
+            "apple": "„Safari“ palieskite Bendrinti, tada Įtraukti į pradžios ekraną.",
+            "action": "Įdiegti"
         }
     },
     "inventory": {
@@ -1241,7 +1273,20 @@
             "item_label": "Prekės etikėtė"
         },
         "all_boxes": "Visos dėžutės",
-        "box_filter_label": "Filtruoti pagal dėžutę"
+        "box_filter_label": "Filtruoti pagal dėžutę",
+        "show_results": "Rodyti daiktus ({{count}})",
+        "trash": {
+            "title": "Neseniai ištrinti",
+            "empty": "Neseniai nieko neištrinta",
+            "note": "Daiktai čia lieka {{count}} d., paskui ištrinami visam laikui.",
+            "empty_action": "Ištrinti viską",
+            "restore": "Grąžinti",
+            "restore_error": "Nepavyko grąžinti daikto",
+            "purge": "Ištrinti visam laikui",
+            "purge_confirm": "Bus ištrintos ir nuotraukos bei pridėti failai. To anuliuoti negalima.",
+            "deleted_one": "Ištrinta: {{name}}",
+            "deleted_many": "Ištrinta daiktų: {{count}}"
+        }
     },
     "categories": {
         "title": "Kategorijos",
@@ -1286,12 +1331,34 @@
         "deleted": "Kategorija ištrinta",
         "not_found": "Kategorija nerasta",
         "name_required": "Name required",
-        "load_error": "Error loading",
+        "load_error": "Nepavyko įkelti",
         "add_error": "Error adding",
         "update_error": "Error updating",
         "color_required": "Spalva turi būti #RRGGBB formato",
         "empty_description": "Sukurkite kelias kategorijas, kad nauji elementai turėtų tą pačią struktūrą ir vėliau juos būtų lengviau peržiūrėti.",
-        "empty_title": "Dar nėra kategorijų"
+        "empty_title": "Dar nėra kategorijų",
+        "icons": {
+            "general": "Bendra",
+            "kitchen": "Virtuvė",
+            "electronics": "Elektronika",
+            "hobbies": "Pomėgiai",
+            "furniture": "Baldai",
+            "clothing": "Drabužiai",
+            "books": "Knygos",
+            "tools": "Įrankiai",
+            "sports": "Sportas",
+            "games": "Žaidimai",
+            "music": "Muzika",
+            "garden": "Sodas",
+            "lighting": "Apšvietimas",
+            "appliances": "Buitinė technika",
+            "cleaning": "Valymas",
+            "repair": "Remontas",
+            "bags": "Krepšiai",
+            "health": "Sveikata",
+            "kids": "Vaikams",
+            "gifts": "Dovanos"
+        }
     },
     "rooms": {
         "title": "Kambariai",
@@ -1363,7 +1430,7 @@
         "deleted": "Kambarys panaikintas",
         "not_found": "Kambarys nerastas",
         "name_required": "Name required",
-        "load_error": "Error loading",
+        "load_error": "Nepavyko įkelti",
         "add_error": "Error adding",
         "update_error": "Error updating",
         "empty_description": "Sukurkite kambarius, tokius kaip virtuvė, sandėlis ar garažas, kad daiktų vietos būtų nuoseklios ir juos būtų lengviau rasti.",
@@ -1533,7 +1600,11 @@
             "format_hint": "Palaikomas HTML. Pavyzdžiui: <b>paryškintas</b>, <i>kursyvas</i>, <a href=\"...\">nuoroda</a>",
             "from_label": "Siuntėjas",
             "load_failed_title": "El. pašto įrankių nepavyko įkelti",
-            "success_title": "El. paštas išsiųstas"
+            "success_title": "El. paštas išsiųstas",
+            "limit_label": "Riba",
+            "recipient": "Gavėjas",
+            "message_label": "Pranešimas",
+            "limit_reached": "Pasiekta siuntimo riba. Bandykite dar kartą po minutės."
         },
         "overview": {
             "email_warning_title": "El. pašto pristatymas nėra sukonfigūruotas",
@@ -1592,6 +1663,24 @@
                 "system": "Sistemos sveikata",
                 "system_body": "{{count}} valandų veikimo laikas",
                 "storage_chip": "{{count}} MB įkėlimų"
+            },
+            "tab": "Apžvalga",
+            "facts": {
+                "new_today": "Nauji šiandien",
+                "new_week": "Nauji per 7 dienas",
+                "locked": "Prisijungimas užrakintas",
+                "memberships": "Narystės",
+                "join_requests": "Laukiantys prašymai prisijungti",
+                "shared": "Bendri",
+                "private": "Privatūs",
+                "lent": "Paskolinta",
+                "server": "Serveris",
+                "memory": "Atminties naudojimas",
+                "uptime": "Veikimo laikas",
+                "hours": "{{value}} val.",
+                "uploads": "Įkelti failai",
+                "email_ready": "Paruošta",
+                "email_missing": "Nenustatyta"
             }
         },
         "meta": {
@@ -1617,233 +1706,59 @@
         "attempts_reset": "Attempts reset",
         "stats_loaded": "Stats loaded",
         "logs_loaded": "Pakrauti rąstai",
-        "load_error": "Error loading",
+        "load_error": "Nepavyko įkelti",
         "action_error": "Action error",
         "load_failed_body": "Administratoriaus maršrutas atidarytas, tačiau apžvalgos duomenys nepasiekė. Galite pabandyti dar kartą neišeidami iš puslapio.",
         "load_failed_title": "Nepavyko įkelti administratoriaus apžvalgos"
     },
     "landing": {
         "nav": {
-            "login": "Prisijungti",
-            "features": "funkcijos",
-            "security": "Saugumas",
-            "details": "Išsami informacija"
+            "login": "Prisijungti"
         },
-        "hero": {
-            "title_1": "Tvarkykite viską",
-            "title_2": "Savo namuose!",
-            "description": "Skaitmenizuokite savo namų inventorių. Klasifikuokite daiktus, kvieskite šeimos narius ir pasiekite iš bet kur. Modernu, saugu ir lengva naudoti.",
-            "cta_start": "Pradėti",
-            "cta_register": "Sukurti paskyrą",
-            "stat_free": "Nemokamai",
-            "stat_access": "Prisijungti",
-            "free_badge": "Atviras šaltinis",
-            "badge": "PradžiaInventorius v2.0 yra čia",
-            "cta_explore": "Susipažinkite su funkcijomis",
-            "cta_login": "Prisijungti",
-            "stat_members": "Bendri namai",
-            "stat_vault": "Privati saugykla"
+        "title": "Žinokite, kur namuose kas yra.",
+        "lead": "Nufotografuokite ir pasirinkite kambarį. Kai reikės gręžtuvo, tiesiog suraskite jį per paiešką.",
+        "start": "Sukurti paskyrą",
+        "search_label": "Ieškoti pavyzdiniuose namuose",
+        "search_placeholder": "Išbandykite: daiktas ar kambarys",
+        "boxes": {
+            "title": "Matykite, kas dėžutėje, jos neatidarę.",
+            "text": "Užklijuokite etiketę ir nuskaitykite ją telefonu. Išbandykite vieną iš šių.",
+            "scan": "Nuskaityti etiketę"
         },
-        "features": {
-            "title": "Kodėl <1>HomeInventory</1>?",
-            "subtitle": "Visos funkcijos, kad supaprastintumėte namų valdymą vienoje platformoje",
-            "items": {
-                "categorize": {
-                    "title": "Klasifikuoti daiktus",
-                    "desc": "Organizuokite visus daiktus pagal kambarius ir kategorijas, raskite tai, ko reikia, per kelias sekundes."
-                },
-                "family": {
-                    "title": "Pakvieskite šeimą su namų raktu",
-                    "desc": "Kviesti šeimos narius su savo unikaliu namų raktu, valdyti inventorių kartu."
-                },
-                "access": {
-                    "title": "Prieiga iš bet kur",
-                    "desc": "Namie, darbe ar atostogų metu – saugiai pasiekite savo inventorių iš bet kur."
-                },
-                "barcode": {
-                    "title": "Greitas pridėjimas naudojant brūkšninių kodų nuskaitymą",
-                    "desc": "Nuskaitykite produkto brūkšninius kodus, informacija užpildoma automatiškai."
-                },
-                "security": {
-                    "title": "Saugus ir privatus",
-                    "desc": "Jūsų duomenys yra užšifruoti ir apsaugoti pagal KVKK atitinkančią infrastruktūrą."
-                },
-                "backup": {
-                    "title": "Atsarginė kopija ir eksportas",
-                    "desc": "Kurkite savo inventoriaus atsarginę kopiją JSON formatu, atkurkite bet kada."
-                }
-            }
+        "loans": {
+            "title": "Prisiminkite, kas jį turi.",
+            "text": "Užsirašykite, kas pasiskolino ir kada turi grąžinti. Praėjus tai dienai gausite priminimą."
         },
-        "cta_bottom": {
-            "title": "Pradėkite naudotis dabar!",
-            "description": "Sukurkite nemokamą paskyrą ir skaitmenizuokite savo namų inventorių. Registracija užtrunka tik kelias sekundes.",
-            "button": "Prisijungti"
+        "vault": {
+            "title": "Jūsų seifą galite perskaityti tik jūs.",
+            "text": "Jis užšifruojamas jūsų įrenginyje. Serveris mato tik beprasmį kratinį.",
+            "you": "Jūs",
+            "server": "Serveris",
+            "passport": "Paso numeris",
+            "door": "Durų kodas",
+            "wifi": "„Wi-Fi“ slaptažodis"
         },
-        "footer": {
-            "desc": "Lengva ir saugi platforma skaitmenizuoti jūsų namų inventorių.",
-            "links": "Greitosios nuorodos",
-            "contact": "Susisiekite su mumis",
-            "copyright": "© {{year}} {{brandName}}. Visos teisės saugomos."
+        "own": {
+            "title": "Veikia jūsų kompiuteryje.",
+            "text": "Jūsų įrašai lieka pas jus. Nemokama, atvirojo kodo, be prenumeratos.",
+            "download": "Atsisiųsti programėlę",
+            "server": "Serveris ar NAS",
+            "source": "Pirminis kodas"
         },
-        "preview_privacy_notice": "Demo peržiūra: tikri vartotojų duomenys nerodomi.",
-        "sections": {
-            "capabilities": "PRODUKTO GALIMYBĖS",
-            "capabilities_heading": "Viskas, ko reikia gerai tvarkomiems namams.",
-            "security_eyebrow": "Įmonės lygio saugumas",
-            "security_heading": "Jūsų privatus gyvenimas išlieka privatus.",
-            "recovery_setup": "Atkūrimo rakto nustatymas",
-            "updated": "Paskutinį kartą atnaujinta prieš 2 dienas",
-            "authenticator_required": "Reikalinga autentifikavimo programa",
-            "about": "APIE",
-            "workflow": "NAMŲ DARBO EIGA",
-            "workflow_heading": "Ramesnis būdas valdyti tai, kas yra jūsų namuose.",
-            "ready": "PASIRUOŠĘ PRADĖTI",
-            "ready_heading": "Sukurkite ramesnę, geriau organizuotą namų sistemą.",
-            "hero_vault_caption": "Užšifruotas ir saugus",
-            "security_status": "Aktyvus"
-        },
-        "about": {
-            "headline": "Atvirojo kodo, daugiakalbė, saugumas svarbiausia sistema, skirta tvarkyti savo namų inventorių.",
-            "description": "\"HomeInventory\" yra ne tik nušlifuota sąsaja; tai praktiška sistema, sukurta kasdieniam naudojimui – nuo brūkšninių kodų ir QR srautų iki kelių namų bendrinimo, skolinimosi, asmeninio seifo ir atsarginių kopijų."
-        },
-        "homeinventory": {
-            "hero": {
-                "statement": "Žinokite, ką turite. Suraskite tai be trinties.",
-                "statementAccent": "Bendras namų ūkio inventorius. Asmeninė saugykla tik jums.",
-                "description": "Laikykite daiktus, garantijas, svarbius dokumentus ir skolinimosi sekimą vienoje rami vietoje. Peržvelkite, ką turi jūsų namai.",
-                "primaryCta": "Pradėti nemokamai",
-                "secondaryCta": "Peržiūrėti produktą",
-                "trustSignal": "Siūlomas srautas: paskyra • pradžia • kambariai ir kategorijos • daiktai • atsarginė kopija",
-                "searchPlaceholder": "Ieškoti daikto, kambario ar brūkšninio kodo"
-            },
-            "heroInventoryRows": [
-                {
-                    "name": "Oro gruzdintuvė",
-                    "meta": "Virtuvės stalviršis • Garantija 08/2028",
-                    "state": null
-                },
-                {
-                    "name": "Grąžtų komplektas",
-                    "meta": "Sandėliavimo spintelė • 14 vienetų",
-                    "state": "Paskolinta"
-                },
-                {
-                    "name": "Tinklo įrenginys",
-                    "meta": "TV konsolė • Network node",
-                    "state": null
-                },
-                {
-                    "name": "Atsarginis durų raktas",
-                    "meta": "Įėjimo stalčius",
-                    "state": null
-                },
-                {
-                    "name": "Katilo garantijos PDF",
-                    "meta": "Dokumentai • Prisegtas PDF",
-                    "state": null
-                },
-                {
-                    "name": "HEPA filtras",
-                    "meta": "Vaikų kambarys • Pakeisti 11/2026",
-                    "state": null
-                }
-            ],
-            "features": {
-                "eyebrow": "KODĖL HOMEINVENTORY",
-                "heading": "Žinoti, ką turi, palengvina namų gyvenimo tvarkymą.",
-                "description": "Bendrinama sąraša palaiko kasdienį inventorių aiškų, tuo tarpu Asmeninė seifas laiko jautrius įrašus nepasiekiamus."
-            },
-            "productLanes": [
-                {
-                    "eyebrow": "Bendrinamas inventorius",
-                    "title": "Peržiūrėkite, ką jūsų namuose turite vienoje aiškioje vietoje.",
-                    "description": "Organizuokite daiktus pagal kambarius, pridėkite garantijas ir pastabas, ir raskite, ko jums reikia per kelias sekundes.",
-                    "signal": "Kasdienis naudojimas",
-                    "metric": "Greita paieška",
-                    "note": "Kambariai • kategorijos • garantijų pastabos"
-                },
-                {
-                    "eyebrow": "Skolinimosi stebėjimas",
-                    "title": "Visada žinokite, kas ką turi namuose.",
-                    "description": "Paskolinti daiktai lieka įraše, todėl niekas neprapuola.",
-                    "signal": "Bendras naudojimas",
-                    "metric": "Aiški istorija",
-                    "note": "Namų nariai • skolinimosi istorija • tvarkytojo sekimas"
-                },
-                {
-                    "eyebrow": "Asmeninis seifas",
-                    "title": "Paso, dokumentų teisių ir kodų neieškoma bendroje paieškoje.",
-                    "description": "Jautrūs įrašai lieka matomi tik jums ir yra atskirti nuo kasdienio sąrašo.",
-                    "signal": "Privatūs įrašai",
-                    "metric": "Juos matote tik jūs",
-                    "note": "Dokumentai • prieigos kodai • asmeninės pastabos"
-                }
-            ],
-            "security": {
-                "eyebrow": "NAUDOKITE SU PASITIKĖJIMU",
-                "heading": "Bendroje paieškoje privatūs įrašai niekada nepasiekiami.",
-                "description": "Asmeninė Saugykla lieka atskirta nuo bendro inventoriaus ir apsaugota sluoksniuota paskyros sauga.",
-                "bullets": [
-                    "Jautrūs laukai tvarkomi atskirai ir saugiai saugomi.",
-                    "Apsaugokite prieigą naudodami 2FA, atsarginio kodo ir patikimų įrenginių metodus."
-                ]
-            },
-            "about": {
-                "eyebrow": "JŪS KONTROLIUOJATE",
-                "heading": "„HomeInventory“ sukurtas taip, kad kasdieniniame gyvenime jaustumėtės ramiai, naudinga ir patikimai.",
-                "description": "Pirmiausia siekiama padėti jums sužinoti, ką turite, ir greitai pasiekti reikiamą informaciją. Techninė skaidrumas lieka prieinamas, bet neturi būti pagrindinė istorijos dalis.",
-                "pills": [
-                    "Create account",
-                    "Bendras namų ūkio naudojimas",
-                    "Greita paieška",
-                    "Asmeninė saugykla"
-                ],
-                "strips": [
-                    {
-                        "title": "Create the first account",
-                        "description": "Šiuo metu viskas yra nemokama; galite naudoti visas HomeInventory funkcijas nemokėdami.",
-                        "number": "01"
-                    },
-                    {
-                        "title": "Bendro namų ūkio srautas",
-                        "description": "Šeimos nariai gali kartu peržiūrėti ir prižiūrėti tą patį namų ūkio inventorių.",
-                        "number": "02"
-                    },
-                    {
-                        "title": "Dokumentai ir garantijos",
-                        "description": "Laikykite kvitus, garantijos detales ir aptarnavimo pastabas šalia kiekvieno daikto.",
-                        "number": "03"
-                    },
-                    {
-                        "title": "Privatūs įrašai lieka atskiri",
-                        "description": "Jautri informacija lieka už bendrinamos sąrašo ribų ir matoma tik jums.",
-                        "number": "04"
-                    }
-                ],
-                "advanced": {
-                    "eyebrow": "Techninės detalės",
-                    "title": "Skaidru pagal dizainą, tyliai fone.",
-                    "description": "Tiems, kurį rūpi pagrindinė sąranka, HomeInventory vis dar palaiko atvirojo kodo branduolį, MIT licenciją ir savarankiško talpinimo lankstumą kaip papildomas detales.",
-                    "link": "Peržiūrėkite technines detales GitHub'e"
-                }
-            },
-            "cta": {
-                "eyebrow": "PRADĖKITE ŠIANDIEN",
-                "heading": "Sukurkite savo pirmąją kambarį. Pridėkite pirmąjį daiktą.",
-                "description": "Pradėti nemokama, ir užtrunka tik kelias ramias minutes, kad sukurtumėte aiškesnę namų sistemą."
-            },
-            "security_panel": {
-                "eyebrow": "Ribota prieiga",
-                "title": "Privatūs įrašai niekada nepasirodo bendroje sąraše",
-                "description": "Pasai, nuosavybės dokumentai ir prieigos kodai lieka atskirai nuo bendro inventoriaus. Saugyklos duomenys saugomi užšifruoti.",
-                "vault_scope": "Saugyklos aprėptis",
-                "identity_docs": "Tapatybės dokumentai",
-                "identity_docs_meta": "Pasai, asmens tapatybės dokumentai",
-                "property_records": "Nuosavybės įrašai",
-                "property_records_meta": "Nuosavybės dokumentai, nuomos sutartys",
-                "access_codes": "Prieigos kodai",
-                "access_codes_meta": "Slaptažodžiai, PIN kodai"
-            }
+        "end": "Pradėkite nuo vieno kambario.",
+        "demo": {
+            "drill": "Akumuliatorinis gręžtuvas",
+            "camera": "Fotoaparatas",
+            "plant": "Sansevjera",
+            "headphones": "Ausinės",
+            "kettle": "Virdulys",
+            "guitar": "Akustinė gitara",
+            "suitcase": "Lagaminas",
+            "lamp": "Stalinė lempa",
+            "radio": "Radijas",
+            "books": "Receptų knygos",
+            "mug": "Puodelis",
+            "bottle": "Alyvuogių aliejus"
         }
     },
     "intro": {
@@ -1939,7 +1854,8 @@
         "local_not_found": "Nėra jūsų inventoriuje",
         "local_not_found_msg": "Galite naudoti brūkšninį kodą tokį, koks jis yra, arba pasirinkti internetinę produktų paiešką.",
         "search_online": "Ieškokite internete",
-        "online_search_privacy": "Internetinė paieška patikrins šio brūkšninio kodo viešąsias produktų duomenų bazes."
+        "online_search_privacy": "Internetinė paieška patikrins šio brūkšninio kodo viešąsias produktų duomenų bazes.",
+        "torch": "Žibintuvėlis"
     },
     "item_qr": {
         "hint_mobile": "📱 Nuskaitykite šį QR kodą su savo telefonu, kad greitai pasiektumėte prekę",
@@ -2456,7 +2372,7 @@
         "not_found": "Vieta nerasta",
         "name_required": "Name required",
         "room_required": "Room required",
-        "load_error": "Error loading",
+        "load_error": "Nepavyko įkelti",
         "add_error": "Error adding",
         "update_error": "Error updating",
         "delete_error": "Error deleting"
@@ -2487,7 +2403,8 @@
         "joined": "Joined house",
         "invalid_key": "Invalid key",
         "members_loaded": "Members loaded",
-        "key_copied": "Key copied"
+        "key_copied": "Key copied",
+        "unplaced": "Kambarys nepriskirtas"
     },
     "errors": {
         "generic": "Įvyko klaida",
@@ -2667,7 +2584,8 @@
             "has_tasks": "{{count}} Užduotys",
             "new_item_warning_title": "Prekė laukia išsaugojimo",
             "new_item_warning_desc": "Pirmiausia turite išsaugoti šią prekę, kad galėtumėte pridėti priežiūros tvarkaraštį.",
-            "manage_desc": "Tvarkykite šio prietaiso ar daikto priežiūros tvarkaraščius."
+            "manage_desc": "Tvarkykite šio prietaiso ar daikto priežiūros tvarkaraščius.",
+            "frequency_hint": "Vienkartiniam darbui palikite tuščią"
         },
         "fields": {
             "task_name": "Užduoties pavadinimas",
@@ -2687,7 +2605,8 @@
         },
         "detail_card_desc": "Periodinė arba vienkartinė priežiūros stebėsena planuota šiam elementui.",
         "no_tasks": "Šiam elementui nėra priskirtų priežiūros užduočių.",
-        "confirm_delete": "Ši užduotis bus ištrinta. Ar esate tikri?"
+        "confirm_delete": "Ši užduotis bus ištrinta. Ar esate tikri?",
+        "group_planned": "Suplanuota"
     },
     "error_boundary": {
         "title": "Kažką reikia atnaujinti",
@@ -2719,7 +2638,8 @@
             "box_updated": "Dėžutė atnaujinta",
             "box_archived": "Dėžutė archyvuota",
             "box_restored": "Dėžutė atkurta",
-            "box_deleted": "Dėžutė ištrinta"
+            "box_deleted": "Dėžutė ištrinta",
+            "item_restored": "Daiktas grąžintas"
         },
         "box": "Dėžutė",
         "box_with_id": "Dėžutė #{{id}}"
@@ -2767,7 +2687,9 @@
             "borrow_close_title": "Greitai reikės grąžinti paskolą",
             "date_body": "{{item}}: {{date}}",
             "remaining_body": "{{item}}: liko {{count}} dienos ({{date}})"
-        }
+        },
+        "group_urgent": "Skubu",
+        "group_next": "Toliau"
     },
     "service": {
         "title": "Aptarnavimo ir garantijų centras",
@@ -3051,5 +2973,29 @@
             "unknown_origin": "Šiuo adresu prieigos raktai nepasiekiami.",
             "unsupported_browser": "Ši naršyklė nepalaiko prieigos raktų."
         }
+    },
+    "home": {
+        "title": "Mano namai",
+        "attention": "Reikia peržiūrėti",
+        "running_low": "Baigiasi"
+    },
+    "palette": {
+        "title": "Paieška",
+        "placeholder": "Ieškoti daiktų, kambarių ar puslapių",
+        "recent": "Neseniai pridėta",
+        "show_all": "Rodyti visus rezultatus",
+        "actions": "Veiksmai",
+        "add_named": "Pridėti „{{name}}“",
+        "pages": "Puslapiai"
+    },
+    "offline": {
+        "title": "Nėra ryšio",
+        "body": "Nepavyksta pasiekti jūsų {{brandName}} serverio. Atsidarys savaime, kai ryšys atsinaujins."
+    },
+    "report": {
+        "title": "Vertės ataskaita",
+        "covered": "Daiktai su kaina: {{priced}} / {{total}}",
+        "csv": "Skaičiuoklė",
+        "unpriced": "Dar be kainos"
     }
 }

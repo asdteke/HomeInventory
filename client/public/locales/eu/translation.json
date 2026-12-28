@@ -83,7 +83,16 @@
             "box": "Kutxa",
             "no_box": "Ez dago kaxarik",
             "box_help": "Elementu hau kutxa batean esleitu. Esleituta dagoenean, kutxaren gordetako tokia jarraitzen du.",
-            "box_location_title": "Kutxaren kokapena erabiliko da"
+            "box_location_title": "Kutxaren kokapena erabiliko da",
+            "error_date": "Idatzi data egun.hilabete.urte moduan.",
+            "error_price": "Idatzi prezioa zenbaki gisa, gehienez bi hamartarrekin.",
+            "error_currency": "Idatzi dibisaren kodea.",
+            "error_warranty_start": "Gehitu bermearen hasiera edo fakturaren data.",
+            "error_warranty_duration": "Gehitu bermearen iraupena.",
+            "date_format": "EE.HH.UUUU",
+            "pick_date": "aukeratu egutegian",
+            "invoice_warranty": "Faktura eta bermea",
+            "file_limit": "PDF, irudia edo testua, 10 MB arte"
         },
         "messages": {
             "quick_add_success": "✓ \"{{barcode}}\" azkar gehitu da - gero edita dezakezu",
@@ -149,6 +158,15 @@
             "upload_error": "Fitxategiak ezin izan ziren igotzeko.",
             "delete_error": "Fitxategia ezin izan da ezabatu.",
             "delete_confirm": "Ezabatu fitxategi hau?"
+        },
+        "quick": {
+            "title": "Gehitze azkarra",
+            "open": "Hainbat dira? Gehitu azkar",
+            "placeholder": "Pilak x4",
+            "photos": "Argazkiak",
+            "hint": "Zerrenda oso bat itsats dezakezu, edo argazki asko aukeratu eta banan-banan izendatu.",
+            "added": "Gehituta: {{count}}",
+            "failed": "Ez da gorde"
         }
     },
     "common": {
@@ -210,7 +228,9 @@
         "record_count": "{{count}} erregistro",
         "copied": "Copied",
         "print_copy_link": "Copy link",
-        "print_launcher_hint": "No print dialog opened? The app window may not support printing. Copy this page link and open it in your browser to print or save as PDF."
+        "print_launcher_hint": "No print dialog opened? The app window may not support printing. Copy this page link and open it in your browser to print or save as PDF.",
+        "move": "Mugitu",
+        "undo": "Desegin"
     },
     "auth": {
         "login": {
@@ -490,7 +510,7 @@
             "contains_email": "Pasahitzak ez du zure posta elektronikoa izan behar"
         },
         "account_locked": "Saio-hasierako saiakera gehiegi huts egin dute. Mesedez, saiatu berriro {{minutes}} minututan.",
-        "password_guidance_v270": "Pasahitzak gutxienez {{min}} karaktereak izan behar ditu · 12+ ★"
+        "password_guidance_v270": "Gutxienez {{min}} karaktere. {{recommended}} edo gehiago gomendatzen da; zuriuneak onartzen dira."
     },
     "navigation": {
         "home": "Hasiera",
@@ -503,7 +523,7 @@
         "admin_panel": "Administrazio Kontsola",
         "logout": "Saioa itxi",
         "menu": "Menua",
-        "personal_vault": "Vault Pertsonala",
+        "personal_vault": "Kutxa pertsonala",
         "borrow_requests": "Mailegu Zentroa",
         "scan_item_qr": "Elementuaren QR",
         "logout_aria": "Zure kontutik irten",
@@ -560,7 +580,7 @@
             "title": "Hasiera",
             "description_ready": "Bilatu zure stockean, berritasunak berrikusi eta azkar mugitu hurrengo lanera.",
             "description_empty": "Hasierako puntu argi batetik etxebizitza erregistro lasaia eta bilagarria eraikitzen hasi.",
-            "loading_description": "Zure etxebizitza ikuspena prestatzen. Berritasunak eta bilaketa azkarra momentu batean agertuko dira."
+            "loading_description": "Hasierako pantaila prestatzen."
         },
         "top_bar": {
             "beta": "Beta",
@@ -646,10 +666,10 @@
         "search_item": "Bilaketa-elementua",
         "alerts": {
             "expired_title": "Elementuak iraungi dira!",
-            "expired_desc": "Zure biltegian {{count}} elementu iraungi daude. Mesedez, begiratu segurtasunerako.",
+            "expired_desc": "Iraungitako gauzak: {{count}}.",
             "view_items": "Elementuak ikusi",
             "maintenance_title": "Mantentze-lanak atzeratuta!",
-            "maintenance_desc": "{{count}} mantentze-lan atzeratu daude. Egin mantentze-lanak zure aparatuen bizitza luzatzeko.",
+            "maintenance_desc": "Atzeratutako mantentze-lanak: {{count}}.",
             "go_to_maintenance": "Joan mantentzerako",
             "low_stock_title": "Stock Txikiaren Alertak",
             "low_stock_desc": "{{count}} artikulu zure stock minimoaren azpitik daude.",
@@ -871,7 +891,12 @@
             "skipped_boxes": "{{count}} dauden kaxa salto egin dira.",
             "preview_maintenance": "Mantentze-lanak",
             "skipped_maintenance": "Lehendik dauden {{count}} mantentze-lan saltatu dira.",
-            "restored_maintenance": "{{count}} mantentze-lan leheneratu dira."
+            "restored_maintenance": "{{count}} mantentze-lan leheneratu dira.",
+            "restore_row": "Leheneratu babeskopiatik",
+            "restore_row_detail": "Dauden erregistroak mantendu eta falta direnak gehitzen dira.",
+            "choose_file": "Aukeratu fitxategia",
+            "open_log": "Ikusi",
+            "unlock_failed": "Pasaesaldia okerra da edo fitxategia hondatuta dago."
         },
         "about": {
             "title": "Aplikazioari buruz",
@@ -980,7 +1005,8 @@
             "revoke_devices_desc": "Gogoratutako gailu guztiak kendu, hurrengo saio-hasieran 2FA eskatuz",
             "devices_revoked": "{{count}} gailu fidagarri kendu dira",
             "devices_error": "Gailuak bertan behera uztea huts egin du",
-            "preparing_setup": "Autentifikatzailearen konfigurazioa prestatzen..."
+            "preparing_setup": "Autentifikatzailearen konfigurazioa prestatzen...",
+            "confirm_saved_first": "Itxi aurretik, berretsi kodeak gorde dituzula."
         },
         "danger_zone": {
             "title": "Kontua",
@@ -1003,7 +1029,8 @@
             "security": "Segurtasuna",
             "data": "Datuak",
             "preferences": "Hobespenak",
-            "about": "Buruz"
+            "about": "Buruz",
+            "borrow": "Mailegu-eskaerak"
         },
         "workspace_section": {
             "eyebrow": "Kontua eta etxeak",
@@ -1077,6 +1104,11 @@
             "description": "Begiratu elementuen aldaketen, stock eguneratzeen, atxikizunen eta ekintza masiboen historial babestua.",
             "encrypted_title": "Jarduera-erregistroak babestuta gordetzen dira",
             "encrypted_body": "Jarduera-ekintza eta xehetasun berriak datu-basean kriptatuta gordetzen dira eta soilik zure saio aktiborako deszifratu egiten dira."
+        },
+        "install": {
+            "title": "Instalatu aplikazio gisa",
+            "apple": "Safarin, sakatu Partekatu eta gero Gehitu hasierako pantailara.",
+            "action": "Instalatu"
         }
     },
     "inventory": {
@@ -1241,7 +1273,20 @@
             "item_label": "Elementu Etiketa"
         },
         "all_boxes": "Kutxa guztiak",
-        "box_filter_label": "Kutxaren arabera iragazi"
+        "box_filter_label": "Kutxaren arabera iragazi",
+        "show_results": "Erakutsi {{count}} gauza",
+        "trash": {
+            "title": "Duela gutxi ezabatuak",
+            "empty": "Ez da ezer ezabatu berriki",
+            "note": "Elementuak {{count}} egunez geratzen dira hemen, eta gero betiko ezabatzen dira.",
+            "empty_action": "Ezabatu dena",
+            "restore": "Berreskuratu",
+            "restore_error": "Ezin izan da elementua berreskuratu",
+            "purge": "Ezabatu betiko",
+            "purge_confirm": "Argazkiak eta erantsitako fitxategiak ere ezabatuko dira. Hau ezin da desegin.",
+            "deleted_one": "{{name}} ezabatu da",
+            "deleted_many": "Ezabatutako elementuak: {{count}}"
+        }
     },
     "categories": {
         "title": "Kategoria",
@@ -1291,7 +1336,29 @@
         "update_error": "Errorea kategoria eguneratzean",
         "color_required": "Koloreak #RRGGBB formatuan egon behar du",
         "empty_description": "Sortu kategoria batzuk, hala nola elementu berriek egitura bera jarraituko dute eta gero errazago irakur daitezke.",
-        "empty_title": "Oraindik ez dira kategoriaak"
+        "empty_title": "Oraindik ez dira kategoriaak",
+        "icons": {
+            "general": "Orokorra",
+            "kitchen": "Sukaldea",
+            "electronics": "Elektronika",
+            "hobbies": "Zaletasunak",
+            "furniture": "Altzariak",
+            "clothing": "Arropa",
+            "books": "Liburuak",
+            "tools": "Erremintak",
+            "sports": "Kirola",
+            "games": "Jolasak",
+            "music": "Musika",
+            "garden": "Lorategia",
+            "lighting": "Argiak",
+            "appliances": "Etxetresnak",
+            "cleaning": "Garbiketa",
+            "repair": "Konponketa",
+            "bags": "Poltsak",
+            "health": "Osasuna",
+            "kids": "Haurrak",
+            "gifts": "Opariak"
+        }
     },
     "rooms": {
         "title": "Gelaak",
@@ -1533,7 +1600,11 @@
             "format_hint": "HTMLa onartzen da. Adibidez: <b>lodiz</b>, <i>kurtsibaz</i>, <a href=\"...\">esteka</a>",
             "from_label": "Bidaltzailea",
             "load_failed_title": "Posta elektronikoko tresnak ezin izan dira kargatu",
-            "success_title": "Posta elektronikoa bidalia"
+            "success_title": "Posta elektronikoa bidalia",
+            "limit_label": "Muga",
+            "recipient": "Hartzailea",
+            "message_label": "Mezua",
+            "limit_reached": "Bidalketa-mugara iritsi zara. Saiatu berriro minutu bat barru."
         },
         "overview": {
             "email_warning_title": "Posta elektronikoaren bidalketa ez dago konfiguraturik",
@@ -1592,6 +1663,24 @@
                 "system": "Sistemaren osasuna",
                 "system_body": "{{count}} orduko martxan egonaldia",
                 "storage_chip": "{{count}} MB igoerak"
+            },
+            "tab": "Laburpena",
+            "facts": {
+                "new_today": "Gaur berriak",
+                "new_week": "Azken 7 egunetan berriak",
+                "locked": "Saio-hasiera blokeatuta",
+                "memberships": "Kidetzak",
+                "join_requests": "Onartzeke dauden sartzeko eskaerak",
+                "shared": "Partekatua",
+                "private": "Pribatua",
+                "lent": "Utzita",
+                "server": "Zerbitzaria",
+                "memory": "Memoria-erabilera",
+                "uptime": "Martxan daraman denbora",
+                "hours": "{{value}} h",
+                "uploads": "Igotako fitxategiak",
+                "email_ready": "Prest",
+                "email_missing": "Konfiguratu gabe"
             }
         },
         "meta": {
@@ -1624,226 +1713,52 @@
     },
     "landing": {
         "nav": {
-            "login": "Saioa hasi",
-            "features": "Ezaugarriak",
-            "security": "Segurtasuna",
-            "details": "Xehetasunak"
+            "login": "Saioa hasi"
         },
-        "hero": {
-            "title_1": "Kudeatu Dena",
-            "title_2": "Zure Etxean!",
-            "description": "Zure etxeko inbentarioa digitalizatu. Sailkatu objektuak, gonbidatu familia, eta sartu edozein lekutatik. Modernoa, segurua eta erraza erabiltzeko.",
-            "cta_start": "Hasiera",
-            "cta_register": "Kontu Sortu",
-            "stat_free": "Doan",
-            "stat_access": "Sarbidea",
-            "free_badge": "Iturburu Irekia",
-            "badge": "HomeInventory v2.0 hemen",
-            "cta_explore": "Arakatu eginbideak",
-            "cta_login": "Saioa hasi",
-            "stat_members": "Etxe partekatuak",
-            "stat_vault": "Gorde pribatua"
+        "title": "Jakin etxeko gauza bakoitza non dagoen.",
+        "lead": "Atera argazki bat eta aukeratu gela bat. Zulagailua behar duzunean, bilatu besterik ez.",
+        "start": "Sortu kontua",
+        "search_label": "Bilatu adibideko etxean",
+        "search_placeholder": "Probatu: gauza edo gela",
+        "boxes": {
+            "title": "Ikusi kaxa barrua ireki gabe.",
+            "text": "Itsatsi etiketa bat eta eskaneatu mugikorrarekin. Probatu hauetako batekin.",
+            "scan": "Eskaneatu etiketa"
         },
-        "features": {
-            "title": "Zergatik <1>HomeInventory</1>?",
-            "subtitle": "Etxeko kudeaketa errazteko ezaugarri guztiak plataforma bakarrean",
-            "items": {
-                "categorize": {
-                    "title": "Objektuak Sailkatu",
-                    "desc": "Antolatu objektu guztiak gelaren eta kategorien arabera, aurkitu behar duzuna segundutan."
-                },
-                "family": {
-                    "title": "Gonbidatu Familia Etxeko Giltzarekin",
-                    "desc": "Zure etxeko giltza bakarrarekin familia kideak gonbidatu, inventarioa elkarrekin kudeatu."
-                },
-                "access": {
-                    "title": "Esku-hartze Nonahi",
-                    "desc": "Etxean, lanean edo oporretan - zure inventarioa nonahi sarbide segurua lortuz."
-                },
-                "barcode": {
-                    "title": "Azkar Gehitu Barra-kodearekin",
-                    "desc": "Produktuen barra-kodeak eskaneatu, xehetasunak automatikoki hornituko dira."
-                },
-                "security": {
-                    "title": "Segurua eta Pribatua",
-                    "desc": "Zure datuak enkriptatuta daude eta KVKKren arauekin bat datorren azpiegitura batekin babestuta."
-                },
-                "backup": {
-                    "title": "Babeskopia eta Kanporaketa",
-                    "desc": "Zure inventarioa JSON formatuan babeskopia egin, nahi duzunean berreskuratu."
-                }
-            }
+        "loans": {
+            "title": "Gogoratu nork duen.",
+            "text": "Idatzi nork hartu duen mailegutan eta noiz itzuli behar duen. Eguna pasatzen bada, abisua jasoko duzu."
         },
-        "cta_bottom": {
-            "title": "Orain Has zaitez!",
-            "description": "Sortu kontu doan eta digitalizatu zure etxeko inventarioa. Erregistroak segundu gutxi behar ditu.",
-            "button": "Saioa Hasi"
+        "vault": {
+            "title": "Zuk bakarrik irakur dezakezu zure Vault-a.",
+            "text": "Zure gailuan bertan zifratzen da. Zerbitzariak zentzurik gabeko karaktereak baino ez ditu ikusten.",
+            "you": "Zu",
+            "server": "Zerbitzaria",
+            "passport": "Pasaporte-zenbakia",
+            "door": "Ateko kodea",
+            "wifi": "Wi-Fi pasahitza"
         },
-        "footer": {
-            "desc": "Zure etxeko inventarioa digitalizatzeko plataforma erraza eta segurua.",
-            "links": "Lotura Azkarrak",
-            "contact": "Jarri gurekin harremanetan",
-            "copyright": "© {{year}} {{brandName}}. Eskubide guztiak erreserbatuta."
+        "own": {
+            "title": "Zure ordenagailuan bertan dabil.",
+            "text": "Zure erregistroak zurekin geratzen dira. Doakoa, kode irekikoa, harpidetzarik gabe.",
+            "download": "Deskargatu aplikazioa",
+            "server": "Zerbitzaria edo NAS",
+            "source": "Iturburu-kodea"
         },
-        "preview_privacy_notice": "Demo ikuspegia: ez da benetako erabiltzaile daturik erakusten.",
-        "sections": {
-            "capabilities": "PRODUKTUAREN GAITASUNAK",
-            "capabilities_heading": "Ondo kudeatutako etxe baterako behar duzun guztia.",
-            "security_eyebrow": "Enpresa mailako segurtasuna",
-            "security_heading": "Zure bizitza pribatua pribatua izaten jarraitzen du.",
-            "recovery_setup": "Berreskuratze-gakoaren konfigurazioa",
-            "updated": "Azken eguneraketa: Duela 2 egun",
-            "authenticator_required": "Autentifikatzaile aplikazioa behar du",
-            "about": "BURUZ",
-            "workflow": "ETXEKO LAN-FLUXUA",
-            "workflow_heading": "Zure etxeak daukana kudeatzeko modu lasaiagoa.",
-            "ready": "HASTEKO PREST",
-            "ready_heading": "Etxeko sistema lasaiagoa eta hobeto antolatua.",
-            "hero_vault_caption": "Enkriptatuta eta segurua",
-            "security_status": "Aktiboa"
-        },
-        "about": {
-            "headline": "Kode irekikoa, eleaniztuna eta segurtasun-lehen sistema zure etxeko inbentarioa kudeatzeko.",
-            "description": "HomeInventory ez da soilik interfaze leuna; Eguneroko erabilerarako eraikitako sistema praktikoa da, barra-kodeen eta QR fluxuetatik hasi eta etxe anitzeko partekatzea, maileguak, gordailu pertsonalak eta segurtasun kopiak."
-        },
-        "homeinventory": {
-            "hero": {
-                "statement": "Ezagutu zer duzun. Aurkitu marrarik gabe.",
-                "statementAccent": "Etxeko partekatutako inbentarioa. Zuretzako Bakarkako Kaxatila.",
-                "description": "Mantendu elementuak, bermeen dokumentu garrantzitsuak eta mailegu jarraipena leku bakarrean lasai. Ikusi zure etxeak zer dauzkan begi-bistan.",
-                "primaryCta": "Hasiera Doan",
-                "secondaryCta": "Ikusi Produktua",
-                "trustSignal": "Proposatutako fluxua: kontua • etxea • gelak eta kategoriak • objektuak • babeskopia",
-                "searchPlaceholder": "Bilatu item bat, gela bat edo kode-barraren bidez"
-            },
-            "heroInventoryRows": [
-                {
-                    "name": "Airezko frijigailua",
-                    "meta": "Su kalifikazioaren kontagailua • Bermea 08/2028",
-                    "state": null
-                },
-                {
-                    "name": "Zulagailu-sorta",
-                    "meta": "Biltegi armairua • 14 pieza",
-                    "state": "Mailegatuta"
-                },
-                {
-                    "name": "Sare-unitatea",
-                    "meta": "Telebista kontsola • Network node",
-                    "state": null
-                },
-                {
-                    "name": "Atearen giltza bat",
-                    "meta": "Sarrera tiradera",
-                    "state": null
-                },
-                {
-                    "name": "Berogailuaren bermea PDF",
-                    "meta": "Dokumentuak • PDF erantsia",
-                    "state": null
-                },
-                {
-                    "name": "HEPA iragazkia",
-                    "meta": "Haurren gela • 11/2026an aldatu",
-                    "state": null
-                }
-            ],
-            "features": {
-                "eyebrow": "ZERGATIK HOMEINVENTORY",
-                "heading": "Zurea dena ezagutzeak etxeko bizitza errazago kudeatzen laguntzen du.",
-                "description": "Zerrenda partekatua eguneroko inbentarioa argi mantentzen du, bitartean Gordailu Pertsonalak erregistro sentikorrak ikusezin mantentzen ditu."
-            },
-            "productLanes": [
-                {
-                    "eyebrow": "Inbentario partekatua",
-                    "title": "Etxean zer daukazun leku bakar batean ikusi.",
-                    "description": "Elementuak gela bakoitzaren arabera antolatu, bermeak eta oharrak erantsi, eta behar duzuna segundo gutxitan aurkitu.",
-                    "signal": "Eguneroko erabilera",
-                    "metric": "Bilaketa azkarra",
-                    "note": "Gelak • kategoriak • berme-oharrak"
-                },
-                {
-                    "eyebrow": "Maileguen jarraipena",
-                    "title": "Beti jakin nor daukan zer etxean.",
-                    "description": "Mailegatutako objektuak erregistroan geratzen dira, beraz, ezer ez da galtzen.",
-                    "signal": "Erabilera partekatua",
-                    "metric": "Historia garbia",
-                    "note": "Etxeko kideak • maileguen historia • garbitzailearen jarraipena"
-                },
-                {
-                    "eyebrow": "Vault pertsonala",
-                    "title": "Pasaporteak, akzioak eta kodeak ez daude partekatutako bilaketan.",
-                    "description": "Erregistro sentikorrak soilik zu ikus ditzakezu eta eguneko zerrendatik bereizita mantentzen dira.",
-                    "signal": "Erregistro pribatuak",
-                    "metric": "Soilik zuk ikus ditzakezu",
-                    "note": "Dokumentuak • sarbide kodeak • oharrak pertsonalak"
-                }
-            ],
-            "security": {
-                "eyebrow": "ERABIL EZAZU KONFIANTZAZ",
-                "heading": "Partekatutako bilaketa ez da erregistro pribatuetara heltzen.",
-                "description": "Vault pertsonala partekatutako inbentariotik bereizita mantentzen da eta kontu segurtasun geruzadun batekin babestuta dago.",
-                "bullets": [
-                    "Eremu sentikorrak bereizi eta modu seguruan gordetzen dira.",
-                    "Babestu sarbidea 2FA, kode babeskopiak eta gailu fidagarriak erabiliz."
-                ]
-            },
-            "about": {
-                "eyebrow": "ZU KONTROLPEAN EGON",
-                "heading": "HomeInventory eguneroko bizitzan lasai, erabilgarria eta fidagarria izateko diseinatuta dago.",
-                "description": "Lehenetsia da zure ondasunak ezagutzen laguntzea eta informazio zuzena azkar aurkitzea. Gardentasun teknikoa eskuragarri mantentzen da, baina ez dago istorioa gidatzeko beharrik.",
-                "pills": [
-                    "Create account",
-                    "Etxeko erabilera partekatua",
-                    "Bilaketa azkarra",
-                    "Zenburu Pertsonala"
-                ],
-                "strips": [
-                    {
-                        "title": "Create the first account",
-                        "description": "Une honetan dena doakoa da; HomeInventory-eko ezaugarri guztiak ordainketa gabe erabili ditzakezu.",
-                        "number": "01"
-                    },
-                    {
-                        "title": "Etxeko fluxu partekatua",
-                        "description": "Familia kideek etxeko inbentario bera elkarrekin ikusi eta mantendu dezakete.",
-                        "number": "02"
-                    },
-                    {
-                        "title": "Dokumentuak eta bermeak",
-                        "description": "Gorde erosketa-txartelak, bermei buruzko xehetasunak eta zerbitzu-oharrak objektu bakoitzaren ondoan.",
-                        "number": "03"
-                    },
-                    {
-                        "title": "Erregistro pribatuak bereizita mantentzen dira",
-                        "description": "Informazio sentikorrak partekatutako zerrendatik kanpo geratzen dira eta soilik zuk ikus dezakezu.",
-                        "number": "04"
-                    }
-                ],
-                "advanced": {
-                    "eyebrow": "Xehetasun teknikoak",
-                    "title": "Diseinu gardenarekin, isilik atzean.",
-                    "description": "Oinarrizko konfigurazioaz arduratzen den edonori, HomeInventory-ek oraindik bere nukleo irekia, MIT lizentzia eta auto-hostatzeko malgutasuna xehetasun gisa eskaintzen ditu.",
-                    "link": "Ikusi xehetasun teknikoak GitHub-en"
-                }
-            },
-            "cta": {
-                "eyebrow": "HASI GAUR",
-                "heading": "Sortu zure lehen gelak. Gehitu zure lehen elementua.",
-                "description": "Hastea doakoa da, eta etxeko sistema argiago bat eraikitzeko minutu lasai batzuk besterik ez dira behar."
-            },
-            "security_panel": {
-                "eyebrow": "Sarbide mugatua",
-                "title": "Erregistro pribatuek ez dute inoiz partekatutako zerrendan agertzen",
-                "description": "Pasaporteak, akzio-aktak eta sarbide kodeak ez daude partekatutako inventarioarekin batera. Bulegoko datuak enkriptatuta gordetzen dira.",
-                "vault_scope": "Bulegoko esparrua",
-                "identity_docs": "Identitate dokumentuak",
-                "identity_docs_meta": "Pasaporteak, NANak",
-                "property_records": "Jabetza erregistroak",
-                "property_records_meta": "Notarioak, alokairuak",
-                "access_codes": "Sarrera kodeak",
-                "access_codes_meta": "Pasahitzak, PINak"
-            }
+        "end": "Hasi gela batetik.",
+        "demo": {
+            "drill": "Bateriadun zulagailua",
+            "camera": "Kamera",
+            "plant": "Sanseviera",
+            "headphones": "Entzungailuak",
+            "kettle": "Ur-berogailua",
+            "guitar": "Gitarra akustikoa",
+            "suitcase": "Maleta",
+            "lamp": "Mahaiko lanpara",
+            "radio": "Irratia",
+            "books": "Sukaldaritza-liburuak",
+            "mug": "Katilua",
+            "bottle": "Oliba-olioa"
         }
     },
     "intro": {
@@ -1939,7 +1854,8 @@
         "local_not_found": "Ez dago zure inbentarioan",
         "local_not_found_msg": "Bar-kodea bere osotasunean erabili dezakezu edo lineako produktu bilaketa bat hauta dezakezu.",
         "search_online": "Bilatu sarean",
-        "online_search_privacy": "Lineako bilaketak barra-kode honen produktuen datu-base publikoak egiaztatuko ditu."
+        "online_search_privacy": "Lineako bilaketak barra-kode honen produktuen datu-base publikoak egiaztatuko ditu.",
+        "torch": "Linterna"
     },
     "item_qr": {
         "hint_mobile": "📱 Eskaneatu QR kode hau zure telefonoarekin elementura azkar sartzeko",
@@ -2102,7 +2018,7 @@
         }
     },
     "vault": {
-        "title": "Aldagai pertsonala",
+        "title": "Kutxa pertsonala",
         "subtitle": "Arlo pertsonala da, arakatzailean bakarrik deskodetua eta zerbitzariak ez du testu argi gisa irakurtzen.",
         "status_unlocked": "Aldagaiaren blokeoa kenduta",
         "status_locked": "Aldagaiaren blokeoa aktibatuta",
@@ -2487,7 +2403,8 @@
         "joined": "Etxean sartu zara",
         "invalid_key": "Etxeko gako baliogabea",
         "members_loaded": "Etxeko kideak kargatuta",
-        "key_copied": "Etxeko gakoa kopiatuta"
+        "key_copied": "Etxeko gakoa kopiatuta",
+        "unplaced": "Gelarik ez oraindik"
     },
     "errors": {
         "generic": "Errorea gertatu da",
@@ -2667,7 +2584,8 @@
             "has_tasks": "{{count}} Zereginek",
             "new_item_warning_title": "Elementua Gorde Itxaron",
             "new_item_warning_desc": "Mantentze-lanak gehitu aurretik elementu hau gorde behar duzu.",
-            "manage_desc": "Kudeatu mantentze-lanak aparatu edo elementu honetarako."
+            "manage_desc": "Kudeatu mantentze-lanak aparatu edo elementu honetarako.",
+            "frequency_hint": "Utzi hutsik behin bakarrik egiteko lanetan"
         },
         "fields": {
             "task_name": "Lanaren Izena",
@@ -2687,7 +2605,8 @@
         },
         "detail_card_desc": "Elementu honen mantentze aldizkako edo behin-behineko jarraipena antolatu da.",
         "no_tasks": "Ez dago mantentze-lanak item honi esleituak.",
-        "confirm_delete": "Lan hau ezabatu egingo da. Ziur zaude?"
+        "confirm_delete": "Lan hau ezabatu egingo da. Ziur zaude?",
+        "group_planned": "Aurreikusitakoak"
     },
     "error_boundary": {
         "title": "Zerbait berritu behar da",
@@ -2719,7 +2638,8 @@
             "box_updated": "Ontzia eguneratua",
             "box_archived": "Ontzia arkibatua",
             "box_restored": "Ontzia berreskuratu da",
-            "box_deleted": "Ontzia ezabatu da"
+            "box_deleted": "Ontzia ezabatu da",
+            "item_restored": "Elementua berreskuratu da"
         },
         "box": "Ontzia",
         "box_with_id": "Ontzia #{{id}}"
@@ -2767,7 +2687,9 @@
             "borrow_close_title": "Mailegu itzultzea laster",
             "date_body": "{{item}}: {{date}}",
             "remaining_body": "{{item}}: {{count}} egun gelditzen dira ({{date}})"
-        }
+        },
+        "group_urgent": "Premiazkoa",
+        "group_next": "Hurrengoa"
     },
     "service": {
         "title": "Zerbitzu eta Berme Zentroa",
@@ -3051,5 +2973,29 @@
             "unknown_origin": "Sarbide-gakoak ez daude erabilgarri helbide honetan.",
             "unsupported_browser": "Arakatzaile honek ez ditu sarbide-gakoak onartzen."
         }
+    },
+    "home": {
+        "title": "Nire etxea",
+        "attention": "Begiratu beharrekoak",
+        "running_low": "Agortzen ari direnak"
+    },
+    "palette": {
+        "title": "Bilatu",
+        "placeholder": "Bilatu gauzak, gelak edo orriak",
+        "recent": "Berriki gehitutakoak",
+        "show_all": "Erakutsi emaitza guztiak",
+        "actions": "Ekintzak",
+        "add_named": "Gehitu “{{name}}”",
+        "pages": "Orriak"
+    },
+    "offline": {
+        "title": "Konexiorik ez",
+        "body": "Ezin da zure {{brandName}} zerbitzarira iritsi. Konexioa itzultzean berez irekiko da."
+    },
+    "report": {
+        "title": "Balio-txostena",
+        "covered": "Prezioa duten elementuak: {{priced}} / {{total}}",
+        "csv": "Kalkulu-orria",
+        "unpriced": "Oraindik preziorik gabe"
     }
 }

@@ -6,7 +6,7 @@ import rateLimit from 'express-rate-limit';
 import { fileURLToPath } from 'node:url';
 import { dirname, join } from 'node:path';
 import db from '../database.js';
-import { generateToken, authenticateToken, cookieOptions, shouldUseSecureCookies } from '../middleware/auth.js';
+import { generateToken, authenticateToken, cookieOptions, revokeSessionToken, shouldUseSecureCookies } from '../middleware/auth.js';
 import passport from 'passport';
 import { Strategy as GoogleStrategy } from 'passport-google-oauth20';
 import {
@@ -82,6 +82,7 @@ import {
     deletePrivateBoxMediaFiles,
     removeOwnedPrivateBoxes
 } from '../utils/privateBoxLifecycle.js';
+import { collectItemMediaPaths } from '../utils/itemTrash.js';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = dirname(__filename);
@@ -1564,6 +1565,7 @@ router.post('/reset-password', resetPasswordLimiter, async (req, res) => {
             const passwordHash = await bcrypt.hash(newPassword, SALT_ROUNDS);
 
             db.prepare('UPDATE users SET password_hash = ? WHERE id = ?').run(passwordHash, user.id);
+            db.prepare('DELETE FROM trusted_devices WHERE user_id = ?').run(user.id);
             clearPasswordResetState(user.id);
             db.prepare('DELETE FROM password_reset_requests WHERE user_id = ?').run(user.id);
 
@@ -1653,6 +1655,7 @@ router.post('/reset-password', resetPasswordLimiter, async (req, res) => {
             recoveryMaterial.generatedAt,
             user.id
         );
+        db.prepare('DELETE FROM trusted_devices WHERE user_id = ?').run(user.id);
 
         return res.json({
             success: true,
@@ -1822,6 +1825,8 @@ router.post('/change-password', authenticateToken, async (req, res) => {
         // Revoke all trusted devices on password change
         db.prepare('DELETE FROM trusted_devices WHERE user_id = ?').run(req.user.id);
 
+        // Every other session ends with the old password; this one continues.
+        res.cookie('token', generateToken(getUserTokenPayload(user, req.user.house_key)), cookieOptions);
         res.json({ message: 'Şifre başarıyla değiştirildi' });
 
     } catch (err) {
@@ -1853,20 +1858,8 @@ async function handleDeleteAccountRequest(req, res) {
             return res.status(401).json({ error: 'Mevcut şifre hatalı' });
         }
 
-        const userItems = db.prepare(`
-            SELECT id, photo_path, thumbnail_path, invoice_photo_path, invoice_thumbnail_path
-            FROM items
-            WHERE user_id = ?
-        `).all(req.user.id);
-        const itemIds = userItems.map((item) => item.id);
-        const mediaPaths = Array.from(new Set(
-            userItems.flatMap((item) => ([
-                item.photo_path,
-                item.thumbnail_path,
-                item.invoice_photo_path,
-                item.invoice_thumbnail_path
-            ])).filter(Boolean)
-        ));
+        const itemIds = db.prepare('SELECT id FROM items WHERE user_id = ?').all(req.user.id).map((item) => item.id);
+        const mediaPaths = collectItemMediaPaths('user_id', req.user.id);
 
         deleteAccountMediaFiles(mediaPaths);
         const privateBoxCleanup = runDeleteAccountTransaction({
@@ -2607,6 +2600,7 @@ router.post('/rename-house', authenticateToken, (req, res) => {
 
 // Logout endpoint
 router.post('/logout', (req, res) => {
+    revokeSessionToken(req.cookies?.token);
     clearAuthTokenCookie(res);
     res.json({ message: 'Başarıyla çıkış yapıldı' });
 });

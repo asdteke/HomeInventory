@@ -83,7 +83,16 @@
             "box": "Quti",
             "no_box": "Hech qaysi quti",
             "box_help": "Ushbu narsani bitta qutiga biriktiring. Biriktirilganda, u qutining saqlangan joyini kuzatadi.",
-            "box_location_title": "Quti joylashuvi ishlatiladi"
+            "box_location_title": "Quti joylashuvi ishlatiladi",
+            "error_date": "Sanani kun.oy.yil ko‘rinishida yozing.",
+            "error_price": "Narxni ko‘pi bilan ikki kasr xonali son qilib yozing.",
+            "error_currency": "Valyuta kodini yozing.",
+            "error_warranty_start": "Kafolat boshlanish sanasini yoki hisob-faktura sanasini kiriting.",
+            "error_warranty_duration": "Kafolat muddatini kiriting.",
+            "date_format": "KK.OO.YYYY",
+            "pick_date": "taqvimdan tanlash",
+            "invoice_warranty": "Hisob-faktura va kafolat",
+            "file_limit": "PDF, rasm yoki matn, 10 MB gacha"
         },
         "messages": {
             "quick_add_success": "✓ \"{{barcode}}\" tez qo‘shildi - keyin tahrir qilishingiz mumkin",
@@ -149,6 +158,15 @@
             "upload_error": "Fayllarni yuklab bo'lmadi.",
             "delete_error": "Faylni o'chirib bo'lmadi.",
             "delete_confirm": "Bu faylni o'chirish?"
+        },
+        "quick": {
+            "title": "Tez qo'shish",
+            "open": "Bir nechta predmetmi? Tez qo'shing",
+            "placeholder": "Batareya x4",
+            "photos": "Fotolar",
+            "hint": "Butun ro'yxatni joylashtirish yoki ko'p foto tanlab, ularni birma-bir nomlash mumkin.",
+            "added": "Qo'shildi: {{count}}",
+            "failed": "Saqlanmadi"
         }
     },
     "common": {
@@ -210,7 +228,9 @@
         "record_count": "{{count}} yozuvlari",
         "copied": "Copied",
         "print_copy_link": "Copy link",
-        "print_launcher_hint": "No print dialog opened? The app window may not support printing. Copy this page link and open it in your browser to print or save as PDF."
+        "print_launcher_hint": "No print dialog opened? The app window may not support printing. Copy this page link and open it in your browser to print or save as PDF.",
+        "move": "Ko‘chirish",
+        "undo": "Qaytarish"
     },
     "auth": {
         "login": {
@@ -490,7 +510,7 @@
             "contains_email": "Parol sizning elektron pochta ma'lumotlaringizni o'z ichiga olmasligi kerak"
         },
         "account_locked": "Kirish urinishi juda ko'p muvaffaqiyatsiz bo'ldi. Iltimos, {{minutes}} daqiqa ichida qayta urinib ko'ring.",
-        "password_guidance_v270": "Parol kamida {{min}} belgi uzunlikda bo'lishi kerak · 12+ ★"
+        "password_guidance_v270": "Kamida {{min}} ta belgi. {{recommended}} yoki undan ko‘p tavsiya etiladi; bo‘sh joy ishlatish mumkin."
     },
     "navigation": {
         "home": "Bosh sahifa",
@@ -560,7 +580,7 @@
             "title": "Bosh sahifa",
             "description_ready": "Inventarizatsiyangizni qidiring, so'nggi qo'shilganlarni ko'rib chiqing va keyingi vazifaga tezroq o'ting.",
             "description_empty": "Bir aniq boshlang'ich nuqtadan tinch, qidiriladigan uy yozuvini yaratishni boshlang.",
-            "loading_description": "Uy ko'rinishingiz tayyorlanmoqda. So'nggi qo'shilganlar va tezkor qidiruv bir ozdan so'ng paydo bo'ladi."
+            "loading_description": "Uy sahifasi tayyorlanmoqda."
         },
         "top_bar": {
             "beta": "Beta",
@@ -646,10 +666,10 @@
         "search_item": "Qidiruv elementi",
         "alerts": {
             "expired_title": "Mavjud narsalar muddati tugagan!",
-            "expired_desc": "Inventaringizda {{count}} ta muddati o'tgan narsalar mavjud. Iltimos, xavfsizligingiz uchun ularni tekshiring.",
+            "expired_desc": "Muddati o‘tgan buyumlar: {{count}}.",
             "view_items": "Narsalarni ko'rish",
             "maintenance_title": "Muddatidan oshib ketgan texnik xizmat vazifalari!",
-            "maintenance_desc": "Joriy vaqtdan kechikkan {{count}} ta texnik xizmat vazifalari mavjud. Qurilmangizning xizmat muddatini uzaytirish uchun texnik xizmatni bajaring.",
+            "maintenance_desc": "Kechikkan ishlar: {{count}}.",
             "go_to_maintenance": "Texnik xizmatga o'tish",
             "low_stock_title": "Kam zaxira ogohlantirishi",
             "low_stock_desc": "{{count}} ta narsa sizning minimal zaxira limitingizdan pastga tushdi.",
@@ -871,7 +891,12 @@
             "skipped_boxes": "{{count}} ta mavjud quti o'tkazib yuborildi.",
             "preview_maintenance": "Texnik xizmat vazifalari",
             "skipped_maintenance": "{{count}} ta mavjud texnik xizmat vazifasi o‘tkazib yuborildi.",
-            "restored_maintenance": "{{count}} ta texnik xizmat vazifasi tiklandi."
+            "restored_maintenance": "{{count}} ta texnik xizmat vazifasi tiklandi.",
+            "restore_row": "Zaxira nusxadan tiklash",
+            "restore_row_detail": "Mavjud yozuvlar saqlanadi, yetishmayotganlari qo‘shiladi.",
+            "choose_file": "Fayl tanlash",
+            "open_log": "Ko‘rish",
+            "unlock_failed": "Maxfiy ibora noto‘g‘ri yoki fayl shikastlangan."
         },
         "about": {
             "title": "Ilova haqida",
@@ -980,7 +1005,8 @@
             "revoke_devices_desc": "Barcha eslab qolingan qurilmalarni olib tashlash, keyingi kirishda 2FA talab qilinadi",
             "devices_revoked": "{{count}} ishonchli qurilma(lar) olib tashlandi",
             "devices_error": "Qurilmalarni bekor qilish muvaffaqiyatsiz tugadi",
-            "preparing_setup": "Autentifikator sozlamasini tayyorlayapman..."
+            "preparing_setup": "Autentifikator sozlamasini tayyorlayapman...",
+            "confirm_saved_first": "Yopishdan oldin kodlarni saqlaganingizni tasdiqlang."
         },
         "danger_zone": {
             "title": "Hisob",
@@ -1003,7 +1029,8 @@
             "security": "Xavfsizlik",
             "data": "Ma'lumot",
             "preferences": "Imtiyozlar",
-            "about": "Haqida"
+            "about": "Haqida",
+            "borrow": "Qarzga olish so‘rovlari"
         },
         "workspace_section": {
             "eyebrow": "Hisob va uylar",
@@ -1077,6 +1104,11 @@
             "description": "Mahsulot o'zgarishlari, stok yangilanishlari, ilovalar va ommaviy harakatlarning himoyalangan tarixini ko'rib chiqing.",
             "encrypted_title": "Faoliyat yozuvlari himoyalangan holda saqlanadi",
             "encrypted_body": "Yangi faoliyat harakatlari va tafsilotlari ma'lumotlar bazasida shifrlangan holda saqlanadi va faqat faol sessiyangiz uchun shifrlanadi."
+        },
+        "install": {
+            "title": "Ilova sifatida o‘rnatish",
+            "apple": "Safari’da “Ulashish”ni, so‘ng “Bosh ekranga qo‘shish”ni bosing.",
+            "action": "O‘rnatish"
         }
     },
     "inventory": {
@@ -1241,7 +1273,20 @@
             "item_label": "Mahsulot yorlig'i"
         },
         "all_boxes": "Barcha qutilar",
-        "box_filter_label": "Qutiga ko‘ra filtrlash"
+        "box_filter_label": "Qutiga ko‘ra filtrlash",
+        "show_results": "Buyumlarni ko‘rsatish ({{count}})",
+        "trash": {
+            "title": "Yaqinda o'chirilganlar",
+            "empty": "Yaqinda hech narsa o'chirilmagan",
+            "note": "Predmetlar bu yerda {{count}} kun turadi, keyin butunlay o'chiriladi.",
+            "empty_action": "Hammasini o'chirish",
+            "restore": "Tiklash",
+            "restore_error": "Predmetni tiklab bo'lmadi",
+            "purge": "Butunlay o'chirish",
+            "purge_confirm": "Fotolar va biriktirilgan fayllar ham o'chiriladi. Buni qaytarib bo'lmaydi.",
+            "deleted_one": "{{name}} o'chirildi",
+            "deleted_many": "O'chirilgan predmetlar: {{count}}"
+        }
     },
     "categories": {
         "title": "Toifalar",
@@ -1291,7 +1336,29 @@
         "update_error": "Kategoriyani yangilash xatosi",
         "color_required": "Rang #RRGGBB formatida bo‘lishi kerak",
         "empty_description": "Yangi narsalar bir xil tuzilishga amal qilishi va keyinchalik osonroq ko‘rilishi uchun bir necha kategoriya yarating.",
-        "empty_title": "Hali kategoriya yo‘q"
+        "empty_title": "Hali kategoriya yo‘q",
+        "icons": {
+            "general": "Umumiy",
+            "kitchen": "Oshxona",
+            "electronics": "Elektronika",
+            "hobbies": "Xobbi",
+            "furniture": "Mebel",
+            "clothing": "Kiyim",
+            "books": "Kitoblar",
+            "tools": "Asboblar",
+            "sports": "Sport",
+            "games": "O‘yinlar",
+            "music": "Musiqa",
+            "garden": "Bog‘",
+            "lighting": "Yoritish",
+            "appliances": "Maishiy texnika",
+            "cleaning": "Tozalash",
+            "repair": "Ta’mirlash",
+            "bags": "Sumkalar",
+            "health": "Salomatlik",
+            "kids": "Bolalar",
+            "gifts": "Sovg‘alar"
+        }
     },
     "rooms": {
         "title": "Xonalar",
@@ -1533,7 +1600,11 @@
             "format_hint": "HTML qo'llab-quvvatlanadi. Masalan: <b>qalin</b>, <i>kursiv</i>, <a href=\"...\">havola</a>",
             "from_label": "Yuboruvchi",
             "load_failed_title": "Elektron pochta vositalari yuklab bo'lmadi",
-            "success_title": "Elektron pochta yuborildi"
+            "success_title": "Elektron pochta yuborildi",
+            "limit_label": "Chegara",
+            "recipient": "Qabul qiluvchi",
+            "message_label": "Xabar",
+            "limit_reached": "Yuborish chegarasiga yetildi. Bir daqiqadan keyin qayta urining."
         },
         "overview": {
             "email_warning_title": "Elektron pochta yetkazib berish sozlanmagan",
@@ -1592,6 +1663,24 @@
                 "system": "Tizim sog‘ligi",
                 "system_body": "{{count}} soat ishlash vaqti",
                 "storage_chip": "{{count}} MB yuklamalar"
+            },
+            "tab": "Umumiy ko‘rinish",
+            "facts": {
+                "new_today": "Bugun qo‘shilgan",
+                "new_week": "Oxirgi 7 kunda qo‘shilgan",
+                "locked": "Kirishi qulflangan",
+                "memberships": "A’zoliklar",
+                "join_requests": "Kutilayotgan qo‘shilish so‘rovlari",
+                "shared": "Umumiy foydalanishda",
+                "private": "Shaxsiy",
+                "lent": "Qarzga berilgan",
+                "server": "Server",
+                "memory": "Xotira sarfi",
+                "uptime": "Ishlash vaqti",
+                "hours": "{{value}} soat",
+                "uploads": "Yuklangan fayllar",
+                "email_ready": "Tayyor",
+                "email_missing": "Sozlanmagan"
             }
         },
         "meta": {
@@ -1624,226 +1713,52 @@
     },
     "landing": {
         "nav": {
-            "login": "Kirish",
-            "features": "Xususiyatlari",
-            "security": "Xavfsizlik",
-            "details": "Tafsilotlar"
+            "login": "Kirish"
         },
-        "hero": {
-            "title_1": "Hammani boshqaring",
-            "title_2": "Uyingizda!",
-            "description": "Uy inventarizatsiyasini raqamlashtiring. Buyumlarni kategorizatsiya qiling, oila a'zolarini taklif qiling va istalgan joydan kirish huquqiga ega bo'ling. Zamonaviy, xavfsiz va ishlatish oson.",
-            "cta_start": "Boshlash",
-            "cta_register": "Hisob yaratish",
-            "stat_free": "Bepul",
-            "stat_access": "Kirish",
-            "free_badge": "Ochiq Manba",
-            "badge": "HomeInventory v2.0 keldi",
-            "cta_explore": "Xususiyatlarini o'rganing",
-            "cta_login": "Tizimga kirish",
-            "stat_members": "Ulashilgan uylar",
-            "stat_vault": "Shaxsiy Xavfsizlik Qutisi"
+        "title": "Uyda nima qayerda turganini biling.",
+        "lead": "Suratga oling va xonani tanlang. Drel kerak bo‘lsa, shunchaki qidirib toping.",
+        "start": "Hisob yaratish",
+        "search_label": "Namuna uydan qidirish",
+        "search_placeholder": "Sinab ko‘ring: buyum yoki xona",
+        "boxes": {
+            "title": "Qutini ochmasdan ichini ko‘ring.",
+            "text": "Unga yorliq yopishtiring va telefonda skanerlang. Quyidagilardan birini sinab ko‘ring.",
+            "scan": "Yorliqni skanerlash"
         },
-        "features": {
-            "title": "Nega <1>HomeInventory</1>?",
-            "subtitle": "Uy boshqaruvini soddalashtirish uchun barcha funksiyalar bitta platformada",
-            "items": {
-                "categorize": {
-                    "title": "Buyumlarni kategorizatsiya qilish",
-                    "desc": "Barcha buyumlarni xona va kategoriyaga ajrating, kerakli narsani soniyalarda toping."
-                },
-                "family": {
-                    "title": "Oila a'zolarini Uy Kaliti bilan taklif qiling",
-                    "desc": "O'ziga xos uy kalitingiz bilan oila a'zolarini taklif qiling, inventarni birgalikda boshqaring."
-                },
-                "access": {
-                    "title": "Har Qayerdan Kirish",
-                    "desc": "Uyda, ishda yoki ta'tilda - inventaringizga har qayerdan xavfsiz kirish."
-                },
-                "barcode": {
-                    "title": "Barkod bilan Tez Qo'shish",
-                    "desc": "Mahsulot barkodlarini skanerlash, ma'lumotlar avtomatik to'ldiriladi."
-                },
-                "security": {
-                    "title": "Xavfsiz va Maxfiy",
-                    "desc": "Ma'lumotlaringiz shifrlangan va KVKK ga mos infratuzilmada himoyalangan."
-                },
-                "backup": {
-                    "title": "Zaxira va Eksport",
-                    "desc": "Inventaringizni JSON formatida zaxiralang, istalgan vaqtda tiklang."
-                }
-            }
+        "loans": {
+            "title": "Kimda ekanini unutmang.",
+            "text": "Kim olgani va qachon qaytarishini yozib qo‘ying. Kuni o‘tsa, eslatma olasiz."
         },
-        "cta_bottom": {
-            "title": "Hozir Foydalanishni Boshlang!",
-            "description": "Bepul hisob yaratib, uy inventaringizni raqamlashtiring. Ro'yxatdan o'tish bir necha soniya davom etadi.",
-            "button": "Kirish"
+        "vault": {
+            "title": "Seyfingizni faqat o‘zingiz o‘qiy olasiz.",
+            "text": "U o‘z qurilmangizda shifrlanadi. Server faqat ma’nosiz belgilarni ko‘radi.",
+            "you": "Siz",
+            "server": "Server",
+            "passport": "Pasport raqami",
+            "door": "Eshik kodi",
+            "wifi": "Wi-Fi paroli"
         },
-        "footer": {
-            "desc": "Uy inventaringizni raqamlashtirish uchun oson va xavfsiz platforma.",
-            "links": "Tezkor Havolalar",
-            "contact": "Biz bilan Bog'laning",
-            "copyright": "© {{year}} {{brandName}}. Barcha huquqlar himoyalangan."
+        "own": {
+            "title": "O‘z kompyuteringizda ishlaydi.",
+            "text": "Yozuvlaringiz o‘zingizda qoladi. Bepul, ochiq kodli, obunasiz.",
+            "download": "Ilovani yuklab olish",
+            "server": "Server yoki NAS",
+            "source": "Manba kodi"
         },
-        "preview_privacy_notice": "Demo ko'rinishi: haqiqiy foydalanuvchi ma'lumotlari ko'rsatilmaydi.",
-        "sections": {
-            "capabilities": "MAHSULOT IMKONIYATLARI",
-            "capabilities_heading": "Yaxshi boshqariladigan uy uchun kerak bo'lgan hamma narsa.",
-            "security_eyebrow": "Korxona darajasidagi xavfsizlik",
-            "security_heading": "Shaxsiy hayoting maxfiy qoladi.",
-            "recovery_setup": "Tiklash kalitini sozlash",
-            "updated": "Oxirgi yangilanish 2 kun oldin",
-            "authenticator_required": "autentifikatsiya ilovasi talab qilinadi",
-            "about": "HAQIDA",
-            "workflow": "UY ISH JARAYONI",
-            "workflow_heading": "Uyingizda nima borligini boshqarishning tinchroq usuli.",
-            "ready": "BOSHLASHGA TAYYOR",
-            "ready_heading": "Tinchroq, yaxshiroq tashkil etilgan uy tizimini quring.",
-            "hero_vault_caption": "Shifrlangan va xavfsiz",
-            "security_status": "Faol"
-        },
-        "about": {
-            "headline": "Uy inventarizatsiyasini boshqarish uchun ochiq manbali, ko'p tilli, xavfsizlikka asoslangan tizim.",
-            "description": "HomeInventory faqat sayqallangan interfeys emas; bu kundalik foydalanish uchun mo'ljallangan amaliy tizim bo'lib, shtrix-kod va QR oqimlaridan tortib, ko'p uyda bo'lishish, qarzga olish, Shaxsiy Seyf va zaxira nusxalargacha bo'lgan tizim."
-        },
-        "homeinventory": {
-            "hero": {
-                "statement": "O'z mulkingizni biling. Uni hech qanday muammosiz toping.",
-                "statementAccent": "Uy uchun umumiy inventarizatsiya. Faqat siz uchun Shaxsiy Xavfsizlik Xonasi.",
-                "description": "Elementlar, kafolatlar, muhim hujjatlar va qarzlarni kuzatishni bir tinch joyda saqlang. Uyingizda nima borligini bir qarashda ko'ring.",
-                "primaryCta": "Bepul boshlang",
-                "secondaryCta": "Mahsulotni ko'ring",
-                "trustSignal": "Tavsiya etilgan oqim: hisob • bosh sahifa • xonalar va kategoriyalar • narsalar • zaxira",
-                "searchPlaceholder": "Element, xona yoki barkod bo'yicha qidiruv"
-            },
-            "heroInventoryRows": [
-                {
-                    "name": "Havo frayeri",
-                    "meta": "Oshxona peshtaxtasi • Kafolat 08/2028",
-                    "state": null
-                },
-                {
-                    "name": "Tornavida to'plami",
-                    "meta": "Saqlash shkafi • 14 ta qism",
-                    "state": "Qarzga olingan"
-                },
-                {
-                    "name": "Internet tarmog‘i birligi",
-                    "meta": "TV konsoli • Network node",
-                    "state": null
-                },
-                {
-                    "name": "Zaxira eshik kaliti",
-                    "meta": "Kirish tortmasi",
-                    "state": null
-                },
-                {
-                    "name": "Qozon kafolati PDF",
-                    "meta": "Hujjatlar • PDF ilova qilingan",
-                    "state": null
-                },
-                {
-                    "name": "HEPA filtri",
-                    "meta": "Bolalar xonasi • 11/2026 da almashtiriladi",
-                    "state": null
-                }
-            ],
-            "features": {
-                "eyebrow": "NIMA UCHUN HOMEINVENTORY",
-                "heading": "Nima egaligingizni bilish uy hayotini boshqarishni osonlashtiradi.",
-                "description": "Umumiy ro‘yxat kundalik inventarizatsiyani aniq tutadi, shunday bo‘lsa-da, Shaxsiy Xavfsiz Xona nozik yozuvlarni ko‘rinishdan chetda saqlaydi."
-            },
-            "productLanes": [
-                {
-                    "eyebrow": "Umumiy inventarizatsiya",
-                    "title": "Uyingizda nimalar borligini bir joyda aniq ko‘ring.",
-                    "description": "Buyumlarni xonaga qarab tartiblang, kafolatlar va eslatmalarni qo‘shing va kerakli narsangizni soniyalar ichida toping.",
-                    "signal": "Kundalik foydalanish",
-                    "metric": "Tez qidiruv",
-                    "note": "Xonalar • toifalar • kafolat eslatmalari"
-                },
-                {
-                    "eyebrow": "Qarz kuzatuvi",
-                    "title": "Har doim kimda nima borligini biling.",
-                    "description": "Qarzga olingan buyumlar yozuvda qoladi, shuning uchun hech narsa yo‘qolmaydi.",
-                    "signal": "Umumiy foydalanish",
-                    "metric": "Aniq tarix",
-                    "note": "Uy a'zolari • qarz olish tarixi • tozalovchi kuzatuvi"
-                },
-                {
-                    "eyebrow": "Shaxsiy Xavfsiz Saqlash",
-                    "title": "Pasportlar, hujjatlar va kodlar umumiy qidiruvdan tashqarida qoladi.",
-                    "description": "Sezgir yozuvlar faqat sizga ko‘rinadi va kundalik ro‘yxatdan alohida saqlanadi.",
-                    "signal": "Shaxsiy yozuvlar",
-                    "metric": "Ularni faqat siz ko‘ra olasiz",
-                    "note": "Hujjatlar • kirish kodlari • shaxsiy yozuvlar"
-                }
-            ],
-            "security": {
-                "eyebrow": "ISHONCH BILAN ISHLATING",
-                "heading": "Umumiy qidiruv hech qachon shaxsiy yozuvlarga yetib bormaydi.",
-                "description": "Shaxsiy Xona umumiy inventardan alohida turadi va qatlamli hisob xavfsizligi bilan himoyalanadi.",
-                "bullets": [
-                    "Sezgir maydonlar alohida ishlanadi va xavfsiz saqlanadi.",
-                    "Kirishni 2FA, zaxira kodlari va ishonchli qurilmalar bilan himoya qiling."
-                ]
-            },
-            "about": {
-                "eyebrow": "NAZORATDA SIZ BORASIZ",
-                "heading": "HomeInventory kundalik hayotda tinch, foydali va ishonchli bo‘lishi uchun mo‘ljallangan.",
-                "description": "Ustuvorlik sizga nima ga egaligingizni bilishga va to'g'ri ma'lumotni tezda topishga yordam berishdir. Texnik shaffoflik mavjud bo'lib qoladi, lekin u hikoyaga rahbarlik qilishi shart emas.",
-                "pills": [
-                    "Create account",
-                    "Umumiy uy-ro‘zg‘or ishlatish",
-                    "Tezkor qidiruv",
-                    "Shaxsiy Xavfsiz Sandiq"
-                ],
-                "strips": [
-                    {
-                        "title": "Create the first account",
-                        "description": "Hozircha hamma narsa bepul; siz barcha HomeInventory funksiyalaridan toʻlovsiz foydalanishingiz mumkin.",
-                        "number": "01"
-                    },
-                    {
-                        "title": "Umumiy uy-ro‘zg‘or oqimi",
-                        "description": "Oila a'zolari birgalikda bir xil uy-ro‘zg‘or inventarizatsiyasini ko‘rish va uni saqlashlari mumkin.",
-                        "number": "02"
-                    },
-                    {
-                        "title": "Hujjatlar va kafolatlar",
-                        "description": "Har bir elementga yuborilgan kvitansiyalar, kafolat tafsilotlari va xizmat yozuvlarini yaqin saqlang.",
-                        "number": "03"
-                    },
-                    {
-                        "title": "Shaxsiy yozuvlar alohida saqlanadi",
-                        "description": "Nozik ma'lumotlar umumiy ro'yxatdan tashqarida qoladi va faqat sizga ko'rinadi.",
-                        "number": "04"
-                    }
-                ],
-                "advanced": {
-                    "eyebrow": "Texnik tafsilotlar",
-                    "title": "Dizaynda shaffof, ort fonda sukut saqlaydi.",
-                    "description": "Asosiy sozlamaga qiziqqan har kim uchun, HomeInventory hali ham ochiq manba yadrosini, MIT litsenziyasini va o'zi-joylashtirish moslashuvchanligini qo'llab-quvvatlovchi tafsilot sifatida saqlaydi.",
-                    "link": "GitHub'da texnik tafsilotlarni ko'ring"
-                }
-            },
-            "cta": {
-                "eyebrow": "BUGUN BOSHLANG",
-                "heading": "Birinchi xonangizni yarating. Birinchi buyumingizni qo'shing.",
-                "description": "Boshlash bepul va uy tizimini yanada aniqroq qurish uchun bir necha sokin daqiqa kerak bo'ladi."
-            },
-            "security_panel": {
-                "eyebrow": "Cheklangan kirish",
-                "title": "Shaxsiy yozuvlar hech qachon umumiy ro'yxatda ko'rinmaydi",
-                "description": "Pasportlar, aktlar va kirish kodlari umumiy inventarizatsiyadan alohida qoladi. Xavf ombori ma'lumotlari shifrlangan holda saqlanadi.",
-                "vault_scope": "Xavf ombori doirasi",
-                "identity_docs": "Shaxsni tasdiqlovchi hujjatlar",
-                "identity_docs_meta": "Pasportlar, IDlar",
-                "property_records": "Mulk yozuvlari",
-                "property_records_meta": "Sertifikatlar, ijaralar",
-                "access_codes": "Kirish kodlari",
-                "access_codes_meta": "Parollar, PIN-kodlar"
-            }
+        "end": "Bitta xonadan boshlang.",
+        "demo": {
+            "drill": "Akkumulyatorli drel",
+            "camera": "Fotoapparat",
+            "plant": "Sansevieriya",
+            "headphones": "Quloqchin",
+            "kettle": "Choynak",
+            "guitar": "Akustik gitara",
+            "suitcase": "Chamadon",
+            "lamp": "Stol chirog‘i",
+            "radio": "Radio",
+            "books": "Pazandalik kitoblari",
+            "mug": "Krujka",
+            "bottle": "Zaytun moyi"
         }
     },
     "intro": {
@@ -1939,7 +1854,8 @@
         "local_not_found": "Omboringizda yo‘q",
         "local_not_found_msg": "Shtrix-kodni o‘zi ishlatilishi yoki onlayn mahsulot qidiruvini tanlashingiz mumkin.",
         "search_online": "Onlayn qidiruv",
-        "online_search_privacy": "Onlayn qidiruv ushbu shtrix-kod uchun ommaviy mahsulot ma'lumotlar bazalarini tekshiradi."
+        "online_search_privacy": "Onlayn qidiruv ushbu shtrix-kod uchun ommaviy mahsulot ma'lumotlar bazalarini tekshiradi.",
+        "torch": "Fonar"
     },
     "item_qr": {
         "hint_mobile": "📱 Ushbu QR kodni telefoningiz bilan skanerlash orqali mahsulotga tezda kirish mumkin",
@@ -2365,7 +2281,7 @@
                 "what": "Biz nimaga ishlov beramiz",
                 "why": "Nima uchun",
                 "sharing": "Ulashish",
-                "rights": "Biz qanday maʼlumotlarni yigʻamiz va qayta ishlaymiz"
+                "rights": "Huquqlar"
             },
             "section_titles": {
                 "what": "Biz qaysi ma’lumotlarni yig‘amiz va qay tarzda ishlaymiz",
@@ -2487,7 +2403,8 @@
         "joined": "Siz uyga qo'shildingiz",
         "invalid_key": "Noto'g'ri uy kaliti",
         "members_loaded": "Vakillar palatasi a'zolari to'ldirildi",
-        "key_copied": "Uy kaliti nusxa ko'chirildi"
+        "key_copied": "Uy kaliti nusxa ko'chirildi",
+        "unplaced": "Hali xonasi yo‘q"
     },
     "errors": {
         "generic": "Xato yuz berdi",
@@ -2667,7 +2584,8 @@
             "has_tasks": "{{count}} Vazifa",
             "new_item_warning_title": "Elementni saqlash kutmoqda",
             "new_item_warning_desc": "Texnik xizmat jadvalini qo'shish uchun avval ushbu elementni saqlashingiz kerak.",
-            "manage_desc": "Ushbu jihoz yoki element uchun texnik xizmat jadvallarini boshqarish."
+            "manage_desc": "Ushbu jihoz yoki element uchun texnik xizmat jadvallarini boshqarish.",
+            "frequency_hint": "Bir martalik ish uchun bo‘sh qoldiring"
         },
         "fields": {
             "task_name": "Vazifa nomi",
@@ -2687,7 +2605,8 @@
         },
         "detail_card_desc": "Ushbu element uchun rejalashtirilgan davriy yoki bir martalik texnik xizmatni kuzatish.",
         "no_tasks": "Ushbu elementga hech qanday texnik xizmat vazifalari tayinlanmagan.",
-        "confirm_delete": "Ushbu vazifa o‘chiriladi. Ishonchingiz komilmi?"
+        "confirm_delete": "Ushbu vazifa o‘chiriladi. Ishonchingiz komilmi?",
+        "group_planned": "Rejalashtirilgan"
     },
     "error_boundary": {
         "title": "Nimadir yangilanishi kerak",
@@ -2719,7 +2638,8 @@
             "box_updated": "Quti yangilandi",
             "box_archived": "Quti arxivlandi",
             "box_restored": "Quti tiklandi",
-            "box_deleted": "Quti o'chirildi"
+            "box_deleted": "Quti o'chirildi",
+            "item_restored": "Predmet qaytarildi"
         },
         "box": "Quti",
         "box_with_id": "Quti #{{id}}"
@@ -2767,7 +2687,9 @@
             "borrow_close_title": "Tez orada qarz qaytarish muddati kerak",
             "date_body": "{{item}}: {{date}}",
             "remaining_body": "{{item}}: {{count}} kun qoldi ({{date}})"
-        }
+        },
+        "group_urgent": "Shoshilinch",
+        "group_next": "Navbatda"
     },
     "service": {
         "title": "Xizmat va Kafolat Markazi",
@@ -3051,5 +2973,29 @@
             "unknown_origin": "Bu manzilda kirish kalitlari mavjud emas.",
             "unsupported_browser": "Bu brauzer kirish kalitlarini qo'llab-quvvatlamaydi."
         }
+    },
+    "home": {
+        "title": "Mening uyim",
+        "attention": "Ko‘zdan kechirish kerak",
+        "running_low": "Tugab borayotgan"
+    },
+    "palette": {
+        "title": "Qidirish",
+        "placeholder": "Buyum, xona yoki sahifa qidirish",
+        "recent": "Yaqinda qo‘shilganlar",
+        "show_all": "Barcha natijalarni ko‘rsatish",
+        "actions": "Amallar",
+        "add_named": "“{{name}}” qo‘shish",
+        "pages": "Sahifalar"
+    },
+    "offline": {
+        "title": "Aloqa yo‘q",
+        "body": "{{brandName}} serveringizga ulanib bo‘lmayapti. Aloqa tiklanganda o‘zi ochiladi."
+    },
+    "report": {
+        "title": "Qiymat hisoboti",
+        "covered": "Narxi bor predmetlar: {{priced}} / {{total}}",
+        "csv": "Jadval",
+        "unpriced": "Hali narxi yo'q"
     }
 }

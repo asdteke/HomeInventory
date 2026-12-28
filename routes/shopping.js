@@ -78,6 +78,9 @@ router.post('/', (req, res) => {
         let resolvedItemName = item_name;
         let linkedItemId = item_id || null;
 
+        if (linkedItemId && !['number', 'string'].includes(typeof linkedItemId)) {
+            return res.status(400).json({ error: 'Geçersiz eşya veya eşyaya erişim yetkiniz yok' });
+        }
         if (linkedItemId) {
             const item = db.prepare(`
                 SELECT id, name
@@ -92,7 +95,7 @@ router.post('/', (req, res) => {
             }
         }
 
-        if (!resolvedItemName || !resolvedItemName.trim()) {
+        if (typeof resolvedItemName !== 'string' || !resolvedItemName.trim()) {
             return res.status(400).json({ error: 'Ürün adı gerekli' });
         }
         if (resolvedItemName.length > 255) {

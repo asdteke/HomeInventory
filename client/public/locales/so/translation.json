@@ -83,7 +83,16 @@
             "box": "Sanduuq",
             "no_box": "Sanduuq ma jiro",
             "box_help": "U qoondee shaygan hal sanduuq. Marka la qoondeeyo, wuxuu raacaa goobta kaydsan ee sanduuqa.",
-            "box_location_title": "Goobta sanduuqa ayaa la isticmaali doonaa"
+            "box_location_title": "Goobta sanduuqa ayaa la isticmaali doonaa",
+            "error_date": "Taariikhda u qor maalin.bil.sanad.",
+            "error_price": "Qiimaha u qor tiro leh ugu badnaan laba jajab.",
+            "error_currency": "Qor koodhka lacagta.",
+            "error_warranty_start": "Geli taariikhda bilowga dammaanadda ama taariikhda qaansheegta.",
+            "error_warranty_duration": "Geli muddada dammaanadda.",
+            "date_format": "MM.BB.SSSS",
+            "pick_date": "ka dooro jadwalka taariikhda",
+            "invoice_warranty": "Qaansheegta iyo dammaanadda",
+            "file_limit": "PDF, sawir ama qoraal, ilaa 10 MB"
         },
         "messages": {
             "quick_add_success": "✓ \"{{barcode}}\" si degdeg ah ayaa loo daray - waad wax ka beddeli kartaa markii dambe",
@@ -149,6 +158,15 @@
             "upload_error": "Looma rakibi karin faylasha.",
             "delete_error": "Faylka lama tirtiri karo.",
             "delete_confirm": "Ma tirtirtaa faylkan?"
+        },
+        "quick": {
+            "title": "Ku dar degdeg ah",
+            "open": "Ma badan yihiin? Si degdeg ah ugu dar",
+            "placeholder": "Baytari x4",
+            "photos": "Sawirro",
+            "hint": "Waxaad dhejin kartaa liis dhan, ama dooran kartaa sawirro badan oo mid mid u magacaabi kartaa.",
+            "added": "La daray: {{count}}",
+            "failed": "Lama kaydin"
         }
     },
     "common": {
@@ -210,7 +228,9 @@
         "record_count": "{{count}} diiwaan",
         "copied": "Copied",
         "print_copy_link": "Copy link",
-        "print_launcher_hint": "No print dialog opened? The app window may not support printing. Copy this page link and open it in your browser to print or save as PDF."
+        "print_launcher_hint": "No print dialog opened? The app window may not support printing. Copy this page link and open it in your browser to print or save as PDF.",
+        "move": "Wareeji",
+        "undo": "Ka noqo"
     },
     "auth": {
         "login": {
@@ -490,11 +510,11 @@
             "contains_email": "Erayga sirta ah waa inuusan ku jirin macluumaadka email-kaaga"
         },
         "account_locked": "Isku dayo badan oo login ah ayaa fashilmay. Fadlan isku day mar kale {{minutes}} daqiiqo kadib.",
-        "password_guidance_v270": "Erayga sirta ah waa inuu ahaadaa ugu yaraan {{min}} xaraf dheer · 12+ ★"
+        "password_guidance_v270": "Ugu yaraan {{min}} xaraf. {{recommended}} ama ka badan ayaa lagula talinayaa; meelaha bannaan waa la oggol yahay."
     },
     "navigation": {
         "home": "Hoy",
-        "inventory": "Agabka",
+        "inventory": "Alaabta",
         "rooms": "Qolalka",
         "categories": "Qaybaha",
         "settings": "Dejimaha",
@@ -504,14 +524,14 @@
         "logout": "Ka bax",
         "menu": "Menyu",
         "personal_vault": "Keydka Shakhsi",
-        "borrow_requests": "Codsiyada Borrow",
+        "borrow_requests": "Amaahda",
         "scan_item_qr": "QR Shay",
         "logout_aria": "Ka bax akoonkaaga",
         "logout_title": "Ma ka baxaysaa?",
         "logout_description": "Waxaad dib loogu celin doonaa shaashada gelitaanka oo waxaad u baahan doontaa inaad mar kale gasho si aad u maamusho kaydka gurigaaga.",
         "logout_warning": "Tan isticmaal marka aad dhameyso ku shaqeynta qalab wadaag ama mid shaqsi ah.",
         "maintenance": "Jadwalka Dayactirka",
-        "shopping": "Liiska Waxyaabaha La Soo Iibsado",
+        "shopping": "Liiska Adeegga",
         "activity": "Dhaqdhaqaaq",
         "notifications": "Ogeysiis",
         "service": "Adeeg",
@@ -560,7 +580,7 @@
             "title": "Hoy",
             "description_ready": "Baadh alaabtaada, dib u eeg waxyaabihii dhawaan lagu daray, oo si dhakhso leh ugu gudub hawsha xigta.",
             "description_empty": "Bilow dhisidda rikoodh guri oo deggan oo la baari karo laga bilaabo hal meel oo cad.",
-            "loading_description": "Waxaan diyaarinayaa muuqaalka gurigaaga. Ku-darista ugu dambeysay iyo raadinta degdega ah ayaa soo bixi doona daqiiqad gudaheed."
+            "loading_description": "Waxaa la diyaarinayaa muuqaalka gurigaaga."
         },
         "top_bar": {
             "beta": "Beta",
@@ -649,7 +669,7 @@
             "expired_desc": "Waxaa jira {{count}} shay oo dhacay ee alaabtaada. Fadlan ka hubi amnigaaga.",
             "view_items": "Fiiri Shayada",
             "maintenance_title": "Hawlaha Dayactirka ee Laga Baahan Yahay!",
-            "maintenance_desc": "Waxaa jira {{count}} hawlo dayactir oo dib u dhacay. Samee dayactir si aad u kordhiso cimriga aaladahaaga.",
+            "maintenance_desc": "Hawlaha dib u dhacay: {{count}}.",
             "go_to_maintenance": "Tag Dayactirka",
             "low_stock_title": "Digniin Kayd Yaraan",
             "low_stock_desc": "{{count}} shay ayaa hoos uga dhacay xadkaaga ugu yar ee kaydka.",
@@ -871,7 +891,12 @@
             "skipped_boxes": "{{count}} sanduuq oo jira ayaa la dhaafay.",
             "preview_maintenance": "Hawlaha dayactirka",
             "skipped_maintenance": "{{count}} hawlood dayactir oo jira ayaa la dhaafay.",
-            "restored_maintenance": "{{count}} hawlood dayactir ayaa la soo celiyay."
+            "restored_maintenance": "{{count}} hawlood dayactir ayaa la soo celiyay.",
+            "restore_row": "Ka soo celi nuqul kayd ah",
+            "restore_row_detail": "Diiwaannada jira waa la hayaa, kuwa maqanna waa lagu darayaa.",
+            "choose_file": "Dooro fayl",
+            "open_log": "Eeg",
+            "unlock_failed": "Erayga sirta ah waa khalad, ama faylku wuu kharribmay."
         },
         "about": {
             "title": "Ku saabsan Codsiga",
@@ -980,7 +1005,8 @@
             "revoke_devices_desc": "Ka saar dhammaan aaladaha la xasuustay, waxayna u baahan doonaan 2FA marka xiga ee la galo",
             "devices_revoked": "{{count}} aalad(yo) lagu kalsoon yahay ayaa la saaray",
             "devices_error": "Ku guuldareystay in la xiro aaladaha",
-            "preparing_setup": "Diyaarinta qalabkaaga xaqiijinta..."
+            "preparing_setup": "Diyaarinta qalabkaaga xaqiijinta...",
+            "confirm_saved_first": "Xaqiiji inaad kaydisay koodhadhka ka hor intaadan xirin."
         },
         "danger_zone": {
             "title": "Akoon",
@@ -1003,7 +1029,8 @@
             "security": "Amniga",
             "data": "Xog",
             "preferences": "Doorashooyinka",
-            "about": "Ku saabsan"
+            "about": "Ku saabsan",
+            "borrow": "Codsiyada amaahda"
         },
         "workspace_section": {
             "eyebrow": "Akoonka iyo guryaha",
@@ -1077,6 +1104,11 @@
             "description": "Dib u eeg taariikhda la ilaaliyay ee isbeddelada alaabta, cusbooneysiinta kaydka, lifaaqyada, iyo falalka guud.",
             "encrypted_title": "Diiwaannada hawlaha waa la kaydiyaa si la ilaaliyo",
             "encrypted_body": "Hawlaha cusub iyo faahfaahinta waxaa lagu keydiyaa si sir ah gudaha xogta waxaana kaliya la furayaa fadhigaaga firfircoon."
+        },
+        "install": {
+            "title": "U rakib sidii app",
+            "apple": "Safari gudaheeda, taabo Share, kadibna Add to Home Screen.",
+            "action": "Rakib"
         }
     },
     "inventory": {
@@ -1241,7 +1273,20 @@
             "item_label": "Calaamadda Shayga"
         },
         "all_boxes": "Sanduuqyada oo dhan",
-        "box_filter_label": "Kala sifee sanduuqa"
+        "box_filter_label": "Kala sifee sanduuqa",
+        "show_results": "Tus {{count}} shay",
+        "trash": {
+            "title": "Dhawaan la tirtiray",
+            "empty": "Wax dhawaan la tirtiray ma jiraan",
+            "note": "Alaabtu waxay halkan joogtaa {{count}} maalmood, kadibna si joogto ah ayaa loo tirtiraa.",
+            "empty_action": "Tirtir dhammaan",
+            "restore": "Soo celi",
+            "restore_error": "Shayga lama soo celin karin",
+            "purge": "Si joogto ah u tirtir",
+            "purge_confirm": "Sawirrada iyo faylasha ku lifaaqan sidoo kale waa la tirtirayaa. Tan lagama noqon karo.",
+            "deleted_one": "{{name}} waa la tirtiray",
+            "deleted_many": "Alaabta la tirtiray: {{count}}"
+        }
     },
     "categories": {
         "title": "Qaybaha",
@@ -1291,7 +1336,29 @@
         "update_error": "Khalad cusbooneysiinta qaybta",
         "color_required": "Midabku waa inuu ahaadaa qaabka #RRGGBB",
         "empty_description": "Abuur dhowr qaybood si walxaha cusub ay u raacaan qaab isku mid ah oo ay u fududaato in dib loo eego.",
-        "empty_title": "Walxo ma jiraan weli"
+        "empty_title": "Walxo ma jiraan weli",
+        "icons": {
+            "general": "Guud",
+            "kitchen": "Jikada",
+            "electronics": "Elektaroonik",
+            "hobbies": "Hiwaayado",
+            "furniture": "Alaabta guriga",
+            "clothing": "Dharka",
+            "books": "Buugaag",
+            "tools": "Qalab",
+            "sports": "Isboorti",
+            "games": "Ciyaaro",
+            "music": "Muusik",
+            "garden": "Beerta",
+            "lighting": "Nalalka",
+            "appliances": "Qalabka korontada",
+            "cleaning": "Nadaafadda",
+            "repair": "Dayactirka",
+            "bags": "Boorsooyin",
+            "health": "Caafimaadka",
+            "kids": "Carruurta",
+            "gifts": "Hadiyado"
+        }
     },
     "rooms": {
         "title": "Qolalka",
@@ -1533,7 +1600,11 @@
             "format_hint": "HTML waa la taageeray. Tusaale ahaan: <b>bold</b>, <i>italic</i>, <a href=\"...\">link</a>",
             "from_label": "Diraha",
             "load_failed_title": "Qalabka iimaylka lama soo dejin karin",
-            "success_title": "Iimayl waa la diray"
+            "success_title": "Iimayl waa la diray",
+            "limit_label": "Xadka",
+            "recipient": "Qaataha",
+            "message_label": "Farriinta",
+            "limit_reached": "Xadka dirista waa la gaaray. Mar kale isku day daqiiqad kadib."
         },
         "overview": {
             "email_warning_title": "Dirista iimaylka lama habeeynin",
@@ -1542,7 +1613,7 @@
                 "activity_title": "Hawlaha maamulka ee dhowaan",
                 "governance_eyebrow": "Gelitaanka",
                 "governance_body": "Diirada saar cadaadiska kormeerka, kuraasta maamulka ee la ilaaliyay, iyo codsiyada gelitaanka qoyska adigoon ka bixin bogga.",
-                "footprint_eyebrow": "Agabka",
+                "footprint_eyebrow": "Alaabta",
                 "footprint_title": "Saameynta kaydka",
                 "footprint_body": "Aragti guud oo ku saabsan inta qaab-dhismeed iyo waxyaabo ka kooban oo hada ku jira badeecada.",
                 "activity_eyebrow": "Kormeer",
@@ -1592,6 +1663,24 @@
                 "system": "Caafimaadka nidaamka",
                 "system_body": "{{count}} saacadood oo shaqaynaya",
                 "storage_chip": "{{count}} MB oo la soo geliyey"
+            },
+            "tab": "Dulmar",
+            "facts": {
+                "new_today": "Maanta cusub",
+                "new_week": "Cusub 7-dii maalmood ee u dambeeyay",
+                "locked": "Gelitaanka waa xiran yahay",
+                "memberships": "Xubinnimooyin",
+                "join_requests": "Codsiyada ku biirista ee sugaya",
+                "shared": "La wadaago",
+                "private": "Gaar ah",
+                "lent": "Amaah ku maqan",
+                "server": "Server-ka",
+                "memory": "Isticmaalka xusuusta",
+                "uptime": "Waqtiga shaqada",
+                "hours": "{{value}} saacadood",
+                "uploads": "Faylasha la soo geliyay",
+                "email_ready": "Diyaar",
+                "email_missing": "Lama dejin"
             }
         },
         "meta": {
@@ -1624,226 +1713,52 @@
     },
     "landing": {
         "nav": {
-            "login": "Gal",
-            "features": "Astaamaha",
-            "security": "Amniga",
-            "details": "Faahfaahinta"
+            "login": "Gal"
         },
-        "hero": {
-            "title_1": "Maamul Wax Walba",
-            "title_2": "Gurigaaga!",
-            "description": "Ka dhig liiska gurigaaga mid dijitaal ah. Qaybi alaabta, casuumo qoyska, oo ka gal meel kasta. Casri ah, ammaan ah, oo fudud in la isticmaalo.",
-            "cta_start": "Bilow Hadda",
-            "cta_register": "Abuur Akoon",
-            "stat_free": "Bilaash",
-            "stat_access": "Gal",
-            "free_badge": "Il Furan",
-            "badge": "HomeInventory v2.0 waa halkan",
-            "cta_explore": "Sahminta Astaamaha",
-            "cta_login": "Gal",
-            "stat_members": "Guryaha La Wadaago",
-            "stat_vault": "Qolka Gaarka ah"
+        "title": "Ogow meesha wax walba oo gurigaaga yaalla ay ku jiraan.",
+        "lead": "Sawir ka qaad oo dooro qol. Markaad u baahato dalooliyaha, kaliya raadi.",
+        "start": "Samee akoon",
+        "search_label": "Ka raadi guriga tusaalaha ah",
+        "search_placeholder": "Tijaabi: shay ama qol",
+        "boxes": {
+            "title": "Arag waxa sanduuqa ku jira adigoon furin.",
+            "text": "Ku dheji summad oo ku iskaan garee taleefankaaga. Mid ka mid ah kuwan tijaabi.",
+            "scan": "Iskaan garee summadda"
         },
-        "features": {
-            "title": "Maxay tahay sababta <1>HomeInventory</1>?",
-            "subtitle": "Dhamaan astaamaha si ay u fududeeyaan maareynta guriga hal madal gudaheeda",
-            "items": {
-                "categorize": {
-                    "title": "Qaybi Alaabta",
-                    "desc": "Qaabee dhammaan alaabta iyadoo loo eegayo qolalka iyo qaybaha, hel waxa aad u baahan tahay ilbiriqsiyo gudaheed."
-                },
-                "family": {
-                    "title": "Casuumo Qoyska oo leh Furaha Guriga",
-                    "desc": "Ku casuum xubnaha qoyska adiga oo adeegsanaya furahaaga guriga ee gaarka ah, isla maaree agabka."
-                },
-                "access": {
-                    "title": "Helitaanka Meel Kasta",
-                    "desc": "Guriga, shaqada, ama fasaxa - si ammaan ah u hel agabkaaga meel kasta."
-                },
-                "barcode": {
-                    "title": "Ku Dar Si Degdeg ah Barcode",
-                    "desc": "Scanner xudduudaha badeecada, faahfaahin si toos ah ayaa loo buuxiyaa."
-                },
-                "security": {
-                    "title": "Ammaan iyo Asturan",
-                    "desc": "Xogtaada waa la siray oo waa la ilaaliyaa iyadoo la adeegsanayo kaabayaasha u hoggaansama KVKK."
-                },
-                "backup": {
-                    "title": "Gurmad & Dhoofin",
-                    "desc": "Gurmad agabkaaga qaab JSON ah, dib u soo celi goorta aad rabto."
-                }
-            }
+        "loans": {
+            "title": "Xusuusnow cidda haysata.",
+            "text": "Qor qofka amaahday iyo goorta la soo celinayo. Waxaad heli doontaa xusuusin marka maalintu dhaafto."
         },
-        "cta_bottom": {
-            "title": "Bilaaw Isticmaalka Hadda!",
-            "description": "Abuur akoon bilaash ah oo dijitaali guri agabkaaga. Diiwaangelintu waxay qaadataa kaliya dhowr ilbiriqsi.",
-            "button": "Gal"
+        "vault": {
+            "title": "Adiga kaliya ayaa akhrin kara keydkaaga sirta ah.",
+            "text": "Waxaa lagu sir geliyaa qalabkaaga. Server-ku waxa kaliya ee uu arko waa xarfo aan macno lahayn.",
+            "you": "Adiga",
+            "server": "Server-ka",
+            "passport": "Lambarka baasaboorka",
+            "door": "Koodhka albaabka",
+            "wifi": "Erayga sirta ah ee Wi-Fi"
         },
-        "footer": {
-            "desc": "Madal sahlan oo ammaan ah si aad u dijitaali guri agabkaaga.",
-            "links": "Isku Xir Degdeg ah",
-            "contact": "Nala Soo Xiriir",
-            "copyright": "© {{year}} {{brandName}}. Dhammaan xuquuqda waa la ilaaliyaa."
+        "own": {
+            "title": "Wuxuu ku shaqeeyaa kombiyuutarkaaga.",
+            "text": "Diiwaannadaadu adigay kula joogaan. Bilaash, il furan, rukumo ma leh.",
+            "download": "Soo deji app-ka",
+            "server": "Server ama NAS",
+            "source": "Koodhka isha"
         },
-        "preview_privacy_notice": "Arag demo: ma jiro xog isticmaale dhab ah oo la soo bandhigay.",
-        "sections": {
-            "capabilities": "AWOODAHA ALAABTA",
-            "capabilities_heading": "Wax walba oo aad u baahan tahay guri si wanaagsan loo maamulo.",
-            "security_eyebrow": "Amniga heerka shirkadeed",
-            "security_heading": "Noloshaada gaarka ah waa mid gaar ah.",
-            "recovery_setup": "Dejinta Furaha Soo Kabashada",
-            "updated": "La cusbooneysiiyay ugu dambeysay 2 maalmood ka hor",
-            "authenticator_required": "Waxay u baahan tahay app-ka Authenticator",
-            "about": "KU SAABSAN",
-            "workflow": "HABKA GURIGA",
-            "workflow_heading": "Hab deggan oo lagu maareeyo waxa gurigaaga ku jiro.",
-            "ready": "DIYAAR U AH IN LA BILAABO",
-            "ready_heading": "Dhis nidaam guri oo deggan oo si fiican loo habeeyay.",
-            "hero_vault_caption": "Sir iyo ammaan",
-            "security_status": "Firfircoon"
-        },
-        "about": {
-            "headline": "Nidaam furan, luqado badan, amniga koowaad si loo maareeyo kaydka gurigaaga.",
-            "description": "HomeInventory ma aha oo kaliya interface la hagaajiyay; waa nidaam wax ku ool ah oo loogu talagalay isticmaalka maalinlaha ah, laga bilaabo barcode iyo QR flows ilaa wadaagga guryo badan, amaahdo, Personal Vault, iyo kaydinta."
-        },
-        "homeinventory": {
-            "hero": {
-                "statement": "Ogow waxa aad leedahay. Ka hel adoon dhib lahayn.",
-                "statementAccent": "Kaydka wadaagga ah ee guriga. Qolka Gaarka ah kaliya adiga.",
-                "description": "Kaydi alaabada, damaanadaha, dukumentiyada muhiimka ah, iyo raadraaca amaahda meel deggan keliya. Arag waxa gurigaaga ku jira hal eegis.",
-                "primaryCta": "Bilaab Bilaash",
-                "secondaryCta": "Eeg Alaabta",
-                "trustSignal": "Socodka la soo jeediyay: akoon • bogga hore • qolalka iyo qaybaha • alaabta • kayd",
-                "searchPlaceholder": "Baadh shay, qol, ama koodhka barcode"
-            },
-            "heroInventoryRows": [
-                {
-                    "name": "Foorno hawada",
-                    "meta": "Kaantaroolka jikada • Damaanad 08/2028",
-                    "state": null
-                },
-                {
-                    "name": "Setka boolal",
-                    "meta": "Kabadhka kaydinta • 14 qaybood",
-                    "state": "La amaahday"
-                },
-                {
-                    "name": "Unug mesh",
-                    "meta": "Khaanadda TV-ga • Network node",
-                    "state": null
-                },
-                {
-                    "name": "Furaha albaabka kaydka",
-                    "meta": "Sanduuqa gelitaanka",
-                    "state": null
-                },
-                {
-                    "name": "Buugga dammaanadda foornada PDF",
-                    "meta": "Dukumiintiyada • PDF ku lifaaqan",
-                    "state": null
-                },
-                {
-                    "name": "Shaandhada HEPA",
-                    "meta": "Qolka carruurta • Bedel 11/2026",
-                    "state": null
-                }
-            ],
-            "features": {
-                "eyebrow": "MAXAY HOMEINVENTORY",
-                "heading": "Ogaanshaha waxa aad leedahay ayaa ka dhigaya nolosha guriga mid fudud in la maareeyo.",
-                "description": "Liiska wadaagga ah wuxuu caddeeyaa alaabta maalinlaha ah, halka Sanduuqa Shakhsiyeed uu ka ilaaliyo diiwaanka xasaasiga ah indhaha."
-            },
-            "productLanes": [
-                {
-                    "eyebrow": "Alaabta wadaagga ah",
-                    "title": "Arag waxa gurigaaga ku jira hal meel oo cad.",
-                    "description": "Qaybi alaabta iyadoo loo eegayo qolalka, ku lifaaq dammaanad iyo qoraalo, oo hel waxa aad u baahan tahay ilbiriqsiyo gudaheed.",
-                    "signal": "Isticmaalka maalinlaha ah",
-                    "metric": "Raadinta degdega ah",
-                    "note": "Qolalka • qaybaha • qoraalada dammaanadda"
-                },
-                {
-                    "eyebrow": "Raad-raaca amaahda",
-                    "title": "Had iyo jeer ogow yaa guriga wax haysta.",
-                    "description": "Alaabta la amaahday waxay ku jirtaa diiwaanka, si aysan waxba u lumin.",
-                    "signal": "Isticmaalka wadajirka ah",
-                    "metric": "Taariikh cad",
-                    "note": "Xubnaha qoyska • taariikhda amaahda • la socodka nadaafadda"
-                },
-                {
-                    "eyebrow": "Sanduuqa Shaqsiga",
-                    "title": "Baasaboorrada, waraaqaha lahaanshaha, iyo koodhadhku kama muuqdaan raadinta la wadaago.",
-                    "description": "Diiwaannada xasaasiga ah waxay u muuqdaan adiga kaliya waxayna ka madax bannaan yihiin liiska maalinlaha ah.",
-                    "signal": "Diiwaannada Gaarka ah",
-                    "metric": "Adiga kaliya ayaad arki kartaa",
-                    "note": "Dukumentiyo • koodhadh marin • qoraallo shaqsiyeed"
-                }
-            ],
-            "security": {
-                "eyebrow": "KU ISTICMAAL KALIYA KALSOONI",
-                "heading": "Raadinta la wadaago marnaba kama gaarto diiwaannada gaarka ah.",
-                "description": "Qolka Gaarka ah wuxuu ka madax bannaan yahay liiska la wadaago wuxuuna ku leeyahay ilaalin lakabyo amniga xisaabta ah.",
-                "bullets": [
-                    "Goobaha xasaasiga ah waxaa si gaar ah loo maamulaa waxaana si ammaan ah loo kaydiyaa.",
-                    "Ilaali marin u helidda adoo adeegsanaya 2FA, koodhadh keyd ah, iyo qalab lagu kalsoon yahay."
-                ]
-            },
-            "about": {
-                "eyebrow": "ADIGA AAD BAY U MAAMULAYSAA",
-                "heading": "HomeInventory waxaa loogu talagalay in ay dareemo deggan, waxtar leh, oo lagu kalsoonaan karo nolosha maalinlaha ah.",
-                "description": "Mudnaanta waa in lagaa caawiyo inaad ogaato waxa aad leedahay iyo inaad si dhakhso leh u hesho macluumaadka saxda ah. Hufnaanta farsamada waa la heli karaa, laakiin looma baahna inay wadato sheekada.",
-                "pills": [
-                    "Create account",
-                    "Isticmaalka guriga wadaagga ah",
-                    "Raadinta degdegga ah",
-                    "Qafiska Shakhsiyeed"
-                ],
-                "strips": [
-                    {
-                        "title": "Create the first account",
-                        "description": "Hadda wax walba waa bilaash; waxaad isticmaali kartaa dhammaan astaamaha HomeInventory adoon wax lacag ah bixin.",
-                        "number": "01"
-                    },
-                    {
-                        "title": "Socodka guriga wadaagga ah",
-                        "description": "Xubnaha qoyska waxay si wadajir ah u daawan karaan oo u ilaalin karaan isla agabka guriga.",
-                        "number": "02"
-                    },
-                    {
-                        "title": "Dukumentiyada iyo dammaanadaha",
-                        "description": "Ku hay rasiidhada, faahfaahinta dammaanadda, iyo qoraallada adeegga shaqsi kasta agtiisa.",
-                        "number": "03"
-                    },
-                    {
-                        "title": "Diiwaannada gaarka ah waxay ahaanayaan kuwo gooni ah",
-                        "description": "Macluumaadka xasaasiga ah wuxuu ka baxaa liiska la wadaago wuxuuna ku muuqdaa kaliya adiga.",
-                        "number": "04"
-                    }
-                ],
-                "advanced": {
-                    "eyebrow": "Faahfaahinta farsamada",
-                    "title": "Si hufan loo nashqadeeyay, si aamusan ugu jira gadaal.",
-                    "description": "Qof kasta oo daneeya qaabka hoose, HomeInventory weli waxay haynaysaa qalbigeeda il-furan, ruqsadda MIT, iyo dabacsanaanta martigelinta nafta sidii faahfaahinta taageerada.",
-                    "link": "Eeg faahfaahinta farsamada ee GitHub"
-                }
-            },
-            "cta": {
-                "eyebrow": "BILAAB MAANTA",
-                "heading": "Samee qolkaaga ugu horreeya. Kudar shaygaaga ugu horreeya.",
-                "description": "Bilowgu waa bilaash, waxaana kaliya qaadanaysa dhowr daqiiqo oo deggan si loo dhiso nidaam guri oo cad."
-            },
-            "security_panel": {
-                "eyebrow": "Gelitaan xadidan",
-                "title": "Diiwaannada gaar ahaaneed waligeed kama muuqdaan liiska la wadaago",
-                "description": "Baasaboorrada, waraaqaha lahaanshaha, iyo koodhadhka gelitaanka waxay ka madax banaan yihiin kaydka la wadaago. Xogta qufulka waa la siray.",
-                "vault_scope": "Baaxadda qufulka",
-                "identity_docs": "Dukumentiyada aqoonsiga",
-                "identity_docs_meta": "Baasaboorrada, Aqoonsiyada",
-                "property_records": "Diiwaanka hantida",
-                "property_records_meta": "Dastuurro, kiraynta",
-                "access_codes": "Koodhadhka gelitaanka",
-                "access_codes_meta": "Furayaasha sirta ah, PIN-yada"
-            }
+        "end": "Ku billow hal qol.",
+        "demo": {
+            "drill": "Dalooliye aan silig lahayn",
+            "camera": "Kaamiro",
+            "plant": "Geedka sansevieria",
+            "headphones": "Samaacadaha madaxa",
+            "kettle": "Kirli",
+            "guitar": "Kataarad akustik ah",
+            "suitcase": "Shandad safar",
+            "lamp": "Nalka miiska",
+            "radio": "Raadiye",
+            "books": "Buugaagta cunto karinta",
+            "mug": "Koob",
+            "bottle": "Saliid saytuun"
         }
     },
     "intro": {
@@ -1939,7 +1854,8 @@
         "local_not_found": "Kuma jiro alaabtaada",
         "local_not_found_msg": "Waxaad isticmaali kartaa barcode-ka sida uu yahay ama dooran kartaa raadinta alaabta khadka tooska ah.",
         "search_online": "Ka raadi onlayn",
-        "online_search_privacy": "Raadinta onlaynka ah waxay hubin doontaa xogta macluumaadka alaabta dadweynaha ee barcode-kan."
+        "online_search_privacy": "Raadinta onlaynka ah waxay hubin doontaa xogta macluumaadka alaabta dadweynaha ee barcode-kan.",
+        "torch": "Toosh"
     },
     "item_qr": {
         "hint_mobile": "📱 Ka sawir koodhkan QR taleefankaaga si aad u gasho sheyga si dhakhso leh",
@@ -2353,7 +2269,7 @@
         "privacy_description": "Ogeysiiska qarsoodiga ah ee rakiban {{brandName}} wuxuu sharxayaa xogta la farsameeyay, sida loo ururiyo, sida loo wadaago ama loo wareejiyo, iyo waxa xuquuqaha iyo dariiqooyinka cabashada lagu dabaqi karo.",
         "privacy_support_label": "Codsiyada asturnaanta, dalabyada xuquuqda, iyo weydiimaha la xiriira cabashada ku saabsan rakibiddan:",
         "privacy_summary": {
-            "title": "**Waxa aanu farsamaynno:** Waxaanu farsamaynnaa akoonnada, adeegga, ammaanka farsamada, iyo xogta bixiyaha ikhtiyaarka ah ee loo baahan yahay si loo socodsiiyo akoonkaaga iyo codsiga.",
+            "title": "Ficil ahaan",
             "description": "**Sababta:** Xogta waxaa loo isticmaalaa xaqiijinta, amniga fadhiga, socodka shaqada, kaydinta, iyo astaamaha Vault Personal.",
             "items": {
                 "what": "** Wadaagista iyo kaydinta:** Ma iibino xogta shakhsi ahaaneed. Waxaa lagu hayaa kaabayaasha loo doortay rakibaaddan; Haddii aad doorato Saxiix-gelinta Google ama raadinta barcode, xog xaddidan ayaa lala wadaagayaa bixiyaha la doortay si loo dhamaystiro sifadaas, hawl-wadeennadu waa inuu daaha ka qaadaa dalalka iyo ilaalinta halka loo baahdo.",
@@ -2371,7 +2287,7 @@
                 "what": "Xogta aanu ururinayno oo aanu habaynayna",
                 "why": "Sababta aan u ka shaqeyno",
                 "sharing": "Kaydinta iyo gudbinta",
-                "rights": "Su'aalaha ku saabsan shuruudaha lagu dabaqi karo rakibaaddan:"
+                "rights": "Xuquuqahaaga"
             }
         },
         "terms_description": "Shuruudaha rakibiddan {{brandName}} waxay sharxayaan isticmaalka la oggol yahay, mas'uuliyadahaaga amniga, iyo cawaaqibta ka dhalan karta tirtirida akoonka si cad, oo si fudud loo akhriyi karo.",
@@ -2487,7 +2403,8 @@
         "joined": "Waxaad ku biirtay guriga",
         "invalid_key": "Furaha guriga ee aan saxda ahayn",
         "members_loaded": "Xubnaha Golaha Wakiilada ayaa la buuxiyay",
-        "key_copied": "Furaha guriga ayaa la nuqulay"
+        "key_copied": "Furaha guriga ayaa la nuqulay",
+        "unplaced": "Weli qol ma laha"
     },
     "errors": {
         "generic": "Khalad ayaa dhacay",
@@ -2667,7 +2584,8 @@
             "has_tasks": "{{count}} Shaqo",
             "new_item_warning_title": "Shayga Keydinta Sugaysa",
             "new_item_warning_desc": "Waa inaad marka hore kaydisaa shaygan si aad jadwal dayactir ugu darto.",
-            "manage_desc": "Maamul jadwalka dayactirka qalabkan ama shaygan."
+            "manage_desc": "Maamul jadwalka dayactirka qalabkan ama shaygan.",
+            "frequency_hint": "Bannaan u daa hawsha hal mar ah"
         },
         "fields": {
             "task_name": "Magaca Hawsha",
@@ -2687,7 +2605,8 @@
         },
         "detail_card_desc": "Raad-raaca dayactirka joogtada ah ama hal mar ah ee shaygan loogu talagalay.",
         "no_tasks": "Ma jiraan hawlo dayactir ah oo shaygan loo qoondeeyay.",
-        "confirm_delete": "Hawlgan waa la tirtiri doonaa. Ma hubtaa?"
+        "confirm_delete": "Hawlgan waa la tirtiri doonaa. Ma hubtaa?",
+        "group_planned": "La qorsheeyay"
     },
     "error_boundary": {
         "title": "Wax u baahan in la cusbooneysiiyo",
@@ -2719,7 +2638,8 @@
             "box_updated": "Sanduuqa la cusbooneysiiyay",
             "box_archived": "Sanduuqa la kaydiyay",
             "box_restored": "Sanduuqa la soo celiyay",
-            "box_deleted": "Sanduuqa la tirtiray"
+            "box_deleted": "Sanduuqa la tirtiray",
+            "item_restored": "Shaygii waa la soo celiyay"
         },
         "box": "Sanduuq",
         "box_with_id": "Sanduuqa #{{id}}"
@@ -2767,7 +2687,9 @@
             "borrow_close_title": "Amaah celin waa dhici doona dhowaan",
             "date_body": "{{item}}: {{date}}",
             "remaining_body": "{{item}}: {{count}} maalmood ayaa haray ({{date}})"
-        }
+        },
+        "group_urgent": "Degdeg",
+        "group_next": "Kuwa xiga"
     },
     "service": {
         "title": "Xarunta Adeegga iyo Damaanada",
@@ -3051,5 +2973,29 @@
             "unknown_origin": "Passkey-yadu kama heli karaan cinwaankan.",
             "unsupported_browser": "Browser-kani ma taageero passkey-yada."
         }
+    },
+    "home": {
+        "title": "Gurigayga",
+        "attention": "U baahan fiirin",
+        "running_low": "Sii dhammaanaya"
+    },
+    "palette": {
+        "title": "Raadi",
+        "placeholder": "Raadi alaab, qolal ama bogag",
+        "recent": "Dhowaan lagu daray",
+        "show_all": "Tus dhammaan natiijooyinka",
+        "actions": "Ficillada",
+        "add_named": "Ku dar “{{name}}”",
+        "pages": "Bogagga"
+    },
+    "offline": {
+        "title": "Xiriir ma jiro",
+        "body": "Server-kaaga {{brandName}} lama gaari karo. Keligiis ayuu furmi doonaa marka xiriirku soo laabto."
+    },
+    "report": {
+        "title": "Warbixinta qiimaha",
+        "covered": "Alaabta qiimaha leh: {{priced}} / {{total}}",
+        "csv": "Xaashi xisaabeed",
+        "unpriced": "Weli qiimo ma leh"
     }
 }

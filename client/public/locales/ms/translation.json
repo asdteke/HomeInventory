@@ -83,7 +83,16 @@
             "box": "Kotak",
             "no_box": "Tiada kotak",
             "box_help": "Tetapkan item ini kepada satu kotak. Semasa ditetapkan, ia mengikuti lokasi tersimpan kotak.",
-            "box_location_title": "Lokasi kotak akan digunakan"
+            "box_location_title": "Lokasi kotak akan digunakan",
+            "error_date": "Tulis tarikh sebagai hari.bulan.tahun.",
+            "error_price": "Tulis harga sebagai nombor dengan paling banyak dua tempat perpuluhan.",
+            "error_currency": "Tulis kod mata wang.",
+            "error_warranty_start": "Masukkan tarikh mula waranti atau tarikh invois.",
+            "error_warranty_duration": "Masukkan tempoh waranti.",
+            "date_format": "HH.BB.TTTT",
+            "pick_date": "pilih dari kalendar",
+            "invoice_warranty": "Invois dan waranti",
+            "file_limit": "PDF, imej atau teks, sehingga 10 MB"
         },
         "messages": {
             "quick_add_success": "✓ \"{{barcode}}\" ditambah dengan cepat - anda boleh edit kemudian",
@@ -149,6 +158,15 @@
             "upload_error": "Fail tidak dapat dimuat naik.",
             "delete_error": "Fail tidak dapat dipadam.",
             "delete_confirm": "Padam fail ini?"
+        },
+        "quick": {
+            "title": "Tambah pantas",
+            "open": "Banyak item? Guna tambah pantas",
+            "placeholder": "Bateri x4",
+            "photos": "Foto",
+            "hint": "Anda boleh menampal satu senarai penuh, atau memilih banyak foto dan menamakannya satu persatu.",
+            "added": "Ditambah: {{count}}",
+            "failed": "Tidak disimpan"
         }
     },
     "common": {
@@ -210,7 +228,9 @@
         "record_count": "{{count}} rekod",
         "copied": "Copied",
         "print_copy_link": "Copy link",
-        "print_launcher_hint": "No print dialog opened? The app window may not support printing. Copy this page link and open it in your browser to print or save as PDF."
+        "print_launcher_hint": "No print dialog opened? The app window may not support printing. Copy this page link and open it in your browser to print or save as PDF.",
+        "move": "Alih",
+        "undo": "Buat asal"
     },
     "auth": {
         "login": {
@@ -490,7 +510,7 @@
             "contains_email": "Kata laluan tidak boleh mengandungi maklumat e-mel anda"
         },
         "account_locked": "Terlalu banyak percubaan log masuk gagal. Sila cuba lagi dalam {{minutes}} minit.",
-        "password_guidance_v270": "Kata laluan mestilah sekurang-kurangnya {{min}} aksara · 12+ ★"
+        "password_guidance_v270": "Sekurang-kurangnya {{min}} aksara. Disyorkan {{recommended}} atau lebih; ruang dibenarkan."
     },
     "navigation": {
         "home": "Laman Utama",
@@ -560,7 +580,7 @@
             "title": "Laman Utama",
             "description_ready": "Cari inventori anda, semak penambahan terkini, dan bergerak dengan cepat ke tugas seterusnya.",
             "description_empty": "Mulakan membina rekod rumah yang tenang dan boleh dicari dari satu titik permulaan yang jelas.",
-            "loading_description": "Menyediakan paparan rumah anda. Penambahan terkini dan carian pantas akan muncul sebentar lagi."
+            "loading_description": "Menyediakan paparan rumah anda."
         },
         "top_bar": {
             "beta": "Beta",
@@ -646,10 +666,10 @@
         "search_item": "Cari Item",
         "alerts": {
             "expired_title": "Item Telah Luput!",
-            "expired_desc": "Terdapat {{count}} item yang telah luput dalam inventori anda. Sila periksa mereka demi keselamatan anda.",
+            "expired_desc": "Barang tamat tempoh: {{count}}.",
             "view_items": "Lihat Item",
             "maintenance_title": "Tugas Penyelenggaraan Tertunggak!",
-            "maintenance_desc": "Terdapat {{count}} tugas penyelenggaraan tertunggak. Lakukan penyelenggaraan untuk memanjangkan jangka hayat peralatan anda.",
+            "maintenance_desc": "Tugas tertunggak: {{count}}.",
             "go_to_maintenance": "Pergi ke Penyelenggaraan",
             "low_stock_title": "Amaran Stok Rendah",
             "low_stock_desc": "{{count}} item telah jatuh di bawah had stok minimum anda.",
@@ -871,7 +891,12 @@
             "skipped_boxes": "{{count}} kotak sedia ada diabaikan.",
             "preview_maintenance": "Tugasan penyelenggaraan",
             "skipped_maintenance": "{{count}} tugasan penyelenggaraan sedia ada diabaikan.",
-            "restored_maintenance": "{{count}} tugasan penyelenggaraan dipulihkan."
+            "restored_maintenance": "{{count}} tugasan penyelenggaraan dipulihkan.",
+            "restore_row": "Pulihkan daripada sandaran",
+            "restore_row_detail": "Rekod sedia ada dikekalkan, yang tiada ditambah.",
+            "choose_file": "Pilih fail",
+            "open_log": "Lihat",
+            "unlock_failed": "Frasa laluan salah, atau fail rosak."
         },
         "about": {
             "title": "Mengenai Aplikasi",
@@ -980,7 +1005,8 @@
             "revoke_devices_desc": "Buang semua peranti yang diingati, memerlukan 2FA pada log masuk seterusnya",
             "devices_revoked": "{{count}} peranti dipercayai telah dibuang",
             "devices_error": "Gagal membatalkan peranti",
-            "preparing_setup": "Menyediakan persediaan pengesah anda..."
+            "preparing_setup": "Menyediakan persediaan pengesah anda...",
+            "confirm_saved_first": "Sahkan anda telah menyimpan kod sebelum menutup."
         },
         "danger_zone": {
             "title": "Akaun",
@@ -1003,7 +1029,8 @@
             "security": "Keselamatan",
             "data": "Data",
             "preferences": "Pilihan",
-            "about": "Mengenai"
+            "about": "Mengenai",
+            "borrow": "Permintaan pinjam"
         },
         "workspace_section": {
             "eyebrow": "Akaun dan rumah",
@@ -1077,6 +1104,11 @@
             "description": "Semak sejarah terlindung perubahan item, kemas kini stok, lampiran, dan tindakan pukal.",
             "encrypted_title": "Rekod aktiviti disimpan secara terlindung",
             "encrypted_body": "Tindakan dan butiran aktiviti baru disimpan secara terenkripsi dalam pangkalan data dan hanya didekripsi untuk sesi aktif anda."
+        },
+        "install": {
+            "title": "Pasang sebagai aplikasi",
+            "apple": "Dalam Safari, ketik Kongsi, kemudian Tambah ke Skrin Utama.",
+            "action": "Pasang"
         }
     },
     "inventory": {
@@ -1241,7 +1273,20 @@
             "item_label": "Label Item"
         },
         "all_boxes": "Semua kotak",
-        "box_filter_label": "Tapis mengikut kotak"
+        "box_filter_label": "Tapis mengikut kotak",
+        "show_results": "Tunjukkan {{count}} barang",
+        "trash": {
+            "title": "Baru dipadam",
+            "empty": "Tiada yang baru dipadam",
+            "note": "Item kekal di sini selama {{count}} hari, kemudian dipadam selamanya.",
+            "empty_action": "Padam semua",
+            "restore": "Pulihkan",
+            "restore_error": "Item tidak dapat dipulihkan",
+            "purge": "Padam selamanya",
+            "purge_confirm": "Foto dan fail lampiran turut dipadam. Ini tidak boleh dibuat asal.",
+            "deleted_one": "{{name}} dipadam",
+            "deleted_many": "Item dipadam: {{count}}"
+        }
     },
     "categories": {
         "title": "Kategori",
@@ -1286,12 +1331,34 @@
         "deleted": "Kategori dipadamkan",
         "not_found": "Kategori tidak dijumpai",
         "name_required": "Name required",
-        "load_error": "Error loading",
+        "load_error": "Gagal dimuatkan",
         "add_error": "Error adding",
         "update_error": "Error updating",
         "color_required": "Warna mesti dalam format #RRGGBB",
         "empty_description": "Buat beberapa kategori supaya item baru mengikuti struktur yang sama dan lebih mudah untuk diperiksa kemudian.",
-        "empty_title": "Tiada kategori lagi"
+        "empty_title": "Tiada kategori lagi",
+        "icons": {
+            "general": "Umum",
+            "kitchen": "Dapur",
+            "electronics": "Elektronik",
+            "hobbies": "Hobi",
+            "furniture": "Perabot",
+            "clothing": "Pakaian",
+            "books": "Buku",
+            "tools": "Alatan",
+            "sports": "Sukan",
+            "games": "Permainan",
+            "music": "Muzik",
+            "garden": "Taman",
+            "lighting": "Lampu",
+            "appliances": "Perkakas rumah",
+            "cleaning": "Pembersihan",
+            "repair": "Pembaikan",
+            "bags": "Beg",
+            "health": "Kesihatan",
+            "kids": "Kanak-kanak",
+            "gifts": "Hadiah"
+        }
     },
     "rooms": {
         "title": "Bilik",
@@ -1363,7 +1430,7 @@
         "deleted": "Bilik dipadamkan",
         "not_found": "Bilik tidak dijumpai",
         "name_required": "Name required",
-        "load_error": "Error loading",
+        "load_error": "Gagal dimuatkan",
         "add_error": "Error adding",
         "update_error": "Error updating",
         "empty_description": "Buat bilik seperti dapur, storan, atau garaj supaya lokasi item tetap konsisten dan lebih mudah dicari.",
@@ -1533,7 +1600,11 @@
             "format_hint": "HTML disokong. Contohnya: <b>tebal</b>, <i>condong</i>, <a href=\"...\">pautan</a>",
             "from_label": "Pengirim",
             "load_failed_title": "Alat e-mel tidak dapat dimuat",
-            "success_title": "E-mel dihantar"
+            "success_title": "E-mel dihantar",
+            "limit_label": "Had",
+            "recipient": "Penerima",
+            "message_label": "Mesej",
+            "limit_reached": "Had penghantaran dicapai. Cuba lagi dalam seminit."
         },
         "overview": {
             "email_warning_title": "Penghantaran emel belum dikonfigurasikan",
@@ -1592,6 +1663,24 @@
                 "system": "Kesihatan sistem",
                 "system_body": "{{count}} jam masa operasi",
                 "storage_chip": "{{count}} MB muat naik"
+            },
+            "tab": "Gambaran keseluruhan",
+            "facts": {
+                "new_today": "Baharu hari ini",
+                "new_week": "Baharu dalam 7 hari lepas",
+                "locked": "Log masuk dikunci",
+                "memberships": "Keahlian",
+                "join_requests": "Permintaan sertai menunggu",
+                "shared": "Dikongsi",
+                "private": "Peribadi",
+                "lent": "Dipinjamkan",
+                "server": "Pelayan",
+                "memory": "Penggunaan memori",
+                "uptime": "Masa beroperasi",
+                "hours": "{{value}} jam",
+                "uploads": "Muat naik",
+                "email_ready": "Sedia",
+                "email_missing": "Belum disediakan"
             }
         },
         "meta": {
@@ -1617,233 +1706,59 @@
         "attempts_reset": "Attempts reset",
         "stats_loaded": "Stats loaded",
         "logs_loaded": "Log dimuatkan",
-        "load_error": "Error loading",
+        "load_error": "Gagal dimuatkan",
         "action_error": "Action error",
         "load_failed_body": "Laluan admin terbuka, tetapi data tinjauan tidak tiba. Anda boleh mencuba semula tanpa meninggalkan halaman.",
         "load_failed_title": "Tinjauan admin tidak dapat dimuat"
     },
     "landing": {
         "nav": {
-            "login": "Log Masuk",
-            "features": "Ciri-ciri",
-            "security": "Keselamatan",
-            "details": "Butiran"
+            "login": "Log Masuk"
         },
-        "hero": {
-            "title_1": "Urus Segalanya",
-            "title_2": "Di Rumah Anda!",
-            "description": "Digitalisasi inventori rumah anda. Kategorikan barangan, jemput keluarga, dan akses dari mana-mana. Moden, selamat, dan mudah digunakan.",
-            "cta_start": "Mula",
-            "cta_register": "Cipta Akaun",
-            "stat_free": "Percuma",
-            "stat_access": "Akses",
-            "free_badge": "Sumber Terbuka",
-            "badge": "HomeInventori v2.0 ada di sini",
-            "cta_explore": "Terokai Ciri-ciri",
-            "cta_login": "Log masuk",
-            "stat_members": "Rumah dikongsi",
-            "stat_vault": "Peti Besi Peribadi"
+        "title": "Tahu di mana semua barang di rumah anda.",
+        "lead": "Ambil gambar dan pilih bilik. Bila perlukan gerudi, cari sahaja.",
+        "start": "Cipta akaun",
+        "search_label": "Cari di rumah contoh",
+        "search_placeholder": "Cuba: barang atau bilik",
+        "boxes": {
+            "title": "Lihat isi kotak tanpa membukanya.",
+            "text": "Lekatkan label dan imbas dengan telefon. Cuba salah satu daripada ini.",
+            "scan": "Imbas label"
         },
-        "features": {
-            "title": "Mengapa <1>HomeInventory</1>?",
-            "subtitle": "Semua ciri untuk mempermudah pengurusan rumah dalam satu platform",
-            "items": {
-                "categorize": {
-                    "title": "Kategorikan Barangan",
-                    "desc": "Susun semua barangan mengikut bilik dan kategori, cari apa yang anda perlukan dalam beberapa saat."
-                },
-                "family": {
-                    "title": "Jemput Keluarga dengan Kunci Rumah",
-                    "desc": "Jemput ahli keluarga dengan kunci rumah unik anda, urus inventori bersama."
-                },
-                "access": {
-                    "title": "Akses dari Mana-mana",
-                    "desc": "Di rumah, di tempat kerja, atau bercuti - akses inventori anda dengan selamat dari mana-mana."
-                },
-                "barcode": {
-                    "title": "Tambah Pantas dengan Kod Bar",
-                    "desc": "Imbas kod bar produk, butiran diisi secara automatik."
-                },
-                "security": {
-                    "title": "Selamat dan Peribadi",
-                    "desc": "Data anda disulitkan dan dilindungi dengan infrastruktur yang mematuhi KVKK."
-                },
-                "backup": {
-                    "title": "Sandaran & Eksport",
-                    "desc": "Sandarkan inventori anda dalam format JSON, pulihkan bila-bila masa anda mahu."
-                }
-            }
+        "loans": {
+            "title": "Ingat siapa yang memegangnya.",
+            "text": "Catat siapa peminjam dan bila perlu dipulangkan. Anda diingatkan jika tarikhnya berlalu."
         },
-        "cta_bottom": {
-            "title": "Mula Menggunakan Sekarang!",
-            "description": "Buat akaun percuma dan digitalkan inventori rumah anda. Pendaftaran hanya mengambil beberapa saat.",
-            "button": "Log Masuk"
+        "vault": {
+            "title": "Hanya anda boleh membaca peti anda.",
+            "text": "Ia disulitkan pada peranti anda sendiri. Pelayan hanya nampak aksara rawak.",
+            "you": "Anda",
+            "server": "Pelayan",
+            "passport": "Nombor pasport",
+            "door": "Kod pintu",
+            "wifi": "Kata laluan Wi-Fi"
         },
-        "footer": {
-            "desc": "Platform yang mudah dan selamat untuk mendigitalkan inventori rumah anda.",
-            "links": "Pautan Pantas",
-            "contact": "Hubungi Kami",
-            "copyright": "© {{year}} {{brandName}}. Semua hak terpelihara."
+        "own": {
+            "title": "Berjalan pada komputer anda sendiri.",
+            "text": "Rekod anda kekal dengan anda. Percuma, sumber terbuka, tanpa langganan.",
+            "download": "Muat turun aplikasi",
+            "server": "Pelayan atau NAS",
+            "source": "Kod sumber"
         },
-        "preview_privacy_notice": "Paparan demo: tiada data pengguna sebenar dipaparkan.",
-        "sections": {
-            "capabilities": "KEUPAYAAN PRODUK",
-            "capabilities_heading": "Semua yang anda perlukan untuk rumah yang diuruskan dengan baik.",
-            "security_eyebrow": "Keselamatan gred perusahaan",
-            "security_heading": "Kehidupan peribadi anda kekal peribadi.",
-            "recovery_setup": "Persediaan Kunci Pemulihan",
-            "updated": "Terakhir dikemaskini 2 hari yang lalu",
-            "authenticator_required": "Memerlukan Apl Pengesah",
-            "about": "MENGENAI",
-            "workflow": "ALIRAN KERJA UTAMA",
-            "workflow_heading": "Cara yang lebih tenang untuk menguruskan apa yang terkandung di rumah anda.",
-            "ready": "SEDIA UNTUK BERMULA",
-            "ready_heading": "Bina sistem rumah yang lebih tenang dan lebih teratur.",
-            "hero_vault_caption": "Disulitkan & selamat",
-            "security_status": "Aktif"
-        },
-        "about": {
-            "headline": "Sistem sumber terbuka, berbilang bahasa, mengutamakan keselamatan untuk mengurus inventori rumah anda.",
-            "description": "HomeInventory bukan sekadar antara muka yang digilap; ia ialah sistem praktikal yang dibina untuk kegunaan harian, daripada kod bar dan aliran QR kepada perkongsian berbilang rumah, peminjaman, Peti Besi Peribadi dan sandaran."
-        },
-        "homeinventory": {
-            "hero": {
-                "statement": "Ketahui apa yang anda miliki. Cari tanpa geseran.",
-                "statementAccent": "Inventori dikongsi untuk isi rumah. Peti Peribadi hanya untuk anda.",
-                "description": "Simpan barang, jaminan, dokumen penting, dan rekod pinjaman di satu tempat yang tenang. Lihat apa yang terdapat di rumah anda dengan sekilas pandang.",
-                "primaryCta": "Mula Percuma",
-                "secondaryCta": "Lihat Produk",
-                "trustSignal": "Aliran yang dicadangkan: akaun • utama • bilik dan kategori • item • sandaran",
-                "searchPlaceholder": "Cari item, bilik, atau kod bar"
-            },
-            "heroInventoryRows": [
-                {
-                    "name": "Penggoreng udara",
-                    "meta": "Kaunter dapur • Jaminan 08/2028",
-                    "state": null
-                },
-                {
-                    "name": "Set gerudi",
-                    "meta": "Kabinet penyimpanan • 14 keping",
-                    "state": "Dipinjam"
-                },
-                {
-                    "name": "Unit mesh",
-                    "meta": "Konsol TV • Network node",
-                    "state": null
-                },
-                {
-                    "name": "Kunci pintu gantian",
-                    "meta": "Laci masuk",
-                    "state": null
-                },
-                {
-                    "name": "PDF jaminan dandang",
-                    "meta": "Dokumen • PDF dilampirkan",
-                    "state": null
-                },
-                {
-                    "name": "Penapis HEPA",
-                    "meta": "Bilik kanak-kanak • Ganti 11/2026",
-                    "state": null
-                }
-            ],
-            "features": {
-                "eyebrow": "MENGAPA HOMEINVENTORY",
-                "heading": "Mengetahui apa yang anda miliki menjadikan kehidupan rumah lebih mudah diurus.",
-                "description": "Senarai yang dikongsi memastikan inventori harian jelas, manakala Peti Peribadi menyimpan rekod sensitif daripada pandangan."
-            },
-            "productLanes": [
-                {
-                    "eyebrow": "Inventori dikongsi",
-                    "title": "Lihat apa yang terdapat di rumah anda dalam satu tempat yang jelas.",
-                    "description": "Susun item mengikut bilik, lampirkan waranti dan nota, dan cari apa yang anda perlukan dalam beberapa saat.",
-                    "signal": "Penggunaan harian",
-                    "metric": "Carian cepat",
-                    "note": "Bilik • kategori • nota waranti"
-                },
-                {
-                    "eyebrow": "Jejak pinjaman",
-                    "title": "Sentiasa tahu siapa yang mempunyai apa di rumah.",
-                    "description": "Item yang dipinjam tetap berada dalam rekod, jadi tiada apa yang hilang dalam kekalutan.",
-                    "signal": "Penggunaan berkongsi",
-                    "metric": "Sejarah jelas",
-                    "note": "Ahli isi rumah • sejarah pinjaman • susulan pembersih"
-                },
-                {
-                    "eyebrow": "Peti Besi Peribadi",
-                    "title": "Pasport, surat hak milik, dan kod kekal di luar carian bersama.",
-                    "description": "Rekod sensitif kekal hanya boleh dilihat oleh anda dan kekal berasingan dari senarai harian.",
-                    "signal": "Rekod peribadi",
-                    "metric": "Hanya anda yang boleh melihatnya",
-                    "note": "Dokumen • kod akses • nota peribadi"
-                }
-            ],
-            "security": {
-                "eyebrow": "GUNAKAN DENGAN YAKIN",
-                "heading": "Carian bersama tidak pernah mencapai rekod peribadi.",
-                "description": "Peti Peribadi kekal berasingan dari inventori bersama dan dilindungi dengan keselamatan akaun berlapis.",
-                "bullets": [
-                    "Medan sensitif diuruskan secara berasingan dan disimpan dengan selamat.",
-                    "Lindungi akses dengan 2FA, kod sandaran, dan peranti dipercayai."
-                ]
-            },
-            "about": {
-                "eyebrow": "ANDA TERUS MENGAWAL",
-                "heading": "HomeInventory direka untuk memberi rasa tenang, berguna, dan boleh dipercayai dalam kehidupan seharian.",
-                "description": "Keutamaan adalah membantu anda mengetahui apa yang anda miliki dan mengakses maklumat yang tepat dengan cepat. Ketelusan teknikal tetap tersedia, tetapi ia tidak perlu menjadi fokus utama cerita.",
-                "pills": [
-                    "Create account",
-                    "Penggunaan bersama isi rumah",
-                    "Carian pantas",
-                    "Peti Peribadi"
-                ],
-                "strips": [
-                    {
-                        "title": "Create the first account",
-                        "description": "Segala-galanya kini percuma; anda boleh menggunakan semua ciri HomeInventory tanpa membayar.",
-                        "number": "01"
-                    },
-                    {
-                        "title": "Aliran perkongsian isi rumah",
-                        "description": "Ahli keluarga boleh melihat dan mengekalkan inventori isi rumah yang sama bersama-sama.",
-                        "number": "02"
-                    },
-                    {
-                        "title": "Dokumen dan waranti",
-                        "description": "Simpan resit, butiran waranti, dan nota perkhidmatan berdekatan dengan setiap barang.",
-                        "number": "03"
-                    },
-                    {
-                        "title": "Rekod peribadi kekal berasingan",
-                        "description": "Maklumat sensitif kekal di luar senarai berkongsi dan hanya kelihatan kepada anda.",
-                        "number": "04"
-                    }
-                ],
-                "advanced": {
-                    "eyebrow": "Butiran teknikal",
-                    "title": "Telus mengikut reka bentuk, diam-diam di latar belakang.",
-                    "description": "Bagi sesiapa yang mengambil berat tentang tetapan asas, HomeInventory masih mengekalkan teras sumber terbukanya, lesen MIT, dan fleksibiliti hosting sendiri sebagai butiran sokongan.",
-                    "link": "Lihat butiran teknikal di GitHub"
-                }
-            },
-            "cta": {
-                "eyebrow": "MULA HARI INI",
-                "heading": "Cipta bilik pertama anda. Tambah item pertama anda.",
-                "description": "Memulakan adalah percuma, dan ia hanya mengambil beberapa minit tenang untuk membina sistem rumah yang lebih jelas."
-            },
-            "security_panel": {
-                "eyebrow": "Akses terhad",
-                "title": "Rekod peribadi tidak pernah muncul dalam senarai yang dikongsi",
-                "description": "Pasport, dokumen hak milik, dan kod akses kekal berasingan daripada inventori yang dikongsi. Data peti besi disimpan secara tersulit",
-                "vault_scope": "Skop peti besi",
-                "identity_docs": "Dokumen identiti",
-                "identity_docs_meta": "Pasport, ID",
-                "property_records": "Rekod harta",
-                "property_records_meta": "Hak milik, pajakan",
-                "access_codes": "Kod akses",
-                "access_codes_meta": "Kata laluan, PIN"
-            }
+        "end": "Mulakan dengan satu bilik.",
+        "demo": {
+            "drill": "Gerudi tanpa wayar",
+            "camera": "Kamera",
+            "plant": "Pokok lidah jin",
+            "headphones": "Fon kepala",
+            "kettle": "Cerek",
+            "guitar": "Gitar akustik",
+            "suitcase": "Beg pakaian",
+            "lamp": "Lampu meja",
+            "radio": "Radio",
+            "books": "Buku masakan",
+            "mug": "Kole",
+            "bottle": "Minyak zaitun"
         }
     },
     "intro": {
@@ -1939,7 +1854,8 @@
         "local_not_found": "Tidak terdapat dalam inventori anda",
         "local_not_found_msg": "Anda boleh menggunakan kod bar seperti sedia ada atau memilih carian produk dalam talian.",
         "search_online": "Cari dalam talian",
-        "online_search_privacy": "Carian dalam talian akan menyemak pangkalan data produk awam untuk kod bar ini."
+        "online_search_privacy": "Carian dalam talian akan menyemak pangkalan data produk awam untuk kod bar ini.",
+        "torch": "Lampu suluh"
     },
     "item_qr": {
         "hint_mobile": "📱 Imbas kod QR ini dengan telefon anda untuk mengakses item dengan cepat",
@@ -2456,7 +2372,7 @@
         "not_found": "Lokasi tidak dijumpai",
         "name_required": "Name required",
         "room_required": "Room required",
-        "load_error": "Error loading",
+        "load_error": "Gagal dimuatkan",
         "add_error": "Error adding",
         "update_error": "Error updating",
         "delete_error": "Error deleting"
@@ -2487,7 +2403,8 @@
         "joined": "Joined house",
         "invalid_key": "Invalid key",
         "members_loaded": "Members loaded",
-        "key_copied": "Key copied"
+        "key_copied": "Key copied",
+        "unplaced": "Belum ada bilik"
     },
     "errors": {
         "generic": "Berlaku ralat",
@@ -2667,7 +2584,8 @@
             "has_tasks": "{{count}} Tugasan",
             "new_item_warning_title": "Item Menyimpan Tertunda",
             "new_item_warning_desc": "Anda mesti menyimpan item ini terlebih dahulu untuk menambah jadual penyelenggaraan.",
-            "manage_desc": "Urus jadual penyelenggaraan untuk peralatan atau item ini."
+            "manage_desc": "Urus jadual penyelenggaraan untuk peralatan atau item ini.",
+            "frequency_hint": "Biarkan kosong untuk tugas sekali sahaja"
         },
         "fields": {
             "task_name": "Nama Tugas",
@@ -2687,7 +2605,8 @@
         },
         "detail_card_desc": "Penjejakan penyelenggaraan berkala atau sekali sahaja dijadualkan untuk item ini.",
         "no_tasks": "Tiada tugasan penyelenggaraan yang diperuntukkan untuk item ini.",
-        "confirm_delete": "Tugasan ini akan dipadam. Adakah anda pasti?"
+        "confirm_delete": "Tugasan ini akan dipadam. Adakah anda pasti?",
+        "group_planned": "Dirancang"
     },
     "error_boundary": {
         "title": "Sesuatu memerlukan penyegaran semula",
@@ -2719,7 +2638,8 @@
             "box_updated": "Kotak dikemas kini",
             "box_archived": "Kotak diarkibkan",
             "box_restored": "Kotak dipulihkan",
-            "box_deleted": "Kotak dipadamkan"
+            "box_deleted": "Kotak dipadamkan",
+            "item_restored": "Item dipulihkan"
         },
         "box": "Kotak",
         "box_with_id": "Kotak #{{id}}"
@@ -2767,7 +2687,9 @@
             "borrow_close_title": "Pinjaman pulang akan tiba",
             "date_body": "{{item}}: {{date}}",
             "remaining_body": "{{item}}: {{count}} hari lagi ({{date}})"
-        }
+        },
+        "group_urgent": "Segera",
+        "group_next": "Seterusnya"
     },
     "service": {
         "title": "Pusat Servis dan Waranti",
@@ -3051,5 +2973,29 @@
             "unknown_origin": "Kunci laluan tidak tersedia di alamat ini.",
             "unsupported_browser": "Pelayar ini tidak menyokong kunci laluan."
         }
+    },
+    "home": {
+        "title": "Rumah saya",
+        "attention": "Perlu disemak",
+        "running_low": "Hampir habis"
+    },
+    "palette": {
+        "title": "Cari",
+        "placeholder": "Cari barang, bilik atau halaman",
+        "recent": "Baru ditambah",
+        "show_all": "Tunjukkan semua hasil",
+        "actions": "Tindakan",
+        "add_named": "Tambah “{{name}}”",
+        "pages": "Halaman"
+    },
+    "offline": {
+        "title": "Tiada sambungan",
+        "body": "Pelayan {{brandName}} anda tidak dapat dihubungi. Ia akan terbuka sendiri apabila sambungan pulih."
+    },
+    "report": {
+        "title": "Laporan nilai",
+        "covered": "Item berharga: {{priced}} / {{total}}",
+        "csv": "Hamparan",
+        "unpriced": "Belum ada harga"
     }
 }

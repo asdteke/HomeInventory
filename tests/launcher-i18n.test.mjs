@@ -4,12 +4,14 @@ import test from 'node:test';
 
 const source = readFileSync(new URL('../apps/launcher/src/i18n.tsx', import.meta.url), 'utf8');
 const appSource = readFileSync(new URL('../apps/launcher/src/App.tsx', import.meta.url), 'utf8');
+const panelSource = readFileSync(new URL('../apps/launcher/src/panels.tsx', import.meta.url), 'utf8');
+const sidebarSource = readFileSync(new URL('../apps/launcher/src/AppSidebar.tsx', import.meta.url), 'utf8');
 const styles = readFileSync(new URL('../apps/launcher/src/styles.css', import.meta.url), 'utf8');
 const tauriConfig = readFileSync(new URL('../apps/launcher/src-tauri/tauri.conf.json', import.meta.url), 'utf8');
 const localeNames = ['en', 'tr', 'de', 'fr', 'es'];
 // Newer launcher languages live in their own files and spread English.
 const fileLocaleNames = readdirSync(new URL('../apps/launcher/src/locales/', import.meta.url))
-  .filter(file => file.endsWith('.ts') && file !== 'extra.ts')
+  .filter(file => file.endsWith('.ts'))
   .map(file => file.slice(0, -3));
 const appLanguages = JSON.parse(readFileSync(new URL('../apps/launcher/src/generated/appLabels.json', import.meta.url), 'utf8')).languages;
 const fileLocales = Object.fromEntries(fileLocaleNames.map(name => [
@@ -67,15 +69,14 @@ test('launcher detects, persists, and exposes language choice on the main screen
   assert.match(source, /navigator\.languages/);
   assert.match(source, /localStorage\.setItem\(STORAGE_KEY, next\)/);
   assert.match(source, /document\.documentElement\.lang = locale/);
-  assert.match(appSource, /className="language-settings-card"/);
-  assert.match(appSource, /className="language-quick-picker"/);
-  assert.doesNotMatch(appSource, /aria-haspopup="menu"/);
-  assert.match(appSource, /role="radiogroup"/);
-  assert.match(appSource, /role="radio"/);
-  assert.doesNotMatch(appSource, /launcher-language-select/);
-  assert.match(styles, /\.language-options\s*\{[^}]*grid-template-columns:\s*repeat\(5,/s);
-  assert.match(styles, /\.language-options button > span\s*\{[^}]*border-radius:\s*50%;/s);
-  assert.match(appSource, /aria-label=\{t\('language\.launcherLanguage'\)\}/);
+  // One native select, offering every language, on both screens.
+  assert.match(panelSource, /<select[^>]*aria-label=\{label\}[^>]*onChange=[\s\S]*?LANGUAGE_OPTIONS\.map\(/);
+  assert.match(appSource, /className="language-quick-picker"[\s\S]*?<LanguageSelect[^>]*onChange=\{setLocale\} label=\{t\('language\.launcherLanguage'\)\}/);
+  assert.match(panelSource, /<LanguageSelect[^>]*onChange=\{onLanguage\} label=\{t\('language\.launcherLanguage'\)\}/);
+  assert.match(appSource, /onLanguage=\{setLocale\}/);
+  // In the app window the same setting also switches the app's language.
+  assert.match(sidebarSource, /onLanguage=\{changeLanguage\}/);
+  assert.match(sidebarSource, /setAppLanguage\(language\);[\s\S]*?invoke\('set_app_content_language', \{ language \}\)/);
   assert.match(styles, /\.language-quick-picker\s*\{[^}]*border-radius:\s*999px;/s);
   assert.match(styles, /\.language-quick-picker select\s*\{[^}]*appearance:\s*none;/s);
 });
@@ -103,14 +104,12 @@ test('advanced field labels use human-readable names without repeating env keys'
 });
 
 test('launcher has a dictionary for every HomeInventory language and marks right-to-left ones', () => {
-  const extra = fileLocales.extra ?? readFileSync(new URL('../apps/launcher/src/locales/extra.ts', import.meta.url), 'utf8');
   const builtIn = new Set([...localeNames, ...fileLocaleNames]);
-  const extraCodes = new Set([...extra.matchAll(/'([A-Za-z-]+)': [A-Za-z]+,/g)].map(match => match[1]));
   for (const { code } of appLanguages) {
     if (code === 'zh-Hans') continue; // shares the Simplified Chinese dictionary
-    assert.ok(builtIn.has(code) || extraCodes.has(code), `no launcher dictionary for ${code}`);
+    assert.ok(builtIn.has(code), `no launcher dictionary for ${code}`);
   }
-  assert.match(source, /dictionaries\['zh-Hans'\] = dictionaries\.zh/);
-  assert.match(source, /RTL_LOCALES = new Set<string>\(\['ar', 'he', \.\.\.EXTRA_RTL_LOCALES\]\)/);
+  assert.match(source, /locale === 'zh-Hans' \? 'zh' : locale/);
+  assert.match(source, /RTL_LOCALES = new Set<string>\(\['ar', 'he', 'fa', 'ur', 'ps', 'sd', 'yi'\]\)/);
   assert.match(source, /document\.documentElement\.dir = isRtlLocale\(locale\) \? 'rtl' : 'ltr'/);
 });

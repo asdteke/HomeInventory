@@ -83,7 +83,16 @@
             "box": "Кутија",
             "no_box": "Нема кутије",
             "box_help": "Доделите ову ставку једној кутији. Док је додељен, прати сачувану локацију кутије.",
-            "box_location_title": "Користиће се локација кутије"
+            "box_location_title": "Користиће се локација кутије",
+            "error_date": "Napišite datum kao dan.mesec.godina.",
+            "error_price": "Napišite cenu kao broj sa najviše dve decimale.",
+            "error_currency": "Napišite oznaku valute.",
+            "error_warranty_start": "Dodajte početak garancije ili datum računa.",
+            "error_warranty_duration": "Dodajte trajanje garancije.",
+            "date_format": "DD.MM.GGGG",
+            "pick_date": "izaberi iz kalendara",
+            "invoice_warranty": "Račun i garancija",
+            "file_limit": "PDF, slika ili tekst, do 10 MB"
         },
         "messages": {
             "quick_add_success": "✓ \"{{barcode}}\" brzo dodano - možete kasnije urediti",
@@ -149,6 +158,15 @@
             "upload_error": "Fajlovi se ne mogu otpremiti.",
             "delete_error": "Fajl nije mogao biti izbrisan.",
             "delete_confirm": "Izbrisati ovu datoteku?"
+        },
+        "quick": {
+            "title": "Brzo dodavanje",
+            "open": "Više predmeta? Dodajte ih brzo",
+            "placeholder": "Baterije x4",
+            "photos": "Fotografije",
+            "hint": "Možete nalepiti ceo spisak ili izabrati više fotografija i imenovati ih jednu po jednu.",
+            "added": "Dodato: {{count}}",
+            "failed": "Nije sačuvano"
         }
     },
     "common": {
@@ -210,7 +228,9 @@
         "record_count": "{{count}} zapisi",
         "copied": "Copied",
         "print_copy_link": "Copy link",
-        "print_launcher_hint": "No print dialog opened? The app window may not support printing. Copy this page link and open it in your browser to print or save as PDF."
+        "print_launcher_hint": "No print dialog opened? The app window may not support printing. Copy this page link and open it in your browser to print or save as PDF.",
+        "move": "Premesti",
+        "undo": "Opozovi"
     },
     "auth": {
         "login": {
@@ -490,21 +510,21 @@
             "contains_email": "Lozinka ne sme da sadrži vaše podatke o e-pošti"
         },
         "account_locked": "Превише неуспешних покушаја пријаве. Покушајте поново за {{minutes}} минута.",
-        "password_guidance_v270": "Lozinka mora biti dugačka najmanje {{min}} znakova · 12+ ★"
+        "password_guidance_v270": "Najmanje {{min}} znakova. Preporučuje se {{recommended}} ili više; razmaci su dozvoljeni."
     },
     "navigation": {
         "home": "Početna",
         "inventory": "Inventar",
         "rooms": "Sobe",
         "categories": "Kategorije",
-        "settings": "Postavke",
+        "settings": "Podešavanja",
         "new_item": "Novi predmet",
         "share_house": "Dijeli kuću",
-        "admin_panel": "Administratorska ploča",
+        "admin_panel": "Administratorski panel",
         "logout": "Odjavi se",
         "menu": "Izbornik",
-        "personal_vault": "Osobni sef",
-        "borrow_requests": "Centar za posudbu",
+        "personal_vault": "Lični sef",
+        "borrow_requests": "Centar za pozajmice",
         "scan_item_qr": "QR predmeta",
         "logout_aria": "Odjavite se sa svog računa",
         "logout_title": "Odjaviti se?",
@@ -515,7 +535,7 @@
         "activity": "Delatnost",
         "notifications": "Obaveštenja",
         "service": "Pretraga",
-        "boxes": "Кутије",
+        "boxes": "Kutije",
         "organization": "Организација инвентара"
     },
     "dashboard": {
@@ -553,14 +573,14 @@
             "add_item": "Dodaj stavku",
             "search_item": "Pretraži stavku",
             "categories": "Kategorije",
-            "settings": "Postavke"
+            "settings": "Podešavanja"
         },
         "page": {
             "kicker": "Početna",
             "title": "Početna",
             "description_ready": "Pregledajte svoj inventar, provjerite nedavne dodatke i brzo prijeđite na sljedeći zadatak.",
             "description_empty": "Počnite graditi miran, pretraživi zapis doma od jedne jasne početne točke.",
-            "loading_description": "Priprema vašeg prikaza doma. Nedavni dodaci i brza pretraga pojavit će se za trenutak."
+            "loading_description": "Pripremamo početni prikaz."
         },
         "top_bar": {
             "beta": "Бета",
@@ -646,10 +666,10 @@
         "search_item": "Traži predmet",
         "alerts": {
             "expired_title": "Predmeti su istekli!",
-            "expired_desc": "Imate {{count}} predmeta sa isteklim rokom trajanja u vašem inventaru. Proverite ih radi sopstvene bezbednosti.",
+            "expired_desc": "Predmeti kojima je istekao rok: {{count}}.",
             "view_items": "Pogledaj predmete",
             "maintenance_title": "Zakasneli zadaci održavanja!",
-            "maintenance_desc": "Imate {{count}} zakasnelih zadataka održavanja. Obavite održavanje kako biste produžili vek trajanja vaših uređaja.",
+            "maintenance_desc": "Zadaci koji kasne: {{count}}.",
             "go_to_maintenance": "Idi na održavanje",
             "low_stock_title": "Upozorenje o niskim zalihama",
             "low_stock_desc": "{{count}} predmeta je palo ispod vaše minimalne granice zaliha.",
@@ -672,7 +692,7 @@
         "contact": "Kontakt:"
     },
     "settings": {
-        "title": "Postavke",
+        "title": "Podešavanja",
         "subtitle": "Upravljaj postavkama aplikacije",
         "messages": {
             "house_switched": "{{name}} aktiviran!",
@@ -867,11 +887,16 @@
             "include_media_title": "Uključite fotografije i slike prijema",
             "include_media_body": "Puna rezervna kopija može biti veća, ali se mogu vratiti i fotografije stavki i slike prijema.",
             "skipped_attachments": "{{count}} prilozi su preskočeni.",
-            "preview_boxes": "Кутије",
+            "preview_boxes": "Kutije",
             "skipped_boxes": "{{count}} постојеће кутије су прескочене.",
             "preview_maintenance": "Zadaci održavanja",
             "skipped_maintenance": "{{count}} postojećih zadataka održavanja je preskočeno.",
-            "restored_maintenance": "{{count}} zadataka održavanja je vraćeno."
+            "restored_maintenance": "{{count}} zadataka održavanja je vraćeno.",
+            "restore_row": "Vrati iz rezervne kopije",
+            "restore_row_detail": "Postojeći zapisi ostaju, a oni koji nedostaju se dodaju.",
+            "choose_file": "Izaberi datoteku",
+            "open_log": "Otvori",
+            "unlock_failed": "Pogrešna lozinka ili je datoteka oštećena."
         },
         "about": {
             "title": "O aplikaciji",
@@ -980,7 +1005,8 @@
             "revoke_devices_desc": "Uklonite sve zapamćene uređaje, zahteva 2FA na sledećem prijavljivanja",
             "devices_revoked": "{{count}} pouzdani uređaj(i) uklonjen",
             "devices_error": "Failed to opozvati uređaje",
-            "preparing_setup": "Priprema podešavanja autentifikatora ..."
+            "preparing_setup": "Priprema podešavanja autentifikatora ...",
+            "confirm_saved_first": "Pre zatvaranja potvrdite da ste sačuvali kodove."
         },
         "danger_zone": {
             "title": "Račun",
@@ -1003,7 +1029,8 @@
             "security": "Sigurnost",
             "data": "Podaci",
             "preferences": "Postavke",
-            "about": "O"
+            "about": "O",
+            "borrow": "Zahtevi za pozajmicu"
         },
         "workspace_section": {
             "eyebrow": "Račun i kuće",
@@ -1077,6 +1104,11 @@
             "description": "Pregledajte zaštićenu istoriju promena stavki, ažuriranja zaliha, priloga i masovnih akcija.",
             "encrypted_title": "Evidencija aktivnosti se čuva zaštićena",
             "encrypted_body": "Nove aktivnosti i detalji se čuvaju šifrovani u bazi podataka i dešifruju se samo za vašu aktivnu sesiju."
+        },
+        "install": {
+            "title": "Instaliraj kao aplikaciju",
+            "apple": "U Safari pregledaču dodirnite „Podeli“, zatim „Dodaj na početni ekran“.",
+            "action": "Instaliraj"
         }
     },
     "inventory": {
@@ -1241,7 +1273,20 @@
             "item_label": "Oznaka proizvoda"
         },
         "all_boxes": "Све кутије",
-        "box_filter_label": "Филтрирајте по кутији"
+        "box_filter_label": "Филтрирајте по кутији",
+        "show_results": "Prikaži predmete: {{count}}",
+        "trash": {
+            "title": "Nedavno izbrisano",
+            "empty": "Nema nedavno izbrisanih predmeta",
+            "note": "Predmeti ostaju ovde ovoliko dana: {{count}}, a zatim se trajno brišu.",
+            "empty_action": "Izbriši sve",
+            "restore": "Vrati",
+            "restore_error": "Nije moguće vratiti predmet",
+            "purge": "Trajno izbriši",
+            "purge_confirm": "Brišu se i fotografije i priložene datoteke. Ovo se ne može opozvati.",
+            "deleted_one": "Izbrisano: {{name}}",
+            "deleted_many": "Izbrisani predmeti: {{count}}"
+        }
     },
     "categories": {
         "title": "Kategorije",
@@ -1286,12 +1331,34 @@
         "deleted": "Kategorija izbrisana",
         "not_found": "Kategorija nije pronađena",
         "name_required": "Name required",
-        "load_error": "Error loading",
+        "load_error": "Učitavanje nije uspelo",
         "add_error": "Error adding",
         "update_error": "Error updating",
         "color_required": "Boja mora biti u formatu #RRGGBB",
         "empty_description": "Направите неколико категорија тако да нове ставке прате исту структуру и да их је касније лакше скенирати.",
-        "empty_title": "Још нема категорија"
+        "empty_title": "Још нема категорија",
+        "icons": {
+            "general": "Opšte",
+            "kitchen": "Kuhinja",
+            "electronics": "Elektronika",
+            "hobbies": "Hobiji",
+            "furniture": "Nameštaj",
+            "clothing": "Odeća",
+            "books": "Knjige",
+            "tools": "Alat",
+            "sports": "Sport",
+            "games": "Igre",
+            "music": "Muzika",
+            "garden": "Bašta",
+            "lighting": "Rasveta",
+            "appliances": "Kućni aparati",
+            "cleaning": "Čišćenje",
+            "repair": "Popravke",
+            "bags": "Torbe",
+            "health": "Zdravlje",
+            "kids": "Deca",
+            "gifts": "Pokloni"
+        }
     },
     "rooms": {
         "title": "Sobe",
@@ -1363,14 +1430,14 @@
         "deleted": "Soba izbrisana",
         "not_found": "Soba nije pronađena",
         "name_required": "Name required",
-        "load_error": "Error loading",
+        "load_error": "Učitavanje nije uspelo",
         "add_error": "Error adding",
         "update_error": "Error updating",
         "empty_description": "Направите просторије као што су кухиња, остава или гаража како би локације предмета остале доследне и лакше за претраживање.",
         "empty_title": "Још нема соба"
     },
     "admin": {
-        "title": "Administratorska ploča",
+        "title": "Administratorski panel",
         "subtitle": "Upravljanje sustavom i nadzor",
         "refresh": "Osvježi",
         "tabs": {
@@ -1533,7 +1600,11 @@
             "format_hint": "ХТМЛ је подржан.",
             "from_label": "Сендер",
             "load_failed_title": "Алати за е-пошту нису могли да се учитају",
-            "success_title": "Е-пошта је послата"
+            "success_title": "Е-пошта је послата",
+            "limit_label": "Ograničenje",
+            "recipient": "Primalac",
+            "message_label": "Poruka",
+            "limit_reached": "Dostignuto je ograničenje slanja. Pokušajte ponovo za minut."
         },
         "overview": {
             "email_warning_title": "Slanje e-pošte nije konfigurirano",
@@ -1592,6 +1663,24 @@
                 "system": "Stanje sustava",
                 "system_body": "{{count}} sati rada",
                 "storage_chip": "{{count}} MB učitavanja"
+            },
+            "tab": "Pregled",
+            "facts": {
+                "new_today": "Novi danas",
+                "new_week": "Novi u poslednjih 7 dana",
+                "locked": "Zaključana prijava",
+                "memberships": "Članstva",
+                "join_requests": "Zahtevi za pridruživanje na čekanju",
+                "shared": "Deljeni",
+                "private": "Privatni",
+                "lent": "Pozajmljeno",
+                "server": "Server",
+                "memory": "Memorija",
+                "uptime": "Vreme rada",
+                "hours": "{{value}} h",
+                "uploads": "Otpremljene datoteke",
+                "email_ready": "Spremno",
+                "email_missing": "Nije podešeno"
             }
         },
         "meta": {
@@ -1617,233 +1706,59 @@
         "attempts_reset": "Attempts reset",
         "stats_loaded": "Stats loaded",
         "logs_loaded": "Logovi učitani",
-        "load_error": "Error loading",
+        "load_error": "Učitavanje nije uspelo",
         "action_error": "Action error",
         "load_failed_body": "Администраторска рута је отворена, али подаци прегледа нису стигли.",
         "load_failed_title": "Учитавање администраторског прегледа није успело"
     },
     "landing": {
         "nav": {
-            "login": "Prijava",
-            "features": "Značajke",
-            "security": "Sigurnost",
-            "details": "Detalji"
+            "login": "Prijava"
         },
-        "hero": {
-            "title_1": "Upravljajte svime",
-            "title_2": "U svom domu!",
-            "description": "Digitalizirajte svoj kućni inventar. Kategorizirajte predmete, pozovite obitelj i pristupite s bilo kojeg mjesta. Moderno, sigurno i jednostavno za korištenje.",
-            "cta_start": "Započnite",
-            "cta_register": "Kreiraj račun",
-            "stat_free": "Besplatno",
-            "stat_access": "Pristup",
-            "free_badge": "Опен Соурце",
-            "badge": "HomeInventory v2.0 je stigao",
-            "cta_explore": "Istraži značajke",
-            "cta_login": "Пријавите се",
-            "stat_members": "Заједничке куће",
-            "stat_vault": "Привате Ваулт"
+        "title": "Znajte gde je svaka stvar u kući.",
+        "lead": "Slikajte stvar i izaberite sobu. Kad vam zatreba bušilica, samo je potražite.",
+        "start": "Napravi nalog",
+        "search_label": "Pretraži primer doma",
+        "search_placeholder": "Probajte: predmet ili soba",
+        "boxes": {
+            "title": "Vidite šta je u kutiji bez otvaranja.",
+            "text": "Zalepite nalepnicu i skenirajte je telefonom. Probajte na nekoj od ovih.",
+            "scan": "Skeniraj nalepnicu"
         },
-        "features": {
-            "title": "Zašto <1>HomeInventory</1>?",
-            "subtitle": "Sve značajke za jednostavnije upravljanje domom na jednoj platformi",
-            "items": {
-                "categorize": {
-                    "title": "Kategorizirajte predmete",
-                    "desc": "Organizirajte sve predmete po sobi i kategoriji, pronađite što vam treba za nekoliko sekundi."
-                },
-                "family": {
-                    "title": "Pozovite obitelj s kućnim ključem",
-                    "desc": "Pozovite članove obitelji svojim jedinstvenim kućnim ključem, upravljajte zalihama zajedno."
-                },
-                "access": {
-                    "title": "Pristup s bilo kojeg mjesta",
-                    "desc": "Kod kuće, na poslu ili na odmoru - sigurno pristupajte svojim zalihama s bilo kojeg mjesta."
-                },
-                "barcode": {
-                    "title": "Brzo dodavanje s barkodom",
-                    "desc": "Skenirajte barkodove proizvoda, podaci se automatski popunjavaju."
-                },
-                "security": {
-                    "title": "Sigurno i privatno",
-                    "desc": "Vaši podaci su šifrirani i zaštićeni infrastrukturom u skladu s KVKK-om."
-                },
-                "backup": {
-                    "title": "Sigurnosna kopija i izvoz",
-                    "desc": "Napravite sigurnosnu kopiju svojih zaliha u JSON formatu, vratite je kad god želite."
-                }
-            }
+        "loans": {
+            "title": "Zapamtite kod koga je.",
+            "text": "Zapišite ko je pozajmio stvar i kada treba da je vrati. Kad taj dan prođe, dobićete podsetnik."
         },
-        "cta_bottom": {
-            "title": "Počnite koristiti odmah!",
-            "description": "Kreirajte besplatan račun i digitalizirajte svoje kućne zalihe. Registracija traje samo nekoliko sekundi.",
-            "button": "Prijava"
+        "vault": {
+            "title": "Samo vi možete da čitate svoj trezor.",
+            "text": "Šifruje se na vašem uređaju. Server vidi samo besmislene znakove.",
+            "you": "Vi",
+            "server": "Server",
+            "passport": "Broj pasoša",
+            "door": "Šifra za vrata",
+            "wifi": "Wi-Fi lozinka"
         },
-        "footer": {
-            "desc": "Jednostavna i sigurna platforma za digitalizaciju vaših kućnih zaliha.",
-            "links": "Brze veze",
-            "contact": "Kontaktirajte nas",
-            "copyright": "© {{year}} {{brandName}}. Sva prava pridržana."
+        "own": {
+            "title": "Radi na vašem računaru.",
+            "text": "Vaši zapisi ostaju kod vas. Besplatno, otvorenog koda, bez pretplate.",
+            "download": "Preuzmi aplikaciju",
+            "server": "Server ili NAS",
+            "source": "Izvorni kod"
         },
-        "preview_privacy_notice": "Demo prikaz: nisu prikazani stvarni korisnički podaci.",
-        "sections": {
-            "capabilities": "MOGUĆNOSTI PROIZVODA",
-            "capabilities_heading": "Sve što vam treba za dobro vođen dom.",
-            "security_eyebrow": "Sigurnost razine poduzeća",
-            "security_heading": "Tvoj privatni život ostaje privatan.",
-            "recovery_setup": "Postavljanje ključa za oporavak",
-            "updated": "Zadnje ažuriranje prije 2 dana",
-            "authenticator_required": "Zahtijeva aplikaciju za autentifikaciju",
-            "about": "O NAMA",
-            "workflow": "KUĆNI TIJEK RADA",
-            "workflow_heading": "Mirniji način upravljanja onim što vaš dom sadrži.",
-            "ready": "SPREMNI ZA POČETAK",
-            "ready_heading": "Izgradite mirniji, bolje organiziran kućni sustav.",
-            "hero_vault_caption": "Šifrirano i sigurno",
-            "security_status": "Aktivno"
-        },
-        "about": {
-            "headline": "Otvorenog koda, višejezični, sigurnosno usmjeren sustav za upravljanje inventarom u vašem domu.",
-            "description": "HomeInventory nije samo uglađeno sučelje; to je praktičan sustav prilagođen svakodnevnoj upotrebi, od barkodova i QR protoka do dijeljenja više kuća, posuđivanja, osobnog trezora i sigurnosnih kopija."
-        },
-        "homeinventory": {
-            "hero": {
-                "statement": "Znajte što posjedujete. Pronađite to bez poteškoća.",
-                "statementAccent": "Zajednički inventar za kućanstvo. Osobni trezor samo za vas.",
-                "description": "Čuvajte predmete, jamstva, važne dokumente i praćenje posuđivanja na jednom mirnom mjestu. Pogledajte što vaš dom sadrži na prvi pogled.",
-                "primaryCta": "Započni besplatno",
-                "secondaryCta": "Pogledajte proizvod",
-                "trustSignal": "Предложени ток: налог • дом • собе и категорије • ставке • резервна копија",
-                "searchPlaceholder": "Pretraži predmet, sobu ili barkod"
-            },
-            "heroInventoryRows": [
-                {
-                    "name": "Zračni friteza",
-                    "meta": "Kuhinjski pult • Jamstvo do 08/2028",
-                    "state": null
-                },
-                {
-                    "name": "Set bušilica",
-                    "meta": "Ormar za pohranu • 14 komada",
-                    "state": "Posuđeno"
-                },
-                {
-                    "name": "Mrežna jedinica",
-                    "meta": "TV konzola • Network node",
-                    "state": null
-                },
-                {
-                    "name": "Rezervni ključ od vrata",
-                    "meta": "Ladica za ulaz",
-                    "state": null
-                },
-                {
-                    "name": "Jamstvo bojlera PDF",
-                    "meta": "Dokumenti • PDF priložen",
-                    "state": null
-                },
-                {
-                    "name": "HEPA филтер",
-                    "meta": "Dječja soba • Zamijeniti 11/2026",
-                    "state": null
-                }
-            ],
-            "features": {
-                "eyebrow": "ZAŠTO HOMEINVENTORY",
-                "heading": "Poznavanje onoga što posjedujete čini kućni život lakšim za upravljanje.",
-                "description": "Zajednička lista održava svakodnevni inventar jasnim, dok Osobni Trezor drži osjetljive zapise izvan vidokruga."
-            },
-            "productLanes": [
-                {
-                    "eyebrow": "Zajednički inventar",
-                    "title": "Pogledajte što vaš dom sadrži na jednom jasnom mjestu.",
-                    "description": "Organizirajte predmete po sobama, pridodajte jamstva i bilješke te pronađite što vam treba u sekundi.",
-                    "signal": "Svakodnevna upotreba",
-                    "metric": "Brzo pretraživanje",
-                    "note": "Sobe • kategorije • bilješke o jamstvu"
-                },
-                {
-                    "eyebrow": "Praćenje posuđenog",
-                    "title": "Uvijek znajte tko što ima po kući.",
-                    "description": "Posuđeni predmeti ostaju u evidenciji, tako da ništa ne nestaje u neredu.",
-                    "signal": "Zajednička upotreba",
-                    "metric": "Jasna povijest",
-                    "note": "Članovi kućanstva • povijest posuđivanja • praćenje čišćenja"
-                },
-                {
-                    "eyebrow": "Osobni trezor",
-                    "title": "Putovnice, isprave i kodovi ostaju izvan zajedničke pretrage.",
-                    "description": "Osjetljivi zapisi vidljivi su samo vama i ostaju odvojeni od svakodnevnog popisa.",
-                    "signal": "Privatni zapisi",
-                    "metric": "Samo vi ih možete vidjeti",
-                    "note": "Dokumenti • pristupni kodovi • osobne bilješke"
-                }
-            ],
-            "security": {
-                "eyebrow": "KORISTITE S POVJERENJEM",
-                "heading": "Zajednička pretraga nikada ne dopire do privatnih zapisa.",
-                "description": "Osobni trezor ostaje odvojen od zajedničke imovine i zaštićen je višeslojnim sigurnosnim mjerama računa.",
-                "bullets": [
-                    "Osjetljiva polja obrađuju se odvojeno i sigurno pohranjuju.",
-                    "Zaštitite pristup s 2FA, rezervnim kodovima i pouzdanim uređajima."
-                ]
-            },
-            "about": {
-                "eyebrow": "VI OSTATI U KONTROLI",
-                "heading": "HomeInventory je dizajniran da bude smiren, koristan i pouzdan u svakodnevnom životu.",
-                "description": "Prioritet je pomoći vam da znate što posjedujete i da brzo dođete do pravih informacija. Tehnička transparentnost ostaje dostupna, ali ne mora voditi priču.",
-                "pills": [
-                    "Create account",
-                    "Dijeljena upotreba u kućanstvu",
-                    "Brza pretraga",
-                    "Osobni prostor"
-                ],
-                "strips": [
-                    {
-                        "title": "Create the first account",
-                        "description": "Trenutno je sve besplatno; možete koristiti sve funkcije HomeInventory-a bez plaćanja.",
-                        "number": "01"
-                    },
-                    {
-                        "title": "Dijeljeni tijek kućanstva",
-                        "description": "Članovi obitelji mogu zajedno pregledavati i održavati isti inventar kućanstva.",
-                        "number": "02"
-                    },
-                    {
-                        "title": "Dokumenti i jamstva",
-                        "description": "Držite račune, podatke o jamstvu i bilješke o servisu blizu svakog predmeta.",
-                        "number": "03"
-                    },
-                    {
-                        "title": "Privatni zapisi ostaju odvojeni",
-                        "description": "Osjetljive informacije ostaju izvan zajedničke liste i vidljive su samo vama.",
-                        "number": "04"
-                    }
-                ],
-                "advanced": {
-                    "eyebrow": "Tehnički detalji",
-                    "title": "Transparentno po dizajnu, tiho u pozadini.",
-                    "description": "Za sve koji brinu o osnovnoj postavci, HomeInventory i dalje zadržava svoje open-source jezgro, MIT licencu i fleksibilnost samostalnog hostinga dostupnu kao podržavajuće informacije.",
-                    "link": "Pogledajte tehničke detalje na GitHubu"
-                }
-            },
-            "cta": {
-                "eyebrow": "ZAPOČNI DANAS",
-                "heading": "Kreirajte svoju prvu sobu. Dodajte svoj prvi predmet.",
-                "description": "Početak je besplatan, i potrebno je samo nekoliko mirnih minuta za izgradnju jasnijeg kućnog sustava."
-            },
-            "security_panel": {
-                "eyebrow": "Ograničen pristup",
-                "title": "Privatni zapisi se nikada ne pojavljuju na zajedničkoj listi",
-                "description": "Putovnice, isprave o vlasništvu i pristupni kodovi ostaju odvojeni od zajedničkog inventara. Podaci trezora pohranjeni su šifrirano.",
-                "vault_scope": "Opseg trezora",
-                "identity_docs": "Identifikacijski dokumenti",
-                "identity_docs_meta": "Putovnice, osobne iskaznice",
-                "property_records": "Podaci o vlasništvu",
-                "property_records_meta": "Isprave o vlasništvu, ugovori o zakupu",
-                "access_codes": "Pristupni kodovi",
-                "access_codes_meta": "Lozinke, PIN-ovi"
-            }
+        "end": "Počnite od jedne sobe.",
+        "demo": {
+            "drill": "Akumulatorska bušilica",
+            "camera": "Fotoaparat",
+            "plant": "Sansevijerija",
+            "headphones": "Slušalice",
+            "kettle": "Kuvalo za vodu",
+            "guitar": "Akustična gitara",
+            "suitcase": "Kofer",
+            "lamp": "Stona lampa",
+            "radio": "Radio",
+            "books": "Kuvari",
+            "mug": "Šolja",
+            "bottle": "Maslinovo ulje"
         }
     },
     "intro": {
@@ -1939,7 +1854,8 @@
         "local_not_found": "Nije u vašem inventaru",
         "local_not_found_msg": "Možete koristiti barkod kakav jeste ili izabrati onlajn pretragu proizvoda.",
         "search_online": "Pretraži onlajn",
-        "online_search_privacy": "Onlajn pretraga će proveriti javne baze podataka proizvoda za ovaj barkod."
+        "online_search_privacy": "Onlajn pretraga će proveriti javne baze podataka proizvoda za ovaj barkod.",
+        "torch": "Lampa"
     },
     "item_qr": {
         "hint_mobile": "📱 Skenirajte ovaj QR kod svojim telefonom kako biste brzo pristupili predmetu",
@@ -2102,7 +2018,7 @@
         }
     },
     "vault": {
-        "title": "Osobni trezor",
+        "title": "Lični sef",
         "subtitle": "Osobno područje koje se dešifrira samo u pregledniku i nije čitljivo za poslužitelj kao običan tekst.",
         "status_unlocked": "Trezor otključan",
         "status_locked": "Trezor zaključan",
@@ -2422,8 +2338,8 @@
         "inventory": "Inventar",
         "rooms": "Sobe",
         "categories": "Kategorije",
-        "settings": "Postavke",
-        "admin_panel": "Administratorska ploča",
+        "settings": "Podešavanja",
+        "admin_panel": "Administratorski panel",
         "share_house": "Dijeli kuću",
         "new_item": "Novi predmet",
         "menu": "Meni",
@@ -2456,7 +2372,7 @@
         "not_found": "Lokacija nije pronađena",
         "name_required": "Name required",
         "room_required": "Room required",
-        "load_error": "Error loading",
+        "load_error": "Učitavanje nije uspelo",
         "add_error": "Error adding",
         "update_error": "Error updating",
         "delete_error": "Error deleting"
@@ -2487,7 +2403,8 @@
         "joined": "Joined house",
         "invalid_key": "Invalid key",
         "members_loaded": "Members loaded",
-        "key_copied": "Key copied"
+        "key_copied": "Key copied",
+        "unplaced": "Još bez sobe"
     },
     "errors": {
         "generic": "Došlo je do pogreške",
@@ -2667,7 +2584,8 @@
             "has_tasks": "{{count}} zadataka",
             "new_item_warning_title": "Čuvanje predmeta na čekanju",
             "new_item_warning_desc": "Morate prvo sačuvati ovaj predmet da biste dodali raspored održavanja.",
-            "manage_desc": "Upravljajte rasporedima održavanja za ovaj uređaj ili predmet."
+            "manage_desc": "Upravljajte rasporedima održavanja za ovaj uređaj ili predmet.",
+            "frequency_hint": "Ostavite prazno za jednokratan zadatak"
         },
         "fields": {
             "task_name": "Naziv zadatka",
@@ -2687,7 +2605,8 @@
         },
         "detail_card_desc": "Periodično ili jednokratno praćenje održavanja planirano za ovaj predmet.",
         "no_tasks": "Nema zadataka održavanja dodeljenih ovom predmetu.",
-        "confirm_delete": "Ovaj zadatak će biti obrisan. Da li ste sigurni?"
+        "confirm_delete": "Ovaj zadatak će biti obrisan. Da li ste sigurni?",
+        "group_planned": "Planirano"
     },
     "error_boundary": {
         "title": "Nešto treba osvežiti",
@@ -2719,7 +2638,8 @@
             "box_updated": "Кутија је ажурирана",
             "box_archived": "Кутија архивирана",
             "box_restored": "Кутија рестаурирана",
-            "box_deleted": "Кутија је избрисана"
+            "box_deleted": "Кутија је избрисана",
+            "item_restored": "Predmet je vraćen"
         },
         "box": "Кутија",
         "box_with_id": "Кутија #{{id}}"
@@ -2767,7 +2687,9 @@
             "borrow_close_title": "Pozajmite povratak uskoro",
             "date_body": "{{item}}: {{date}}",
             "remaining_body": "{{item}}: {{count}} dana ostalo ({{date}})"
-        }
+        },
+        "group_urgent": "Hitno",
+        "group_next": "Sledeće"
     },
     "service": {
         "title": "Servisni i garantni centar",
@@ -2813,7 +2735,7 @@
         "moved": "Boxes moved"
     },
     "boxes": {
-        "title": "Кутије",
+        "title": "Kutije",
         "description": "Групишите свакодневне предмете у једноставне кутије које се могу скенирати без промене структуре собе и локације.",
         "count": "{{count}} кутије",
         "loading": "Учитавање кутија...",
@@ -3051,5 +2973,29 @@
             "unknown_origin": "Pristupni ključevi nisu dostupni na ovoj adresi.",
             "unsupported_browser": "Ovaj pregledač ne podržava pristupne ključeve."
         }
+    },
+    "home": {
+        "title": "Moj dom",
+        "attention": "Treba pogledati",
+        "running_low": "Pri kraju"
+    },
+    "palette": {
+        "title": "Pretraga",
+        "placeholder": "Pretražite predmete, sobe ili stranice",
+        "recent": "Nedavno dodato",
+        "show_all": "Prikaži sve rezultate",
+        "actions": "Radnje",
+        "add_named": "Dodaj „{{name}}“",
+        "pages": "Stranice"
+    },
+    "offline": {
+        "title": "Nema veze",
+        "body": "Server {{brandName}} nije dostupan. Otvoriće se sam kada se veza vrati."
+    },
+    "report": {
+        "title": "Izveštaj o vrednosti",
+        "covered": "Predmeti sa cenom: {{priced}} / {{total}}",
+        "csv": "Tabela",
+        "unpriced": "Još bez cene"
     }
 }

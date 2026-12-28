@@ -17,7 +17,6 @@ export default function AccordionSection({
     description,
     children,
     defaultOpen = false,
-    eyebrow,
     badge,
     icon: Icon,
     className = ''
@@ -27,57 +26,24 @@ export default function AccordionSection({
     const buttonId = useId();
 
     return (
-        <section
-            className={`app-control-section ${isOpen ? 'is-open' : 'is-closed'} ${className}`.trim()}
-            data-accordion-state={isOpen ? 'open' : 'closed'}
-        >
+        <section className={`fold ${isOpen ? 'is-open' : ''} ${className}`.trim()} data-accordion-state={isOpen ? 'open' : 'closed'}>
             <button
                 type="button"
                 id={buttonId}
                 onClick={() => setIsOpen((value) => !value)}
-                className="app-accordion-trigger"
+                className="fold-trigger"
                 aria-expanded={isOpen}
                 aria-controls={contentId}
             >
-                <div className="app-accordion-leading">
-                    {eyebrow && <p className="app-kicker mb-1.5">{eyebrow}</p>}
-                    <div className="app-accordion-title-row">
-                        {Icon && (
-                            <span className="app-accordion-icon">
-                                <Icon className="h-5 w-5" />
-                            </span>
-                        )}
-                        <div className="app-accordion-copy">
-                            <div className="app-accordion-heading">
-                                <h2 className="text-lg font-semibold text-(--hi-text)">{title}</h2>
-                                {badge}
-                            </div>
-                            {description && (
-                                <p className="mt-1 text-sm leading-6 text-(--hi-text-soft)">
-                                    {description}
-                                </p>
-                            )}
-                        </div>
-                    </div>
-                </div>
-
-                <span className={`app-accordion-chevron ${isOpen ? 'is-open' : ''}`}>
-                    <ChevronDown className="h-5 w-5" />
+                {Icon && <Icon />}
+                <span className="min-w-0 flex-1">
+                    <span className="flex flex-wrap items-center gap-2"><h2>{title}</h2>{badge}</span>
+                    {description && <p>{description}</p>}
                 </span>
+                <ChevronDown className="fold-chevron" aria-hidden="true" />
             </button>
-
-            <div
-                id={contentId}
-                role="region"
-                aria-labelledby={buttonId}
-                aria-hidden={!isOpen}
-                className={`settings-accordion-content ${isOpen ? 'is-open' : ''}`}
-            >
-                <div className="overflow-hidden">
-                    <div className="mt-4 border-t border-(--hi-border) pt-4">
-                        {children}
-                    </div>
-                </div>
+            <div id={contentId} role="region" aria-labelledby={buttonId} aria-hidden={!isOpen} className="fold-body">
+                <div><div>{children}</div></div>
             </div>
         </section>
     );

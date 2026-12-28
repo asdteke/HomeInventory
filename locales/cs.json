@@ -550,7 +550,7 @@
       "title": "Domů",
       "description_ready": "Prohledejte svůj inventář, zkontrolujte nedávné přírůstky a rychle přejděte k dalšímu úkolu.",
       "description_empty": "Začněte budovat klidný, vyhledatelný záznam domova z jednoho jasného výchozího bodu.",
-      "loading_description": "Připravuje se zobrazení domova. Nedávné přírůstky a rychlé vyhledávání se brzy objeví."
+      "loading_description": "Připravujeme úvodní přehled."
     },
     "top_bar": {
       "beta": "Beta",
@@ -636,10 +636,10 @@
     "search_item": "Vyhledat položku",
     "alerts": {
       "expired_title": "Položky vypršely!",
-      "expired_desc": "Ve vašem inventáři je {{count}} prošlých položek. Zkontrolujte je prosím pro vaši bezpečnost.",
+      "expired_desc": "Prošlé položky: {{count}}.",
       "view_items": "Zobrazit položky",
       "maintenance_title": "Požadavky na údržbu po termínu!",
-      "maintenance_desc": "Existuje {{count}} zpožděných úkolů údržby. Proveďte údržbu, aby se prodloužila životnost vašich spotřebičů.",
+      "maintenance_desc": "Úkoly po termínu: {{count}}.",
       "go_to_maintenance": "Přejít na Údržbu",
       "low_stock_title": "Upozornění na nízký stav zásob",
       "low_stock_desc": "{{count}} položek spadlo pod váš minimální limit zásob.",
@@ -1265,7 +1265,7 @@
     "deleted": "Kategorie odstraněna",
     "not_found": "Kategorie nenalezena",
     "name_required": "Name required",
-    "load_error": "Error loading",
+    "load_error": "Nepodařilo se načíst",
     "add_error": "Error adding",
     "update_error": "Error updating",
     "color_required": "Barva musí být ve formátu #RRGGBB",
@@ -1342,7 +1342,7 @@
     "deleted": "Pokoj smazán",
     "not_found": "Místnost nenalezena",
     "name_required": "Name required",
-    "load_error": "Error loading",
+    "load_error": "Nepodařilo se načíst",
     "add_error": "Error adding",
     "update_error": "Error updating",
     "empty_description": "Vytvořte místnosti jako kuchyň, sklad nebo garáž, aby umístění položek zůstalo konzistentní a snazší k vyhledání.",
@@ -1589,233 +1589,14 @@
     "attempts_reset": "Attempts reset",
     "stats_loaded": "Stats loaded",
     "logs_loaded": "Záznamy načteny",
-    "load_error": "Error loading",
+    "load_error": "Nepodařilo se načíst",
     "action_error": "Action error",
     "load_failed_body": "Administrátorská cesta je otevřená, ale souhrnná data nedorazila. Můžete zkusit znovu bez opuštění stránky.",
     "load_failed_title": "Souhrn administrátora se nepodařilo načíst"
   },
   "landing": {
     "nav": {
-      "login": "Přihlášení",
-      "features": "Funkce",
-      "security": "Bezpečnost",
-      "details": "Detaily"
-    },
-    "hero": {
-      "title_1": "Spravujte vše",
-      "title_2": "Ve svém domově!",
-      "description": "Zdigitalizujte svůj domácí inventář. Kategorizujte položky, zvažte rodinu a přistupujte odkudkoliv. Moderní, bezpečné a snadné na používání.",
-      "cta_start": "Začněte",
-      "cta_register": "Vytvořit účet",
-      "stat_free": "Zdarma",
-      "stat_access": "Přístup",
-      "free_badge": "Otevřený zdroj",
-      "badge": "HomeInventory verze 2.0 je tady",
-      "cta_explore": "Prozkoumat funkce",
-      "cta_login": "Přihlásit se",
-      "stat_members": "Sdílené domácnosti",
-      "stat_vault": "Soukromý trezor"
-    },
-    "features": {
-      "title": "Proč <1>HomeInventory</1>?",
-      "subtitle": "Všechny funkce pro zjednodušení správy domácnosti na jedné platformě",
-      "items": {
-        "categorize": {
-          "title": "Kategorizujte položky",
-          "desc": "Organizujte všechny položky podle místnosti a kategorie, najděte, co potřebujete, během několika sekund."
-        },
-        "family": {
-          "title": "Pozvěte rodinu s klíčem od domu",
-          "desc": "Pozvěte členy rodiny s vaším unikátním klíčem od domu, spravujte inventář společně."
-        },
-        "access": {
-          "title": "Přístup odkudkoli",
-          "desc": "Doma, v práci nebo na dovolené - bezpečně přistupujte k vašemu inventáři odkudkoli."
-        },
-        "barcode": {
-          "title": "Rychlé přidání s čárovým kódem",
-          "desc": "Skenujte čárové kódy produktů, údaje se vyplní automaticky."
-        },
-        "security": {
-          "title": "Bezpečné a soukromé",
-          "desc": "Vaše data jsou šifrována a chráněna infrastrukturou v souladu s KVKK."
-        },
-        "backup": {
-          "title": "Záloha a export",
-          "desc": "Zálohujte svůj inventář ve formátu JSON, obnovte kdykoli budete chtít."
-        }
-      }
-    },
-    "cta_bottom": {
-      "title": "Začněte používat nyní!",
-      "description": "Vytvořte si bezplatný účet a digitalizujte domácí inventář. Registrace trvá jen pár sekund.",
-      "button": "Přihlásit se"
-    },
-    "footer": {
-      "desc": "Jednoduchá a bezpečná platforma pro digitalizaci domácího inventáře.",
-      "links": "Rychlé odkazy",
-      "contact": "Kontaktujte nás",
-      "copyright": "© {{year}} {{brandName}}. Všechna práva vyhrazena."
-    },
-    "preview_privacy_notice": "Ukázkový pohled: nejsou zobrazena žádná skutečná uživatelská data.",
-    "sections": {
-      "capabilities": "SCHOPNOSTI PRODUKTU",
-      "capabilities_heading": "Vše, co potřebujete pro dobře spravovaný domov.",
-      "security_eyebrow": "Bezpečnost na úrovni podniku",
-      "security_heading": "Tvůj soukromý život zůstává soukromý.",
-      "recovery_setup": "Nastavení klíče pro obnovení",
-      "updated": "Naposledy aktualizováno před 2 dny",
-      "authenticator_required": "Vyžaduje aplikaci Authenticator",
-      "about": "O NÁS",
-      "workflow": "DOMÁCÍ WORKFLOW",
-      "workflow_heading": "Klidnější způsob, jak spravovat, co váš domov obsahuje.",
-      "ready": "PŘIPRAVEN ZAČÍT",
-      "ready_heading": "Vybudujte klidnější, lépe organizovaný domácí systém.",
-      "hero_vault_caption": "Šifrované a bezpečné",
-      "security_status": "Aktivní"
-    },
-    "about": {
-      "headline": "Open-source, vícejazyčný systém zaměřený na bezpečnost pro správu domácího inventáře.",
-      "description": "HomeInventory není jen vyleštěné rozhraní; je to praktický systém určený pro každodenní použití, od čárových kódů a QR kódů až po sdílení více domů, půjčování, osobní trezor a zálohy."
-    },
-    "homeinventory": {
-      "hero": {
-        "statement": "Vědět, co vlastníte. Najděte to bez tření.",
-        "statementAccent": "Sdílený inventář pro domácnost. Osobní trezor jen pro vás.",
-        "description": "Uložte položky, záruky, důležité dokumenty a sledování vypůjčení na jednom klidném místě. Podívejte se na obsah vašeho domova na první pohled.",
-        "primaryCta": "Začněte zdarma",
-        "secondaryCta": "Zobrazit produkt",
-        "trustSignal": "Navrhovaný tok: účet • domov • místnosti a kategorie • položky • záloha",
-        "searchPlaceholder": "Vyhledat položku, místnost nebo čárový kód"
-      },
-      "heroInventoryRows": [
-        {
-          "name": "Fritéza",
-          "meta": "Kuchyňská linka • Záruka 08/2028",
-          "state": null
-        },
-        {
-          "name": "Sada vrtáků",
-          "meta": "Úložná skříň • 14 kusů",
-          "state": "Půjčeno"
-        },
-        {
-          "name": "Síťová jednotka",
-          "meta": "TV konzole • Network node",
-          "state": null
-        },
-        {
-          "name": "Náhradní klíč od dveří",
-          "meta": "Zásuvka u vchodu",
-          "state": null
-        },
-        {
-          "name": "Záruka na kotel PDF",
-          "meta": "Dokumenty • PDF přiloženo",
-          "state": null
-        },
-        {
-          "name": "HEPA filtr",
-          "meta": "Dětský pokoj • Vyměnit 11/2026",
-          "state": null
-        }
-      ],
-      "features": {
-        "eyebrow": "PROČ HOMEINVENTORY",
-        "heading": "Vědět, co vlastníte, usnadňuje řízení domácího života.",
-        "description": "Sdílený seznam udržuje každodenní inventář přehledný, zatímco Osobní trezor uchovává citlivé záznamy mimo dohled."
-      },
-      "productLanes": [
-        {
-          "eyebrow": "Sdílený inventář",
-          "title": "Podívejte se, co váš domov obsahuje, na jednom přehledném místě.",
-          "description": "Organizujte položky podle místnosti, připojujte záruky a poznámky a najděte, co potřebujete, během několika sekund.",
-          "signal": "Každodenní použití",
-          "metric": "Rychlé vyhledávání",
-          "note": "Místnosti • kategorie • poznámky k záruce"
-        },
-        {
-          "eyebrow": "Sledování půjčení",
-          "title": "Vždy víte, kdo má co v domácnosti.",
-          "description": "Půjčené položky zůstávají zaznamenány, takže se nic neztratí v záměně.",
-          "signal": "Sdílené použití",
-          "metric": "Přehledná historie",
-          "note": "Členové domácnosti • historie půjčování • přehled čištění"
-        },
-        {
-          "eyebrow": "Osobní trezor",
-          "title": "Cestovní pasy, listiny a kódy zůstávají mimo sdílené vyhledávání.",
-          "description": "Citlivé záznamy jsou viditelné pouze pro vás a zůstávají oddělené od běžného seznamu.",
-          "signal": "Soukromé záznamy",
-          "metric": "Vidíte je jen vy",
-          "note": "Dokumenty • přístupové kódy • osobní poznámky"
-        }
-      ],
-      "security": {
-        "eyebrow": "POUŽÍVEJTE S DŮVĚROU",
-        "heading": "Sdílené vyhledávání nikdy nedosáhne soukromých záznamů.",
-        "description": "Osobní trezor zůstává oddělen od sdíleného inventáře a je chráněn vícevrstvým zabezpečením účtu.",
-        "bullets": [
-          "Citlivá pole jsou zpracovávána odděleně a bezpečně ukládána.",
-          "Chraňte přístup pomocí 2FA, záložních kódů a důvěryhodných zařízení."
-        ]
-      },
-      "about": {
-        "eyebrow": "USTÁLÁTE NA KONTROLE",
-        "heading": "HomeInventory je navržen tak, aby působil klidně, užitečně a důvěryhodně v každodenním životě.",
-        "description": "Prioritou je pomoci vám vědět, co vlastníte, a rychle získat správné informace. Technická transparentnost zůstává k dispozici, ale nemusí být hlavním tématem.",
-        "pills": [
-          "Create account",
-          "Sdílení v domácnosti",
-          "Rychlé vyhledávání",
-          "Osobní trezor"
-        ],
-        "strips": [
-          {
-            "title": "Create the first account",
-            "description": "Všechno je momentálně zdarma; všechny funkce HomeInventory můžete používat bez placení.",
-            "number": "01"
-          },
-          {
-            "title": "Tok sdílení domácnosti",
-            "description": "Členové rodiny mohou spolu prohlížet a udržovat stejný inventář domácnosti.",
-            "number": "02"
-          },
-          {
-            "title": "Dokumenty a záruky",
-            "description": "Uchovávejte účtenky, informace o záruce a servisní poznámky u každé položky.",
-            "number": "03"
-          },
-          {
-            "title": "Soukromé záznamy zůstávají oddělené",
-            "description": "Citlivé informace zůstávají mimo sdílený seznam a jsou viditelné pouze pro vás.",
-            "number": "04"
-          }
-        ],
-        "advanced": {
-          "eyebrow": "Technické detaily",
-          "title": "Transparentní podle návrhu, tiše na pozadí.",
-          "description": "Pro každého, koho zajímá základní nastavení, HomeInventory stále uchovává své open-source jádro, MIT licenci a flexibilitu vlastního hostování jako podpůrné informace.",
-          "link": "Zobrazit technické detaily na GitHubu"
-        }
-      },
-      "cta": {
-        "eyebrow": "ZAČNĚTE DNES",
-        "heading": "Vytvořte svou první místnost. Přidejte svou první položku.",
-        "description": "Začátek je zdarma a trvá jen pár klidných minut, než si vytvoříte jasnější domácí systém."
-      },
-      "security_panel": {
-        "eyebrow": "Omezený přístup",
-        "title": "Soukromé záznamy se nikdy neobjevují ve sdíleném seznamu",
-        "description": "Pas, listiny a přístupové kódy zůstávají oddělené od sdíleného inventáře. Data ve sklepení jsou uložena šifrovaně.",
-        "vault_scope": "Rozsah sklepení",
-        "identity_docs": "Doklady totožnosti",
-        "identity_docs_meta": "Pas, občanské průkazy",
-        "property_records": "Záznamy o majetku",
-        "property_records_meta": "Listiny, nájemní smlouvy",
-        "access_codes": "Přístupové kódy",
-        "access_codes_meta": "Hesla, PINy"
-      }
+      "login": "Přihlášení"
     }
   },
   "intro": {
@@ -2334,7 +2115,7 @@
         "what": "Jaká data shromažďujeme a zpracováváme",
         "why": "Vaše práva",
         "sharing": "Ukládání a přenos",
-        "rights": "Pro dotazy ohledně podmínek, které se vztahují na tuto instalaci:"
+        "rights": "Vaše práva"
       }
     },
     "terms_description": "Podmínky pro tuto instalaci {{brandName}} vysvětlují přijatelné použití, vaše bezpečnostní povinnosti a důsledky smazání účtu v jasnějším, snáze přehledném formátu.",
@@ -2419,7 +2200,7 @@
     "not_found": "Místo nenalezeno",
     "name_required": "Name required",
     "room_required": "Room required",
-    "load_error": "Error loading",
+    "load_error": "Nepodařilo se načíst",
     "add_error": "Error adding",
     "update_error": "Error updating",
     "delete_error": "Error deleting"

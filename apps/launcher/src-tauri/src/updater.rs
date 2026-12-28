@@ -349,7 +349,7 @@ pub(crate) async fn sync_bundled_managed_app(
         backend_port,
         frontend_port,
         single_port: true,
-    })
+    }, &[])
     .await?;
     if let Some(error) = bundled_sync_port_preflight_error(&initial_port_check) {
         return Err(error);

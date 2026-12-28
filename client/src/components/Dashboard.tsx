@@ -1,483 +1,137 @@
-import { useEffect, useMemo, useState, type ReactNode } from 'react';
-import { Link, useNavigate } from 'react-router';
+import { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import {
-    ChevronRight,
-    Globe,
-    KeyRound,
-    Lock,
-    Package,
-    Plus,
-    Search,
-    AlertTriangle,
-    Wrench,
-    ShoppingCart,
-    Calendar,
-    X
-} from 'lucide-react';
-import SecureImage from './SecureImage';
-import { LoadingState, SectionHeader, NoticeBanner } from './ProductUI';
-import { formatDateForLanguage, formatNumberForLanguage, parseServerTimestamp } from '../utils/appFormatting';
-import { resolveVisibleItemTitle } from '../utils/itemDisplay';
+import { Plus } from 'lucide-react';
+import ItemCard from './ItemCard';
+import ItemThumb from './ItemThumb';
+import PageLink from './PageLink';
+import { EmptyState, LoadingState } from './ProductUI';
+import { fetchWithCache, getCachedData, hasCache } from '../utils/apiCache';
+import { formatBorrowDate } from '../utils/borrowFormatting';
+import { formatRelativeDay } from '../utils/relativeDay';
 import { getRoomPresentation } from '../utils/roomDisplay';
 
-interface DashboardStats {
-    totalItems: number;
-    totalQuantity: number;
-    sharedItemsCount?: number;
-    borrowedItemsCount?: number;
-}
-
-interface InventoryItem {
+interface PreviewItem {
     id: number;
-    name?: string;
-    item_name?: string;
-    title?: string;
-    label?: string;
-    created_at?: string;
-    createdAt?: string;
-    is_public?: number | boolean;
-    active_borrow?: {
-        borrower_display_name?: string;
-    } | null;
-    photo_path?: string;
-    category_icon?: string;
+    thumbnail_path: string | null;
+    category_icon: string | null;
+}
+
+interface RoomPreview {
+    count: number;
+    items: PreviewItem[];
+}
+
+interface Notice {
+    id: string;
+    type: string;
+    severity: 'danger' | 'warning' | 'info';
+    title: string;
+    titleKey?: string;
+    item?: PreviewItem & { name: string };
+    task?: string;
+    date?: string;
     quantity?: number;
-    room_name?: string;
-    room_id?: number;
-    location_name?: string;
-    is_expired?: boolean;
-    is_close_to_expiry?: boolean;
-    is_low_stock?: boolean;
+    min_quantity?: number;
 }
 
-interface DashboardAlerts {
-    expiredItemIds?: number[];
-    closeToExpiryItemIds?: number[];
-    lowStockItemIds?: number[];
-    overdueMaintenanceTaskIds?: number[];
-}
+const SUMMARY_URL = '/api/items/dashboard-summary';
+const ROOMS_URL = '/api/items/room-previews';
+const NOTICES_URL = '/api/notifications';
+const NOTICE_LIMIT = 6;
 
-interface DashboardSummary {
-    stats?: DashboardStats;
-    recentItems?: InventoryItem[];
-    alerts?: DashboardAlerts;
-}
-
-function formatItemDate(value: string | undefined, locale: string): string | null {
-    if (!value) {
-        return null;
-    }
-
-    const date = parseServerTimestamp(value);
-    if (Number.isNaN(date.getTime())) {
-        return null;
-    }
-
-    return formatDateForLanguage(date, locale, {
-        month: 'short',
-        day: 'numeric'
-    });
-}
-
-import { fetchWithCache, getCachedData, hasCache } from '../utils/apiCache';
-
-const DISMISSED_DASHBOARD_ALERTS_KEY = 'dashboard_dismissed_alerts_v1';
-const DASHBOARD_SUMMARY_URL = '/api/items/dashboard-summary';
-
-function readDismissedDashboardAlerts(): Record<string, string> {
-    if (typeof window === 'undefined') {
-        return {};
-    }
-
-    try {
-        return JSON.parse(window.localStorage.getItem(DISMISSED_DASHBOARD_ALERTS_KEY) || '{}');
-    } catch {
-        return {};
-    }
+function RoomTile({ to, name, room }: { to: string; name: string; room: RoomPreview }) {
+    const { t } = useTranslation();
+    return (
+        <PageLink to={to} className="room-tile">
+            <span className="room-mosaic" data-count={room.items.length} aria-hidden="true">
+                {room.items.map((item) => <ItemThumb key={item.id} src={item.thumbnail_path} icon={item.category_icon} />)}
+            </span>
+            <strong className="truncate">{name}</strong>
+            <small>{t('boxes.item_count', { count: room.count })}</small>
+        </PageLink>
+    );
 }
 
 export default function Dashboard() {
-    const navigate = useNavigate();
     const { t, i18n } = useTranslation();
-    const cachedDashboardSummary = getCachedData(DASHBOARD_SUMMARY_URL) as DashboardSummary | null;
-
-    const [stats, setStats] = useState<DashboardStats | null>(() => cachedDashboardSummary?.stats || null);
-    const [recentDashboardItems, setRecentDashboardItems] = useState<InventoryItem[]>(() => cachedDashboardSummary?.recentItems || []);
-    const [dashboardAlerts, setDashboardAlerts] = useState<DashboardAlerts>(() => cachedDashboardSummary?.alerts || {});
-    const [dismissedAlerts, setDismissedAlerts] = useState<Record<string, string>>(readDismissedDashboardAlerts);
-
-    const [loading, setLoading] = useState<boolean>(!hasCache(DASHBOARD_SUMMARY_URL));
-    const [searchQuery, setSearchQuery] = useState<string>('');
+    const language = i18n.resolvedLanguage || i18n.language || 'en';
+    const [recentItems, setRecentItems] = useState<any[]>(() => getCachedData(SUMMARY_URL)?.recentItems || []);
+    const [rooms, setRooms] = useState<{ rooms: Array<RoomPreview & { id: number; name: string }>; unplaced: RoomPreview } | null>(() => getCachedData(ROOMS_URL));
+    const [notices, setNotices] = useState<Notice[]>(() => getCachedData(NOTICES_URL)?.notifications || []);
+    const [loading, setLoading] = useState(!hasCache(SUMMARY_URL) || !hasCache(ROOMS_URL));
 
     useEffect(() => {
-        let isMounted = true;
-
-        const fetchData = async () => {
-            try {
-                await fetchWithCache(DASHBOARD_SUMMARY_URL, (data: DashboardSummary) => {
-                    if (!isMounted) {
-                        return;
-                    }
-
-                    setStats(data.stats || null);
-                    setRecentDashboardItems(data.recentItems || []);
-                    setDashboardAlerts(data.alerts || {});
-                });
-            } catch (error) {
-                console.error('Error loading dashboard data:', error);
-            } finally {
-                if (isMounted) {
-                    setLoading(false);
-                }
-            }
-        };
-
-        fetchData();
-
-        return () => {
-            isMounted = false;
-        };
+        let active = true;
+        Promise.allSettled([
+            fetchWithCache(SUMMARY_URL, (data) => active && setRecentItems(data.recentItems || [])),
+            fetchWithCache(ROOMS_URL, (data) => active && setRooms(data)),
+            fetchWithCache(NOTICES_URL, (data) => active && setNotices(data.notifications || []))
+        ]).then((results) => {
+            results.forEach((result) => result.status === 'rejected' && console.error('Error loading dashboard data:', result.reason));
+            if (active) setLoading(false);
+        });
+        return () => { active = false; };
     }, []);
 
-    const recentItems = useMemo(() => {
-        return [...recentDashboardItems]
-            .sort((a, b) => {
-                const dateA = parseServerTimestamp(a.created_at || a.createdAt || 0).getTime();
-                const dateB = parseServerTimestamp(b.created_at || b.createdAt || 0).getTime();
-                return dateB - dateA;
-            })
-            .slice(0, 5);
-    }, [recentDashboardItems]);
+    if (loading) return <LoadingState title={t('common.loading')} />;
 
-    const locale = i18n.language || 'en';
-    const resolveVisibleRoomName = (roomLike: { id?: number; name?: string } | null) => {
-        if (!roomLike) {
-            return '';
-        }
-
-        return getRoomPresentation(roomLike, locale).name;
-    };
-
-    const totalItems = typeof stats?.totalItems === 'number' ? stats.totalItems : recentItems.length;
-    const totalQuantity = typeof stats?.totalQuantity === 'number'
-        ? stats.totalQuantity
-        : recentItems.reduce((sum, item) => sum + Number(item.quantity || 0), 0);
-    const sharedItemsCount = stats?.sharedItemsCount || 0;
-    const borrowedItemsCount = stats?.borrowedItemsCount || 0;
-    const hasItems = totalItems > 0;
-    const formattedTotalItems = formatNumberForLanguage(totalItems, locale);
-    const formattedTotalQuantity = formatNumberForLanguage(totalQuantity, locale);
-    const formattedSharedItems = formatNumberForLanguage(sharedItemsCount, locale);
-    const formattedBorrowedItems = formatNumberForLanguage(borrowedItemsCount, locale);
-
-    const expiredItemIds = dashboardAlerts.expiredItemIds || [];
-    const closeToExpiryItemIds = dashboardAlerts.closeToExpiryItemIds || [];
-    const lowStockItemIds = dashboardAlerts.lowStockItemIds || [];
-    const overdueMaintenanceTaskIds = dashboardAlerts.overdueMaintenanceTaskIds || [];
-    const alertSignatures = useMemo(() => ({
-        expired: [...expiredItemIds].sort((a, b) => a - b).join(','),
-        maintenance: [...overdueMaintenanceTaskIds].sort((a, b) => a - b).join(','),
-        lowStock: [...lowStockItemIds].sort((a, b) => a - b).join(','),
-        closeToExpiry: [...closeToExpiryItemIds].sort((a, b) => a - b).join(',')
-    }), [expiredItemIds, overdueMaintenanceTaskIds, lowStockItemIds, closeToExpiryItemIds]);
-
-    const isAlertDismissed = (alertId: keyof typeof alertSignatures) => (
-        dismissedAlerts[alertId] === alertSignatures[alertId]
-    );
-    const dismissAlert = (alertId: keyof typeof alertSignatures) => {
-        const next = {
-            ...dismissedAlerts,
-            [alertId]: alertSignatures[alertId]
-        };
-        setDismissedAlerts(next);
-        window.localStorage.setItem(DISMISSED_DASHBOARD_ALERTS_KEY, JSON.stringify(next));
-    };
-    const renderAlertAction = (alertId: keyof typeof alertSignatures, action: ReactNode) => (
-        <div className="dashboard-notice-actions">
-            {action}
-            <button
-                type="button"
-                onClick={() => dismissAlert(alertId)}
-                className="dashboard-notice-dismiss"
-                aria-label={t('common.close')}
-                title={t('common.close')}
-            >
-                <X className="h-4 w-4" />
-            </button>
-        </div>
-    );
-    const showExpiredAlert = expiredItemIds.length > 0 && !isAlertDismissed('expired');
-    const showMaintenanceAlert = overdueMaintenanceTaskIds.length > 0 && !isAlertDismissed('maintenance');
-    const showLowStockAlert = lowStockItemIds.length > 0 && !isAlertDismissed('lowStock');
-    const showCloseToExpiryAlert = closeToExpiryItemIds.length > 0
-        && expiredItemIds.length === 0
-        && !isAlertDismissed('closeToExpiry');
-    const hasVisibleAlerts = showExpiredAlert || showMaintenanceAlert || showLowStockAlert || showCloseToExpiryAlert;
-
-    const handleSearch = (event: React.FormEvent) => {
-        event.preventDefault();
-        const query = searchQuery.trim();
-        if (query) {
-            navigate(`/items?search=${encodeURIComponent(query)}`);
-        }
-    };
-
-    if (loading) {
-        return (
-            <LoadingState
-                title={t('common.loading')}
-                description={t('dashboard.page.loading_description', { defaultValue: 'Ana görünüm hazırlanıyor.' })}
-            />
-        );
-    }
+    const filledRooms = (rooms?.rooms || []).filter((room) => room.count > 0).sort((a, b) => b.count - a.count);
+    const unplaced = rooms?.unplaced;
 
     return (
-        <div className="dashboard-page">
-            <header className="dashboard-intro">
-                <div className="dashboard-intro-copy">
-                    <h1>{t('dashboard.page.title')}</h1>
-                    <p>
-                        {hasItems
-                            ? t('dashboard.page.description_ready', { defaultValue: 'Your household inventory, recent activity, and important reminders in one calm overview.' })
-                            : t('dashboard.page.description_empty')}
-                    </p>
-                </div>
+        <>
+            <h1 className="page-title-lg clear-top truncate">{t('home.title', { defaultValue: 'My Home' })}</h1>
 
-                <Link to="/items/new" className="btn-primary dashboard-desktop-create hidden lg:inline-flex">
-                    <Plus className="h-4 w-4" />
-                    <span>{t('navigation.new_item')}</span>
-                </Link>
-
-                <div className="dashboard-stats" aria-label={t('dashboard.page.title')}>
-                    {hasItems ? (
-                        <>
-                            <span className="dashboard-stat">
-                                <strong>{formattedTotalItems}</strong>
-                                <small>{t('dashboard.stats.total_items', { defaultValue: 'Items' })}</small>
-                            </span>
-                            <span className="dashboard-stat">
-                                <strong>{formattedTotalQuantity}</strong>
-                                <small>{t('dashboard.stats.total_quantity', { defaultValue: 'Total quantity' })}</small>
-                            </span>
-                            {sharedItemsCount > 0 && (
-                                <span className="dashboard-stat">
-                                    <strong>{formattedSharedItems}</strong>
-                                    <small>{t('dashboard.visibility.public', { defaultValue: 'Shared' })}</small>
-                                </span>
-                            )}
-                            {borrowedItemsCount > 0 && (
-                                <span className="dashboard-stat">
-                                    <strong>{formattedBorrowedItems}</strong>
-                                    <small>{t('inventory.borrow.borrowed_badge', { defaultValue: 'Borrowed' })}</small>
-                                </span>
-                            )}
-                        </>
-                    ) : (
-                        <span className="dashboard-empty-status">
-                            <span aria-hidden="true" />
-                            {t('dashboard.top_bar.status_empty')}
-                        </span>
-                    )}
-                </div>
-            </header>
-
-            <section className="dashboard-search-region" aria-labelledby="dashboard-search-title">
-                <div className="dashboard-search-heading">
-                    <h2 id="dashboard-search-title">{t('dashboard.search_panel.title')}</h2>
-                    <Link to="/vault" className="dashboard-vault-link">
-                        <KeyRound className="h-4 w-4" />
-                        <span>{t('navigation.personal_vault')}</span>
-                    </Link>
-                </div>
-
-                <form onSubmit={handleSearch} className="dashboard-search-form">
-                    <Search className="dashboard-search-icon" aria-hidden="true" />
-                    <input
-                        type="text"
-                        value={searchQuery}
-                        onChange={(event) => setSearchQuery(event.target.value)}
-                        placeholder={t('dashboard.search_panel.placeholder')}
-                        aria-label={t('dashboard.search_panel.placeholder')}
-                    />
-                    <button type="submit" className="dashboard-search-submit" aria-label={t('dashboard.search_panel.submit')}>
-                        <Search className="h-4 w-4" />
-                        <span>{t('dashboard.search_panel.submit')}</span>
-                    </button>
-                </form>
-            </section>
-
-            {/* Warning and Notification Banners */}
-            {hasVisibleAlerts && (
-                <div className="dashboard-alerts space-y-3">
-                    {showExpiredAlert && (
-                        <NoticeBanner
-                            className="dashboard-notice"
-                            tone="danger"
-                            icon={AlertTriangle}
-                            title={t('dashboard.alerts.expired_title', { defaultValue: 'Son Kullanma Tarihi Geçmiş Eşyalar Var!' })}
-                            description={t('dashboard.alerts.expired_desc', {
-                                count: expiredItemIds.length,
-                                defaultValue: '{{count}} eşyanın son kullanma tarihi geçti.'
-                            })}
-                            action={renderAlertAction('expired',
-                                <Link to="/alerts/expired" className="dashboard-notice-link text-red-500">
-                                    {t('dashboard.alerts.view_items', { defaultValue: 'Eşyaları Gör' })}
-                                </Link>
-                            )}
-                        />
-                    )}
-
-                    {showMaintenanceAlert && (
-                        <NoticeBanner
-                            className="dashboard-notice"
-                            tone="warning"
-                            icon={Wrench}
-                            title={t('dashboard.alerts.maintenance_title', { defaultValue: 'Gecikmiş Bakım Görevleri Var!' })}
-                            description={t('dashboard.alerts.maintenance_desc', {
-                                count: overdueMaintenanceTaskIds.length,
-                                defaultValue: '{{count}} bakım görevi gecikmiş.'
-                            })}
-                            action={renderAlertAction('maintenance',
-                                <Link to="/alerts/maintenance" className="dashboard-notice-link">
-                                    {t('dashboard.alerts.go_to_maintenance', { defaultValue: 'Bakıma Git' })}
-                                </Link>
-                            )}
-                        />
-                    )}
-
-                    {showLowStockAlert && (
-                        <NoticeBanner
-                            className="dashboard-notice"
-                            tone="info"
-                            icon={ShoppingCart}
-                            title={t('dashboard.alerts.low_stock_title', { defaultValue: 'Azalan Stok Uyarısı' })}
-                            description={t('dashboard.alerts.low_stock_desc', {
-                                count: lowStockItemIds.length,
-                                defaultValue: '{{count}} ürün belirlediğiniz asgari stok limitinin altına düştü.'
-                            })}
-                            action={renderAlertAction('lowStock',
-                                <Link to="/alerts/low-stock" className="dashboard-notice-link text-(--hi-accent)">
-                                    {t('dashboard.alerts.view_low_stock_items', { defaultValue: 'Azalan Stokları Gör' })}
-                                </Link>
-                            )}
-                        />
-                    )}
-
-                    {showCloseToExpiryAlert && (
-                        <NoticeBanner
-                            className="dashboard-notice"
-                            tone="info"
-                            icon={Calendar}
-                            title={t('dashboard.alerts.close_expiry_title', { defaultValue: 'Yaklaşan Son Kullanma Tarihleri' })}
-                            description={t('dashboard.alerts.close_expiry_desc', {
-                                count: closeToExpiryItemIds.length,
-                                defaultValue: '{{count}} ürünün son kullanma tarihi 30 gün içinde dolacak.'
-                            })}
-                            action={renderAlertAction('closeToExpiry',
-                                <Link to="/alerts/expiring" className="dashboard-notice-link">
-                                    {t('dashboard.alerts.view_items', { defaultValue: 'Eşyaları Gör' })}
-                                </Link>
-                            )}
-                        />
-                    )}
-                </div>
+            {recentItems.length === 0 ? (
+                <EmptyState
+                    title={t('inventory.empty_title')}
+                    description={t('inventory.empty_msg')}
+                    actions={<PageLink to="/items/new" className="btn-primary"><Plus />{t('navigation.new_item')}</PageLink>}
+                />
+            ) : (
+                <section aria-labelledby="home-recent">
+                    <div className="heading-row is-first clear-top"><h2 id="home-recent">{t('dashboard.content.title')}</h2></div>
+                    <div className="strip">
+                        {recentItems.map((item) => <ItemCard key={item.id} item={item} />)}
+                    </div>
+                </section>
             )}
 
-            <section className="dashboard-feed">
-                <SectionHeader
-                    title={t('dashboard.content.title')}
-                    className="dashboard-feed-header"
-                    action={hasItems ? (
-                        <Link to="/items" className="dashboard-see-all">
-                            <span>{t('dashboard.content.see_all')}</span>
-                            <ChevronRight className="h-4 w-4" />
-                        </Link>
-                    ) : null}
-                />
-
-                {recentItems.length > 0 ? (
-                    <div className="dashboard-recent-list">
-                        {recentItems.map((item) => {
-                            const itemTitle = resolveVisibleItemTitle(item, t('dashboard.content.untitled_item'));
-                            const visibilityIsPublic = Number(item.is_public) === 1;
-                            const locationParts = [
-                                item.room_name ? resolveVisibleRoomName({ id: item.room_id, name: item.room_name }) : '',
-                                item.location_name
-                            ].filter(Boolean);
-                            const locationText = locationParts.join(' • ') || t('dashboard.content.location_fallback');
-                            const addedOn = formatItemDate(item.created_at || item.createdAt, locale);
-                            const statusNote = item.active_borrow?.borrower_display_name
-                                ? t('inventory.borrow.borrowed_to', {
-                                    name: item.active_borrow.borrower_display_name || t('inventory.borrow.unknown')
-                                  })
-                                : locationText;
-
-                            return (
-                                <Link
-                                    key={item.id}
-                                    to={`/items/${item.id}/edit`}
-                                    className="dashboard-recent-item group grid gap-3 sm:grid-cols-[58px_minmax(0,1fr)_20px] sm:items-center"
-                                >
-                                    <div className="dashboard-item-media">
-                                        {item.photo_path ? (
-                                            <SecureImage
-                                                src={item.photo_path}
-                                                alt={itemTitle}
-                                                className="h-full w-full object-cover transition duration-500 group-hover:scale-105"
-                                                fallback={
-                                                    <div className="flex h-full items-center justify-center">
-                                                        {item.category_icon ? (
-                                                            <span className="opacity-70 text-3xl">{item.category_icon}</span>
-                                                        ) : (
-                                                            <Package className="h-7 w-7 stroke-[1.5] text-(--hi-text-muted) opacity-60" />
-                                                        )}
-                                                    </div>
-                                                }
-                                            />
-                                        ) : (
-                                            <div className="flex h-full items-center justify-center">
-                                                {item.category_icon ? (
-                                                    <span className="opacity-70 text-3xl">{item.category_icon}</span>
-                                                ) : (
-                                                    <Package className="h-7 w-7 stroke-[1.5] text-(--hi-text-muted) opacity-60" />
-                                                )}
-                                            </div>
-                                        )}
-                                    </div>
-
-                                    <div className="min-w-0">
-                                        <p className="truncate text-base font-semibold leading-tight tracking-[-0.01em] text-(--hi-text) sm:text-lg">
-                                            {itemTitle}
-                                        </p>
-                                        <div className="mt-1.5 flex flex-wrap items-center gap-x-2.5 gap-y-1 text-[11px] font-medium leading-5 text-(--hi-text-muted) sm:text-xs">
-                                            <span className="inline-flex items-center gap-1">
-                                                {visibilityIsPublic ? <Globe className="h-3.5 w-3.5" /> : <Lock className="h-3.5 w-3.5" />}
-                                                <span>{visibilityIsPublic ? t('dashboard.visibility.public') : t('dashboard.visibility.private')}</span>
-                                            </span>
-                                            <span>{t('dashboard.content.quantity', { count: item.quantity || 0 })}</span>
-                                            {addedOn && <span>{t('dashboard.content.added_on', { date: addedOn })}</span>}
-                                        </div>
-                                        <p className="mt-1.5 truncate text-sm leading-5 text-(--hi-text-soft)">{statusNote}</p>
-                                    </div>
-
-                                    <ChevronRight className="hidden h-4 w-4 shrink-0 self-center text-(--hi-text-muted) sm:block" />
-                                </Link>
-                            );
-                        })}
+            {notices.length > 0 && (
+                <section aria-labelledby="home-attention">
+                    <div className="heading-row">
+                        <h2 id="home-attention">{t('home.attention', { defaultValue: 'Needs a look' })}</h2>
+                        {notices.length > NOTICE_LIMIT && <PageLink to="/notifications">{t('common.all')}</PageLink>}
                     </div>
-                ) : (
-                    <div className="dashboard-empty-feed">
-                        <span className="dashboard-empty-icon" aria-hidden="true">
-                            <Package className="h-6 w-6" />
-                        </span>
-                        <div className="min-w-0">
-                            <h3>{t('dashboard.content.empty_title', { defaultValue: 'No recent additions yet' })}</h3>
-                            <p>{t('dashboard.content.empty_description', { defaultValue: 'İlk eşyayı eklediğinizde bu alan otomatik dolacak.' })}</p>
-                        </div>
+                    <div className="todo">
+                        {notices.slice(0, NOTICE_LIMIT).map((notice) => notice.item && (
+                            <PageLink key={notice.id} to={`/items/${notice.item.id}`} heroId={notice.item.id}>
+                                <ItemThumb className="is-small" src={notice.item.thumbnail_path} icon={notice.item.category_icon} heroId={notice.item.id} />
+                                <span className="todo-copy">
+                                    <strong>{notice.item.name}</strong>
+                                    <small>{notice.task || (notice.titleKey ? t(notice.titleKey, { defaultValue: notice.title }) : notice.title)}</small>
+                                </span>
+                                <span className={`todo-due ${notice.severity === 'danger' || notice.type === 'stock' ? 'is-warn' : ''}`} title={notice.date && formatBorrowDate(notice.date, language)}>
+                                    {notice.type === 'stock' ? `${notice.quantity}/${notice.min_quantity}` : formatRelativeDay(notice.date, language)}
+                                </span>
+                            </PageLink>
+                        ))}
                     </div>
-                )}
-            </section>
-        </div>
+                </section>
+            )}
+
+            {(filledRooms.length > 0 || Boolean(unplaced?.count)) && (
+                <section aria-labelledby="home-rooms">
+                    <div className="heading-row">
+                        <h2 id="home-rooms">{t('navigation.rooms')}</h2>
+                        <PageLink to="/organize/rooms">{t('common.all')}</PageLink>
+                    </div>
+                    <div className="rooms">
+                        {filledRooms.map((room) => <RoomTile key={room.id} to={`/items?room_id=${room.id}`} name={getRoomPresentation(room, language).name} room={room} />)}
+                        {unplaced && unplaced.count > 0 && <RoomTile to="/items?room_id=none" name={t('house.unplaced', { defaultValue: 'No room yet' })} room={unplaced} />}
+                    </div>
+                </section>
+            )}
+        </>
     );
 }
