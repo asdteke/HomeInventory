@@ -1,7 +1,6 @@
 import React from 'react';
 import ReactDOM from 'react-dom/client';
-import { App } from './App';
-import { AppSidebar } from './AppSidebar';
+import { initialLocale, loadLocale } from './i18n';
 import { lastTheme, systemTheme } from './launcher';
 import './styles.css';
 
@@ -28,8 +27,14 @@ if (sidebar) {
   window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', follow);
 }
 
+// Each window loads only its own screen and language, before the first paint.
+const [View] = await Promise.all([
+  sidebar ? import('./AppSidebar').then(module => module.AppSidebar) : import('./App').then(module => module.App),
+  loadLocale(initialLocale()),
+]);
+
 ReactDOM.createRoot(document.getElementById('root') as HTMLElement).render(
   <React.StrictMode>
-    {sidebar ? <AppSidebar /> : <App />}
+    <View />
   </React.StrictMode>
 );

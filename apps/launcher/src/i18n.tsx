@@ -1,32 +1,6 @@
-import { createContext, useCallback, useContext, useEffect, useMemo, useState, type ReactNode } from 'react';
+import { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
 
 import appLabels from './generated/appLabels.json';
-import { EXTRA_RTL_LOCALES, extraDictionaries } from './locales/extra';
-import { ar } from './locales/ar';
-import { bg } from './locales/bg';
-import { cs } from './locales/cs';
-import { da } from './locales/da';
-import { el } from './locales/el';
-import { fi } from './locales/fi';
-import { he } from './locales/he';
-import { hi } from './locales/hi';
-import { hu } from './locales/hu';
-import { id } from './locales/id';
-import { it } from './locales/it';
-import { ja } from './locales/ja';
-import { ko } from './locales/ko';
-import { ms } from './locales/ms';
-import { nl } from './locales/nl';
-import { no } from './locales/no';
-import { pl } from './locales/pl';
-import { pt } from './locales/pt';
-import { ro } from './locales/ro';
-import { ru } from './locales/ru';
-import { sv } from './locales/sv';
-import { th } from './locales/th';
-import { uk } from './locales/uk';
-import { vi } from './locales/vi';
-import { zh } from './locales/zh';
 
 /** A HomeInventory language code the launcher ships a dictionary for. */
 export type LauncherLocale = string;
@@ -469,19 +443,21 @@ const es: Dictionary = { ...en,
   'appMode.title': 'Ventana de aplicación (beta)', 'appMode.toggleHelp': 'Abre HomeInventory en una ventana del launcher con barra lateral en lugar de en el navegador. Es posible que la cámara no funcione ahí; usa Abrir en el navegador para escanear.', 'appMode.open': 'Abrir ventana de aplicación', 'appMode.classicNotice': 'Ventana de aplicación desactivada. HomeInventory vuelve a abrirse en tu navegador.', 'appMode.sidebarLabel': 'Controles de HomeInventory', 'appMode.statusStarting': 'Iniciando…', 'appMode.statusStopped': 'Detenido', 'appMode.start': 'Iniciar', 'appMode.stop': 'Detener', 'appMode.restart': 'Reiniciar', 'appMode.collapse': 'Contraer barra lateral', 'appMode.expand': 'Expandir barra lateral', 'appMode.cameraHint': 'Es posible que la cámara no funcione en esta ventana. Usa Abrir en el navegador para escanear.', 'appMode.backToClassic': 'Volver al launcher clásico', 'appMode.quickLabel': 'Ventana de aplicación', 'appMode.beta': 'Beta',
 };
 
-const fileDictionaries: Record<string, LauncherTranslations> = {
-  ar, bg, cs, da, el, fi, he, hi, hu, id, it, ja, ko, ms, nl, no, pl, pt, ro, ru, sv, th, uk, vi, zh,
-  ...extraDictionaries,
-};
+/** Every other language is its own chunk; a window loads only the one it shows. */
+const localeFiles = import.meta.glob<Record<string, LauncherTranslations>>(['./locales/*.ts']);
+const dictionaries: Record<LauncherLocale, LauncherTranslations> = { en, tr, de, fr, es };
+const localeCodes = [...Object.keys(dictionaries), ...Object.keys(localeFiles).map(path => path.slice('./locales/'.length, -'.ts'.length)), 'zh-Hans'];
 
-const dictionaries: Record<LauncherLocale, Dictionary> = {
-  en, tr, de, fr, es,
-  ...Object.fromEntries(Object.entries(fileDictionaries).map(([code, dictionary]) => [code, { ...en, ...dictionary }])),
-};
-// The app lists Simplified Chinese under both codes.
-dictionaries['zh-Hans'] = dictionaries.zh;
+/** A dictionary that cannot be loaded leaves the launcher in English. */
+export async function loadLocale(locale: LauncherLocale): Promise<void> {
+  if (dictionaries[locale]) return;
+  // The app lists Simplified Chinese under both codes.
+  const load = localeFiles[`./locales/${locale === 'zh-Hans' ? 'zh' : locale}.ts`];
+  const file = await load?.().catch(() => null);
+  if (file) dictionaries[locale] = Object.values(file)[0];
+}
 
-const RTL_LOCALES = new Set<string>(['ar', 'he', ...EXTRA_RTL_LOCALES]);
+const RTL_LOCALES = new Set<string>(['ar', 'he', 'fa', 'ur', 'ps', 'sd', 'yi']);
 
 export function isRtlLocale(locale: string) {
   return RTL_LOCALES.has(locale);
@@ -491,7 +467,7 @@ const STORAGE_KEY = 'homeinventory-launcher-language';
 
 // Same order and native names as HomeInventory's own language list.
 export const LANGUAGE_OPTIONS: ReadonlyArray<{ code: LauncherLocale; label: string }> = appLabels.languages
-  .filter(language => language.code in dictionaries);
+  .filter(language => localeCodes.includes(language.code));
 
 export const APP_LANGUAGE_KEY = 'homeinventory-app-language';
 
@@ -502,11 +478,10 @@ const LOCALE_ALIASES: Record<string, string> = {
 
 export function resolveLocale(value: string | null | undefined): LauncherLocale | null {
   if (!value) return null;
-  const codes = Object.keys(dictionaries);
   const lookup = (candidate: string) => {
     const lower = candidate.toLowerCase();
     const aliased = LOCALE_ALIASES[lower] ?? lower;
-    return codes.find(code => code.toLowerCase() === aliased.toLowerCase()) ?? null;
+    return localeCodes.find(code => code.toLowerCase() === aliased.toLowerCase()) ?? null;
   };
   return lookup(value) ?? lookup(value.split('-')[0]);
 }
@@ -519,7 +494,7 @@ function initialAppLanguage(locale: LauncherLocale): string {
   }
 }
 
-function initialLocale(): LauncherLocale {
+export function initialLocale(): LauncherLocale {
   try {
     const stored = resolveLocale(localStorage.getItem(STORAGE_KEY));
     if (stored) return stored;
@@ -547,19 +522,26 @@ const I18nContext = createContext<I18nValue | null>(null);
 
 export function LauncherI18nProvider({ children }: { children: ReactNode }) {
   const [locale, setLocaleState] = useState<LauncherLocale>(initialLocale);
+  const wanted = useRef(locale);
+  const showLocale = useCallback((next: LauncherLocale) => {
+    wanted.current = next;
+    void loadLocale(next).then(() => {
+      if (wanted.current === next) setLocaleState(next);
+    });
+  }, []);
   const [appLanguage, setAppLanguageState] = useState<string>(() => initialAppLanguage(locale));
   const setAppLanguage = useCallback((language: string) => {
     const next = resolveLocale(language) ?? 'en';
     setAppLanguageState(language);
-    setLocaleState(next);
+    showLocale(next);
     try {
       localStorage.setItem(APP_LANGUAGE_KEY, language);
       localStorage.setItem(STORAGE_KEY, next);
     } catch { /* preference remains in memory */ }
-  }, []);
+  }, [showLocale]);
   const setLocale = useCallback((next: LauncherLocale) => setAppLanguage(next), [setAppLanguage]);
   const t = useCallback<Translate>((key, variables) => {
-    let message = dictionaries[locale][key] || en[key];
+    let message = dictionaries[locale]?.[key] || en[key];
     if (variables) {
       for (const [name, value] of Object.entries(variables)) {
         message = message.split(`{${name}}`).join(String(value));
@@ -578,13 +560,13 @@ export function LauncherI18nProvider({ children }: { children: ReactNode }) {
     const onStorage = (event: StorageEvent) => {
       if (event.key === STORAGE_KEY) {
         const next = resolveLocale(event.newValue);
-        if (next) setLocaleState(next);
+        if (next) showLocale(next);
       }
       if (event.key === APP_LANGUAGE_KEY && event.newValue) setAppLanguageState(event.newValue);
     };
     window.addEventListener('storage', onStorage);
     return () => window.removeEventListener('storage', onStorage);
-  }, []);
+  }, [showLocale]);
 
   const value = useMemo(
     () => ({ locale, setLocale, appLanguage, setAppLanguage, t }),
@@ -598,5 +580,3 @@ export function useLauncherI18n() {
   if (!value) throw new Error('useLauncherI18n must be used inside LauncherI18nProvider');
   return value;
 }
-
-export const launcherDictionaries = dictionaries;
