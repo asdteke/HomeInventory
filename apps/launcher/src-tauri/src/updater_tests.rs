@@ -17,38 +17,21 @@ use crate::manifest::{
     AppManifest,
 };
 use crate::node::{
-    portable_node_archive_file_name, portable_node_download_url, portable_node_expected_sha256,
-    portable_node_folder_name, verify_file_sha256, PORTABLE_NODE_VERSION, REQUIRED_NODE_MAJOR,
+    native_module_needs_rebuild, newest_portable_node, portable_node_archive_file_name,
+    portable_node_download_url, portable_node_expected_sha256, portable_node_folder_name,
+    start_uses_pinned_node, verify_file_sha256, PORTABLE_NODE_VERSION, REQUIRED_NODE_MAJOR,
 };
-use crate::ports::{
-    bundled_sync_port_preflight_error, is_port_available, json_port, requested_ports,
-    suggest_random_ports_internal,
-};
+use crate::ports::{is_port_available, json_port, requested_ports, suggest_random_ports_internal};
 use crate::process::profile_start_is_blocked;
 use crate::project::{has_prebuilt_client, is_managed_project_root, run_mode_for, RunMode};
 use crate::secrets::write_profile_secrets;
 use crate::setup::{bundled_app_is_same_or_newer, should_prefer_bundled_app_version};
-use crate::types::PortCheckResult;
+use crate::types::ToolOverrides;
 use crate::updater::{
     immediate_rollback_version, select_managed_app_update_source, update_failure_requires_rollback,
     update_finishes_stopped, ManagedAppUpdateSource, UpdateFlowMode,
 };
 use crate::util::{now, path_string, random_hex};
-
-fn port_check_result(ok: bool, existing_home_inventory: bool) -> PortCheckResult {
-    PortCheckResult {
-        ok,
-        backend_port: 4101,
-        frontend_port: 6101,
-        backend_ok: ok,
-        frontend_ok: ok,
-        suggested_backend_port: 4102,
-        suggested_frontend_port: 6102,
-        existing_home_inventory,
-        existing_frontend_url: existing_home_inventory.then(|| "http://127.0.0.1:6101".to_string()),
-        message: String::new(),
-    }
-}
 
 #[test]
 fn test_bootstrap_prefers_newer_bundled_managed_app() {
@@ -254,20 +237,74 @@ fn test_readiness_requires_the_app_shell() {
 }
 
 #[test]
-fn test_bundled_sync_preflight_accepts_only_available_ports() {
-    assert!(bundled_sync_port_preflight_error(&port_check_result(true, false)).is_none());
-
-    let busy_error = bundled_sync_port_preflight_error(&port_check_result(false, false)).unwrap();
-    assert!(busy_error.contains("no longer available"));
-    assert!(busy_error.contains("4102/6102"));
+fn test_older_portable_node_is_used_before_the_system_node() {
+    let bin = std::env::temp_dir().join(format!("hi-portable-node-test-{}", random_hex(8)));
+    let platform = portable_node_folder_name()
+        .strip_prefix(&format!("node-v{PORTABLE_NODE_VERSION}"))
+        .unwrap()
+        .to_string();
+    let install = |version: &str, complete: bool| {
+        let folder = bin.join(format!("node-v{version}{platform}"));
+        let dir = if cfg!(windows) {
+            folder.clone()
+        } else {
+            folder.join("bin")
+        };
+        fs::create_dir_all(&dir).unwrap();
+        let (node, npm) = if cfg!(windows) {
+            ("node.exe", "npm.cmd")
+        } else {
+            ("node", "npm")
+        };
+        fs::write(dir.join(node), "").unwrap();
+        if complete {
+            fs::write(dir.join(npm), "").unwrap();
+        }
+        folder
+    };
+    assert!(newest_portable_node(&bin).is_none());
+    install("20.11.1", true);
+    assert!(newest_portable_node(&bin).is_none());
+    install("22.9.0", true);
+    let newest = install("22.23.4", true);
+    install("22.23.5", false);
+    install("26.0.0", true);
+    assert_eq!(newest_portable_node(&bin), Some(newest));
+    fs::remove_dir_all(&bin).unwrap();
 }
 
 #[test]
-fn test_bundled_sync_preflight_rejects_an_existing_instance_first() {
-    let error = bundled_sync_port_preflight_error(&port_check_result(false, true)).unwrap();
-    assert!(error.contains("already running"));
-    assert!(error.contains("http://127.0.0.1:6101"));
-    assert!(!error.contains("suggested ports"));
+fn test_only_a_managed_start_without_overrides_installs_the_pinned_node() {
+    let set = Some("/custom".to_string());
+    assert!(start_uses_pinned_node(false, &ToolOverrides::default()));
+    assert!(!start_uses_pinned_node(true, &ToolOverrides::default()));
+    for overrides in [
+        ToolOverrides {
+            project_path: set.clone(),
+            ..Default::default()
+        },
+        ToolOverrides {
+            node_path: set.clone(),
+            ..Default::default()
+        },
+        ToolOverrides {
+            npm_path: set.clone(),
+            ..Default::default()
+        },
+    ] {
+        assert!(!start_uses_pinned_node(false, &overrides));
+    }
+}
+
+#[test]
+fn test_missing_or_mismatched_native_modules_are_rebuilt() {
+    assert!(native_module_needs_rebuild(
+        "compiled against NODE_MODULE_VERSION 127"
+    ));
+    assert!(native_module_needs_rebuild(
+        "Error: Could not locate the bindings file. Tried:"
+    ));
+    assert!(!native_module_needs_rebuild("Error: disk I/O error"));
 }
 
 #[test]

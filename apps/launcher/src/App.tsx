@@ -1295,7 +1295,7 @@ function AppContent() {
   return (
     <div className="window">
       <div className={`home ${panelOpen ? 'is-behind' : ''}`} ref={homeRef}>
-        <header className="home-top">
+        <header className="home-top" data-tauri-drag-region>
           <LanguageQuickPicker />
           <button ref={settingsRef} type="button" className="icon-btn" onClick={() => openPanel('menu')} title={t('running.settings')} aria-label={t('running.settings')}>
             <Settings />
@@ -1337,7 +1337,7 @@ function AppContent() {
             setPanelClosing(false);
           }}
         >
-          <header className="panel-head">
+          <header className="panel-head" data-tauri-drag-region>
             <button ref={backRef} type="button" className="round glass" onClick={backFromPanel} aria-label={t('shell.back')} title={t('shell.back')}><ArrowLeft className="flip" /></button>
             <h2>{t(PANEL_TITLES[panel])}</h2>
           </header>

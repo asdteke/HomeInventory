@@ -17,7 +17,10 @@ use std::os::windows::io::AsRawHandle;
 
 use crate::config::{is_store_distribution, profile_config};
 use crate::logs::{append_log, stream_process_output};
-use crate::node::{ensure_native_modules_match, resolve_tools, resolved_command_env};
+use crate::node::{
+    ensure_native_modules_match, ensure_portable_node, resolve_tools, resolved_command_env,
+    start_uses_pinned_node,
+};
 use crate::paths::{app_data_dir, profile_paths};
 use crate::ports::{is_port_available, next_free_port, requested_ports};
 use crate::project::{
@@ -316,6 +319,18 @@ pub(crate) async fn start_profile(
     state: State<'_, LauncherState>,
     request: StartProfileRequest,
 ) -> Result<CommandResult, String> {
+    let overrides = request.overrides.clone().unwrap_or_default();
+    if start_uses_pinned_node(is_store_distribution(), &overrides) {
+        // Offline, an earlier portable runtime or the system Node still runs it.
+        if let Err(error) = ensure_portable_node(&app, &state).await {
+            append_log(
+                &state,
+                "setup",
+                "warning",
+                &format!("The pinned Node.js runtime could not be installed: {error}"),
+            );
+        }
+    }
     start_profile_internal(
         &app,
         &state,
