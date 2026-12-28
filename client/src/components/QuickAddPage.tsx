@@ -96,7 +96,10 @@ export default function QuickAddPage() {
         });
     };
     const add = (entries: QuickEntry[], photo?: Draft) => {
-        const rows = entries.map((entry): Added => ({ ...entry, key: photo?.key ?? nextKey.current++, place, photo, state: 'saving' }));
+        // A remembered room, box or category may have been deleted since: send only what the page shows as chosen.
+        const known = (list: any[], id: string) => (list.some((entry) => String(entry.id) === id) ? id : '');
+        const chosen: Place = { room_id: known(rooms, place.room_id), box_id: known(boxes, place.box_id), category_id: known(categories, place.category_id) };
+        const rows = entries.map((entry): Added => ({ ...entry, key: photo?.key ?? nextKey.current++, place: chosen, photo, state: 'saving' }));
         setAdded((current) => [...rows.slice().reverse(), ...current]);
         rows.forEach(save);
     };

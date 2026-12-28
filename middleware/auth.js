@@ -1,3 +1,4 @@
+import { createHash, createHmac, randomUUID } from 'node:crypto';
 import jwt from 'jsonwebtoken';
 import db from '../database.js';
 import { decryptUserRecord } from '../utils/protectedFields.js';
@@ -37,6 +38,7 @@ const selectAuthenticatedUser = db.prepare(`
     FROM users u
     WHERE u.id = ?
 `);
+const selectPasswordHash = db.prepare('SELECT password_hash FROM users WHERE id = ?');
 const updateUserHousePointers = db.prepare(`
     UPDATE users
     SET house_key = ?, active_house_key = ?
@@ -55,6 +57,31 @@ const getJwtSecret = () => {
 
     return jwtSecret;
 };
+
+/** Ties a session to the current password: changing or resetting it ends every other session. */
+function passwordStamp(userId) {
+    return createHmac('sha256', getJwtSecret())
+        .update(`session-password:${selectPasswordHash.get(userId)?.password_hash || ''}`)
+        .digest('base64url')
+        .slice(0, 22);
+}
+
+const selectRevokedSession = db.prepare('SELECT 1 FROM revoked_sessions WHERE token_hash = ?');
+const insertRevokedSession = db.prepare('INSERT OR IGNORE INTO revoked_sessions (token_hash, expires_at) VALUES (?, ?)');
+const deleteExpiredSessions = db.prepare('DELETE FROM revoked_sessions WHERE expires_at < ?');
+const hashToken = (token) => createHash('sha256').update(token).digest('hex');
+
+/** Signing out ends the session itself, not only this browser's copy of the cookie. */
+export function revokeSessionToken(token) {
+    if (!token) return;
+    try {
+        const { exp } = jwt.verify(token, getJwtSecret(), { algorithms: JWT_ALGORITHMS });
+        deleteExpiredSessions.run(Math.floor(Date.now() / 1000));
+        insertRevokedSession.run(hashToken(token), exp);
+    } catch {
+        // An invalid or expired token needs no revoking.
+    }
+}
 
 export function shouldUseSecureCookies() {
     const explicit = String(process.env.APP_COOKIE_SECURE || '').trim().toLowerCase();
@@ -160,6 +187,17 @@ export const authenticateToken = (req, res, next) => {
             return res.status(401).json({ error: 'Kullanici bulunamadi' });
         }
 
+        if (selectRevokedSession.get(hashToken(token))) {
+            res.clearCookie('token', clearCookieOptions);
+            return res.status(401).json({ error: 'Oturum kapatılmış. Lütfen yeniden giriş yapın.' });
+        }
+
+        // Sessions from before v3 carry no stamp and simply run out within 7 days.
+        if (tokenPayload.pwd !== undefined && tokenPayload.pwd !== passwordStamp(liveUser.id)) {
+            res.clearCookie('token', clearCookieOptions);
+            return res.status(401).json({ error: 'Şifreniz değişti. Lütfen yeniden giriş yapın.' });
+        }
+
         if (liveUser.is_banned) {
             res.clearCookie('token', clearCookieOptions);
             return res.status(403).json({ error: 'Hesabınız askıya alınmış. Destek ile iletişime geçin.' });
@@ -210,11 +248,13 @@ export const generateToken = (user) => {
             email: user.email,
             house_key: user.house_key,
             active_house_key: user.active_house_key || user.house_key || null,
-            role: user.role || 'user'  // Role included in token
+            role: user.role || 'user',  // Role included in token
+            pwd: passwordStamp(user.id)
         },
         getJwtSecret(),
         {
             algorithm: JWT_ALGORITHMS[0],
+            jwtid: randomUUID(),
             expiresIn: '7d'
         }
     );

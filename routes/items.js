@@ -602,7 +602,7 @@ function resolveItemReferenceIds(body, houseKey, existingItem = null, actorUserI
 
 function normalizeBulkItemIds(rawIds) {
     if (!Array.isArray(rawIds)) {
-        throw new Error('Eşya listesi geçersiz');
+        throw createBadRequestError('Eşya listesi geçersiz');
     }
 
     const ids = [];
@@ -617,12 +617,12 @@ function normalizeBulkItemIds(rawIds) {
             seen.add(id);
         }
         if (ids.length > MAX_BULK_ITEM_IDS) {
-            throw new Error(`Tek seferde en fazla ${MAX_BULK_ITEM_IDS} eşya seçilebilir`);
+            throw createBadRequestError(`Tek seferde en fazla ${MAX_BULK_ITEM_IDS} eşya seçilebilir`);
         }
     }
 
     if (!ids.length) {
-        throw new Error('İşlem için en az bir eşya seçin');
+        throw createBadRequestError('İşlem için en az bir eşya seçin');
     }
 
     return ids;

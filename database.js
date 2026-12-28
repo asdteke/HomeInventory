@@ -588,6 +588,12 @@ db.exec(`
   );
   CREATE INDEX IF NOT EXISTS idx_deleted_items_owner ON deleted_items(user_id, house_key, deleted_at DESC);
   CREATE INDEX IF NOT EXISTS idx_deleted_items_deleted_at ON deleted_items(deleted_at);
+
+  -- Signed-out sessions stay refused until their token would have expired anyway.
+  CREATE TABLE IF NOT EXISTS revoked_sessions (
+    token_hash TEXT PRIMARY KEY,
+    expires_at INTEGER NOT NULL
+  );
 `);
 
 try {

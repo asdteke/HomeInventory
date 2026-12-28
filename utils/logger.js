@@ -177,7 +177,8 @@ function cleanOldLogs() {
  * Express error middleware
  */
 function errorMiddleware(err, req, res, next) {
-    const statusCode = err.status || err.statusCode || 500;
+    // A malformed upload is the client's mistake, not a server fault.
+    const statusCode = err.status || err.statusCode || (err.name === 'MulterError' ? 400 : 500);
 
     // Hatayı logla
     logError('EXPRESS', err, req);

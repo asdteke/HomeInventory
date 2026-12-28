@@ -109,10 +109,13 @@ router.post('/', (req, res) => {
         if (!item_id) {
             return res.status(400).json({ error: 'Eşya seçimi gerekli' });
         }
+        if (typeof task_name !== 'string' || !task_name.trim()) {
+            return res.status(400).json({ error: 'Bakım görevi adı gerekli' });
+        }
         if (task_name.length > 255) {
             return res.status(400).json({ error: 'Bakım görevi adı en fazla 255 karakter olabilir' });
         }
-        if (description && description.length > 1000) {
+        if (description && (typeof description !== 'string' || description.length > 1000)) {
             return res.status(400).json({ error: 'Açıklama en fazla 1000 karakter olabilir' });
         }
         if (!next_due_date) {
@@ -202,7 +205,10 @@ router.put('/:id', (req, res) => {
             return res.status(404).json({ error: 'Bakım görevi bulunamadı' });
         }
 
-        const updatedTaskName = task_name !== undefined ? task_name.trim() : existingTask.task_name;
+        if ([task_name, description].some((value) => value !== undefined && value !== null && typeof value !== 'string')) {
+            return res.status(400).json({ error: 'Bakım görevi adı geçersiz' });
+        }
+        const updatedTaskName = task_name !== undefined && task_name !== null ? task_name.trim() : existingTask.task_name;
         if (!updatedTaskName) {
             return res.status(400).json({ error: 'Bakım görevi adı gerekli' });
         }

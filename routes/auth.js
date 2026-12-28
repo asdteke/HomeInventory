@@ -6,7 +6,7 @@ import rateLimit from 'express-rate-limit';
 import { fileURLToPath } from 'node:url';
 import { dirname, join } from 'node:path';
 import db from '../database.js';
-import { generateToken, authenticateToken, cookieOptions, shouldUseSecureCookies } from '../middleware/auth.js';
+import { generateToken, authenticateToken, cookieOptions, revokeSessionToken, shouldUseSecureCookies } from '../middleware/auth.js';
 import passport from 'passport';
 import { Strategy as GoogleStrategy } from 'passport-google-oauth20';
 import {
@@ -1565,6 +1565,7 @@ router.post('/reset-password', resetPasswordLimiter, async (req, res) => {
             const passwordHash = await bcrypt.hash(newPassword, SALT_ROUNDS);
 
             db.prepare('UPDATE users SET password_hash = ? WHERE id = ?').run(passwordHash, user.id);
+            db.prepare('DELETE FROM trusted_devices WHERE user_id = ?').run(user.id);
             clearPasswordResetState(user.id);
             db.prepare('DELETE FROM password_reset_requests WHERE user_id = ?').run(user.id);
 
@@ -1654,6 +1655,7 @@ router.post('/reset-password', resetPasswordLimiter, async (req, res) => {
             recoveryMaterial.generatedAt,
             user.id
         );
+        db.prepare('DELETE FROM trusted_devices WHERE user_id = ?').run(user.id);
 
         return res.json({
             success: true,
@@ -1823,6 +1825,8 @@ router.post('/change-password', authenticateToken, async (req, res) => {
         // Revoke all trusted devices on password change
         db.prepare('DELETE FROM trusted_devices WHERE user_id = ?').run(req.user.id);
 
+        // Every other session ends with the old password; this one continues.
+        res.cookie('token', generateToken(getUserTokenPayload(user, req.user.house_key)), cookieOptions);
         res.json({ message: 'Şifre başarıyla değiştirildi' });
 
     } catch (err) {
@@ -2596,6 +2600,7 @@ router.post('/rename-house', authenticateToken, (req, res) => {
 
 // Logout endpoint
 router.post('/logout', (req, res) => {
+    revokeSessionToken(req.cookies?.token);
     clearAuthTokenCookie(res);
     res.json({ message: 'Başarıyla çıkış yapıldı' });
 });

@@ -1353,3 +1353,65 @@ test('cross-house references are rejected and corrupted joins do not leak foreig
     assert.equal(readCorruptedItem.status, 200);
     assert.equal(readCorruptedItem.data.item.category_name, null);
 });
+
+test('signing out or changing the password ends the old sessions', async (t) => {
+    const { port } = await startTestServer(t);
+    const jar = new CookieJar();
+    const password = 'Correct-Horse-Battery-42';
+    const nextPassword = 'Another-Horse-Battery-43';
+    const registered = await requestJson(port, '/api/auth/register', {
+        method: 'POST',
+        body: {
+            username: 'sessionowner', email: 'sessionowner@example.com', password, mode: 'create',
+            acceptedTerms: true, acknowledgedPrivacyNotice: true
+        }
+    }, jar);
+    assert.equal(registered.status, 201);
+    const copyOf = (source) => {
+        const copy = new CookieJar();
+        copy.set('token', source.get('token'));
+        return copy;
+    };
+    const me = async (session) => (await requestJson(port, '/api/auth/me', {}, session)).status;
+
+    const beforeChange = copyOf(jar);
+    assert.equal(await me(beforeChange), 200);
+    const changed = await requestJson(port, '/api/auth/change-password', {
+        method: 'POST', body: { currentPassword: password, newPassword: nextPassword, confirmPassword: nextPassword }
+    }, jar);
+    assert.equal(changed.status, 200);
+    assert.equal(await me(beforeChange), 401, 'a session from before the change is refused');
+    assert.equal(await me(jar), 200, 'the browser that changed the password stays signed in');
+
+    const beforeLogout = copyOf(jar);
+    assert.equal((await requestJson(port, '/api/auth/logout', { method: 'POST', body: {} }, jar)).status, 200);
+    assert.equal(await me(beforeLogout), 401, 'a copied cookie stops working after sign-out');
+
+    const signedIn = new CookieJar();
+    const login = await requestJson(port, '/api/auth/login', {
+        method: 'POST', body: { username: 'sessionowner', password: nextPassword }
+    }, signedIn);
+    assert.equal(login.status, 200);
+    assert.equal(await me(signedIn), 200);
+});
+
+test('malformed input is answered as a client error', async (t) => {
+    const { port } = await startTestServer(t);
+    const jar = new CookieJar();
+    await requestJson(port, '/api/auth/register', {
+        method: 'POST',
+        body: {
+            username: 'inputowner', email: 'inputowner@example.com', password: 'Correct-Horse-Battery-42', mode: 'create',
+            acceptedTerms: true, acknowledgedPrivacyNotice: true
+        }
+    }, jar);
+    for (const [path, body] of [
+        ['/api/shopping', { item_name: ['x'] }],
+        ['/api/shopping', { item_id: { a: 1 }, item_name: 'x' }],
+        ['/api/maintenance', { item_id: 1, next_due_date: '2027-01-01' }],
+        ['/api/items/bulk', { item_ids: [], action: 'delete' }],
+        ['/api/items/trash/restore', { item_ids: [] }]
+    ]) {
+        assert.equal((await requestJson(port, path, { method: 'POST', body }, jar)).status, 400, `${path} ${JSON.stringify(body)}`);
+    }
+});
