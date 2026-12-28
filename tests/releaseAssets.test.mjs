@@ -178,3 +178,44 @@ test('managed app archives only copy Git-visible release sources', () => {
   );
   assert.doesNotMatch(managedArchiveBuilder, /for \(const entry of readdirSync\(repoRoot\)\)/);
 });
+
+test('a release with ad-hoc macOS packages stays a draft until they are signed', () => {
+  const packages = readFileSync(join(repoRoot, '.github/workflows/launcher-packages.yml'), 'utf8');
+  assert.match(packages, /draft: \$\{\{ steps\.visibility\.outputs\.draft \}\}/);
+  const publish = readFileSync(join(repoRoot, '.github/workflows/publish-signed-macos.yml'), 'utf8');
+  const order = ['sha256sum --check --strict', 'signer sign', 'update-latest-signatures.mjs', '--public', '--draft=false']
+    .map((step) => publish.indexOf(step));
+  assert.ok(order.every((position, index) => position > (order[index - 1] ?? 0)));
+});
+
+test('new updater signatures go into latest.json only when they match the file', () => {
+  const { privateKey, publicKey } = generateKeyPairSync('ed25519');
+  const keyId = Buffer.from('0102030405060708', 'hex');
+  const wrap = (text) => Buffer.from(text).toString('base64');
+  const rawKey = publicKey.export({ format: 'der', type: 'spki' }).subarray(-32);
+  const pubkey = wrap(`untrusted comment: test\n${Buffer.concat([Buffer.from('Ed'), keyId, rawKey]).toString('base64')}\n`);
+  const minisign = (file) => {
+    const signature = sign(null, createHash('blake2b512').update(file).digest(), privateKey);
+    const comment = 'timestamp:1\tfile:app';
+    return wrap([
+      'untrusted comment: test',
+      Buffer.concat([Buffer.from('ED'), keyId, signature]).toString('base64'),
+      `trusted comment: ${comment}`,
+      sign(null, Buffer.concat([signature, Buffer.from(comment)]), privateKey).toString('base64')
+    ].join('\n'));
+  };
+  const dir = mkdtempSync(join(tmpdir(), 'homeinventory-signatures-'));
+  const latest = { version: '9.9.9', platforms: { 'darwin-aarch64': { url: 'https://example.com/app.tar.gz', signature: 'old' } } };
+  const args = ['--assets-dir', dir, '--public-key', pubkey];
+  writeFileSync(join(dir, 'app.tar.gz'), 'signed app');
+  writeFileSync(join(dir, 'latest.json'), JSON.stringify(latest));
+  assert.notEqual(runScriptResult('update-latest-signatures.mjs', args).status, 0);
+
+  writeFileSync(join(dir, 'app.tar.gz.sig'), minisign(Buffer.from('signed app')));
+  runScript('update-latest-signatures.mjs', args);
+  assert.equal(existsSync(join(dir, 'app.tar.gz.sig')), false);
+  assert.notEqual(JSON.parse(readFileSync(join(dir, 'latest.json'), 'utf8')).platforms['darwin-aarch64'].signature, 'old');
+
+  writeFileSync(join(dir, 'app.tar.gz'), 'another app');
+  assert.notEqual(runScriptResult('update-latest-signatures.mjs', args).status, 0);
+});

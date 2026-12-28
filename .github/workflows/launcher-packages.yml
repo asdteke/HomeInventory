@@ -499,6 +499,22 @@ jobs:
             --version "${{ needs.managed-app.outputs.app_version }}" \
             --output "${{ runner.temp }}/homeinventory-release-notes.md"
 
+      # Without Apple secrets the macOS packages are only ad-hoc signed. Keep the release
+      # as a draft until they are signed locally and "Publish Signed macOS Release" runs.
+      - name: Decide whether the release can open now
+        id: visibility
+        shell: bash
+        env:
+          CERTIFICATE: ${{ secrets.APPLE_CERTIFICATE_P12_BASE64 || secrets.MACOS_CERT_P12_BASE64 }}
+          NOTARY: ${{ secrets.APPLE_NOTARY_KEY_P8 || secrets.NOTARY_PASSWORD }}
+        run: |
+          if [[ -n "${CERTIFICATE}" && -n "${NOTARY}" ]]; then
+            echo "draft=false" >> "${GITHUB_OUTPUT}"
+          else
+            echo "draft=true" >> "${GITHUB_OUTPUT}"
+            echo "::notice::The release stays a draft until its macOS packages are signed."
+          fi
+
       - name: Replace existing release
         shell: bash
         env:
@@ -514,5 +530,6 @@ jobs:
         with:
           tag_name: ${{ needs.managed-app.outputs.release_tag }}
           name: HomeInventory ${{ needs.managed-app.outputs.release_tag }}
+          draft: ${{ steps.visibility.outputs.draft }}
           body_path: ${{ runner.temp }}/homeinventory-release-notes.md
           files: public-release-assets/*

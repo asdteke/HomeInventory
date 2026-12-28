@@ -25,7 +25,7 @@ If the project is accepted, the signing workflow must verify the build's source 
 
 For a Windows file explicitly published as Authenticode-signed, open **Properties → Digital Signatures** or use Windows SDK SignTool (`signtool verify /pa /all <file>`) to check the signature and documented publisher. If there is no valid signature, do not treat that file as covered by this policy. Signing does not guarantee immediate Microsoft SmartScreen reputation or the absence of installation warnings.
 
-Existing Tauri updater signatures and signed managed-app manifests authenticate update artifacts; they are separate from Windows Authenticode publisher signing. macOS Developer ID signing/notarization is also a separate process, and ad-hoc signing does not provide Apple notarization.
+Existing Tauri updater signatures and signed managed-app manifests authenticate update artifacts; they are separate from Windows Authenticode publisher signing. macOS signing is also separate: from v3.0.0, macOS packages are signed with the maintainer's Apple Developer ID and notarized by Apple. To check one, run `spctl --assess --type execute --verbose` on the installed app.
 
 ## Privacy and reporting
 

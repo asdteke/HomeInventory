@@ -1,0 +1,80 @@
+name: Publish Signed macOS Release
+
+# Second half of a release whose macOS packages are signed on the maintainer's Mac.
+# Launcher Packages leaves a draft; scripts/sign-macos-release.sh signs the macOS files.
+# This workflow signs the new updater archives, checks everything and opens the release.
+on:
+  workflow_dispatch:
+    inputs:
+      release_tag:
+        description: "Tag of the draft release, for example v3.0.0"
+        required: true
+      sha256_aarch64:
+        description: "SHA-256 of the signed darwin-aarch64 .app.tar.gz"
+        required: true
+      sha256_x86_64:
+        description: "SHA-256 of the signed darwin-x86_64 .app.tar.gz"
+        required: true
+
+permissions:
+  contents: write
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: ${{ github.repository }}
+      RELEASE_TAG: ${{ inputs.release_tag }}
+      SHA_AARCH64: ${{ inputs.sha256_aarch64 }}
+      SHA_X86_64: ${{ inputs.sha256_x86_64 }}
+    steps:
+      - name: Checkout the release tag
+        uses: actions/checkout@v6
+        with:
+          ref: refs/tags/${{ inputs.release_tag }}
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v6
+        with:
+          node-version: "22.24.0"
+
+      - name: Install the Tauri signer
+        run: npm ci --prefix apps/launcher --ignore-scripts
+
+      - name: Download the draft and check the signed archives
+        shell: bash
+        run: |
+          VERSION="$(node -p "require('./package.json').version")"
+          [[ "${RELEASE_TAG}" == "v${VERSION}" ]] || { echo "::error::Tag and version differ."; exit 1; }
+          [[ "$(gh release view "${RELEASE_TAG}" --json isDraft --jq .isDraft)" == "true" ]] \
+            || { echo "::error::${RELEASE_TAG} is not a draft release."; exit 1; }
+          gh release download "${RELEASE_TAG}" --dir assets
+          cd assets
+          printf '%s  %s\n' \
+            "${SHA_AARCH64}" "HomeInventory.Launcher_${VERSION}_darwin-aarch64.app.tar.gz" \
+            "${SHA_X86_64}" "HomeInventory.Launcher_${VERSION}_darwin-x86_64.app.tar.gz" \
+            | sha256sum --check --strict
+          echo "VERSION=${VERSION}" >> "${GITHUB_ENV}"
+
+      - name: Sign the updater archives
+        shell: bash
+        env:
+          TAURI_SIGNING_PRIVATE_KEY: ${{ secrets.TAURI_SIGNING_PRIVATE_KEY }}
+          TAURI_SIGNING_PRIVATE_KEY_PASSWORD: ${{ secrets.TAURI_SIGNING_PRIVATE_KEY_PASSWORD }}
+        run: |
+          for arch in aarch64 x86_64; do
+            node apps/launcher/node_modules/@tauri-apps/cli/tauri.js signer sign \
+              --app-version "${VERSION}" \
+              "assets/HomeInventory.Launcher_${VERSION}_darwin-${arch}.app.tar.gz" > /dev/null
+          done
+
+      - name: Update latest.json and verify the complete release
+        run: |
+          node scripts/update-latest-signatures.mjs --assets-dir assets
+          node scripts/verify-tauri-release-assets.mjs --assets-dir assets --version "${VERSION}" --public
+
+      - name: Publish
+        run: |
+          gh release upload "${RELEASE_TAG}" assets/latest.json --clobber
+          gh release edit "${RELEASE_TAG}" --draft=false --latest
