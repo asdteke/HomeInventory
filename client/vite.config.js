@@ -481,7 +481,7 @@ export default defineConfig(({ command, mode }) => {
     ).trim();
     const cachePrefix = `home-inventory-${brandKey}-static`;
     const supportEmail = stripTemplatePlaceholder(env.SUPPORT_EMAIL);
-    const metaDescription = `${brandName} - Evinizin tum esyalarini akillica yonetin`;
+    const metaDescription = (process.env.APP_META_DESCRIPTION || `${brandName}: know where everything in your home is, what it is worth and when its warranty ends.`).replace(/["<>]/g, '');
     const logoFullDarkPath = String(env.APP_BRAND_LOGO_FULL_DARK || '/brand/logo-full-dark.svg').trim();
     const logoFullLightPath = String(env.APP_BRAND_LOGO_FULL_LIGHT || '/brand/logo-full-light.svg').trim();
     const logoSymbolDarkPath = String(env.APP_BRAND_LOGO_SYMBOL_DARK || '/brand/logo-symbol-dark.svg').trim();
