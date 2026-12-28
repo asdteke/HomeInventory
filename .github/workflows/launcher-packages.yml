@@ -136,8 +136,9 @@ jobs:
       fail-fast: false
       matrix:
         include:
+          # Cross-compiled: hosted arm64 macOS runners are often unavailable for a long time.
           - name: macos-aarch64
-            os: macos-15
+            os: macos-15-intel
             bundles: app,dmg
             tauri_platform: darwin-aarch64
             tauri_target: aarch64-apple-darwin
@@ -308,6 +309,11 @@ jobs:
           xattr -cr "$APP_PATH"
           codesign --verify --deep --strict --verbose=2 "$APP_PATH"
           codesign --display --verbose=4 "$APP_PATH"
+
+          EXPECTED_ARCH="${{ matrix.name == 'macos-aarch64' && 'arm64' || 'x86_64' }}"
+          for binary in "$APP_PATH"/Contents/MacOS/*; do
+            [[ "$(lipo -archs "$binary")" == "$EXPECTED_ARCH" ]] || { echo "::error::$binary is not $EXPECTED_ARCH."; exit 1; }
+          done
 
           if [[ -n "${TAURI_SIGNING_PRIVATE_KEY}" ]]; then
             UPDATER_ARCHIVE="$(find "$TARGET_DIR/release/bundle" -type f -name '*.app.tar.gz' -print -quit)"
