@@ -2,21 +2,23 @@ import { useCallback, useEffect, useMemo, useRef, useState, type MouseEvent as R
 import { useSearchParams } from 'react-router';
 import axios from 'axios';
 import { useTranslation } from 'react-i18next';
-import { Bell, Check, CircleCheck, Ellipsis, Grid3X3, List, Minus, Plus, QrCode, ShieldCheck, SlidersHorizontal, SquarePen, Tags, Trash2, X } from 'lucide-react';
+import { Banknote, Bell, Check, CircleCheck, Ellipsis, Grid3X3, History, List, ListPlus, Minus, Plus, QrCode, ShieldCheck, SlidersHorizontal, SquarePen, Tags, Trash2, X } from 'lucide-react';
 import FloatingToast from './FloatingToast';
 import ItemCard, { itemStatus } from './ItemCard';
 import ItemThumb from './ItemThumb';
-import ModalDialog, { ConfirmDialog } from './ModalDialog';
+import ModalDialog from './ModalDialog';
 import PageLink from './PageLink';
 import { EmptyState, LoadingState } from './ProductUI';
 import SegmentedToggle from './SegmentedToggle';
 import { useAuth } from '../context/AuthContext';
 import { useMediaQuery } from '../hooks/useMediaQuery';
 import { glass } from '../lib/glass';
+import { announceDeleted, onRestored } from '../lib/undoDelete';
 import { fetchWithCache, getCachedData, hasCache, invalidateCache } from '../utils/apiCache';
 import { getCategoryPresentation } from '../utils/categoryDisplay';
 import { ACTION_REQUEST_TIMEOUT_MS, createRequestConfig, getRequestErrorMessage } from '../utils/httpRequests';
 import { resolveVisibleItemTitle } from '../utils/itemDisplay';
+import { invalidateItemData } from '../utils/itemTrash';
 import { itemPlace } from '../utils/itemPlace';
 import { getRoomPresentation } from '../utils/roomDisplay';
 
@@ -74,7 +76,6 @@ export default function ItemList() {
     const [selectedItemIds, setSelectedItemIds] = useState<Set<number>>(new Set());
     const [bulkEditing, setBulkEditing] = useState(false);
     const [bulkSubmitting, setBulkSubmitting] = useState(false);
-    const [pendingBulkDelete, setPendingBulkDelete] = useState(false);
     const [bulk, setBulk] = useState(EMPTY_BULK);
     const [stockAdjustingIds, setStockAdjustingIds] = useState<Set<number>>(new Set());
     const [toast, setToast] = useState<{ title: string; description: string; tone?: string } | null>(null);
@@ -114,6 +115,8 @@ export default function ItemList() {
         firstLoadRef.current = false;
         return () => window.clearTimeout(timer);
     }, [load, url]);
+
+    useEffect(() => onRestored(() => void load()), [load]);
 
     useEffect(() => {
         if (!menuOpen) return undefined;
@@ -206,7 +209,6 @@ export default function ItemList() {
             return;
         }
 
-        setPendingBulkDelete(false);
         setBulkSubmitting(true);
         try {
             const response = await axios.post('/api/items/bulk', {
@@ -214,18 +216,12 @@ export default function ItemList() {
                 item_ids: selectedEditableItems.map((item) => item.id)
             }, createRequestConfig({ timeout: ACTION_REQUEST_TIMEOUT_MS }));
 
-            invalidateCache(ITEM_CACHE_PATTERN);
+            invalidateItemData();
             await load();
             stopPicking();
-            setToast({
-                title: t('inventory.bulk.deleted_title', { defaultValue: 'Toplu silme tamamlandı' }),
-                description: t('inventory.bulk.deleted_body', {
-                    count: response.data?.updatedCount || selectedCount,
-                    skipped: response.data?.skippedCount || 0,
-                    defaultValue: '{{count}} eşya silindi. {{skipped}} eşya atlandı.'
-                }),
-                tone: 'success'
-            });
+            announceDeleted(response.data.deletedIds.length === 1
+                ? { ids: response.data.deletedIds, name: resolveVisibleItemTitle(selectedEditableItems[0], t('inventory.untitled_item')) }
+                : { ids: response.data.deletedIds });
         } catch (error) {
             setToast({
                 title: t('common.error', { defaultValue: 'Error' }),
@@ -356,11 +352,14 @@ export default function ItemList() {
                                 </select>
                             </label>
                             {editableItems.length > 0 && <button type="button" className="menu-item" onClick={() => { setPicking(true); setMenuOpen(false); }}><CircleCheck />{t('common.select')}</button>}
+                            <PageLink className="menu-item" to="/items/quick"><ListPlus />{t('items.quick.title', { defaultValue: 'Quick add' })}</PageLink>
                             <hr />
+                            <PageLink className="menu-item" to="/report"><Banknote />{t('report.title', { defaultValue: 'Value report' })}</PageLink>
                             <PageLink className="menu-item" to={query ? `/qr-labels?${query}` : '/qr-labels'}><QrCode />{t('inventory.qr_labels.open')}</PageLink>
                             <PageLink className="menu-item" to="/storage-labels"><Tags />{t('storage_labels.title')}</PageLink>
                             <PageLink className="menu-item" to="/service"><ShieldCheck />{t('navigation.service')}</PageLink>
                             <PageLink className="menu-item" to="/notifications"><Bell />{t('navigation.notifications')}</PageLink>
+                            <PageLink className="menu-item" to="/items/deleted"><History />{t('inventory.trash.title', { defaultValue: 'Recently deleted' })}</PageLink>
                         </div>
                     )}
                 </div>
@@ -444,7 +443,7 @@ export default function ItemList() {
                         {allSelected ? t('common.clear') : t('common.all')}
                     </button>
                     <button type="button" disabled={!selectedCount} onClick={() => setBulkEditing(true)}><SquarePen />{t('common.edit')}</button>
-                    <button type="button" disabled={!selectedCount} onClick={() => setPendingBulkDelete(true)} aria-label={t('common.delete')}><Trash2 /></button>
+                    <button type="button" disabled={!selectedCount || bulkSubmitting} onClick={handleBulkDelete} aria-label={t('common.delete')}><Trash2 /></button>
                     <button type="button" onClick={stopPicking} aria-label={t('common.close')}><X /></button>
                 </div>
             )}
@@ -486,18 +485,6 @@ export default function ItemList() {
                 </div>
             </ModalDialog>
 
-            <ConfirmDialog
-                isOpen={pendingBulkDelete}
-                title={t('inventory.bulk.delete_title')}
-                description={t('inventory.bulk.delete_description', { count: selectedCount })}
-                tone="danger"
-                confirmLabel={t('common.delete')}
-                cancelLabel={t('common.cancel')}
-                confirmButtonClassName="btn-danger"
-                onClose={() => setPendingBulkDelete(false)}
-                onConfirm={handleBulkDelete}
-                confirming={bulkSubmitting}
-            />
 
             <FloatingToast open={Boolean(toast)} title={toast?.title} description={toast?.description} tone={toast?.tone} onClose={() => setToast(null)} />
         </>

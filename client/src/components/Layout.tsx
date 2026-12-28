@@ -15,6 +15,7 @@ import { useTheme } from '../context/ThemeContext';
 import LanguageSwitcher from './LanguageSwitcher';
 import SegmentedToggle from './SegmentedToggle';
 import Tooltip from './Tooltip';
+import UndoDeleteToast from './UndoDeleteToast';
 import { ConfirmDialog } from './ModalDialog';
 import { glass } from '../lib/glass';
 import { pageCommitted } from '../lib/pageTransition';
@@ -342,7 +343,7 @@ export default function Layout() {
 
     const navItems = useMemo<NavEntry[]>(() => ([
         { to: '/', label: t('navigation.home'), icon: Home, end: true },
-        { to: '/items', label: t('navigation.inventory'), icon: Package, activePaths: ['/organize/rooms', '/organize/categories', '/qr-labels', '/storage-labels'] },
+        { to: '/items', label: t('navigation.inventory'), icon: Package, activePaths: ['/organize/rooms', '/organize/categories', '/qr-labels', '/storage-labels', '/report'] },
         { to: '/organize/boxes', label: t('navigation.boxes'), icon: Box, activePaths: ['/box-labels'] },
         { to: '/shopping', label: t('navigation.shopping'), icon: ShoppingCart, divider: true },
         { to: '/maintenance', label: t('navigation.maintenance'), icon: Wrench },
@@ -591,6 +592,8 @@ export default function Layout() {
                 </div>
                 <PageLink to="/items/new" aria-label={t('navigation.new_item')} className="shell-tab-add glass" ref={glass}><Plus /></PageLink>
             </nav>
+
+            <UndoDeleteToast />
 
             {paletteOpen && <CommandPalette onClose={closePalette} onScan={openScanner} links={navItems} />}
 

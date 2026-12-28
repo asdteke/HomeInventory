@@ -63,6 +63,14 @@ import {
     encryptItemWarrantyStartDate
 } from '../utils/protectedFields.js';
 
+import {
+    TRASH_RETENTION_DAYS,
+    listTrash,
+    moveItemToTrash,
+    purgeTrash,
+    restoreFromTrash
+} from '../utils/itemTrash.js';
+
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = dirname(__filename);
 const repoRoot = join(__dirname, '..');
@@ -1283,7 +1291,15 @@ function getMediaRecord(type, filename, houseKey, viewerUserId) {
         LIMIT 1
     `;
 
-    return db.prepare(query).get(houseKey, viewerUserId, candidates[0], candidates[1]);
+    const record = db.prepare(query).get(houseKey, viewerUserId, candidates[0], candidates[1]);
+    if (record || (type !== 'thumbnail' && type !== 'photo')) return record;
+
+    // The owner still sees the picture of an item waiting in the trash.
+    return db.prepare(`
+        SELECT id, thumbnail_path AS media_path
+        FROM deleted_items
+        WHERE house_key = ? AND user_id = ? AND thumbnail_path IN (?, ?)
+    `).get(houseKey, viewerUserId, candidates[0], candidates[1]);
 }
 
 router.use(authenticateToken);
@@ -1765,6 +1781,59 @@ router.get('/options', (req, res) => {
     }
 });
 
+// Deleted items stay recoverable for a while; only their owner sees them.
+router.get('/trash', (req, res) => {
+    try {
+        const items = listTrash({ userId: req.user.id, houseKey: req.user.house_key }).map((row) => {
+            const item = decryptItemRecord(row);
+            return {
+                id: item.id,
+                name: item.name,
+                quantity: item.quantity,
+                thumbnail_path: buildItemMediaUrl(item.thumbnail_path || item.photo_path),
+                deleted_at: item.deleted_at
+            };
+        });
+        res.json({ items, retention_days: TRASH_RETENTION_DAYS });
+    } catch (err) {
+        console.error('List trash error:', err);
+        res.status(500).json({ error: 'Silinen eşyalar yüklenemedi' });
+    }
+});
+
+router.post('/trash/restore', (req, res) => {
+    try {
+        const restoredIds = restoreFromTrash({
+            userId: req.user.id,
+            houseKey: req.user.house_key,
+            ids: normalizeBulkItemIds(req.body?.item_ids)
+        });
+        if (!restoredIds.length) {
+            return res.status(404).json({ error: 'Silinen eşya bulunamadı' });
+        }
+        for (const itemId of restoredIds) recordActivity('item.restored', req, itemId);
+        res.json({ message: 'Eşya geri alındı', restoredIds });
+    } catch (err) {
+        console.error('Restore from trash error:', err);
+        res.status(getRequestErrorStatus(err)).json(buildRequestErrorPayload(err, 'Eşya geri alınamadı'));
+    }
+});
+
+// Without item_ids the whole trash is emptied.
+router.post('/trash/purge', (req, res) => {
+    try {
+        const deletedCount = purgeTrash({
+            userId: req.user.id,
+            houseKey: req.user.house_key,
+            ids: req.body?.item_ids === undefined ? null : normalizeBulkItemIds(req.body.item_ids)
+        });
+        res.json({ message: 'Eşya kalıcı olarak silindi', deletedCount });
+    } catch (err) {
+        console.error('Purge trash error:', err);
+        res.status(getRequestErrorStatus(err)).json(buildRequestErrorPayload(err, 'Eşya kalıcı olarak silinemedi'));
+    }
+});
+
 router.post('/bulk', (req, res) => {
     try {
         const ids = normalizeBulkItemIds(req.body?.item_ids);
@@ -1786,34 +1855,18 @@ router.post('/bulk', (req, res) => {
         const skippedCount = ids.length - editableIds.length;
 
         if (action === 'delete') {
-            const deleteItems = db.transaction((itemsToDelete) => {
-                for (const item of itemsToDelete) {
-                    db.prepare(`
-                        UPDATE borrow_requests
-                        SET status = CASE WHEN status = 'pending' THEN 'cancelled' ELSE status END,
-                            item_id = NULL,
-                            borrow_id = NULL,
-                            updated_at = CURRENT_TIMESTAMP
-                        WHERE item_id = ?
-                    `).run(item.id);
-                    db.prepare('DELETE FROM item_borrows WHERE item_id = ?').run(item.id);
-                    db.prepare('DELETE FROM items WHERE id = ?').run(item.id);
+            db.transaction(() => {
+                for (const item of editableItems) {
+                    moveItemToTrash(item);
                     recordActivity('item.bulk_deleted', req, null, { item_id: item.id });
                 }
-            });
-
-            deleteItems(editableItems);
-            for (const item of editableItems) {
-                deleteStoredFile(item.photo_path);
-                deleteStoredFile(item.thumbnail_path);
-                deleteStoredFile(item.invoice_photo_path);
-                deleteStoredFile(item.invoice_thumbnail_path);
-            }
+            })();
 
             return res.json({
                 message: 'Toplu silme tamamlandı',
                 updatedCount: editableItems.length,
-                skippedCount
+                skippedCount,
+                deletedIds: editableIds
             });
         }
 
@@ -2817,22 +2870,7 @@ router.delete('/:id', (req, res) => {
             return res.status(403).json({ error: 'Bu eşyayı yalnızca sahibi silebilir' });
         }
 
-        // Delete photo if exists
-        deleteStoredFile(item.photo_path);
-        deleteStoredFile(item.thumbnail_path);
-        deleteStoredFile(item.invoice_photo_path);
-        deleteStoredFile(item.invoice_thumbnail_path);
-
-        db.prepare(`
-            UPDATE borrow_requests
-            SET status = CASE WHEN status = 'pending' THEN 'cancelled' ELSE status END,
-                item_id = NULL,
-                borrow_id = NULL,
-                updated_at = CURRENT_TIMESTAMP
-            WHERE item_id = ?
-        `).run(req.params.id);
-        db.prepare('DELETE FROM item_borrows WHERE item_id = ?').run(req.params.id);
-        db.prepare('DELETE FROM items WHERE id = ?').run(req.params.id);
+        db.transaction(() => moveItemToTrash(item))();
         recordActivity('item.deleted', req, null, { item_id: Number.parseInt(req.params.id, 10) || null });
         res.json({ message: 'Eşya silindi' });
     } catch (err) {

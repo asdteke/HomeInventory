@@ -24,6 +24,7 @@ function actionLabel(action: string, t: any) {
         'item.created': t('activity.actions.item_created', { defaultValue: 'Eşya eklendi' }),
         'item.updated': t('activity.actions.item_updated', { defaultValue: 'Eşya güncellendi' }),
         'item.deleted': t('activity.actions.item_deleted', { defaultValue: 'Eşya silindi' }),
+        'item.restored': t('activity.actions.item_restored', { defaultValue: 'Item put back' }),
         'item.borrowed': t('activity.actions.item_borrowed', { defaultValue: 'Eşya ödünç verildi' }),
         'item.returned': t('activity.actions.item_returned', { defaultValue: 'Eşya teslim alındı' }),
         'item.bulk_updated': t('activity.actions.item_bulk_updated', { defaultValue: 'Toplu güncellendi' }),

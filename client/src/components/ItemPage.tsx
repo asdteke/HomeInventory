@@ -7,7 +7,7 @@ import { Check, ChevronLeft, Minus, Plus, QrCode, Trash2 } from 'lucide-react';
 import { BorrowItemDialog, ReturnItemDialog } from './BorrowDialogs';
 import FloatingToast from './FloatingToast';
 import ItemThumb from './ItemThumb';
-import ModalDialog, { ConfirmDialog } from './ModalDialog';
+import ModalDialog from './ModalDialog';
 import PageLink from './PageLink';
 import { EmptyState, LoadingState } from './ProductUI';
 import SecureImage from './SecureImage';
@@ -15,26 +15,19 @@ import { useAuth } from '../context/AuthContext';
 import { useBackToClose } from '../hooks/useBackToClose';
 import { glass } from '../lib/glass';
 import { morph, transitionPage } from '../lib/pageTransition';
+import { announceDeleted } from '../lib/undoDelete';
 import { fetchWithCache, getCachedData, invalidateCache } from '../utils/apiCache';
-import { formatDateForLanguage, formatNumberForLanguage, resolveFormattingLanguage } from '../utils/appFormatting';
+import { formatDateForLanguage, resolveFormattingLanguage } from '../utils/appFormatting';
 import { formatBorrowDate, isBorrowOverdue } from '../utils/borrowFormatting';
 import { getCategoryPresentation } from '../utils/categoryDisplay';
 import { ACTION_REQUEST_TIMEOUT_MS, createRequestConfig, getRequestErrorMessage } from '../utils/httpRequests';
 import { resolveVisibleItemTitle } from '../utils/itemDisplay';
+import { invalidateItemData } from '../utils/itemTrash';
+import { formatMoney } from '../utils/money';
 import { getRoomPresentation } from '../utils/roomDisplay';
 
 const ItemQRCode = lazy(() => import('./ItemQRCode'));
 const ITEM_CACHE_PATTERN = /^\/api\/items/;
-
-function formatMoney(value: unknown, currency: string | null, language: string) {
-    const amount = Number(value);
-    if (!value || !Number.isFinite(amount)) return value ? String(value) : '';
-    try {
-        return formatNumberForLanguage(amount, language, { style: 'currency', currency: currency || undefined, maximumFractionDigits: Number.isInteger(amount) ? 0 : 2 });
-    } catch {
-        return [formatNumberForLanguage(amount, language), currency].filter(Boolean).join(' ');
-    }
-}
 
 function formatSpan(from: string, to: string | null, language: string) {
     const start = new Date(from);
@@ -62,7 +55,7 @@ export default function ItemPage() {
     const [attachments, setAttachments] = useState<any[]>(() => getCachedData(`${url}/attachments`)?.attachments || []);
     const [tasks, setTasks] = useState<any[]>(() => getCachedData('/api/maintenance')?.tasks || []);
     const [members, setMembers] = useState<any[]>([]);
-    const [dialog, setDialog] = useState<'' | 'lend' | 'return' | 'delete' | 'qr'>('');
+    const [dialog, setDialog] = useState<'' | 'lend' | 'return' | 'qr'>('');
     const [busy, setBusy] = useState(false);
     const [zoomed, setZoomed] = useState('');
     const [toast, setToast] = useState<{ title: string; description?: string; tone?: string } | null>(null);
@@ -171,8 +164,8 @@ export default function ItemPage() {
     }, t('inventory.borrow.actions_error'));
     const remove = () => run(async () => {
         await axios.delete(url, createRequestConfig({ timeout: ACTION_REQUEST_TIMEOUT_MS }));
-        invalidateCache(ITEM_CACHE_PATTERN);
-        setDialog('');
+        invalidateItemData();
+        announceDeleted({ ids: [Number(id)], name: title });
         transitionPage(() => navigate('/items', { replace: true }));
     }, t('inventory.delete_error')).catch(() => undefined);
     const completeTask = (task: any) => run(async () => {
@@ -290,7 +283,7 @@ export default function ItemPage() {
 
                 <div className="item-more">
                     <button type="button" onClick={() => setDialog('qr')}><QrCode />{t('items.qrcode.title')}</button>
-                    {canEdit && <button type="button" className="is-danger" onClick={() => setDialog('delete')}><Trash2 />{t('common.delete')}</button>}
+                    {canEdit && <button type="button" className="is-danger" disabled={busy} onClick={remove}><Trash2 />{t('common.delete')}</button>}
                 </div>
             </article>
 
@@ -305,18 +298,6 @@ export default function ItemPage() {
             <ModalDialog isOpen={dialog === 'qr'} title={t('items.qrcode.title')} description={t('items.qrcode.desc')} onClose={() => setDialog('')}>
                 <Suspense fallback={<div className="grid place-items-center py-16"><span className="spinner" /></div>}><ItemQRCode itemId={id} /></Suspense>
             </ModalDialog>
-            <ConfirmDialog
-                isOpen={dialog === 'delete'}
-                title={t('inventory.delete_title')}
-                description={t('inventory.delete_description')}
-                tone="danger"
-                confirmLabel={t('common.delete')}
-                cancelLabel={t('common.cancel')}
-                confirmButtonClassName="btn-danger"
-                onClose={() => setDialog('')}
-                onConfirm={remove}
-                confirming={busy}
-            />
             <FloatingToast open={Boolean(toast)} title={toast?.title} description={toast?.description} tone={toast?.tone} onClose={() => setToast(null)} />
         </div>
     );

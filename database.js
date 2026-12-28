@@ -575,6 +575,19 @@ db.exec(`
   );
   CREATE INDEX IF NOT EXISTS idx_item_attachments_item ON item_attachments(item_id);
   CREATE INDEX IF NOT EXISTS idx_item_attachments_house ON item_attachments(house_key);
+
+  -- Deleted items wait here with everything attached to them (utils/itemTrash.js).
+  CREATE TABLE IF NOT EXISTS deleted_items (
+    id INTEGER PRIMARY KEY,
+    house_key TEXT NOT NULL,
+    user_id INTEGER NOT NULL,
+    thumbnail_path TEXT,
+    payload TEXT NOT NULL,
+    deleted_at DATETIME DEFAULT CURRENT_TIMESTAMP,
+    FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE CASCADE
+  );
+  CREATE INDEX IF NOT EXISTS idx_deleted_items_owner ON deleted_items(user_id, house_key, deleted_at DESC);
+  CREATE INDEX IF NOT EXISTS idx_deleted_items_deleted_at ON deleted_items(deleted_at);
 `);
 
 try {

@@ -7,6 +7,7 @@ const ALLOWED_ACTIVITY_ACTIONS = new Set([
     'item.created',
     'item.updated',
     'item.deleted',
+    'item.restored',
     'item.borrowed',
     'item.returned',
     'item.bulk_updated',

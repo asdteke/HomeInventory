@@ -25,6 +25,7 @@ import adminRoutes from './routes/admin.js';
 import housesRoutes from './routes/houses.js';
 import backupRoutes from './routes/backup.js';
 import instanceBackupRoutes, { startInstanceBackupScheduler } from './routes/instanceBackups.js';
+import { startTrashPurge } from './utils/itemTrash.js';
 import vaultRoutes from './routes/vault.js';
 import borrowRequestsRoutes from './routes/borrowRequests.js';
 import maintenanceRoutes from './routes/maintenance.js';
@@ -588,4 +589,5 @@ app.listen(PORT, HOST, () => {
     }));
 
     startInstanceBackupScheduler();
+    startTrashPurge();
 });

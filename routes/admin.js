@@ -17,6 +17,7 @@ import {
     deletePrivateBoxMediaFiles,
     removeOwnedPrivateBoxes
 } from '../utils/privateBoxLifecycle.js';
+import { collectItemMediaPaths, deleteItemMediaFiles } from '../utils/itemTrash.js';
 import { transferOwnedPublicLocations } from '../utils/houseMembership.js';
 import { updateChecker } from '../utils/updateCheck.js';
 
@@ -390,6 +391,7 @@ router.delete('/users/:id', authenticateToken, requireAdmin, (req, res) => {
         let transferredOwnership = 0;
 
         // Transaction ile paylaşımlı ev mantığını uygula
+        const itemMediaPaths = collectItemMediaPaths('user_id', userId);
         const deleteTransaction = db.transaction(() => {
             const privateBoxCleanup = removeOwnedPrivateBoxes({
                 ownerUserId: userId
@@ -435,6 +437,8 @@ router.delete('/users/:id', authenticateToken, requireAdmin, (req, res) => {
                     privateBoxCleanup.mediaPaths.push(...remainingBoxMediaPaths);
 
                     // Eve ait tüm items'ları sil
+                    itemMediaPaths.push(...collectItemMediaPaths('house_key', houseKey));
+                    db.prepare('DELETE FROM deleted_items WHERE house_key = ?').run(houseKey);
                     db.prepare('DELETE FROM items WHERE house_key = ?').run(houseKey);
 
                     // Eve ait tüm boxes kayıtlarını sil
@@ -470,6 +474,7 @@ router.delete('/users/:id', authenticateToken, requireAdmin, (req, res) => {
         });
 
         const privateBoxCleanup = deleteTransaction();
+        deleteItemMediaFiles(itemMediaPaths);
         const boxMediaCleanup = deletePrivateBoxMediaFiles(privateBoxCleanup.mediaPaths);
         if (boxMediaCleanup.failures.length > 0) {
             console.error(`[Admin Delete User] ${boxMediaCleanup.failures.length} private box media file(s) could not be removed`);

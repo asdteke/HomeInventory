@@ -82,6 +82,7 @@ import {
     deletePrivateBoxMediaFiles,
     removeOwnedPrivateBoxes
 } from '../utils/privateBoxLifecycle.js';
+import { collectItemMediaPaths } from '../utils/itemTrash.js';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = dirname(__filename);
@@ -1853,20 +1854,8 @@ async function handleDeleteAccountRequest(req, res) {
             return res.status(401).json({ error: 'Mevcut şifre hatalı' });
         }
 
-        const userItems = db.prepare(`
-            SELECT id, photo_path, thumbnail_path, invoice_photo_path, invoice_thumbnail_path
-            FROM items
-            WHERE user_id = ?
-        `).all(req.user.id);
-        const itemIds = userItems.map((item) => item.id);
-        const mediaPaths = Array.from(new Set(
-            userItems.flatMap((item) => ([
-                item.photo_path,
-                item.thumbnail_path,
-                item.invoice_photo_path,
-                item.invoice_thumbnail_path
-            ])).filter(Boolean)
-        ));
+        const itemIds = db.prepare('SELECT id FROM items WHERE user_id = ?').all(req.user.id).map((item) => item.id);
+        const mediaPaths = collectItemMediaPaths('user_id', req.user.id);
 
         deleteAccountMediaFiles(mediaPaths);
         const privateBoxCleanup = runDeleteAccountTransaction({

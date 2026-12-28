@@ -81,9 +81,10 @@
     .item-form > .photo-field .photo-add { font-size: 14px; }
   }
   @media (min-width: 861px) {
-    .item-form { display: grid; grid-template-columns: 300px minmax(0, 520px); grid-template-rows: auto 1fr; column-gap: 52px; margin-top: 72px; }
-    .item-form h1 { grid-area: 1 / 2; margin: -8px 0 20px; width: calc(100vw - var(--lead) - var(--trail) - 352px); }
-    .item-form > .photo-field { grid-area: 1 / 1 / 3 / 2; margin: 0; } .item-form > .form-stack { grid-area: 2 / 2; }
+    .item-form { display: grid; grid-template-columns: 300px minmax(0, 520px); grid-template-rows: auto auto 1fr; column-gap: 52px; margin-top: 72px; }
+    .item-form h1 { grid-area: 1 / 2; margin: -8px 0 20px; padding-inline-end: 0; }
+    .item-form > .form-quick { grid-area: 2 / 2; margin: -10px 0 20px; }
+    .item-form > .photo-field { grid-area: 1 / 1 / 4 / 2; margin: 0; } .item-form > .form-stack { grid-area: 3 / 2; }
     .form-submit { bottom: 20px; }
   }
 
@@ -192,6 +193,11 @@
   html:has(.label-page), html:has(.label-page) :is(body, #root, .shell, .shell-content) { background: #fff !important; }
   :is(.shell-side, .shell-top, .shell-tabbar, .back-button, .toast-region, .label-head) { display: none !important; }
   .shell-content { padding: 0 !important; }
+
+  html:has(.report), html:has(.report) :is(body, #root, .shell, .shell-content) { background: #fff !important; }
+  .report { --hi-bg: #fff; --hi-text: #000; --hi-text-soft: #555; --hi-border: #ccc; --hi-fill: #f2f2f3; color: #000; }
+  .report .beside-back { padding: 0; margin: 0; } .report section { max-width: none; }
+  .report h2 { break-after: avoid; } .report .line { break-inside: avoid; padding-block: 2mm; }
 
   .label-print-grid { grid-template-columns: repeat(2, 1fr); gap: 4mm; margin: 0; }
   .label-cut-card { height: 58mm; min-height: 58mm; border-width: .35mm; border-radius: 1.8mm; page-break-inside: avoid; }

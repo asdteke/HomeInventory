@@ -10,6 +10,7 @@ import FloatingToast from './FloatingToast';
 import FormFold from './FormFold';
 import MaintenanceTaskDialog, { type MaintenanceTask } from './MaintenanceTaskDialog';
 import { ConfirmDialog } from './ModalDialog';
+import PageLink from './PageLink';
 import PhotoField from './PhotoField';
 import { LoadingState } from './ProductUI';
 import {
@@ -728,6 +729,7 @@ export default function ItemForm() {
 
             <form ref={formRef} onSubmit={handleSubmit} noValidate className="item-form">
                 <h1 className="page-title-lg clear-top truncate">{isEditing ? t('items.title_edit') : t('items.title_new')}</h1>
+                {!isEditing && <PageLink to="/items/quick" replace className="text-link form-quick">{t('items.quick.open', { defaultValue: 'Adding several? Use quick add' })}</PageLink>}
 
                 <PhotoField
                     label={formData.name || t('items.form.photo')}

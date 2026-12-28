@@ -88,6 +88,43 @@
   .shop-fold { display: flex; align-items: center; gap: 6px; font: inherit; letter-spacing: inherit; }
   .shop-fold svg { width: 20px; height: 20px; transition: transform 260ms var(--ease-out); } .shop-fold[aria-expanded='true'] svg { transform: rotate(180deg); }
 
+  /* Hızlı ekleme */
+  .quick-place { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; max-width: 640px; margin-top: 18px; }
+  .quick .shop-add { margin-top: 10px; }
+  .quick .shop-field .input-field { padding-inline-end: 18px; }
+  .quick .shop-add .btn-secondary { min-height: 48px; padding-inline: 18px; border-radius: 24px; }
+  .quick-hint { max-width: 560px; margin-top: 14px; }
+  .quick-drafts { display: grid; grid-template-columns: repeat(auto-fill, minmax(170px, 1fr)); gap: 22px 16px; margin-top: 24px; }
+  .quick-drafts li { position: relative; display: grid; gap: 10px; }
+  .quick-drafts .round { position: absolute; top: 8px; inset-inline-end: 8px; width: 34px; height: 34px; color: #fff; background: rgb(0 0 0 / .5); }
+  .quick-drafts .round svg { width: 17px; height: 17px; }
+  .quick-added { max-width: 640px; margin-top: 30px; } .quick-added h2 { font-size: 17px; font-weight: 650; }
+  .quick-link { display: flex; align-items: center; gap: 14px; flex: 1; min-width: 0; }
+  .quick-link .photo { transition: opacity 240ms; } .is-saving .quick-link .photo { opacity: .5; }
+  .form-quick { display: block; width: fit-content; margin: -6px 0 18px; }
+  @media (max-width: 640px) {
+    .quick .shop-add { flex-wrap: nowrap; }
+    .quick .shop-add .shop-field { flex-basis: 0; }
+    .quick .shop-add:has(.shop-field input:placeholder-shown) > .quick-photos { display: inline-flex; }
+    .quick .shop-add:has(.shop-field input:not(:placeholder-shown)) > .quick-photos { display: none; }
+    .quick .shop-add .btn-primary { flex: none; }
+    .quick-drafts { grid-template-columns: repeat(2, minmax(0, 1fr)); } .quick-drafts .round { width: 44px; height: 44px; border-radius: 22px; }
+  }
+
+  /* Son silinenler */
+  .trash { max-width: 640px; margin-top: 14px; }
+  .trash-head { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding-bottom: 8px; }
+  .trash-head .btn-ghost { flex: none; color: var(--hi-danger); }
+
+  /* Değer raporu */
+  .report-total { display: flex; flex-wrap: wrap; gap: 4px 28px; margin-top: 16px; font-family: var(--font-display); font-size: 44px; line-height: 1.15; font-weight: 700; letter-spacing: -.02em; font-variant-numeric: tabular-nums; }
+  .report-tools { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 20px; } .report-tools select { width: 200px; }
+  .report section { max-width: 760px; margin-top: 34px; }
+  .report h2 { display: flex; align-items: baseline; justify-content: space-between; gap: 20px; padding-bottom: 6px; font-size: 20px; }
+  .report-sum { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 0 14px; font-size: 15px; font-weight: 500; color: var(--hi-text-soft); font-variant-numeric: tabular-nums; }
+  .report-price { flex: none; font-weight: 600; font-variant-numeric: tabular-nums; }
+  @media (max-width: 640px) { .report-total { font-size: 36px; } .report-tools select { flex-basis: 100%; } .report-tools button { flex: 1; } }
+
   /* Ödünç */
   .borrow-line { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: start; }
   .borrow-more { grid-column: 2 / -1; margin-top: -8px; }

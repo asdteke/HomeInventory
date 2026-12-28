@@ -35,6 +35,9 @@ const PrivacyPolicy = lazy(() => import('./components/PrivacyPolicy'));
 const TermsOfService = lazy(() => import('./components/TermsOfService'));
 const ItemForm = page(() => import('./components/ItemForm'));
 const ItemPage = page(() => import('./components/ItemPage'));
+const QuickAddPage = page(() => import('./components/QuickAddPage'));
+const DeletedItemsPage = page(() => import('./components/DeletedItemsPage'));
+const ValueReportPage = page(() => import('./components/ValueReportPage'));
 const CategoryManager = page(() => import('./components/CategoryManager'));
 const RoomManager = page(() => import('./components/RoomManager'));
 const BoxManager = page(() => import('./components/BoxManager'));
@@ -247,6 +250,9 @@ function AppRoutes() {
                     <Route path="borrow-requests" element={<BorrowRequestsPage />} />
                     <Route path="vault" element={<PersonalVaultRoute />} />
                     <Route path="items/new" element={<ItemForm />} />
+                    <Route path="items/quick" element={<QuickAddPage />} />
+                    <Route path="items/deleted" element={<DeletedItemsPage />} />
+                    <Route path="report" element={<ValueReportPage />} />
                     <Route path="items/:id" element={<ItemPage />} />
                     <Route path="items/:id/form" element={<ItemForm />} />
                     {/* Basılmış QR etiketleri bu adresi taşır. */}
