@@ -7,7 +7,7 @@
 
 <h1 align="center">HomeInventory</h1>
 
-<!-- Release status: v2.8.0 release line. -->
+<!-- Release status: v3.0.0 release line. -->
 
 <p align="center">
   <strong>Private, self-hostable household inventory for shared homes.</strong><br/>
@@ -82,7 +82,7 @@
 HomeInventory is built for families, roommates, and small households that need a practical inventory without turning private records into a shared spreadsheet.
 
 > [!NOTE]
-> **v2.8.0 is the current release line.** It adds a ready-made multi-architecture Docker image, one-command secret setup, automatic server backups with restore, a new-version notice for self-hosters, and a faster desktop launcher with optional updates and an optional app window.
+> **v3.0.0 is the current release line.** The interface is new on the web, on phones and in the desktop app. Deleted items can be restored for 30 days, quick add takes a pasted list or a batch of photos, and the value report totals your belongings by room. Existing data carries over.
 
 ## Why HomeInventory
 
@@ -100,6 +100,9 @@ HomeInventory is built for families, roommates, and small households that need a
 | Area | What it covers |
 | --- | --- |
 | Inventory | Items, camera/gallery photos, rooms, categories, locations, quantities, warranty and invoice metadata |
+| Quick add | One line per item, a pasted list, or many photos named one by one |
+| Recently deleted | Deleted items stay restorable for 30 days with their photos, attachments, maintenance and borrow history |
+| Value report | Recorded prices by room, printable or as a spreadsheet, with a separate total per currency |
 | Boxes | Shared or personal boxes, single/bulk item assignment, camera/gallery photos, room selection with inline location creation, guarded moves/deletion, and existing QR label printing |
 | Bulk operations | Multi-select, bulk category/room/location/visibility updates, bulk deletion, quick stock adjustment, advanced filters, and sorting |
 | Shared homes | Create homes, join with house access flows, switch active homes, and keep data scoped by membership |

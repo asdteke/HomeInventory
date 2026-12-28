@@ -2,14 +2,14 @@
 
 Deploy HomeInventory using Docker for easy self-hosting.
 
-This guide targets the v2.8.0 release line and later releases. Docker upgrades should pull the latest image rather than only restarting an old container.
+This guide targets the v3.0.0 release line and later releases. Docker upgrades should pull the latest image rather than only restarting an old container.
 
 A pre-built image is published to `ghcr.io/asdteke/homeinventory` by [`.github/workflows/docker-image.yml`](.github/workflows/docker-image.yml) for every release and every push to `main`, so running HomeInventory needs neither the source code nor a local build. Each tag is a multi-architecture image for `linux/amd64`, `linux/arm64` (Raspberry Pi 4/5, Apple Silicon hosts, ARM servers) and `linux/arm/v7` (32-bit Raspberry Pi OS); Docker picks the right one automatically. All dependencies are bundled, so the container starts without internet access.
 
 | Tag | Meaning |
 |-----|---------|
 | `latest` | Newest release (recommended) |
-| `2.8.0`, `2.8` | A specific release, or the newest patch of a minor line |
+| `3.0.0`, `3.0` | A specific release, or the newest patch of a minor line |
 | `edge` | Newest build from `main`; may contain unreleased changes |
 | `sha-<short-sha>` | Immutable build of one specific commit, useful for pinning and rollback |
 
@@ -86,7 +86,7 @@ The app will be available at `http://localhost:3001`
 To pin a specific release or build instead of tracking `latest`, set `HOMEINVENTORY_IMAGE` before starting the stack:
 
 ```bash
-HOMEINVENTORY_IMAGE=ghcr.io/asdteke/homeinventory:2.8.0 docker compose up -d
+HOMEINVENTORY_IMAGE=ghcr.io/asdteke/homeinventory:3.0.0 docker compose up -d
 ```
 
 ### 5. Verify
@@ -285,7 +285,7 @@ Compose recreates the container only when the pulled image actually changed, so 
 To roll back, pin the previous release (or a `sha-` tag):
 
 ```bash
-HOMEINVENTORY_IMAGE=ghcr.io/asdteke/homeinventory:2.8.0 docker compose up -d
+HOMEINVENTORY_IMAGE=ghcr.io/asdteke/homeinventory:3.0.0 docker compose up -d
 ```
 
 ### New-version notice

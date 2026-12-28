@@ -1,8 +1,8 @@
 # Roadmap
 
-HomeInventory v2.8.0 is the self-hosting release: a ready-made multi-architecture Docker image, one-command secret setup, automatic server backups with restore, a new-version notice for self-hosters, and a faster desktop launcher with optional updates and an optional app window. This roadmap stays short and practical so reliability work remains ahead of speculative features.
+HomeInventory v3.0.0 brings a new interface to the web, phones and the desktop app, together with recently deleted items, quick add and a value report. This roadmap stays short and practical so reliability work remains ahead of speculative features.
 
-The v2.8 release track keeps practical household box organization stable while continuing to prioritize self-hosting reliability, accessibility, performance on constrained devices, and reproducible signed releases.
+The v3.0 release track collects feedback on the new interface while continuing to prioritize self-hosting reliability, accessibility, performance on constrained devices, and reproducible signed releases.
 
 ## Near-Term Focus
 
@@ -14,6 +14,7 @@ The v2.8 release track keeps practical household box organization stable while c
 - **Mobile and PWA polish:** continue real-device coverage for camera permissions, optional launcher-managed offline HTTPS enrollment, focus, torch, zoom, install icons, offline behavior, and small-screen inventory workflows.
 - **Barcode catalogue evaluation:** keep local inventory lookup as the default and evaluate additional public catalogue sources only with clear consent, reliability limits, and source attribution.
 - **Backup confidence:** automatic server backups, staged restore, and an export/import round-trip test shipped in v2.8.0; next, include uploads in backups and gather restore feedback from real installs.
+- **Optional end-to-end encryption:** design an opt-in mode in which the server cannot read a home's items, planned for v3.1.
 - **Release confidence:** keep version parity, archive isolation, signatures, checksums, and launcher packages verifiable in CI.
 
 ## Contribution Areas

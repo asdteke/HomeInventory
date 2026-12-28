@@ -7,7 +7,7 @@
 
 <h1 align="center">HomeInventory</h1>
 
-<!-- Sürüm durumu: v2.8.0 release line. -->
+<!-- Sürüm durumu: v3.0.0 release line. -->
 
 <p align="center">
   <strong>Paylaşımlı evler için özel, self-host edilebilir ev envanteri.</strong><br/>
@@ -80,7 +80,7 @@
 HomeInventory; aileler, ev arkadaşları ve küçük haneler için özel kayıtları ortak bir tabloya dönüştürmeden pratik envanter yönetimi sağlar.
 
 > [!NOTE]
-> **v2.8.0 güncel release hattıdır.** Hazır çok mimarili Docker imajı, tek komutla gizli anahtar kurulumu, geri yüklemeli otomatik sunucu yedekleri, self-host kullanıcıları için yeni sürüm bildirimi ve isteğe bağlı güncellemeler ile isteğe bağlı uygulama penceresi sunan daha hızlı bir masaüstü launcher getirir.
+> **v3.0.0 güncel release hattıdır.** Arayüz webde, telefonda ve masaüstü uygulamasında baştan yenilendi. Silinen eşya 30 gün içinde geri alınabilir, hızlı ekleme yapıştırılan listeyi ya da toplu fotoğrafı alır, değer raporu eşyalarını odalara göre toplar. Mevcut verilerin olduğu gibi kalır.
 
 ## Neden HomeInventory
 

@@ -7,7 +7,7 @@
 
 <h1 align="center">HomeInventory</h1>
 
-<!-- Release status: v2.8.0 release line. -->
+<!-- Release status: v3.0.0 release line. -->
 
 <p align="center">
   <strong>Private, selbst hostbare Haushaltsinventur für gemeinsam genutzte Zuhause.</strong><br/>
@@ -80,7 +80,7 @@
 HomeInventory ist für Familien, Wohngemeinschaften und kleine Haushalte gedacht, die ein praktisches Inventar brauchen, ohne private Datensätze in eine gemeinsame Tabelle zu verwandeln.
 
 > [!NOTE]
-> **v2.8.0 ist die aktuelle Release-Linie.** Sie bringt ein fertiges Docker-Image für mehrere Architekturen, die Einrichtung der Secrets mit einem Befehl, automatische Server-Backups mit Wiederherstellung, einen Hinweis auf neue Versionen für Selbsthoster und einen schnelleren Desktop Launcher mit optionalen Updates und optionalem App-Fenster.
+> **v3.0.0 ist die aktuelle Release-Linie.** Die Oberfläche ist im Web, auf dem Handy und in der Desktop-App komplett neu. Gelöschte Gegenstände lassen sich 30 Tage lang wiederherstellen, das schnelle Hinzufügen übernimmt eine eingefügte Liste oder mehrere Fotos, und der Wertbericht summiert deinen Besitz nach Räumen. Vorhandene Daten bleiben erhalten.
 
 ## Warum HomeInventory
 
