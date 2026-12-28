@@ -18,7 +18,7 @@ Required for every publishing run:
 - `TAURI_SIGNING_PRIVATE_KEY`: private key generated with the Tauri signer.
 - `TAURI_SIGNING_PRIVATE_KEY_PASSWORD`: password for that key, when configured.
 
-Recommended for trusted macOS distribution:
+Optional, to sign macOS packages on GitHub instead of locally:
 
 - `MACOS_CERT_P12_BASE64` and `MACOS_CERT_PASSWORD` (or `APPLE_CERTIFICATE_P12_BASE64` and `APPLE_CERTIFICATE_PASSWORD`): the Developer ID Application certificate. The signing identity is read from it.
 - For notarization, one of these sets:
@@ -31,7 +31,7 @@ Never commit any of these values. Key rotation requires updating the correspondi
 
 - **Managed app:** release publication always requires an Ed25519 `signatureV2`. The legacy `signature: "unsigned"` marker is retained only for pre-v2.5 launcher compatibility and is never trusted by v2.5 or newer. `--allow-unsigned true` exists only for local, non-release fixtures.
 - **macOS with Apple secrets:** Developer ID signing, timestamping, notarization, and stapling are performed and verified.
-- **macOS without Apple secrets:** the workflow falls back to ad-hoc signing. This checks bundle integrity but does not establish developer identity or notarization; Gatekeeper may require manual approval.
+- **macOS without Apple secrets:** the workflow builds ad-hoc signed packages and leaves the release as a draft. Sign them on the maintainer's Mac as described below, then run `Publish Signed macOS Release`. Do not open the draft by hand.
 - **Tauri updater:** updater artifacts and `latest.json` are mandatory. Publication fails if the signing key, one of the four platform updater packages, its signature, or version parity is missing.
 - **Coordinated versions:** the managed app manifest and launcher updater metadata must target the same version. The launcher blocks a partial update rather than leaving the two components on different versions.
 
@@ -40,8 +40,18 @@ Never commit any of these values. Key rotation requires updating the correspondi
 1. Complete [`release-checklist.md`](release-checklist.md).
 2. Confirm root, client, launcher, Tauri, Rust, and lockfile versions are all `3.0.0` with `npm run version:check`.
 3. Run CI and fix every build, test, audit, archive, launcher, and Rust failure.
-4. Push the matching tag, or run `Launcher Packages` manually with `publish_release=true` and `release_tag=v3.0.0`. A tag push publishes automatically.
+4. Push the matching tag, or run `Launcher Packages` manually with `publish_release=true` and `release_tag=v3.0.0`. A tag push publishes automatically when the Apple secrets exist, and leaves a draft otherwise.
 5. The workflow builds the HomeInventory-only managed archive, creates its signed manifest, builds native packages, verifies macOS signatures, optionally notarizes, collects updater signatures, generates `latest.json`, verifies the complete synchronized asset set, and only then replaces the release assets.
-6. Download the published assets into a clean machine and repeat the checksum/signature and first-launch smoke checks before announcing the release.
+6. Without Apple secrets, finish the draft from the maintainer's Mac. The Developer ID certificate and a `notarytool` profile stay in its keychain:
+
+   ```bash
+   gh release download v3.0.0 --pattern '*.dmg' --dir signing/in
+   NOTARY_PROFILE=<profile> scripts/sign-macos-release.sh 3.0.0 signing/in signing/out
+   gh release upload v3.0.0 signing/out/* --clobber
+   gh workflow run publish-signed-macos.yml -f release_tag=v3.0.0 -f sha256_aarch64=<sha> -f sha256_x86_64=<sha>
+   ```
+
+   The script prints both SHA-256 values. The workflow refuses other files, signs the updater archives, verifies all assets and opens the release.
+7. Download the published assets into a clean machine and repeat the checksum/signature and first-launch smoke checks before announcing the release.
 
 Launchers published before v2.5.0 did not contain a working signed self-updater. Those installations need one final manual launcher installation from the v2.5.0 release. Starting with v2.5.0, later coordinated releases update both the launcher and managed app together.

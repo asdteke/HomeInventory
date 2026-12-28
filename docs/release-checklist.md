@@ -44,13 +44,13 @@ npm audit --audit-level=moderate --prefix apps/launcher
 - [ ] Round-trip standard and full encrypted owner backups. Verify box visibility, archive state, assignments, room/location, and full-backup media restore correctly.
 - [ ] Test keyboard focus, reduced motion, long translations, text zoom, and horizontal overflow.
 - [ ] Review English and Turkish release copy manually, then confirm all 103 locale packs pass parity, key-shape, replacement-character, and translation-artifact checks.
-- [ ] Regenerate the seven README screenshots from an isolated HomeInventory-only database. Confirm they contain synthetic data, no private/local brand assets, no localhost/secret values, consistent English UI text, and no horizontal overflow at 1920×1080.
+- [ ] Regenerate the README screenshots from an isolated HomeInventory-only database. Confirm they contain synthetic data, no private/local brand assets, no localhost/secret values, consistent English UI text, and no horizontal overflow at 1920×1080.
 
 ## 3. Signing and integrity
 
 - [ ] Verify the GitHub Actions publishing environment contains `HOMEINVENTORY_APP_MANIFEST_PRIVATE_KEY_PEM`.
 - [ ] Verify `TAURI_SIGNING_PRIVATE_KEY` and its optional password are configured; updater artifacts are mandatory for public releases.
-- [ ] If a trusted macOS release is expected, configure the Developer ID and notarization secrets listed in [`github-actions-release.md`](github-actions-release.md). Otherwise verify the documented ad-hoc signing fallback and Gatekeeper limitation.
+- [ ] If a trusted macOS release is expected, configure the Developer ID and notarization secrets listed in [`github-actions-release.md`](github-actions-release.md). Otherwise sign the draft's macOS packages locally as described there.
 - [ ] Confirm `homeinventory-app-manifest.json` contains a non-empty `signatureV2` that is not `unsigned`; the legacy `signature` field remains `unsigned` for pre-v2.5 launcher compatibility.
 - [ ] Confirm the manifest SHA-256 matches `homeinventory-app.tar.gz`.
 - [ ] Confirm the launcher Rust signature tests pass and reject both tampered and unsigned manifests.

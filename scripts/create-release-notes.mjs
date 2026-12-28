@@ -37,7 +37,7 @@ See the [Code signing policy](https://github.com/asdteke/HomeInventory/blob/main
 ## Upgrade notes
 
 - Supported browsers: Safari 16.4+, Chrome 111+, or Firefox 128+.
-- macOS packages use ad-hoc signing when Apple Developer ID/notarization credentials are unavailable. Ad-hoc signing does not provide Apple notarization.
+- macOS packages are signed with an Apple Developer ID and notarized by Apple. Windows packages are not Authenticode-signed yet.
 - Physical iOS Safari certificate/camera validation remains a separate device check.
 - Back up the SQLite database, uploads, and your encryption key before upgrading a self-hosted installation.
 - Docker users: \`docker compose pull && docker compose up -d\` switches to the published image.
