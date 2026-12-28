@@ -30,7 +30,7 @@ use crate::node::{
     REQUIRED_NODE_MAJOR,
 };
 use crate::paths::{app_data_dir, profile_paths};
-use crate::ports::{bundled_sync_port_preflight_error, check_ports_internal, requested_ports};
+use crate::ports::requested_ports;
 use crate::process::{reconcile_active, start_profile_internal, stop_all_internal};
 use crate::project::{
     has_prebuilt_client, project_root_handle, read_version_from_package_json, run_mode_for,
@@ -40,7 +40,7 @@ use crate::setup::{
     should_prefer_bundled_app_version,
 };
 use crate::state::LauncherState;
-use crate::types::{BundledSyncRequest, CheckPortsRequest, CommandResult, ToolOverrides};
+use crate::types::{BundledSyncRequest, CommandResult, ToolOverrides};
 use crate::util::{copy_dir_all, now, path_string, set_private_permissions};
 
 #[derive(Serialize, Clone, Debug)]
@@ -308,13 +308,6 @@ pub(crate) async fn sync_bundled_managed_app(
         backend_port: request.backend_port,
         frontend_port: request.frontend_port,
     };
-    // The bundled archive ships the prebuilt client, so it runs on one port.
-    let (backend_port, frontend_port) = requested_ports(
-        profile_config("homeinventory")?,
-        ports.backend_port,
-        ports.frontend_port,
-        true,
-    )?;
     let custom_project_path = overrides
         .project_path
         .as_ref()
@@ -345,16 +338,8 @@ pub(crate) async fn sync_bundled_managed_app(
         );
     }
 
-    let initial_port_check = check_ports_internal(CheckPortsRequest {
-        backend_port,
-        frontend_port,
-        single_port: true,
-    }, &[])
-    .await?;
-    if let Some(error) = bundled_sync_port_preflight_error(&initial_port_check) {
-        return Err(error);
-    }
-
+    // No port check: this only replaces files and finishes stopped. A busy
+    // port used to block it and left the outdated version in place.
     start_update_task(
         app,
         state.inner(),

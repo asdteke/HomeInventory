@@ -2,6 +2,16 @@
 
 All notable changes to HomeInventory are documented here.
 
+## v3.0.1 - Desktop Upgrade Fix
+
+This release fixes the desktop app. The server and web client are unchanged from v3.0.0.
+
+- Upgrading no longer stops when the usual port is busy. Before, the launcher could keep an older version in that case and fail to start it.
+- The desktop app starts with its own Node.js runtime unless you chose another one. Before, it could pick up a newer Node.js from the computer that broke the database module.
+- A missing or half-built database module is now repaired at start.
+- Quitting the launcher with Cmd+Q or from the Dock now also stops HomeInventory. Before, it kept running in the background and held its port.
+- On macOS, the launcher window no longer has a separate grey title bar.
+
 ## v3.0.0 - A New HomeInventory
 
 The interface is new from the ground up, on the web, on phones and in the desktop app. Existing homes, accounts, photos and backups carry over.

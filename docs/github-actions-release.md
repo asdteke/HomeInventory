@@ -1,6 +1,6 @@
 # GitHub Actions Release and Signing
 
-HomeInventory v3.0.0 publishes two jointly versioned, independently verified artifact families:
+HomeInventory v3.0.1 publishes two jointly versioned, independently verified artifact families:
 
 - Native launcher packages and mandatory signed Tauri updater artifacts. macOS applications are code-signed; launcher updates use the separate Tauri signing key.
 - The managed HomeInventory archive, shipped as `homeinventory-app.tar.gz` with an Ed25519-signed `homeinventory-app-manifest.json` and a SHA-256 digest.
@@ -38,17 +38,17 @@ Never commit any of these values. Key rotation requires updating the correspondi
 ## Release workflow
 
 1. Complete [`release-checklist.md`](release-checklist.md).
-2. Confirm root, client, launcher, Tauri, Rust, and lockfile versions are all `3.0.0` with `npm run version:check`.
+2. Confirm root, client, launcher, Tauri, Rust, and lockfile versions are all `3.0.1` with `npm run version:check`.
 3. Run CI and fix every build, test, audit, archive, launcher, and Rust failure.
-4. Push the matching tag, or run `Launcher Packages` manually with `publish_release=true` and `release_tag=v3.0.0`. A tag push publishes automatically when the Apple secrets exist, and leaves a draft otherwise.
+4. Push the matching tag, or run `Launcher Packages` manually with `publish_release=true` and `release_tag=v3.0.1`. A tag push publishes automatically when the Apple secrets exist, and leaves a draft otherwise.
 5. The workflow builds the HomeInventory-only managed archive, creates its signed manifest, builds native packages, verifies macOS signatures, optionally notarizes, collects updater signatures, generates `latest.json`, verifies the complete synchronized asset set, and only then replaces the release assets.
 6. Without Apple secrets, finish the draft from the maintainer's Mac. The Developer ID certificate and a `notarytool` profile stay in its keychain:
 
    ```bash
-   gh release download v3.0.0 --pattern '*.dmg' --dir signing/in
-   NOTARY_PROFILE=<profile> scripts/sign-macos-release.sh 3.0.0 signing/in signing/out
-   gh release upload v3.0.0 signing/out/* --clobber
-   gh workflow run publish-signed-macos.yml -f release_tag=v3.0.0 -f sha256_aarch64=<sha> -f sha256_x86_64=<sha>
+   gh release download v3.0.1 --pattern '*.dmg' --dir signing/in
+   NOTARY_PROFILE=<profile> scripts/sign-macos-release.sh 3.0.1 signing/in signing/out
+   gh release upload v3.0.1 signing/out/* --clobber
+   gh workflow run publish-signed-macos.yml -f release_tag=v3.0.1 -f sha256_aarch64=<sha> -f sha256_x86_64=<sha>
    ```
 
    The script prints both SHA-256 values. The workflow refuses other files, signs the updater archives, verifies all assets and opens the release.

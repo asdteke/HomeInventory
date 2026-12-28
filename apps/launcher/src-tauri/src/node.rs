@@ -170,6 +170,11 @@ pub(crate) fn resolve_tools(
             if p_node.exists() && p_npm.exists() {
                 node_path = Some(path_string(&p_node));
                 npm_path = Some(path_string(&p_npm));
+            } else if let Some(older) = newest_portable_node(&app_data.join("bin")) {
+                // An earlier launcher's runtime of the same major still fits
+                // the installed native modules; a newer system Node may not.
+                node_path = sibling_or_bin(&older, node_names());
+                npm_path = sibling_or_bin(&older, npm_names());
             }
         }
     }
@@ -199,6 +204,54 @@ fn npm_names() -> &'static [&'static str] {
     } else {
         &["npm"]
     }
+}
+
+fn sibling_or_bin(folder: &Path, names: &[&str]) -> Option<String> {
+    let dir = if cfg!(windows) {
+        folder.to_path_buf()
+    } else {
+        folder.join("bin")
+    };
+    names
+        .iter()
+        .map(|name| dir.join(name))
+        .find(|candidate| candidate.is_file())
+        .map(|candidate| path_string(&candidate))
+}
+
+/// The newest complete portable runtime of the required major in `bin_dir`.
+pub(crate) fn newest_portable_node(bin_dir: &Path) -> Option<PathBuf> {
+    let current = portable_node_folder_name();
+    let platform = current.strip_prefix(&format!("node-v{PORTABLE_NODE_VERSION}"))?;
+    fs::read_dir(bin_dir)
+        .ok()?
+        .flatten()
+        .filter_map(|entry| {
+            let name = entry.file_name().to_string_lossy().to_string();
+            let version = name.strip_prefix("node-v")?.strip_suffix(platform)?;
+            let version = semver::Version::parse(version).ok()?;
+            let folder = entry.path();
+            (version.major == u64::from(REQUIRED_NODE_MAJOR)
+                && sibling_or_bin(&folder, node_names()).is_some()
+                && sibling_or_bin(&folder, npm_names()).is_some())
+            .then_some((version, folder))
+        })
+        .max_by(|a, b| a.0.cmp(&b.0))
+        .map(|(_, folder)| folder)
+}
+
+/// Whether starting should first make sure the pinned runtime is installed.
+/// A Store build ships it, and a chosen project folder or tool path is the
+/// user's own setup.
+pub(crate) fn start_uses_pinned_node(store_build: bool, overrides: &ToolOverrides) -> bool {
+    !store_build
+        && [
+            &overrides.project_path,
+            &overrides.node_path,
+            &overrides.npm_path,
+        ]
+        .into_iter()
+        .all(|value| clean_path_override(value).is_none())
 }
 
 /// Finds one of `names` in the folder of `anchor`. Unix npm installs keep
@@ -461,6 +514,12 @@ pub(crate) async fn get_node_major_version(_app: &tauri::AppHandle) -> Option<u3
     None
 }
 
+/// A module built for another Node ABI, or one whose binary is gone because an
+/// earlier rebuild failed halfway.
+pub(crate) fn native_module_needs_rebuild(stderr: &str) -> bool {
+    stderr.contains("NODE_MODULE_VERSION") || stderr.contains("Could not locate the bindings file")
+}
+
 /// Heals an install whose native modules were built for another Node ABI than
 /// the node that runs the app (for example `better-sqlite3` built by the
 /// pinned portable Node 22 and then started with a system Node 24). Loads the
@@ -500,14 +559,14 @@ pub(crate) fn ensure_native_modules_match(
         return;
     }
     let message = String::from_utf8_lossy(&output.stderr);
-    if !message.contains("NODE_MODULE_VERSION") {
+    if !native_module_needs_rebuild(&message) {
         return;
     }
     append_log(
         state,
         "setup",
         "warning",
-        "Native modules were built for a different Node.js version. Rebuilding them for the Node.js used to run HomeInventory...",
+        "Native modules are missing or were built for a different Node.js version. Rebuilding them for the Node.js used to run HomeInventory...",
     );
     if npm.is_empty() {
         append_log(

@@ -15,13 +15,21 @@ function isAppSidebar() {
   return new URLSearchParams(window.location.search).get('view') === 'sidebar';
 }
 
+// Browser preview of the macOS window: http://127.0.0.1:1420/?titlebar=mac
+function isMacLauncher() {
+  if ('__TAURI_INTERNALS__' in window) return navigator.userAgent.includes('Mac OS X');
+  return new URLSearchParams(window.location.search).get('titlebar') === 'mac';
+}
+
 const sidebar = isAppSidebar();
 if (sidebar) {
   // Kenar çubuğu yanındaki uygulamanın temasını izler (AppSidebar).
   document.body.classList.add('app-sidebar-body');
   document.body.dataset.theme = lastTheme();
 } else {
-  // Launcher penceresinin başlık çubuğu sisteminkidir; içi de sistemi izler.
+  // macOS'ta sayfa başlık çubuğunun altına uzanır; pencere düğmelerine yer açılır.
+  document.body.classList.toggle('has-traffic-lights', isMacLauncher());
+  // Pencerenin çerçevesi sisteminkidir; içi de sistemin temasını izler.
   const follow = () => { document.body.dataset.theme = systemTheme(); };
   follow();
   window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', follow);

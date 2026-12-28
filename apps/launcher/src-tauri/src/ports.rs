@@ -175,29 +175,6 @@ pub(crate) async fn check_ports_internal(
     })
 }
 
-pub(crate) fn bundled_sync_port_preflight_error(result: &PortCheckResult) -> Option<String> {
-    if result.existing_home_inventory {
-        let location = result
-            .existing_frontend_url
-            .as_deref()
-            .map(|url| format!(" at {url}"))
-            .unwrap_or_default();
-        return Some(format!(
-            "HomeInventory is already running{location}. Stop it before retrying managed app synchronization."
-        ));
-    }
-
-    (!result.ok).then(|| {
-        format!(
-            "Selected ports {}/{} are no longer available. Retry with suggested ports {}/{}.",
-            result.backend_port,
-            result.frontend_port,
-            result.suggested_backend_port,
-            result.suggested_frontend_port,
-        )
-    })
-}
-
 pub(crate) async fn detect_existing_homeinventory(backend_port: u16) -> Option<String> {
     let client = reqwest::Client::builder()
         .timeout(Duration::from_millis(700))
@@ -281,12 +258,19 @@ mod own_port_tests {
         let ui = held.local_addr().unwrap().port();
         let api = suggest_random_ports_internal().unwrap().backend_port;
         let check = |own: &[u16]| {
-            let request = CheckPortsRequest { backend_port: api, frontend_port: ui, single_port: false };
+            let request = CheckPortsRequest {
+                backend_port: api,
+                frontend_port: ui,
+                single_port: false,
+            };
             tauri::async_runtime::block_on(check_ports_internal(request, own)).unwrap()
         };
         let changed_api_only = check(&[3001, ui]);
         assert!(changed_api_only.ok && changed_api_only.frontend_ok);
         assert_eq!(changed_api_only.suggested_frontend_port, ui);
-        assert!(!check(&[]).frontend_ok, "a port held by another program stays busy");
+        assert!(
+            !check(&[]).frontend_ok,
+            "a port held by another program stays busy"
+        );
     }
 }
