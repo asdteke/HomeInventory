@@ -84,6 +84,13 @@ pub fn run() {
             app_window::APP_WINDOW_LABEL => app_window::handle_app_window_event(window, event),
             _ => {}
         })
-        .run(tauri::generate_context!())
-        .expect("error while running HomeInventory Launcher");
+        .build(tauri::generate_context!())
+        .expect("error while running HomeInventory Launcher")
+        .run(|app, event| {
+            // Quitting with Cmd+Q, from the Dock or at logout sends no window
+            // event, which left the server running and its port busy.
+            if matches!(event, tauri::RunEvent::Exit) {
+                let _ = stop_all_internal(app.state::<LauncherState>().inner());
+            }
+        });
 }
