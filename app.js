@@ -8,7 +8,7 @@ import cookieParser from 'cookie-parser';
 import { fileURLToPath } from 'url';
 import { dirname, join } from 'path';
 import fs from 'fs';
-import { createHash } from 'crypto';
+import { createHash, randomBytes } from 'crypto';
 import os from 'os';
 import crypto from 'crypto';
 
@@ -174,7 +174,9 @@ app.use(helmet({
             "connect-src": ["'self'", ...siteOrigins],
             "img-src": ["'self'", "data:", "blob:"],
             "style-src": ["'self'", "'unsafe-inline'"],
-            "script-src": ["'self'", ...shellScriptHashes],
+            // The nonce is never written into our pages. A proxy such as Cloudflare
+            // reads it from this header to mark the bot check it adds itself.
+            "script-src": ["'self'", ...shellScriptHashes, () => `'nonce-${randomBytes(16).toString('base64')}'`],
             "font-src": ["'self'", "data:"],
             ...(LOCAL_HTTP ? { "upgrade-insecure-requests": null } : {})
         }
